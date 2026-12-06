@@ -16,7 +16,7 @@
 | 列 | 意味 |
 |---|---|
 | school_code | 文科省の学校コード（マスタと突き合わせるキー） |
-| research_status | `調査済` / `一部非公開`（要項販売のみ等でWebに無い） / `未調査` |
+| research_status | `調査済` / `一部非公開`（要項販売のみ等でWebに無い） / `掲載終了`（入試後に要項が削除済み、次年度の公開待ち） / `未調査` |
 | entry_year | 何年4月入学の入試か（例: 2027（令和9年度）） |
 | official_url / admission_url | 学校公式サイト / 入試ページ・募集要項 |
 | source_urls | 記載の根拠にした公式ページ（空白区切りで複数可） |
@@ -27,6 +27,7 @@
 | selection_flow / lottery | 選考の流れ / 抽選の有無 |
 | guidebook | 募集要項の入手方法・価格 |
 | application_period / exam_dates / result_date | 出願期間 / 試験日 / 発表日 |
+| fees | 検定料・入学金・授業料など（公式に載っている金額のみ、対象年度を明記） |
 | undisclosed | 公開資料では分からない項目（推測で埋めずにここへ書く） |
 | notes | その他の注意事項 |
 
