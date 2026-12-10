@@ -73,3 +73,17 @@ python3 scripts/build_shogaku.py
 - 出力: `shogaku/`（全国一覧・都道府県ページ47・学校ページ327）。毎回作り直すため手で編集しない。
 - CSV を直したら再実行してコミットする。
 - 2026-12-10 から `index,follow`（公開）。`sitemap.xml` も同時に生成される。
+
+## 過去問の公開状況（school_pastexam.csv）
+
+| 列 | 内容 |
+|---|---|
+| pastexam_status | 公式サイトで公開 / 公式サイトで出題例を紹介 / 申込・購入で入手 / 説明会・体験会で紹介 / 非公開（学校が明示） / 公開を確認できず |
+| pastexam_url | 公式の問題PDFなど（あれば） |
+| pastexam_page | 案内ページ |
+| note | 内容の説明（当サイトの文章） |
+| checked_on | 確認日 |
+
+- 問題の中身は転載しない。学校の公式ページへのリンクだけを載せる。
+- 市販の過去問題集（出版社・幼児教室の再現問題）は公式資料ではないため対象外。
+- 再調査の手順は `scripts/pastexam_collect/README.md`。

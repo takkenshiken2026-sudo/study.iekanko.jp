@@ -80,7 +80,7 @@ def clean(k, v):
 
 
 def urls(s):
-    return [u for u in re.split(r"[\s;；、]+", s or "") if u.startswith("http")]
+    return [u for u in re.split(r"[\s;；、|｜,，]+", s or "") if u.startswith("http")]
 
 
 def short(v, n=34):
@@ -117,7 +117,27 @@ def page(title, desc, path, body, crumbs):
 """
 
 
-def school_page(m, e, img, crumbs):
+PQ_ORDER = ["公式サイトで公開", "公式サイトで出題例を紹介", "申込・購入で入手", "説明会・体験会で紹介", "非公開（学校が明示）"]
+
+
+def pastexam_html(pq):
+    if not pq:
+        return ""
+    st = pq["pastexam_status"]
+    h = '<h2>過去問の公開状況</h2>'
+    if st == "公開を確認できず":
+        return h + ('<p>学校の公式サイト・募集要項では、過去問の公開や配付は確認できませんでした'
+                    f'（確認日：{esc(pq["checked_on"])}）。市販の「過去問題集」は出版社などが独自にまとめたもので、学校の公式資料ではありません。</p>')
+    h += f'<p><strong>{esc(st)}</strong>：{esc(pq["note"])}</p><ul class="sources">'
+    if pq["pastexam_url"]:
+        h += f'<li>公式の資料：<a href="{esc(pq["pastexam_url"])}" rel="nofollow noopener" target="_blank">{esc(short(pq["pastexam_url"], 70))}</a></li>'
+    if pq["pastexam_page"]:
+        h += f'<li>案内ページ：<a href="{esc(pq["pastexam_page"])}" rel="nofollow noopener" target="_blank">{esc(short(pq["pastexam_page"], 70))}</a></li>'
+    h += f'</ul><p class="small">問題の内容は当サイトには転載していません。公式サイトでご覧ください（確認日：{esc(pq["checked_on"])}）。</p>'
+    return h
+
+
+def school_page(m, e, img, crumbs, pq=None):
     name = m["name"]
     y = year_of(e)
     est = m["establishment"] + ("（義務教育学校）" if m["school_type"] == "義務教育学校" else "")
@@ -140,6 +160,8 @@ def school_page(m, e, img, crumbs):
         body += f'<h2>{esc(reiwa(y) or "")}入試の概要</h2><table class="facts"><tbody>'
         body += "".join(f"<tr><th>{esc(lab)}</th><td>{esc(v)}</td></tr>" for lab, v in rows)
         body += "</tbody></table>"
+    if (e or {}).get("research_status") != "募集停止":
+        body += pastexam_html(pq)
     src = []
     if e and e.get("admission_url"):
         src.append(("入試案内ページ", e["admission_url"]))
@@ -167,6 +189,7 @@ def main():
     master = read("schools_master.csv")
     exam = {r["school_code"]: r for r in read("schools_exam.csv")}
     imgs = {r["school_code"]: r for r in read("school_images.csv")}
+    pqs = {r["school_code"]: r for r in read("school_pastexam.csv")}
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     by_pref = {}
@@ -196,7 +219,7 @@ def main():
                       f'<td data-label="共学・別学">{esc(clean("coed", e.get("coed"))) or "—"}</td></tr>')
                 path = f"/shogaku/{slug}/{code}.html"
                 open(os.path.join(pdir, f"{code}.html"), "w", encoding="utf-8").write(
-                    school_page(m, e, imgs.get(m["school_code"]), pcr + [(m["name"], path)]))
+                    school_page(m, e, imgs.get(m["school_code"]), pcr + [(m["name"], path)], pqs.get(m["school_code"])))
                 n_pages += 1
             sections.append(t + "</tbody></table></div>")
         body = (f'<h1>{esc(PNAME[pc])}の小学校受験（{len(schools)}校）</h1>'
@@ -213,6 +236,8 @@ def main():
         items = [f'<li><a href="/shogaku/{SLUG[c]}/">{esc(PNAME[c])}</a><span class="count">{len(by_pref[c])}校</span></li>'
                  for c, _, _ in PREF if a <= int(c) <= b and c in by_pref]
         body += f'<h2>{rname}</h2><ul class="pref-list">{"".join(items)}</ul>'
+    body += ('<h2>過去問について</h2><p>過去問を公式サイトで公開したり、説明会で紹介したりしている学校は一部です。'
+             '<a href="/shogaku/kakomon/">過去問を公開・紹介している小学校の一覧</a>にまとめています。</p>')
     body += ('<h2>このページの情報について</h2><p>対象は、文部科学省の学校コード一覧に載っている国立・私立の小学校'
              '（義務教育学校を含む）と、入学者選抜を行う公立小学校です。出典は各校の公式情報に限り、'
              '学校ページごとに出典と確認日を載せています。</p>')
@@ -220,6 +245,34 @@ def main():
         "全国の小学校受験 学校一覧（都道府県別）｜まなびナビ",
         f"全国の国立・私立小学校{len(master)}校の入試情報を都道府県別にまとめています。募集人数・試験日・出願期間などを公式の募集要項をもとに掲載。",
         "/shogaku/", body, top))
+    # 過去問一覧
+    mm = {m["school_code"]: m for m in master}
+    kdir = os.path.join(OUT, "kakomon"); os.makedirs(kdir)
+    kcr = top + [("過去問を公開している小学校", "/shogaku/kakomon/")]
+    body = ('<h1>過去問を公開・紹介している小学校</h1>'
+            f'<p class="lead">全国{len(master)}校の公式サイト・募集要項を調べ、過去問（入試問題）を公開したり、説明会で紹介したりしている学校をまとめました。'
+            '問題そのものは転載せず、学校の公式ページへのリンクを載せています。</p>')
+    for st in PQ_ORDER:
+        group = sorted((r for r in pqs.values() if r["pastexam_status"] == st), key=lambda r: mm[r["school_code"]]["pref_code"])
+        if not group:
+            continue
+        body += f'<h2>{esc(st)}（{len(group)}校）</h2><div class="table-scroll"><table class="list kakomon"><thead><tr><th>学校名</th><th>都道府県</th><th>内容</th></tr></thead><tbody>'
+        for r in group:
+            m = mm[r["school_code"]]
+            link = r["pastexam_url"] or r["pastexam_page"]
+            body += (f'<tr><td><a href="/shogaku/{SLUG[m["pref_code"]]}/{r["school_code"].lower()}.html">{esc(m["name"])}</a></td>'
+                     f'<td data-label="都道府県">{esc(PNAME[m["pref_code"]])}</td>'
+                     f'<td data-label="内容">{esc(r["note"])} <a href="{esc(link)}" rel="nofollow noopener" target="_blank">公式ページ</a></td></tr>')
+        body += "</tbody></table></div>"
+    n_other = sum(1 for r in pqs.values() if r["pastexam_status"] == "公開を確認できず")
+    body += (f'<h2>そのほかの学校</h2><p>残りの{n_other}校は、公式サイト・募集要項を確認した範囲では、過去問の公開や配付の記載がありませんでした。'
+             '説明会で口頭で紹介している場合もあるため、気になる学校は説明会で確認してください。'
+             '市販の「過去問題集」は出版社や幼児教室が受験者への聞き取りなどをもとに独自にまとめたもので、学校の公式資料ではありません。</p>'
+             f'<p class="small">確認日：{esc(next(iter(pqs.values()))["checked_on"])}。公開状況は年度によって変わります。</p>')
+    open(os.path.join(kdir, "index.html"), "w", encoding="utf-8").write(page(
+        "過去問を公開・紹介している小学校の一覧｜小学校受験｜まなびナビ",
+        "全国の国立・私立小学校のうち、入試の過去問を公式サイトで公開・説明会で紹介している学校の一覧。公式ページへのリンクつき。",
+        "/shogaku/kakomon/", body, kcr))
     # サイトマップ（トップ＋shogaku 以下の全ページ）
     locs = ["/"] + sorted(
         "/" + os.path.relpath(os.path.join(d, f), ROOT).replace(os.sep, "/").replace("index.html", "")
