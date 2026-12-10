@@ -4,16 +4,16 @@
   python3 scripts/fetch_school_images.py            # 掲載可の行だけ取得
   python3 scripts/fetch_school_images.py --dry-run  # 何を取得するか表示だけ
 
-対象: data/school_images.csv で use_status が 許諾済 / 規約で利用可 の行。
-保存先: assets/schools/<school_code>/emblem.png（256px以内）, photo.webp（幅1200px以内）
-※ 未確認・依頼中・不可 の行は取得しない（リポジトリ＝公開サイトに置かないため）。
+対象: data/school_images.csv で use_status が 出典明記で掲載 / 許諾済 / 規約で利用可 の行。
+保存先: assets/schools/<school_code>/emblem.png（256px以内）, photo.webp（幅1000px以内）
+※ 不可・対象なし の行は取得しない。
 """
 import csv, io, os, subprocess, sys
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSV = os.path.join(ROOT, "data", "school_images.csv")
-PUBLISHABLE = {"許諾済", "規約で利用可"}
+PUBLISHABLE = {"出典明記で掲載", "許諾済", "規約で利用可"}
 
 
 def get(url, referer):
@@ -34,8 +34,8 @@ def save_emblem(b, path):
 
 def save_photo(b, path):
     im = Image.open(io.BytesIO(b)).convert("RGB")
-    im.thumbnail((1200, 1200))
-    im.save(path, "WEBP", quality=80)
+    im.thumbnail((1000, 1000))
+    im.save(path, "WEBP", quality=72)
     return path
 
 

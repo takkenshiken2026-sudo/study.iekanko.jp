@@ -21,7 +21,9 @@ footer{border-top:1px solid var(--line);padding:24px 0;font-size:.85rem;color:va
 .school-head{display:flex;align-items:center;gap:14px;margin:32px 0 16px}
 .school-head h1{margin:0;font-size:clamp(1.4rem,3.5vw,1.9rem);line-height:1.4}
 .school-emblem{width:56px;height:56px;object-fit:contain;flex:none}
-.school-photo{margin:0 0 32px}
+.school-logo{height:40px;width:auto;max-width:45%;object-fit:contain;flex:none}
+@media (max-width:600px){.school-head:has(.school-logo){flex-direction:column;align-items:flex-start;gap:8px}.school-logo{max-width:100%}}
+.school-photo{margin:0}
 .school-photo img{display:block;width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:10px;background:#eee}
-.school-photo figcaption{margin-top:6px;font-size:.8rem;color:var(--muted)}
-.school-photo figcaption a{color:inherit}
+.school-credit{margin:6px 0 32px;font-size:.8rem;color:var(--muted)}
+.school-credit a{color:inherit}

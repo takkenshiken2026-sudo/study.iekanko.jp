@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
-"""学校ページの「校章＋学校の写真」部分を組み立てる。
+"""学校ページの「校章＋学校名＋風景写真＋出典」部分を組み立てる。
 
 data/school_images.csv の1行を受け取り、HTML断片を返す。
-掲載してよい（use_status が 許諾済 または 規約で利用可）行だけ画像を出し、
-それ以外は空文字を返す（＝画像なしで学校名だけ表示）。
-
-画像ファイルは外部サイトへの直リンクにせず、
-scripts/fetch_school_images.py で assets/schools/<school_code>/ に保存したものを使う。
+use_status が 出典明記で掲載 / 許諾済 / 規約で利用可 の行だけ画像を出す。
+画像は外部への直リンクにせず、scripts/fetch_school_images.py で
+assets/schools/<school_code>/ に保存したものを使う。
+校章・写真を出したときは、必ず出典（学校名＋公式サイトへのリンク）を添える。
 """
 import html, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PUBLISHABLE = {"許諾済", "規約で利用可"}
+PUBLISHABLE = {"出典明記で掲載", "許諾済", "規約で利用可"}
 
 
 def _local(code, stem):
@@ -22,39 +21,52 @@ def _local(code, stem):
     return ""
 
 
+def _size(src):
+    """保存済み画像の幅・高さ（読めなければ None）"""
+    try:
+        from PIL import Image
+        return Image.open(os.path.join(ROOT, src.lstrip("/"))).size
+    except Exception:
+        return None
+
+
+def emblem_tag(src, name):
+    """正方形に近い校章は56px角、横長のロゴ（校章＋校名）は高さ40pxで横長のまま表示する。"""
+    alt = html.escape(name) + "の校章"
+    size = _size(src)
+    if size and size[0] / max(size[1], 1) > 1.6:
+        w, h = size
+        hh = min(40, h)
+        return f'<img class="school-logo" src="{src}" alt="{alt}" height="{hh}" width="{round(w * hh / h)}">'
+    side = min(56, size[0]) if size else 56
+    return f'<img class="school-emblem" src="{src}" alt="{alt}" width="{side}" height="{side}">'
+
+
 def can_publish(row):
-    return row.get("use_status", "") in PUBLISHABLE
-
-
-def emblem_html(row, name):
-    """見出しの左に置く校章。掲載不可・未保存なら空文字。"""
-    if not can_publish(row) or not row.get("emblem_url"):
-        return ""
-    src = _local(row["school_code"], "emblem")
-    if not src:
-        return ""
-    return (f'<img class="school-emblem" src="{src}" alt="{html.escape(name)}の校章" '
-            f'width="56" height="56">')
-
-
-def photo_html(row, name):
-    """学校の風景写真＋出典表記。掲載不可・未保存なら空文字。"""
-    if not can_publish(row) or not row.get("photo_url"):
-        return ""
-    src = _local(row["school_code"], "photo")
-    if not src:
-        return ""
-    alt = row.get("photo_alt") or f"{name}の風景"
-    page = html.escape(row.get("photo_page") or row.get("official_url", ""))
-    credit = row.get("credit") or f"{name} 公式サイト"
-    return ('<figure class="school-photo">'
-            f'<img src="{src}" alt="{html.escape(alt)}" loading="lazy">'
-            f'<figcaption>写真：<a href="{page}" rel="nofollow">{html.escape(credit)}</a>より'
-            f'（{html.escape(row["use_status"])}）</figcaption></figure>')
+    return (row or {}).get("use_status", "") in PUBLISHABLE
 
 
 def school_header_html(row, name):
-    """学校ページ冒頭（校章＋学校名＋写真）。row が None でも学校名だけは出す。"""
+    """学校ページ冒頭。掲載できる画像が無ければ学校名だけを返す。"""
     row = row or {}
-    return ('<div class="school-head">' + emblem_html(row, name) +
-            f'<h1>{html.escape(name)}</h1></div>' + photo_html(row, name))
+    esc = html.escape
+    emblem = photo = ""
+    if can_publish(row):
+        if row.get("emblem_url"):
+            emblem = _local(row["school_code"], "emblem")
+        if row.get("photo_url"):
+            photo = _local(row["school_code"], "photo")
+    out = '<div class="school-head">'
+    if emblem:
+        out += emblem_tag(emblem, name)
+    out += f'<h1>{esc(name)}</h1></div>'
+    if photo:
+        alt = row.get("photo_alt") or f"{name}の風景"
+        out += f'<figure class="school-photo"><img src="{photo}" alt="{esc(alt)}" loading="lazy"></figure>'
+    if emblem or photo:
+        what = "・".join(x for x, ok in (("校章", emblem), ("写真", photo)) if ok)
+        page = row.get("photo_page") if photo else row.get("emblem_page")
+        credit = row.get("credit") or f"{name} 公式サイト"
+        out += (f'<p class="school-credit">{what}の出典：'
+                f'<a href="{esc(page or "")}" rel="nofollow noopener" target="_blank">{esc(credit)}</a></p>')
+    return out
