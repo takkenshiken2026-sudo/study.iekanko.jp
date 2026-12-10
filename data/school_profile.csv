@@ -1,0 +1,745 @@
+school_code,field,value,evidence,source_url,checked_on
+B101110000010,bus,あり,地下鉄麻生駅、栄町駅と本校の間には、本校児童通学スクールバスが走っています。,https://www.hokkyodai.ac.jp/fuzoku_sap_syo/outline/environment.html,2026-12-10
+B101110000010,lunch,給食,昭35 給食室改造落成祝賀会。,https://www.hokkyodai.ac.jp/fuzoku_sap_syo/outline/time_line.html,2026-12-10
+B101110000010,uniform,あり,昭37 制服規定制定。,https://www.hokkyodai.ac.jp/fuzoku_sap_syo/outline/time_line.html,2026-12-10
+B101110000029,lunch,給食,る講演会を開催していただいたり、給食にソーセージを提供していただいたりしました。,https://www.hokkyodai.ac.jp/fuzoku_hak_syo/event/,2026-12-10
+B101310500011,afterschool,あり,アフタースクール,https://tanakagakuen.ed.jp/,2026-12-10
+B101320200503,afterschool,あり,※スクールバス利用料、昼食パン給食代、学童サポート代は入学後、利用者のみ請求します。,https://saniku.sakura.ne.jp/guide/,2026-12-10
+B101320200503,bus,あり,※スクールバス利用料、昼食パン給食代、学童サポート代は入学後、利用者のみ請求します。,https://saniku.sakura.ne.jp/guide/,2026-12-10
+B101320200503,lunch,給食とお弁当（学校の記載を確認）,各ご家庭にて、お弁当をご用意いただきます。,https://saniku.sakura.ne.jp/guide/,2026-12-10
+B101320200503,religion,キリスト教（セブンスデー・アドベンチスト）,受験資格 本校のキリスト教教育による三育教育を理解し、学校の教育方針や運営に協力し、学校の提供する教育活動に従って積極的に協力できる家庭の子女。,https://saniku.sakura.ne.jp/guide/,2026-12-10
+B101320200503,uniform,あり,（弟妹卒業時まで） ※その他…三育会(保護者会)費、修学旅行・卒業積み立て、ノート・制服・体操服代等(実費) ※利用者のみ…スクールバス利用料・学童保育料,https://saniku.sakura.ne.jp/guide/,2026-12-10
+B101342800011,afterschool,あり,Ａ．長沼市街地に開設されている公立の学童「ぽっくる」については長沼町役場へ、学校近くの北長沼地区の学童クラブについては下記の公式LINEからお問い合わせください。,https://manabinosato.ed.jp/qa/,2026-12-10
+B101342800011,bus,あり,※スクールバスの利用や修学旅行の費用など、必要に応じて別途費用がかかる場合があります。,https://manabinosato.ed.jp/admission/,2026-12-10
+B101342800011,lunch,給食とお弁当（学校の記載を確認）,お弁当を持参していただきます。,https://manabinosato.ed.jp/qa/,2026-12-10
+B101357100105,uniform,あり,制服 なし,https://hokkaido-steiner.org/gaiyo3/,2026-12-10
+B103110000018,english,ネイティブスピーカーによる英語教育を1年生からプログラミングし、6年間たっぷりと英語に親しみます。,ネイティブスピーカーによる英語教育を1年生からプログラミングし、6年間たっぷりと英語に親しみます。,https://www.edu.iwate-u.ac.jp/fusho/introduction/feature/,2026-12-10
+B104110000017,lunch,給食とお弁当（学校の記載を確認）,また，６年生は予備日（9/30）もお弁当持参となります。,https://fu-syou.miyakyo-u.ac.jp/,2026-12-10
+B104391030017,afterschool,あり,放課後・課外活動・学童保育,https://www.st-ursula.ac.jp/junior/school_life/,2026-12-10
+B104391030017,lunch,給食,給食委員会,https://www.st-ursula.ac.jp/junior/school_life/jikatsudo/,2026-12-10
+B104391030017,religion,キリスト教,キリスト教的人間観に基づく人間形成の教育として、愛すること、信じること、希望することの大切さを学びながら、児童の成長をサポートします。,https://www.st-ursula.ac.jp/junior/education/,2026-12-10
+B104391030017,uniform,あり,制服・校章,https://www.st-ursula.ac.jp/junior/school_life/,2026-12-10
+B104391040015,bus,あり,スクールバス路線図,https://www.lollipop.ed.jp/primary_school/admission-guide/,2026-12-10
+B104391040015,lunch,お弁当,（希望者のみ、お弁当持参も可）,https://www.lollipop.ed.jp/primary_school/admission-guide/,2026-12-10
+B104391050012,bus,あり,スクールバス,https://el.sendaishirayuri.net/,2026-12-10
+B104391050012,lunch,給食とお弁当（学校の記載を確認）,お祈りをして、お弁当や給食をみんなで食べます。,https://el.sendaishirayuri.net/life/firstgrader/,2026-12-10
+B104391050012,religion,キリスト教（カトリック）,日々の生活に、自分を見つめ普遍的な価値を見出す機会があるのがカトリック校です。,https://el.sendaishirayuri.net/education/five_education/,2026-12-10
+B104391050021,bus,あり,スクールバス,https://sendai.horizon.ac.jp/,2026-12-10
+B104391050021,lunch,お弁当,スクールランチ（配達）とお弁当持参の選択制です。,https://sendai.horizon.ac.jp/,2026-12-10
+B104391050021,uniform,あり,③ 制服・学用品の購入,https://sendai.horizon.ac.jp/admissions.html,2026-12-10
+B105110000016,bus,あり,11.27 保護者ページに「12月行事予定・スクールバス運行表」をＵＰしました,https://www.aes.akita-u.ac.jp/,2026-12-10
+B106110000015,lunch,給食,"8,652㎡〈体育館1,394㎡、給食センター299㎡を含む〉",https://fuzoku.yamagata-u.ac.jp/sho/about/,2026-12-10
+B107320131011,afterschool,あり,月曜日～土曜日まで「星の子クラブ」という学童サークルがあります。,https://www.ssg.ac.jp/e-school/faq/,2026-12-10
+B107320131011,bus,あり,スクールバス・徒歩等で登校します。,https://www.ssg.ac.jp/e-school/school-life/,2026-12-10
+B107320131011,lunch,給食,令和8年度より、小中学校は小中一貫校となり、中学校の男女共学化、完全給食も開始されました。,https://www.ssg.ac.jp/e-school/about/,2026-12-10
+B107320131011,religion,キリスト教（カトリック）,桜の聖母学院のカトリック教育は、「人間一人ひとりは、神によって、神に似せて創られた尊い存在である」という観点に立って教育が行われます。,https://www.ssg.ac.jp/e-school/about/,2026-12-10
+B107320131011,uniform,あり,１日の流れ 学校行事 制服,https://www.ssg.ac.jp/e-school/school-life/,2026-12-10
+B107320231010,afterschool,あり,ザベリオ小学校では働く保護者の方を応援するため、預かり保育を行っております。,https://www.aizu-xaverio.ed.jp/elementary/programs-schoollife/school-life/,2026-12-10
+B107320231010,bus,あり,徒歩、お迎え、スクールバス下校の児童がいます。,https://www.aizu-xaverio.ed.jp/elementary/programs-schoollife/school-life/,2026-12-10
+B107320231010,lunch,給食とお弁当（学校の記載を確認）,心配な場合は、お弁当を持参することも可能です。,https://www.aizu-xaverio.ed.jp/elementary/programs-schoollife/school-life/,2026-12-10
+B107320231010,religion,キリスト教（カトリック）,#会津若松ザベリオ学園 ★小学校公式アカウントです★ 会津若松市唯一の幼・小・中・高一貫の歴史あるカトリック学校です。,https://www.aizu-xaverio.ed.jp/elementary/,2026-12-10
+B107320331019,afterschool,あり,2、学童保育終了時間は、月〜金曜日は18：30、土曜日は15：30です。,https://www.xaverio.ed.jp/elm/childcare/,2026-12-10
+B107320331019,bus,あり,スクールバス,https://www.xaverio.ed.jp/elm/guide/,2026-12-10
+B107320331019,english,＊英語は、1・2年生は週2時間、3年以上は週3時間行っています。,＊英語は、1・2年生は週2時間、3年以上は週3時間行っています。,https://www.xaverio.ed.jp/elm/faq/,2026-12-10
+B107320331019,lunch,お弁当,学校生活についてお昼はお弁当のみと聞きましたが,https://www.xaverio.ed.jp/elm/faq/,2026-12-10
+B107320331019,religion,キリスト教（カトリック）,カトリック精神を伝えるために宗教行事などで活躍します。,https://www.xaverio.ed.jp/elm/club/,2026-12-10
+B107320331019,uniform,あり,私服、制服どちらでも構いませんが、軽い運動ができる服装,https://www.xaverio.ed.jp/elm/guide/,2026-12-10
+B108110000013,lunch,給食,自校給食の提供,https://www.edu.ibaraki.ac.jp/fuzoku/es/%e5%ad%a6%e9%83%a8%e9%95%b7%e3%81%82%e3%81%84%e3%81%95%e3%81%a4/%e7%89%b9%e8%89%b2%e3%81%82%e3%82%8b%e6%95%99%e8%82%b2%e6%b4%bb%e5%8b%95/,2026-12-10
+B108320100017,afterschool,あり,学童クラブ・アフタースクール,https://www.lilyvale.ed.jp/schoollife/afterschool/,2026-12-10
+B108320100017,bus,あり,学童専用「勝田・東海・那珂方面」「リリーの森・リリー・ヴィクトリア・キンダー方面」下校スクールバス有,https://www.lilyvale.ed.jp/schoollife/afterschool/,2026-12-10
+B108320100017,lunch,給食,1・2年生は教室で、3年生以上はグレートホールで一堂に会して給食を頂きます。,https://www.lilyvale.ed.jp/schoollife/oneday/,2026-12-10
+B108320100017,uniform,あり,制服・鞄,https://www.lilyvale.ed.jp/overview/uniform/,2026-12-10
+B108320100026,afterschool,あり,EIKO学童クラブ,https://www.mito-eiko-es.ed.jp/top.html,2026-12-10
+B108320100026,bus,あり,スクールバス,https://www.mito-eiko-es.ed.jp/contents/school/oneday.html,2026-12-10
+B108320100026,english,1年生から英語の授業を週2時間実施。,1年生から英語の授業を週2時間実施。,https://www.mito-eiko-es.ed.jp/contents/education/05.html,2026-12-10
+B108320100026,uniform,あり,ごあいさつ・教育方針 英宏小の一日 制服 心の教育 EIKOプロスタッフ,https://www.mito-eiko-es.ed.jp/contents/school/uniform.html,2026-12-10
+B108320200016,bus,あり,ＪＲ常磐線 大甕駅よりスクールバスがあります。,https://kujikawa319.sakura.ne.jp/about2.html,2026-12-10
+B108320200016,lunch,給食とお弁当（学校の記載を確認）,A. 昼食は、お弁当持参となっています。,https://kujikawa319.sakura.ne.jp/faq2.html,2026-12-10
+B108320200016,religion,キリスト教（プロテスタント）,1898年(明治31年) アメリカに本部を持つセブンスデー・アドベンチスト教会（プロテスタント）の宣教師グレンジャー博士によって、現在の港区芝に芝和英聖書学校が開設。,https://kujikawa319.sakura.ne.jp/about2.html,2026-12-10
+B108321700019,afterschool,あり,アフタースクールと学童保育,https://edotori.ed.jp/,2026-12-10
+B108321700019,bus,あり,"スクールバス 11,000円/月",https://edotori.ed.jp/introduction/tuition/,2026-12-10
+B108321700019,lunch,給食,今日の給食12月4日（金）,https://edotori.ed.jp/,2026-12-10
+B108321700019,uniform,あり,制服・制定品,https://edotori.ed.jp/,2026-12-10
+B108322400010,afterschool,あり,また、アフタースクールにおいては、茶道、能を取り入れて、日本文化に愛着を持たせるようにしています。,https://harukaze-es.ed.jp/page1_1.html,2026-12-10
+B108322400010,bus,あり,●スクールバス,https://harukaze-es.ed.jp/page4_2.html,2026-12-10
+B108322400010,lunch,給食,光あふれる広いカフェテリアで、子どもたちと教職員が楽しく給食をとります。,https://harukaze-es.ed.jp/page4_2.html,2026-12-10
+B108322400010,uniform,あり,制服,https://harukaze-es.ed.jp/page4_2.html,2026-12-10
+B108323000012,afterschool,あり,学童保育 あり（在籍児童のみ）：夕方〜18：00（有料）,https://school.aobadai.ac.jp/school,2026-12-10
+B108323000012,bus,あり,スクールバス,https://school.aobadai.ac.jp/admission,2026-12-10
+B108323000012,lunch,給食,給食,https://school.aobadai.ac.jp/schoolday,2026-12-10
+B108323000012,uniform,あり,制服について,https://school.aobadai.ac.jp/admission,2026-12-10
+B108323500017,afterschool,あり,学童・アフタースクール,https://nozomi.kaichigakuen.ed.jp/schoollife/pyp-1day/,2026-12-10
+B108323500017,classes,１クラス３０名以下の少人数指導,１クラス３０名以下の少人数指導,https://nozomi.kaichigakuen.ed.jp/schoollife/,2026-12-10
+B108323500017,english,…つの「Music」と「Art」の授業の計５時間のほかに探究を英語で学ぶ時間が５時間あり、合わせて週10時間英語を使って学習を進めます。…,…つの「Music」と「Art」の授業の計５時間のほかに探究を英語で学ぶ時間が５時間あり、合わせて週10時間英語を使って学習を進めます。…,https://nozomi.kaichigakuen.ed.jp/education/clil-education/,2026-12-10
+B108323500017,lunch,給食,異学年で協力して給食準備をします。,https://nozomi.kaichigakuen.ed.jp/schoollife/pyp-1day/,2026-12-10
+B109310000018,bus,あり,スクールバス,https://www.sakushin.ac.jp/sougoushingakubu/,2026-12-10
+B109310000018,lunch,給食,令和8年度の給食に関するお知らせ,https://www.sakushin.ac.jp/elementaryschool/,2026-12-10
+B109310000018,religion,キリスト教,,,2026-12-10
+B109310000018,uniform,あり,制服も、校則も一切なく、髪を染めても化粧をしても、すべて生徒の自由。,https://www.sakushin.ac.jp/feature/989/,2026-12-10
+B110110000019,lunch,給食,11/13 ２年生・給食試食会,https://www.es.edu.gunma-u.ac.jp/c20200065,2026-12-10
+B110310000015,afterschool,あり,学童クラブ・一時預かり,https://www.gka.ed.jp/elementary/curriculum/,2026-12-10
+B110310000015,bus,あり,熊谷駅、前橋駅、太田駅、バスターミナルおおたなど、各地からスクールバスが運行されています。,https://www.gka.ed.jp/about/route/,2026-12-10
+B110310000015,uniform,あり,GKA制服,https://www.gka.ed.jp/admission/e-application/,2026-12-10
+B110310000024,afterschool,あり,ICT連絡や給食、送迎、学童など多彩な支援体制を紹介。,https://elementary.felice.ed.jp/,2026-12-10
+B110310000024,lunch,給食,ICT連絡や給食、送迎、学童など多彩な支援体制を紹介。,https://elementary.felice.ed.jp/,2026-12-10
+B110310000024,religion,キリスト教,※キリスト教系の国際認定機関 ACSI メンバー校の認定を受ける。,https://elementary.felice.ed.jp/about-us/,2026-12-10
+B110310000024,uniform,あり,制服,https://elementary.felice.ed.jp/,2026-12-10
+B110310000033,afterschool,あり,また、2011年からは地域の要請を受け、前橋市立笂井小学校他2校の児童を対象とした共愛学園学童クラブを開所し、運営しています。,https://es.kyoai.ac.jp/introduction,2026-12-10
+B110310000033,lunch,給食,給食費（月額/8月は徴収なし）,https://es.kyoai.ac.jp/admission,2026-12-10
+B110310000033,religion,キリスト教,キリスト教の教えに触れ、,https://es.kyoai.ac.jp/introduction,2026-12-10
+B110310000033,uniform,あり,制服・制定品,https://es.kyoai.ac.jp/,2026-12-10
+B110310000042,afterschool,あり,6. 学童保育 時間：15:30-17:30までの預かり,https://kitakaru-ele.lca.ed.jp/admission/,2026-12-10
+B110310000042,bus,あり,5. スクールバス 時間：軽井沢駅と中軽井沢駅から登校時1便と下校時2便。,https://kitakaru-ele.lca.ed.jp/admission/,2026-12-10
+B110310000042,lunch,給食,"給食費（月額）：15,000円（+消費税）",https://kitakaru-ele.lca.ed.jp/admission/,2026-12-10
+B111310900015,bus,あり,スクールバスで登校します。,https://www.uls.ed.jp/es/schoollife-es/day/,2026-12-10
+B111310900015,classes,1クラス25名 1学年75名,1クラス25名 1学年75名,https://www.uls.ed.jp/es/feature-es/educationalfeatures/,2026-12-10
+B111310900015,english,英語・国際教育 本物の英語力と国際人としての素養を身につける1年生からの英語授業。,英語・国際教育 本物の英語力と国際人としての素養を身につける1年生からの英語授業。,https://www.uls.ed.jp/es/feature-es/educationalpolicy/,2026-12-10
+B111310900015,lunch,お弁当,感謝して、おいしいお弁当をいただきます。,https://www.uls.ed.jp/es/schoollife-es/day/,2026-12-10
+B111310900015,religion,キリスト教（プロテスタント）,浦和ルーテル学院のネーミングは16世紀ドイツの宗教改革者マルティン・ルター（Martin Luther）に由来します。,https://www.uls.ed.jp/es/feature-es/educationalpolicy/,2026-12-10
+B111310900015,uniform,あり,浦和ルーテル学院小学校 > 学校生活 > 制服,https://www.uls.ed.jp/es/schoollife-es/uniform/,2026-12-10
+B111311000012,afterschool,あり,アフタースクールの３つの特徴,https://sougoubu.kaichigakuen.ed.jp/schoollife/afterschool/,2026-12-10
+B111311000012,bus,あり,スクールバス、または、保護者の,https://sougoubu.kaichigakuen.ed.jp/schoollife/afterschool/,2026-12-10
+B111311000012,lunch,給食とお弁当（学校の記載を確認）,ご家庭の手作りのお弁当や食堂で作った給食をティームの仲間と一緒に食べます。,https://sougoubu.kaichigakuen.ed.jp/schoollife/1day/,2026-12-10
+B111311000012,uniform,あり,制服について,https://sougoubu.kaichigakuen.ed.jp/,2026-12-10
+B111320100012,afterschool,あり,アフタースクール,https://www.hoshinogakuen.ed.jp/hes/q_and_a,2026-12-10
+B111320100012,bus,あり,1年生から川越駅・本川越駅・入間市駅・宮原駅から出ているスクールバスを利用します。,https://www.hoshinogakuen.ed.jp/hes/q_and_a,2026-12-10
+B111320100012,uniform,あり,制服紹介,https://www.hoshinogakuen.ed.jp/hes/educational_policy,2026-12-10
+B111320800015,afterschool,あり,アフタースクールのページを公開しました,https://primary.kts.ed.jp/,2026-12-10
+B111320800015,bus,あり,駅方面へのお送り（スクールバス）,https://primary.kts.ed.jp/schoollife/afterschool_es/,2026-12-10
+B111320800015,lunch,給食とお弁当（学校の記載を確認）,給食の時間は、お家から持ってきたお弁当か、学校で作った給食のどちらかを選ぶことができます。,https://primary.kts.ed.jp/schoollife/pyp-1day/,2026-12-10
+B111321500016,afterschool,あり,アフタースクール,https://www.seibubunri-es.ed.jp/,2026-12-10
+B111321500016,bus,あり,・【第１志望⼊試】【第２回⼊試】試験⽇時および集合時刻とスクールバスダイヤ等については、出願⼿続き完了後に「ログインIDのメールアドレス」宛にメールにてご連絡いたします。,https://www.seibubunri-es.ed.jp/entrance/guideline.html,2026-12-10
+B111321500016,lunch,給食,給食の食物アレルギーへの対応について教えてください。,https://www.seibubunri-es.ed.jp/entrance/qa.html,2026-12-10
+B111321500016,uniform,あり,上品さと知的さを兼ね備えた制服,https://www.seibubunri-es.ed.jp/life/introduction.html,2026-12-10
+B112110000017,lunch,給食,昭和59年 10月 5日 帰国校舎新築並びに給食室改築工事始まる。,https://www.el.chiba-u.jp/about.php,2026-12-10
+B112310000013,afterschool,あり,幼稚園パート （午後の預かり保育）,https://www.hinode.ed.jp/careers/,2026-12-10
+B112310000013,classes,（１クラス34名）,（１クラス34名）,https://www.hinode.ed.jp/elementary/education/feature/,2026-12-10
+B112310000013,english,英語は１年生から外国人講師による英会話を習熟度別授業で実施し、３年生からは英文法の授業も始まります。,英語は１年生から外国人講師による英会話を習熟度別授業で実施し、３年生からは英文法の授業も始まります。,https://www.hinode.ed.jp/elementary/education/feature/,2026-12-10
+B112310000013,lunch,お弁当,おそろいのお弁当バッグでランチタイムです。,https://www.hinode.ed.jp/elementary/life/day/,2026-12-10
+B112310000013,uniform,あり,HOME学校紹介制服紹介,https://www.hinode.ed.jp/elementary/introduction/uniform/,2026-12-10
+B112310000022,afterschool,あり,教育内容 アフタースクール,https://www.showagakuin.jp/education/afterschool.html,2026-12-10
+B112310000022,bus,あり,JR本八幡駅・市川駅・東松戸駅から、学校の手配したスクールバスに乗って登下校します。,https://www.showagakuin.jp/about/sisetsu.html,2026-12-10
+B112310000022,english,昭和学院小学校では、20年も前から英語教育を導入し、1年生から6年生まで週3時間のオールイングリッシュの授業を行っています。,昭和学院小学校では、20年も前から英語教育を導入し、1年生から6年生まで週3時間のオールイングリッシュの授業を行っています。,https://www.showagakuin.jp/education/english.html,2026-12-10
+B112310000022,lunch,給食,給食を残さず食べることも、水や電気を大切にすることも、あらゆることが、SDGsにつながっていることを意識させています。,https://www.showagakuin.jp/about/sdgs.html,2026-12-10
+B112310000022,uniform,あり,制服,https://www.showagakuin.jp/,2026-12-10
+B112310000031,religion,キリスト教（セブンスデー・アドベンチスト）,キリスト教の精神に基づき、子どもたち,https://sites.google.com/saniku.ac.jp/kofudaisaniku/,2026-12-10
+B112310000040,afterschool,あり,国府台女子学院小学部アフタースクール,https://www.konodai-gs.ac.jp/elementary/,2026-12-10
+B112310000040,lunch,お弁当,待ち遠しかったお弁当の時間！ 自然の恵み、 作ってくれた人に感謝しながら、 今日も美味しく「いただきます！」,https://www.konodai-gs.ac.jp/elementary/el_life/el_day/,2026-12-10
+B112310000040,religion,仏教,国府台女子学院は仏教を礎とした小中高１２年一貫の女子校です。,https://www.konodai-gs.ac.jp/elementary/el_education/el_policy/,2026-12-10
+B112310000040,uniform,あり,国府台女子学院 / 小学部 / 学校生活 / 制服紹介,https://www.konodai-gs.ac.jp/elementary/el_life/el_uniform/,2026-12-10
+B112310000059,afterschool,あり,本校内に開設している「成田高等学校付属小学校放課後Lab.」の２０２７年度用の資料を、ホームページ・トップページにある「アフタースクールのご案内」に掲載しました。,https://www.narita.ac.jp/news/ps/78477/,2026-12-10
+B112310000059,uniform,あり,18．制服注文日,https://www.narita.ac.jp/ps/entrance.html,2026-12-10
+B112310000068,afterschool,あり,学校内のアフタースクールで,https://www.nichidai-sho.ed.jp/campuslife/afterschool/,2026-12-10
+B112310000068,bus,あり,保護者の皆様には、名札の着用とスクールバスによる通学をお願いするなど、万全のセキュリティ体制で児童たちの安全確保に努めています。,https://www.nichidai-sho.ed.jp/campuslife/safety/,2026-12-10
+B112310000068,lunch,お弁当,週３回のランチサービス、ランチサービスの日以外の２日はお弁当注文が利用できます。,https://www.nichidai-sho.ed.jp/campuslife/oneday/,2026-12-10
+B112310000068,uniform,あり,制服紹介,https://www.nichidai-sho.ed.jp/,2026-12-10
+B112310000077,afterschool,あり,聖徳アフタースクール,https://seitoku-primary.ed.jp/school_life/afterschool/,2026-12-10
+B112310000077,uniform,あり,※この他に、制服代、会食費等が必要です。,https://seitoku-primary.ed.jp/school_entry/examination/,2026-12-10
+B112310000086,bus,あり,スクールバス,https://primary.gis.ac.jp/pr_info_bus/,2026-12-10
+B112310000086,lunch,給食,委員会は、給食委員、図書委員、保健委員、美化委員、広報・宗教委員があります。,https://primary.gis.ac.jp/pr_info_life/,2026-12-10
+B112310000086,religion,キリスト教（カトリック）,カトリック教育の精神に基づいた価値観と信念の涵養に努め、「人格の尊重」「知的能力の育成」「新時代の国際化への適用」を建学のこころとし、「生きる力」を養います,https://primary.gis.ac.jp/pr_info_policy/,2026-12-10
+B112310000086,uniform,あり,制服,https://primary.gis.ac.jp/pr_info_life/,2026-12-10
+B112310000102,english,全学年、英語は毎日（週６時間）実施します。,全学年、英語は毎日（週６時間）実施します。,https://www.gisn.jp/%e7%8b%ac%e8%87%aa%e3%81%ae%e3%82%ab%e3%83%aa%e3%82%ad%e3%83%a5%e3%83%a9%e3%83%a0/,2026-12-10
+B112310000102,lunch,給食,11:45~12:30 給食,https://www.gisn.jp/%e6%9a%81%e6%98%9f%e5%9b%bd%e9%9a%9b%e6%b5%81%e5%b1%b1%e5%b0%8f%e5%ad%a6%e6%a0%a1%e3%81%ae%e4%b8%80%e6%97%a5/,2026-12-10
+B112310000102,religion,キリスト教（カトリック）,,,2026-12-10
+B112310000102,uniform,あり,制服・制定品,https://www.gisn.jp/%e5%ad%a6%e6%a0%a1%e7%94%9f%e6%b4%bb/,2026-12-10
+B113110000034,lunch,給食,保健室・給食室,https://www2.u-gakugei.ac.jp/~kanesyo/about,2026-12-10
+B113110000043,lunch,給食とお弁当（学校の記載を確認）,お弁当を食べた後，広い芝生の上で，クラスごとに遊びます。,https://www.es.oizumi.u-gakugei.ac.jp/school-life/annual_events/,2026-12-10
+B113110000043,uniform,あり,学校生活 制服・制定品,https://www.es.oizumi.u-gakugei.ac.jp/school-life/established_items/,2026-12-10
+B113110000052,jhs,附属中学校への進学は、附属中学校の行う入学試験を受け、それに合格した者に限られます。,附属中学校への進学は、附属中学校の行う入学試験を受け、それに合格した者に限られます。,https://www.elementary-s.tsukuba.ac.jp/about-us/outline/,2026-12-10
+B113110000052,uniform,あり,1・2年生と3年生以上では、制服用の帽子が異なります。,https://www.elementary-s.tsukuba.ac.jp/about-us/outline/,2026-12-10
+B113310100020,lunch,給食とお弁当（学校の記載を確認）,お弁当の時間に、放送委員がお昼の放送を流すこともあります。,https://www.shirayuri-e.ed.jp/school-life/environment/,2026-12-10
+B113310100020,uniform,あり,制服,https://www.shirayuri-e.ed.jp/about/song_uniform/,2026-12-10
+B113310100039,english,英語の授業は、1 年生から英語を母国語とする教員と日本人の教員が、それぞれ週 1 時間ずつ行っています。,英語の授業は、1 年生から英語を母国語とする教員と日本人の教員が、それぞれ週 1 時間ずつ行っています。,https://www.futabagakuen-jh.ed.jp/primary/admissions/faq/,2026-12-10
+B113310100039,lunch,給食,"給食費(年額約127,000円)等",https://www.futabagakuen-jh.ed.jp/primary/admissions/info/,2026-12-10
+B113310100039,religion,キリスト教（カトリック）,雙葉小学校は、１９１０年（明治４３年）、フランスに本部をおく「幼きイエス会」の修道女メール・セン・テレーズによって設立されたカトリックの女子校です。,https://www.futabagakuen-jh.ed.jp/primary/about/greeting/,2026-12-10
+B113310300019,afterschool,あり,「社会に貢献する女性の育成」を建学の理念とする学校として、仕事を持つ保護者を支援する学童保育「ジョアニークラブ」を開設しています。,https://www.tky-sacred-heart.ed.jp/12_gakudo.html,2026-12-10
+B113310300019,lunch,お弁当,お弁当の注文・パン・おにぎりの販売,https://www.tky-sacred-heart.ed.jp/03_seikatsu.html,2026-12-10
+B113310300019,religion,キリスト教（カトリック）,カトリックでは12月8日は無原罪の聖母の祝日にあたります。,https://www.tky-sacred-heart.ed.jp/,2026-12-10
+B113310300019,uniform,あり,制服・校歌,https://www.tky-sacred-heart.ed.jp/02_syokai.html,2026-12-10
+B113310300028,lunch,給食,12:30 給食・昼休み,https://ps.toyoeiwa.ac.jp/schoollife/1day/,2026-12-10
+B113310300028,religion,キリスト教,すべての学びの根幹となるものが、「敬神奉仕」の⼼を育てるキリスト教教育なのです。,https://ps.toyoeiwa.ac.jp/,2026-12-10
+B113310300028,uniform,あり,制服紹介,https://ps.toyoeiwa.ac.jp/introduction/uniform/,2026-12-10
+B113310400018,lunch,給食,初等科の給食,https://www.gakushuin.ac.jp/prim/,2026-12-10
+B113310500017,english,英語教育、情報教育は、1年生から6年生まで系統的に独自のカリキュラムを設定し実施しています。,英語教育、情報教育は、1年生から6年生まで系統的に独自のカリキュラムを設定し実施しています。,https://www.jwu.ac.jp/elm/school-life/curriculum/index.html,2026-12-10
+B113310500017,jhs,保護者及び本人が附属中学校への進学を申請した場合、原則として附属中学校へ推薦いたします。,保護者及び本人が附属中学校への進学を申請した場合、原則として附属中学校へ推薦いたします。,https://www.jwu.ac.jp/elm/exam/exam.html,2026-12-10
+B113311000010,afterschool,あり,このブログではトキワ松学園アフタースクールで過ごす,https://tokiwamatsu.ed.jp/afsc/,2026-12-10
+B113311000010,lunch,お弁当,お弁当,https://tokiwamatsu.ed.jp/oneday/,2026-12-10
+B113311000010,uniform,あり,制服紹介,https://tokiwamatsu.ed.jp/afterschool/,2026-12-10
+B113311000029,afterschool,あり,ドーポ・スコーラ（学童保育）,https://www.meguroseibisho.ed.jp/life/gakudo.html,2026-12-10
+B113311000029,lunch,お弁当,お弁当の時間が終わったら、昼休みです。,https://www.meguroseibisho.ed.jp/life/schedule.html,2026-12-10
+B113311000029,religion,キリスト教（カトリック）,本校はカトリック・ミッションスクールです。,https://www.meguroseibisho.ed.jp/about/principal.html,2026-12-10
+B113311000029,uniform,あり,制服等の販売案内,https://www.meguroseibisho.ed.jp/,2026-12-10
+B113311100019,afterschool,あり,・スマイル(預かり保育),https://www.seimei-gakuen.ed.jp/kindergarten/introduction/characteristic/,2026-12-10
+B113311100019,lunch,お弁当,集団遊びをしたり、お弁当を食べたりすることで、同学年でのかかわりの中では感じにくい新しい発見や経験ができる機会です。,https://www.seimei-gakuen.ed.jp/kindergarten/introduction/characteristic/,2026-12-10
+B113311100019,uniform,あり,制服から体操服へ,https://www.seimei-gakuen.ed.jp/elementary/living/,2026-12-10
+B113311100028,english,本校では、英語を「教科」として学ぶのではなく、まずは英語を“ことば”として自然に感じられるよう、1年生から授業時間を多く確保しています。,本校では、英語を「教科」として学ぶのではなく、まずは英語を“ことば”として自然に感じられるよう、1年生から授業時間を多く確保しています。,https://www.bunkyo.ac.jp/ps/features/global.html,2026-12-10
+B113311100028,lunch,給食とお弁当（学校の記載を確認）,セレクトお弁当（給食）の５大栄養素のホワイトボードの作成など、食に興味をもって学校生活をおくることができるよう活動しています。,https://www.bunkyo.ac.jp/ps/life/,2026-12-10
+B113311100028,uniform,あり,制服,https://www.bunkyo.ac.jp/ps/study/,2026-12-10
+B113311200018,afterschool,あり,国本小学校のアフタースクール,https://kunimoto.ac.jp/primary/school-life/after-school/,2026-12-10
+B113311200018,lunch,給食,"※その他、教材費40,000円程度(年間)・給食費(注文制で1食610円（1年生）)がかかります(費用は学年による)。",https://kunimoto.ac.jp/primary/admission/requirement/,2026-12-10
+B113311200018,uniform,あり,制服,https://kunimoto.ac.jp/primary/,2026-12-10
+B113311200027,afterschool,あり,アフタースクール,https://es.swu.ac.jp/,2026-12-10
+B113311200027,english,グローバルな社会に活きる英語教育で、世界標準の英語の力の基礎を培うため、新１年生から新たに「国際コース」を開設し、英語によるイマージョン教育を推進します。,グローバルな社会に活きる英語教育で、世界標準の英語の力の基礎を培うため、新１年生から新たに「国際コース」を開設し、英語によるイマージョン教育を推進します。,https://es.swu.ac.jp/about/tokurei.html,2026-12-10
+B113311200027,uniform,あり,制服,https://es.swu.ac.jp/about/uniform.html,2026-12-10
+B113311200036,lunch,お弁当,待ちに待ったお弁当の時間です。,https://www.seijogakuen.ed.jp/shoto/school-life/daily-schedule/,2026-12-10
+B113311200045,afterschool,あり,2025年度より民間学童 「えすこーと」 と提携し、 本校内で児童をお預かりするプログラムがスタートしました。,https://www.dominic.ed.jp/elementary/campuslife/afterschool/,2026-12-10
+B113311200045,bus,あり,スクールバス＆安全対策,https://www.dominic.ed.jp/elementary/,2026-12-10
+B113311200045,english,1年生から6年生まで、英語は週2時間、フランス語は週1時間の授業があります。,1年生から6年生まで、英語は週2時間、フランス語は週1時間の授業があります。,https://www.dominic.ed.jp/elementary/entrance/faq/,2026-12-10
+B113311200045,lunch,給食とお弁当（学校の記載を確認）,月・水・金曜日は給食、火・木曜日はお弁当です。,https://www.dominic.ed.jp/elementary/campuslife/oneday/,2026-12-10
+B113311200045,religion,キリスト教（カトリック）,カトリックの世界観に基づく心の教育で心の優しさ、思いやり、温かさを育てます。,https://www.dominic.ed.jp/elementary/,2026-12-10
+B113311200045,uniform,あり,制服,https://www.dominic.ed.jp/elementary/guide/policy/,2026-12-10
+B113311200054,afterschool,あり,【希望制】14:30〜 アフタースクール・課外プログラム,https://www.tcu-elementary.ed.jp/student-life/one-day.html,2026-12-10
+B113311200054,bus,あり,1年生は二子玉川駅からスクールバスを利用することができます。,https://www.tcu-elementary.ed.jp/student-life/one-day.html,2026-12-10
+B113311200054,english,英語授業週２時間導入（ネイティブ教員の専任教諭化）,英語授業週２時間導入（ネイティブ教員の専任教諭化）,https://www.tcu-elementary.ed.jp/school-introduction/introduction.html,2026-12-10
+B113311200054,lunch,給食とお弁当（学校の記載を確認）,木曜日はお弁当デー。,https://www.tcu-elementary.ed.jp/student-life/one-day.html,2026-12-10
+B113311200054,uniform,あり,2019年4月より制服をリニューアルし、男⼥共通のすっきりしたデザインになりました。,https://www.tcu-elementary.ed.jp/student-life/school-uniforms.html,2026-12-10
+B113311200063,english,英語(異文化の世界と親しくなる)...週2時間,英語(異文化の世界と親しくなる)...週2時間,https://www.denenchofufutaba.ed.jp/elementary/admissions/faq.html,2026-12-10
+B113311200063,lunch,お弁当,A いいえ、家からお弁当を持ってきます。,https://www.denenchofufutaba.ed.jp/elementary/admissions/faq.html,2026-12-10
+B113311200063,religion,キリスト教（カトリック）,田園調布雙葉学園は「幼きイエス会」が1941年に日本で5番目に開校したカトリックの女子校です。,https://www.denenchofufutaba.ed.jp/about/index.html,2026-12-10
+B113311200072,afterschool,あり,※最大で18:30まで残れる学童保育があります。,https://wakoe.wako.ed.jp/schoolife,2026-12-10
+B113311200081,afterschool,あり,アフタースクール,https://www.nodaitoka.ed.jp/about/philosophy/,2026-12-10
+B113311200081,english,3.「英語科」の授業を1年生から毎日実施し、豊かな言語能力の習得を重視します。,3.「英語科」の授業を1年生から毎日実施し、豊かな言語能力の習得を重視します。,https://www.nodaitoka.ed.jp/education/feature/,2026-12-10
+B113311200081,lunch,給食,外国人講師は、休み時間や給食といった様々な時間のなかで、可能な範囲で子どもたちと行動を共にします。,https://www.nodaitoka.ed.jp/education/feature/,2026-12-10
+B113311200081,uniform,あり,制服を着用し、ランドセルを背負って通学します。,https://www.nodaitoka.ed.jp/schoollife/1day/,2026-12-10
+B113311300026,classes,幼稚舎では、1クラス36名(男子24名・女子12名)、各学年4クラス体制を実施しています。,幼稚舎では、1クラス36名(男子24名・女子12名)、各学年4クラス体制を実施しています。,https://www.yochisha.keio.ac.jp/academics/,2026-12-10
+B113311300026,lunch,給食,…」、水草が生い茂るビオトープがある「理科園」、2学年が一緒に給食を食べられる広々とした食堂「けやきホール」をはじめ様々な施設があります。…,https://www.yochisha.keio.ac.jp/,2026-12-10
+B113311300035,afterschool,あり,アフタースクール,https://ps.tjk.ed.jp/,2026-12-10
+B113311300035,lunch,給食とお弁当（学校の記載を確認）,お弁当給食,https://ps.tjk.ed.jp/schoollife/schedule/,2026-12-10
+B113311300035,uniform,あり,制服紹介,https://ps.tjk.ed.jp/,2026-12-10
+B113311400016,afterschool,あり,新渡戸文化アフタースクール,https://www.el.nitobebunka.ac.jp/,2026-12-10
+B113311400016,lunch,給食,こだわり抜いた手作りの給食,https://www.el.nitobebunka.ac.jp/schoollife/life-features/,2026-12-10
+B113311400016,uniform,あり,制服,https://www.el.nitobebunka.ac.jp/abouts/policy/,2026-12-10
+B113311400025,afterschool,あり,●預かり保育を目的としたアフタースクールはありません。,https://www.hosen.jp/guidance/qa/,2026-12-10
+B113311400025,english,英語教育を1年生から開始,英語教育を1年生から開始,https://www.hosen.jp/school/about/,2026-12-10
+B113311400025,lunch,給食とお弁当（学校の記載を確認）,※給食も大切な教育活動のひとつと考えていますので、お弁当持参は認めていません。,https://www.hosen.jp/guidance/qa/,2026-12-10
+B113311400025,religion,仏教,本校の教育は、仏教を押しつけるものではなく宗教的環境の中で学校生活を送ることにより、心豊かな人間を形成しようとするものです。,https://www.hosen.jp/guidance/qa/,2026-12-10
+B113311400025,uniform,あり,校章・児童制服を制定。,https://www.hosen.jp/school/about/,2026-12-10
+B113311500015,religion,キリスト教（カトリック）,,,2026-12-10
+B113311500015,uniform,あり,制服紹介,https://shotouka.koen-ejh.ed.jp/introduction/,2026-12-10
+B113311500024,lunch,給食,"・給食費 ： 121,200円",https://es.rikkyojogakuin.ac.jp/admission/guideline/,2026-12-10
+B113311500024,religion,キリスト教,キリスト教に基づく教育,https://es.rikkyojogakuin.ac.jp/,2026-12-10
+B113311500024,uniform,なし（私服）,自由に個性を育んでほしいと考え、本校は創立以来制服を定めていません。,https://es.rikkyojogakuin.ac.jp/school-life/day/,2026-12-10
+B113311600014,afterschool,あり,豊富なアフタースクール活動,https://www.kawamura.ac.jp/syougaku/school/education.html,2026-12-10
+B113311600014,lunch,給食,"給食費 11,700円",https://www.kawamura.ac.jp/syougaku/exam/boshu.html,2026-12-10
+B113311600014,uniform,あり,制服,https://www.kawamura.ac.jp/syougaku/,2026-12-10
+B113311600023,english,英語の授業は1年生から始まり、歌やゲーム、カード教材などを積極的に取り入れ、楽しみながら、外国や異文化への理解、関心を育むことを目指しています。,英語の授業は1年生から始まり、歌やゲーム、カード教材などを積極的に取り入れ、楽しみながら、外国や異文化への理解、関心を育むことを目指しています。,https://prim.rikkyo.ac.jp/feature/curriculum.html,2026-12-10
+B113311600023,religion,キリスト教（プロテスタント）,立教の創立者チャニング・ムーア・ウィリアムズ（1829～1910）は米国聖公会から日本に派遣された宣教師でした。,https://prim.rikkyo.ac.jp/about/index.html,2026-12-10
+B113311600023,uniform,あり,1. 制服について,https://prim.rikkyo.ac.jp/schoollife/index.html,2026-12-10
+B113311700013,afterschool,あり,お子さまを18：30までお預かりする「聖学院アフタースクール」もあります(申し込み制・有料),https://primary.seigakuin.ed.jp/day/,2026-12-10
+B113311700013,bus,あり,スクールバスはありませんので、徒歩または公共交通機関をご利用ください。,https://primary.seigakuin.ed.jp/faq/,2026-12-10
+B113311700013,english,5年生になると英語キャンプで英語漬けの3日間を過ごし、様々な活動に臨みながら、1年生から積み上げた自分の英語が通用する喜びを味わいます。,5年生になると英語キャンプで英語漬けの3日間を過ごし、様々な活動に臨みながら、1年生から積み上げた自分の英語が通用する喜びを味わいます。,https://primary.seigakuin.ed.jp/curriculum/,2026-12-10
+B113311700013,lunch,給食とお弁当（学校の記載を確認）,スクールランチとお弁当がほぼ一日おきに設定されています。,https://primary.seigakuin.ed.jp/school-lunch/,2026-12-10
+B113311700013,religion,キリスト教（プロテスタント）,学校法人聖学院は幼稚園から大学院まで備わっているプロテスタントのキリスト教に基づく一貫教育機関です。,https://primary.seigakuin.ed.jp/history/,2026-12-10
+B113311700013,uniform,あり,制服紹介,https://primary.seigakuin.ed.jp/school-lunch/,2026-12-10
+B113311700022,afterschool,あり,2016年（H28） 4月 星美アフタースクール開始（NPO放課後アフタースクールに委託）,https://www.el.seibi.ac.jp/seibi/about/history/,2026-12-10
+B113311700022,english,2027年度入学生より、英語の授業を週5回実施します。,2027年度入学生より、英語の授業を週5回実施します。,https://www.el.seibi.ac.jp/seibi/about/faq/,2026-12-10
+B113311700022,jhs,本校には、サレジアン国際学園中学校への内部進学制度があります。,本校には、サレジアン国際学園中学校への内部進学制度があります。,https://www.el.seibi.ac.jp/seibi/about/faq/,2026-12-10
+B113311700022,lunch,給食,その他副教材、iPad購入･設定費、給食費、R-1ドリンク代等の年間の経費が必要となります。,https://www.el.seibi.ac.jp/seibi/admission/requirements/,2026-12-10
+B113311700022,religion,キリスト教（カトリック）,…に基づく「予防教育法による全人間教育」を行うために創設されたカトリック・ミッション・スクールです。…,https://www.el.seibi.ac.jp/seibi/about/method/,2026-12-10
+B113311700022,uniform,あり,制服,https://www.el.seibi.ac.jp/seibi/admission/requirements/,2026-12-10
+B113311900011,afterschool,あり,放課後クラブ淑徳アルファスタート。,https://www.es.shukutoku.ac.jp/school_info/outline/,2026-12-10
+B113311900011,bus,あり,駅からはスクールバスを運行。,https://www.es.shukutoku.ac.jp/,2026-12-10
+B113311900011,lunch,給食,給食のアレルギー対応について,https://www.es.shukutoku.ac.jp/faq/,2026-12-10
+B113311900011,religion,仏教,それから半世紀の後、仏教･教育･社会福祉を三位一体とする学祖、長谷川良信先生に受け継がれ、大乗淑徳学園の新しい歴史が始まりました。,https://www.es.shukutoku.ac.jp/school_info/outline/,2026-12-10
+B113312000018,classes,1学年1クラスの少人数の三育小学校は、仲間や先生との親密な関係性の中での学びや生活によって、家族や兄弟姉妹のような深い人間関係を築きます。,1学年1クラスの少人数の三育小学校は、仲間や先生との親密な関係性の中での学びや生活によって、家族や兄弟姉妹のような深い人間関係を築きます。,https://www.tokyosaniku.ed.jp/feature/,2026-12-10
+B113312000018,lunch,お弁当,日々のお弁当についてはそれぞれのご家庭の好みや事情に応じて子どもが喜ぶお弁当をご用意ください。,https://www.tokyosaniku.ed.jp/schedule/,2026-12-10
+B113312000018,uniform,あり,入学手続時納付金を銀行振込にてお支払い後、制服採寸・物品購入手続きのためご来校いただきます。,https://www.tokyosaniku.ed.jp/admission/,2026-12-10
+B113312300015,jhs,東京シューレ葛飾中学校の入学選考を経た上で、内部進学が可能です。,東京シューレ葛飾中学校の入学選考を経た上で、内部進学が可能です。,https://edogawa.shuregakuen.ed.jp/qanda/,2026-12-10
+B113312300015,lunch,給食とお弁当（学校の記載を確認）,各自お弁当を用意してもらっています。,https://edogawa.shuregakuen.ed.jp/qanda/,2026-12-10
+B113320300018,afterschool,あり,2016年4月 アフタースクール・課外教室（レゴスクール・ECC英語教室）を開校。,https://el.shotoku.ed.jp/about/,2026-12-10
+B113320300018,lunch,お弁当,昼食は家庭で作っていただくお弁当、もしくは食堂に注文した日替わり弁当、ハンバーガーになります。,https://el.shotoku.ed.jp/admission_info/,2026-12-10
+B113320300027,lunch,給食,給食・昼休み,https://www.seikei.ac.jp/elementary/school_life/daily_schedule.html,2026-12-10
+B113320300027,uniform,あり,制服,https://www.seikei.ac.jp/elementary/school_life/,2026-12-10
+B113320300036,afterschool,あり,…、給食、アレルギー対応、インクルーシブ教育、防犯用携帯電話、アフタースクール、入学試験に関すること、非常時の対応、中学校進学など、よくご質問をいただく内容についてお答えします。…,https://www.k-g.ed.jp/es/admission/,2026-12-10
+B113320300036,lunch,給食,給食紹介,https://www.k-g.ed.jp/es/,2026-12-10
+B113320300036,uniform,あり,制服紹介,https://www.k-g.ed.jp/es/,2026-12-10
+B113320400017,afterschool,あり,明星学園小学校 学童クラブ「すずかけの木」とは,https://www.myojogakuen.ed.jp/elementary_school/school_life/gakudo/,2026-12-10
+B113320400017,english,A：1年生から、全学年で、日本人教師と英語のネイティブ教師によるティームティーチングを軸に週2時間の授業を行っています。,A：1年生から、全学年で、日本人教師と英語のネイティブ教師によるティームティーチングを軸に週2時間の授業を行っています。,https://www.myojogakuen.ed.jp/elementary_school/admission_info/faq/,2026-12-10
+B113320400017,lunch,お弁当,お弁当,https://www.myojogakuen.ed.jp/elementary_school/school_life/day/,2026-12-10
+B113320400017,uniform,なし（私服）,A：制服はありません。,https://www.myojogakuen.ed.jp/elementary_school/admission_info/faq/,2026-12-10
+B113320600015,afterschool,あり,放課後預かり,https://www.meisei.ac.jp/es/,2026-12-10
+B113320600015,lunch,給食とお弁当（学校の記載を確認）,昼食はお弁当を持参するか、お弁当給食を注文することもできます。,https://www.meisei.ac.jp/es/life/day/,2026-12-10
+B113320600015,uniform,あり,明星小学校の基本情報やこれまでの歩み、制服などについてご紹介します。,https://www.meisei.ac.jp/es/guide/about/,2026-12-10
+B113320600024,afterschool,あり,校長ブログ125 アフタースクールの紹介,https://musashino-gakuen.ed.jp/,2026-12-10
+B113320600024,lunch,お弁当,お弁当までもうひとふんばり。,https://musashino-gakuen.ed.jp/life/day/,2026-12-10
+B113320600024,uniform,あり,制服,https://musashino-gakuen.ed.jp/life/day/,2026-12-10
+B113320700014,afterschool,あり,８月 初等学校３年生以上の児童生徒、拝島へ学童疎開。,https://www.keimei.ac.jp/primary/about/philosophy/,2026-12-10
+B113320700014,jhs,啓明学園中学校へ毎年約８割の生徒が内部進学し、充実した一貫教育を行います。,啓明学園中学校へ毎年約８割の生徒が内部進学し、充実した一貫教育を行います。,https://www.keimei.ac.jp/primary/career/,2026-12-10
+B113320700014,lunch,お弁当,昼食(お弁当選択制)・昼休み,https://www.keimei.ac.jp/primary/schoollife/days/,2026-12-10
+B113320700014,religion,キリスト教,キリスト教に基づく教育,https://www.keimei.ac.jp/primary/,2026-12-10
+B113320700014,uniform,あり,制服紹介,https://www.keimei.ac.jp/primary/schoollife/,2026-12-10
+B113320800013,afterschool,あり,・子供と家庭を支えるプランお知らせ （アフタースクール、注文弁当）,https://es.kokagakuen.ac.jp/koka/guideline,2026-12-10
+B113320800013,bus,あり,京王線国領駅と、中央線武蔵境駅から出発するスクールバスは正門横に到着します。,https://es.kokagakuen.ac.jp/schoollife/day,2026-12-10
+B113320800013,lunch,お弁当,・子供と家庭を支えるプランお知らせ （アフタースクール、注文弁当）,https://es.kokagakuen.ac.jp/koka/guideline,2026-12-10
+B113320800013,religion,キリスト教（カトリック）,晃華学園はカトリックの精神を基盤とするミッションスクールとして、幼・小・中高の一貫した教育を通じ、真に豊かな人間形成を目指しています。,https://es.kokagakuen.ac.jp/koka/summary,2026-12-10
+B113320800013,uniform,あり,制服・学用品の購入手続き 12月中旬(未定) ※物品購入費は約16万円です。,https://es.kokagakuen.ac.jp/koka/guideline,2026-12-10
+B113320800022,classes,1学年 72名（1クラス24名×3クラス）,1学年 72名（1クラス24名×3クラス）,https://shogakko.toho.ac.jp/intro/about,2026-12-10
+B113320800022,lunch,お弁当,ゆでたそら豆を持ってきてくれたので、お弁当のときに味わってみることもできました。,https://shogakko.toho.ac.jp/education/curriculum/curriculum_01,2026-12-10
+B113320900012,classes,小学部は、現在1学年4クラス、1クラス35名程度で構成されています。,小学部は、現在1学年4クラス、1クラス35名程度で構成されています。,https://www.tamagawa.jp/academy/elementary_d/education/outline.html,2026-12-10
+B113320900012,lunch,給食とお弁当（学校の記載を確認）,食育の重要性が唱えられる今日、日ごろの家庭での食事の延長として、栄養バランスのとれたお弁当を友達と共に楽しく食べることで、健康な体が作り上げられていきます。,https://www.tamagawa.jp/academy/elementary_d/life/day.html,2026-12-10
+B113320900012,religion,キリスト教,,,2026-12-10
+B113320900012,uniform,男子は指定あり（スーツ）・女子はなし,「男子はスーツ、女子はその場に適した服装」これが玉川学園建学以来の伝統で、女子には制服がありません。,https://www.tamagawa.jp/academy/elementary_d/faq.html,2026-12-10
+B113320900021,afterschool,あり,学童クラブ「わくDO!」は、 学校の敷地内にあって、１８時まで過ごすことができます。,https://wakoe2.wako.ed.jp/schoolife/%E4%B8%80%E5%B9%B4%E7%94%9F%E3%81%AE%E4%B8%80%E6%97%A5,2026-12-10
+B113320900021,bus,あり,徒歩、電車、路線バス、スクールバス・・・通学手段は様々です。,https://wakoe2.wako.ed.jp/schoolife/%E4%B8%80%E5%B9%B4%E7%94%9F%E3%81%AE%E4%B8%80%E6%97%A5,2026-12-10
+B113320900021,lunch,お弁当,昼食 お弁当の時間,https://wakoe2.wako.ed.jp/schoolife/%E4%B8%80%E5%B9%B4%E7%94%9F%E3%81%AE%E4%B8%80%E6%97%A5,2026-12-10
+B113321100018,classes,一斉授業を基本としていますが、少人数（1学年1クラス22名）の特徴を生かし個々の理解の程度を把握し、それに配慮しながら指導に取り組むことを目指しています。,一斉授業を基本としていますが、少人数（1学年1クラス22名）の特徴を生かし個々の理解の程度を把握し、それに配慮しながら指導に取り組むことを目指しています。,https://www.salesio.ac.jp/introduction/index.html,2026-12-10
+B113321100018,religion,キリスト教（カトリック）,卒業生Ｏ：カトリック・ミッションスクールですが、「信じることが良いこと」という前提ではなく、一つの生き方としてキリスト教の精神を知ることができました。,https://www.salesio.ac.jp/qa/index3.html,2026-12-10
+B113321100027,afterschool,あり,アフタースクール「若芽キッズ」,https://tokyo-elementary.soka.ed.jp/life/,2026-12-10
+B113321100027,lunch,給食,"給食費：6,400円（8月を除く）",https://tokyo-elementary.soka.ed.jp/guidance/tuition,2026-12-10
+B113321100027,uniform,あり,（制服・制帽・校内着・体育着・上靴・教具等）,https://tokyo-elementary.soka.ed.jp/guidance/tuition,2026-12-10
+B113321400015,lunch,給食とお弁当（学校の記載を確認）,広場でお友達と協力して回ったオリエンテーリング、グループで食べるお弁当、どれも学校では体験できない活動です。,https://www.wasedajg.ed.jp/elementary/schoollife-e/event-e/,2026-12-10
+B113321400015,uniform,あり,制服,https://www.wasedajg.ed.jp/,2026-12-10
+B113321500023,afterschool,あり,アフタースクール,https://www.kunigaku.ac.jp/elementary/admission/children.php,2026-12-10
+B113321500023,lunch,お弁当,昼食はお弁当です。,https://www.kunigaku.ac.jp/elementary/schoollife/schedule.php,2026-12-10
+B113321500023,uniform,あり,制服と校歌,https://www.kunigaku.ac.jp/elementary/admission/children.php,2026-12-10
+B113321500032,lunch,お弁当,基本としているお弁当を持参できない日のために昼食を注文できるシステムがあります。,https://tohogakuen-e.ed.jp/,2026-12-10
+B113322100016,english,英語・宗教・音楽・図工・体育は１年生から専科制です。,英語・宗教・音楽・図工・体育は１年生から専科制です。,https://www.tosei.ed.jp/elementary/el-life/,2026-12-10
+B113322100016,lunch,給食,"授業料35,000円 設備費10,000円 給食等諸費15,208円（2025年度参考、月額）",https://www.tosei.ed.jp/elementary/el-admission/,2026-12-10
+B113322100016,religion,キリスト教,教科『キリスト教倫理』,https://www.tosei.ed.jp/jhschool/jh-schoollife/jh-life/,2026-12-10
+B113322100016,uniform,あり,※上記の他に指定品、制服代、学校指定タブレット購入・維持費が必要となります。,https://www.tosei.ed.jp/elementary/el-admission/,2026-12-10
+B113322400013,afterschool,あり,特定非営利活動法人 放課後NPOアフタースクールと学校が協力し、放課後の小学校内でアフタースクール「帝翔塾」を行っています。,https://teikyo-sho.ed.jp/afterschool,2026-12-10
+B113322400013,bus,あり,下校 スクールバスを17時15分、18時に運行（高幡不動・聖蹟桜ヶ丘・多摩センター・大塚・帝京大学・新百合ヶ丘・若葉台・豊田・京王堀之内・橋本・分倍河原まで運行。,https://teikyo-sho.ed.jp/afterschool,2026-12-10
+B113322400013,english,国際化に対応した英語活動（1年生から週2時間のネイティブによる英語授業。,国際化に対応した英語活動（1年生から週2時間のネイティブによる英語授業。,https://teikyo-sho.ed.jp/philosophy,2026-12-10
+B113322400013,lunch,給食,12：00給食,https://teikyo-sho.ed.jp/flow,2026-12-10
+B113322400013,uniform,あり,制服紹介,https://teikyo-sho.ed.jp/uniform,2026-12-10
+B113322800019,afterschool,あり,アフタースクール,https://www.sugao.ed.jp/el/,2026-12-10
+B113322800019,bus,あり,初等学校スクールバス【拝島方面】を運行開始,https://www.sugao.ed.jp/el/introduction/about/,2026-12-10
+B113322800019,lunch,給食,毎日の給食,https://www.sugao.ed.jp/el/school/day/,2026-12-10
+B113322800019,uniform,あり,制服紹介,https://www.sugao.ed.jp/el/,2026-12-10
+B114310000011,afterschool,あり,2019年度より全児童を対象に、学園内にて実施する最大 19 時までの預かり保育です。,https://www.st-joseph.ac.jp/primary/education/club.php,2026-12-10
+B114310000011,jhs,聖ヨゼフ学園中学・高等学校の共学化に伴い、児童は中学校への内部進学をします。,聖ヨゼフ学園中学・高等学校の共学化に伴い、児童は中学校への内部進学をします。,https://www.st-joseph.ac.jp/primary/course/,2026-12-10
+B114310000011,religion,キリスト教（カトリック）,聖ヨゼフ学園小学校では、カトリックの精神、特に信望愛を基盤とした全人教育を行うことを目的としています。,https://www.st-joseph.ac.jp/primary/about/goal.php,2026-12-10
+B114310000011,uniform,あり,学校長挨拶、教育目標、校歌・制服、防災・安全対策、在籍児童の居住地域をご紹介いたします。,https://www.st-joseph.ac.jp/primary/about/,2026-12-10
+B114310000020,classes,1学年2クラスを2人で受け持つ学年担任制を採用しています。,1学年2クラスを2人で受け持つ学年担任制を採用しています。,https://www.seika-net.ed.jp/education/feature.html,2026-12-10
+B114310000020,lunch,お弁当,お弁当・昼休み,https://www.seika-net.ed.jp/schoollife/days.html,2026-12-10
+B114310000020,uniform,あり,制服,https://www.seika-net.ed.jp/school/uniform.html,2026-12-10
+B114310000039,afterschool,あり,アフタースクール,https://soshin.ac.jp/primary/,2026-12-10
+B114310000039,bus,あり,スクールバス,https://soshin.ac.jp/primary/,2026-12-10
+B114310000039,classes,捜真小学校では、1クラス30名ですが、教師と児童が1対30の関係にあるのではなく、1対1が30本あり、その人格的な関わりによって信頼関係を築きながら教育を行なっています。,捜真小学校では、1クラス30名ですが、教師と児童が1対30の関係にあるのではなく、1対1が30本あり、その人格的な関わりによって信頼関係を築きながら教育を行なっています。,https://soshin.ac.jp/primary/,2026-12-10
+B114310000039,lunch,給食とお弁当（学校の記載を確認）,昼食は、ご家庭でご用意いただくお弁当か、学校に届くお弁当給食「スマイルランチ」をいただきます。,https://soshin.ac.jp/primary/entrance_pr/,2026-12-10
+B114310000039,religion,キリスト教,捜真小学校には、学習の成果を発表する行事、キリスト教行事、学年を超えた交流行事があります。,https://soshin.ac.jp/primary/,2026-12-10
+B114310000039,uniform,あり,制服·ランドセル,https://soshin.ac.jp/primary/,2026-12-10
+B114310000048,afterschool,あり,横浜スタジアム、BASEGATE横浜関内前に立地するキリスト教系学童施設「横浜中央 YMCAアフタースクール」をご案内しています。,https://www.y-futaba-e.ed.jp/after-school,2026-12-10
+B114310000048,bus,あり,学校〜桜木町駅を直通で結ぶスクールバスが、登校と下校の時刻に合わせて運行されています。,https://www.y-futaba-e.ed.jp/gakounkichinichi,2026-12-10
+B114310000048,lunch,お弁当,昼休み（お弁当）,https://www.y-futaba-e.ed.jp/gakounkichinichi,2026-12-10
+B114310000048,uniform,あり,制服紹介,https://www.y-futaba-e.ed.jp/web-gakkouannai,2026-12-10
+B114310000057,afterschool,あり,アフタースクール,https://es.kanto-gakuin.ac.jp/admission/event,2026-12-10
+B114310000057,religion,キリスト教,キリスト教教育,https://es.kanto-gakuin.ac.jp/,2026-12-10
+B114310000066,afterschool,あり,YMCAアフタースクール,https://www.yokohama-eiwa.ac.jp/shougakkou/,2026-12-10
+B114310000066,lunch,給食とお弁当（学校の記載を確認）,水曜日は、お家の方が作ってくださったお弁当をいただきます。,https://www.yokohama-eiwa.ac.jp/shougakkou/schoollife/flow.html,2026-12-10
+B114310000066,religion,キリスト教,キリスト教教育,https://www.yokohama-eiwa.ac.jp/shougakkou/education/religion.html,2026-12-10
+B114310000066,uniform,あり,制服,https://www.yokohama-eiwa.ac.jp/shougakkou/,2026-12-10
+B114310000075,afterschool,あり,六浦アフタースクール,https://kgm-es.jp/about/safety/,2026-12-10
+B114310000075,lunch,お弁当,栄養面や原産地に配慮したお弁当で、子どもたちにも人気。,https://kgm-es.jp/about/safety/,2026-12-10
+B114310000075,religion,キリスト教（プロテスタント）,関東学院は、キリスト教プロテスタントのバプテスト派の宣教師によって建てられた学校です。,https://kgm-es.jp/about/christian-education/,2026-12-10
+B114310000075,uniform,あり,"夏の制服 9,680円～",https://kgm-es.jp/admission/tuition/,2026-12-10
+B114310000093,lunch,給食,給食・食物アレルギーについて教えてください。,https://www.morimura.ed.jp/examination/question.html,2026-12-10
+B114310000100,afterschool,あり,アフタースクール,https://toin.ac.jp/ele/guideline/,2026-12-10
+B114310000100,bus,あり,スクールバス,https://toin.ac.jp/ele/system/schoollife/bus/,2026-12-10
+B114310000100,english,3年以上の希望者は、桐蔭横浜大学内にある“桐蔭英語村キッズクラブ”（学年別週1回）に参加できます。,3年以上の希望者は、桐蔭横浜大学内にある“桐蔭英語村キッズクラブ”（学年別週1回）に参加できます。,https://toin.ac.jp/ele/system/schoollife/view/,2026-12-10
+B114310000100,lunch,給食とお弁当（学校の記載を確認）,弁当・昼休み 12:20 ～ 13:15 12:20 ～ 13:30 12:20 ～ 12:50,https://toin.ac.jp/ele/system/schoollife/day/,2026-12-10
+B114310000100,uniform,あり,制服紹介,https://toin.ac.jp/ele/system/schoollife/seihuku/,2026-12-10
+B114310000119,lunch,給食,他にも給食当番や掃除当番を交代で行いながら、社会生活で必要な責任感や連帯感を育てています。,https://www.yokohama-e.keio.ac.jp/curriculum/index.html,2026-12-10
+B114313000015,afterschool,あり,本校でもアフタースクールを始めます。,https://www.onishi-elementarys.com/,2026-12-10
+B114313000015,lunch,お弁当,等々力公園では、昆虫や植物などの観察やスケッチをしたり、外でお弁当を食べたりして１日を過ごしました。,https://www.onishi-elementarys.com/,2026-12-10
+B114313000024,religion,キリスト教,教育の理想を深く思慮し、そしてキリスト教を厚く信仰し、賛美歌を愛唱した前田若尾先生は、迷うことなく「洗足」と命名されたことでしょう。,https://www.senzoku.ed.jp/school-introduction/about/,2026-12-10
+B114313000024,uniform,あり,制服紹介,https://www.senzoku.ed.jp/,2026-12-10
+B114313000033,afterschool,あり,第２アフタースクールが新設されました,https://caritas.or.jp/es/,2026-12-10
+B114313000033,lunch,給食,こだわりの手作り給食,https://caritas.or.jp/es/school-life/lunch/,2026-12-10
+B114313000033,religion,キリスト教（カトリック）,カリタスは、カナダのケベック・カリタス修道女会によって設立されたカトリック学校です。,https://caritas.or.jp/es/,2026-12-10
+B114313000033,uniform,あり,制服採寸日 10月29日（木）9:30 ～ 11:30,https://caritas.or.jp/es/exam/requirment/,2026-12-10
+B114313000042,bus,あり,１～３年生は登下校の安全を考慮し、栗平駅から学校までをスクールバスで送迎しています。,https://www.tokoes.ed.jp/about/security.html,2026-12-10
+B114313000042,lunch,お弁当,おうちの方の愛情が込められたお弁当です。,https://www.tokoes.ed.jp/campuslife/index.html,2026-12-10
+B114313000042,uniform,あり,> 校歌・校章・制服,https://www.tokoes.ed.jp/about/index.html,2026-12-10
+B114315000010,afterschool,あり,学童クラブ キンダーハウス,https://www.steiner.ed.jp/,2026-12-10
+B114315000010,lunch,お弁当,お楽しみのお弁当の時間。,https://www.steiner.ed.jp/school-life/,2026-12-10
+B114315000029,afterschool,あり,そのためLCA国際小学校では、放課後の時間を活用し、子どもの知的好奇心と感性を刺激する多彩なアフタースクールをご用意しています。,https://elementary.lca.ed.jp/schoollife/afterschool/,2026-12-10
+B114315000029,bus,あり,上記のほか、「スクールバス」と「放課後プログラム」をご希望の場合は別途費用がかかります。,https://elementary.lca.ed.jp/admission/,2026-12-10
+B114315000029,classes,1クラス20人程の少人数制で、一人ひとりの個性とレベルに合わせたきめ細かな指導を行います。,1クラス20人程の少人数制で、一人ひとりの個性とレベルに合わせたきめ細かな指導を行います。,https://elementary.lca.ed.jp/education/,2026-12-10
+B114315000038,afterschool,あり,放課後クラブ,https://www.sagami-wu.ac.jp/sho/schoollife/day/,2026-12-10
+B114315000038,english,2017年（平成29年） 英語の授業を週２時間に プログラミング学習スタート,2017年（平成29年） 英語の授業を週２時間に プログラミング学習スタート,https://www.sagami-wu.ac.jp/sho/about/history/,2026-12-10
+B114315000038,lunch,給食とお弁当（学校の記載を確認）,月曜日と金曜日は、みんなで一緒にお弁当給食。,https://www.sagami-wu.ac.jp/sho/schoollife/day/,2026-12-10
+B114315000038,uniform,あり,制服や持ち物,https://www.sagami-wu.ac.jp/sho/,2026-12-10
+B114320100019,afterschool,あり,アフタースクール「キッズスクエア」が始まります。,https://pr.yokosukagakuin.ac.jp/ichinichi/,2026-12-10
+B114320100019,religion,キリスト教,キリスト教育,https://pr.yokosukagakuin.ac.jp/,2026-12-10
+B114320400016,afterschool,あり,14:45～ アフタースクール,https://www.kamakura-u.ac.jp/elementary/school_life/index.html,2026-12-10
+B114320400016,bus,あり,スクールバスで登校,https://www.kamakura-u.ac.jp/elementary/school_life/index.html,2026-12-10
+B114320400016,classes,各学年とも上限1クラス30人で3クラスという少人数制なので、児童が学習内容をよく理解するまで、きめ細やかな指導を受けることができます。,各学年とも上限1クラス30人で3クラスという少人数制なので、児童が学習内容をよく理解するまで、きめ細やかな指導を受けることができます。,https://www.kamakura-u.ac.jp/elementary/profile/feature/index.html,2026-12-10
+B114320400016,lunch,お弁当,友だちと楽しくお話をしながら、温かい心のこもった手作りのお弁当をおいしくいただきます。,https://www.kamakura-u.ac.jp/elementary/school_life/index.html,2026-12-10
+B114320400016,uniform,あり,制服紹介,https://www.kamakura-u.ac.jp/elementary/school_life/index.html,2026-12-10
+B114320400025,afterschool,あり,アフタースクール,https://seisen-e.ac.jp/afterschool/index.html,2026-12-10
+B114320400025,bus,あり,4年生までは鎌倉駅からスクールバスで登校します,https://seisen-e.ac.jp/schoollife/index.html,2026-12-10
+B114320400025,lunch,お弁当,ランチ提供は、地元鎌倉の「仕出し弁当屋 舵屋」と「かまくらふれんず」です。,https://seisen-e.ac.jp/schoollife/index.html,2026-12-10
+B114320400025,religion,キリスト教（カトリック）,27日 マリア様の集い／カトリック学校である清泉小学校を知る会,https://seisen-e.ac.jp/admission/index.html?guideline,2026-12-10
+B114320400025,uniform,あり,制服紹介,https://seisen-e.ac.jp/schoollife/index.html,2026-12-10
+B114320500015,afterschool,あり,「あそび」や「生活」の中から学んできた幼児期と大きな変化を遂げる学童期をつなぐ時期です。,https://www.shogak.ac.jp/elementary/education/curriculum,2026-12-10
+B114320500015,lunch,お弁当,昼食はご家庭で用意していただいたお弁当を食べます。,https://www.shogak.ac.jp/elementary/education/day,2026-12-10
+B114320500015,uniform,なし（私服）,Ａ．制服はありません。,https://www.shogak.ac.jp/elementary/admission_office/faq,2026-12-10
+B114320500024,afterschool,あり,アフタースクール,https://syougakkou.shonan-shirayuri.ac.jp/school-life,2026-12-10
+B114320500033,afterschool,あり,“アフタースクール”,https://fujisawa.es.nihon-u.ac.jp/,2026-12-10
+B114320500033,jhs,"日本大学藤沢中学校への進学を希望する児童のほぼ全員,学年全体の70％が内部進学で付属校へ。","日本大学藤沢中学校への進学を希望する児童のほぼ全員,学年全体の70％が内部進学で付属校へ。",https://fujisawa.es.nihon-u.ac.jp/education/after_graduation,2026-12-10
+B114320500033,lunch,給食とお弁当（学校の記載を確認）,昼食 お弁当持参（注文可）,https://fujisawa.es.nihon-u.ac.jp/about/policy,2026-12-10
+B114320500033,uniform,あり,服装 指定制服,https://fujisawa.es.nihon-u.ac.jp/about/policy,2026-12-10
+B114320700013,afterschool,あり,放課後は学校に残って遊んだり、先生と勉強したり、アフタースクールに参加もできます。,https://www.aletheia.ac.jp/s/schoollife/day.html,2026-12-10
+B114320700013,bus,あり,登下校の利便性と安全性を図るため、学校とJR辻堂駅と茅ヶ崎駅の2駅を結ぶスクールバスを運行しています。,https://www.aletheia.ac.jp/s/guide/qa.html,2026-12-10
+B114320700013,lunch,お弁当,晴天の広場でお弁当をいただいた後は、昔遊びなど、お楽…,https://www.aletheia.ac.jp/s/,2026-12-10
+B114320700013,religion,キリスト教,キリスト教に基づいた少人数教育,https://www.aletheia.ac.jp/s/,2026-12-10
+B114320800012,afterschool,あり,特習・アフタースクール,https://seimaria-es.jp/,2026-12-10
+B114320800012,classes,1学年1クラスという特色があり、 一人一人に寄り添った教育です。,1学年1クラスという特色があり、 一人一人に寄り添った教育です。,https://seimaria-es.jp/educational-policy/,2026-12-10
+B114320800012,english,図工、 音楽、 英語、 宗教は1年生から専科制となっています。,図工、 音楽、 英語、 宗教は1年生から専科制となっています。,https://seimaria-es.jp/educational-policy/,2026-12-10
+B114320800012,lunch,お弁当,マリアランチというお弁当の注文ができます。,https://seimaria-es.jp/faq/,2026-12-10
+B114320800012,religion,キリスト教（カトリック）,聖マリア小学校は、オーストラリアから逗子カトリック教会に赴任した,https://seimaria-es.jp/,2026-12-10
+B114320800012,uniform,あり,制服,https://seimaria-es.jp/,2026-12-10
+B114321200016,afterschool,あり,Ａ：学童保育は平日のみ毎日実施しています。,https://nanasawa-kibou.jp/menu06/,2026-12-10
+B114321200016,bus,あり,（ただし、スクールバス利用費が必要となります。,https://nanasawa-kibou.jp/menu06/,2026-12-10
+B114321200016,lunch,給食とお弁当（学校の記載を確認）,Ａ：本校の昼食は、月・水・金曜が給食、火・木曜がお弁当となります。,https://nanasawa-kibou.jp/menu06/,2026-12-10
+B114321200016,uniform,なし（私服）,Ａ：制服はありませんが、制帽と指定鞄（ランドセル）、指定の体操服はあります。,https://nanasawa-kibou.jp/menu06/,2026-12-10
+B114334100010,lunch,給食,給食,https://stephen-oiso.ed.jp/program/,2026-12-10
+B116321106019,afterschool,あり,加えてモジュール学習、アフタースクール、夏の特別講習などで豊富な学習時間を確保。,https://katayamagakuen.com/education/feature.php,2026-12-10
+B116321106019,bus,あり,2026年度は富山・婦中方面、高岡方面、小杉駅の３系統のスクールバスを運行します。,https://katayamagakuen.com/faq/,2026-12-10
+B116321106019,english,１日１コマ、週5コマの英語の授業を1年生から6年生まで継続して実施。,１日１コマ、週5コマの英語の授業を1年生から6年生まで継続して実施。,https://katayamagakuen.com/education/feature.php,2026-12-10
+B116321106019,lunch,給食とお弁当（学校の記載を確認）,大・中・小からサイズ選択可能な替わり弁当サービスを受け付けており、多くのご家庭がご利用されています。,https://katayamagakuen.com/faq/,2026-12-10
+B116321106019,uniform,あり,●2026年12月20日（日）の午前中、制服採寸とともに実施します。,https://katayamagakuen.com/requirements/,2026-12-10
+B117320100016,bus,あり,スクールバス,https://www.hokurikugakuin.ac.jp/primary/admmission/application-requirements/,2026-12-10
+B117320100016,lunch,給食,12:25 給食,https://www.hokurikugakuin.ac.jp/primary/school-life/week/,2026-12-10
+B117320100016,religion,キリスト教,キリスト教による,https://www.hokurikugakuin.ac.jp/primary/,2026-12-10
+B119310000025,afterschool,あり,「クラブ活動」「学習塾・習い事」「学童保育」すべてに当てはまるのが、山梨学院小学校のトワイライトスクール（TS）です。,https://www.yges.ed.jp/gaiyo.html,2026-12-10
+B119310000025,bus,あり,スクールバスのバス停など詳しく知りたいです。,https://www.yges.ed.jp/faq.html,2026-12-10
+B119310000034,jhs,なお、中学校への入学は小学校からの内部進学のみです。,なお、中学校への入学は小学校からの内部進学のみです。,https://kinokuni-minami-alps.ed.jp/enrollment/,2026-12-10
+B119310000034,lunch,給食,学校の食事は、給食センターから届きます。,https://kinokuni-minami-alps.ed.jp/life/,2026-12-10
+B120320100011,bus,あり,スクールバスの運行,https://sites.google.com/iizuna-gakuen.ed.jp/greenhills/about,2026-12-10
+B120320100011,lunch,お弁当,昼食：各自弁当を持参,https://sites.google.com/iizuna-gakuen.ed.jp/greenhills/about,2026-12-10
+B120320100020,afterschool,あり,"アフタースクール利用者5,000～13,000円（週利用回数で変動）",https://www.nagano-nichidai.ed.jp/naganosho/about/,2026-12-10
+B120320100020,bus,あり,スクールバスのご案内,https://www.nagano-nichidai.ed.jp/naganosho/school-bus/,2026-12-10
+B120320100020,jhs,学校長の推薦の後、内部進学試験を受験して、中学校へ進学します。,学校長の推薦の後、内部進学試験を受験して、中学校へ進学します。,https://www.nagano-nichidai.ed.jp/naganosho/faq/,2026-12-10
+B120320100020,lunch,給食,"給食費 8,700円",https://www.nagano-nichidai.ed.jp/naganosho/about/,2026-12-10
+B120320100039,english,また、英語での教育をスムーズに行えるよう、英語を学ぶ授業も小学１年生から取り入れています。,また、英語での教育をスムーズに行えるよう、英語を学ぶ授業も小学１年生から取り入れています。,https://www.naganochosei.ed.jp/elementary/,2026-12-10
+B120320100039,uniform,あり,"4月の納入金に追加 スリーシーズン用制服等の費用 必須のもの（ジャケット・長袖シャツ2枚・半ズボンまたはスカート・ベスト・蝶ネクタイ・帽子）のみ購入の場合 51,400円～54,3…",https://www.naganochosei.ed.jp/elementary/exam/,2026-12-10
+B120320200010,afterschool,あり,Ａ.原則一斉下校ですが、ご家庭の都合や兄姉と一緒に下校するなどの諸事情がある場合は、学童保育室（1、2年生）や自習室（3年生以上）で過ごすことができます。,https://www.saikyo-gakuen.ac.jp/admission/information.php,2026-12-10
+B120320200010,bus,あり,徒歩・電車・スクールバスなどそれぞれの方法で、大人に見守られながら登校します。,https://www.saikyo-gakuen.ac.jp/about/schedule.php,2026-12-10
+B120320200010,lunch,給食とお弁当（学校の記載を確認）,委託した業者の給食を利用するか、各自弁当を持参するか選択できるようになっています。,https://www.saikyo-gakuen.ac.jp/admission/information.php,2026-12-10
+B120320200010,uniform,あり,校章・校歌・制服,https://www.saikyo-gakuen.ac.jp/about/club.php,2026-12-10
+B120321700013,uniform,あり,制服,https://sakuchosei.ed.jp/es/es-facility/,2026-12-10
+B120321700022,bus,あり,スクールバスについて,https://www.sayakaboshi.ac.jp/access/,2026-12-10
+B120321700022,lunch,給食,その他 給食費・体操服・個人用iPad等は別途,https://www.sayakaboshi.ac.jp/admission/,2026-12-10
+B120321700022,religion,キリスト教,,,2026-12-10
+B120321700022,uniform,あり,制服・リュックについて,https://www.sayakaboshi.ac.jp/about/,2026-12-10
+B120330900012,afterschool,あり,A. 小学校の放課後は帰宅する児童以外は、学童保育の利用者が多いです。,https://www.jenaplanschool.ac.jp/news/news/question/,2026-12-10
+B120330900012,bus,あり,このほかに、昼食代、スクールバス利用料（利用者のみ）等がかかります。,https://www.jenaplanschool.ac.jp/guide/guidelines/,2026-12-10
+B120330900012,lunch,給食,A. 本校では給食を「学校ごはん」と呼んでおり、校内にある「大日向食堂」で毎日作られています。,https://www.jenaplanschool.ac.jp/news/news/question/,2026-12-10
+B120330900012,uniform,あり,A. 原則的に、カバンや制服等、本校においてメーカーや形状等を指定する用品はございません。,https://www.jenaplanschool.ac.jp/news/news/question/,2026-12-10
+B120341300015,lunch,給食,ここで出来た味噌は給食に使われます。,https://www.donguri-gakuen.jp/%e5%ad%a6%e6%a0%a1%e7%94%9f%e6%b4%bb%ef%bc%88%e5%b0%8f%e4%b8%ad%e5%ad%a6%e6%a0%a1%ef%bc%89/,2026-12-10
+B120341300015,uniform,なし（私服）,学園指定の制服はありません。,https://www.donguri-gakuen.jp/%e5%ad%a6%e6%a0%a1%e7%94%9f%e6%b4%bb%ef%bc%88%e5%b0%8f%e4%b8%ad%e5%ad%a6%e6%a0%a1%ef%bc%89/,2026-12-10
+B121320100010,afterschool,あり,アフタースクール,https://www.shotoku.ac.jp/el/schoollife/index.html,2026-12-10
+B121320100010,bus,あり,スクールバス,https://www.shotoku.ac.jp/el/schoollife/index.html,2026-12-10
+B121320100010,lunch,給食,学校で出される給食の内容を紹介します。,https://www.shotoku.ac.jp/el/schoollife/index.html,2026-12-10
+B121320100010,religion,仏教,仏教精神を基調とした学校教育,https://www.shotoku.ac.jp/el/outline/foundation.html,2026-12-10
+B121320100010,uniform,あり,制服デザイン,https://www.shotoku.ac.jp/el/schoollife/index.html,2026-12-10
+B121321400015,bus,あり,スクールバス,https://www.teikyo-kani-s.ed.jp/life/,2026-12-10
+B121321400015,english,5年生からはネイティブ教員と日本人英語教員のTTによる週3時間の授業に加え、日本人教員による習熟度別学習を2時間、計5時間の授業になります。,5年生からはネイティブ教員と日本人英語教員のTTによる週3時間の授業に加え、日本人教員による習熟度別学習を2時間、計5時間の授業になります。,https://www.teikyo-kani-s.ed.jp/education/curriculum/,2026-12-10
+B121321400015,lunch,給食,給食・歯磨きタイム,https://www.teikyo-kani-s.ed.jp/life/flow/,2026-12-10
+B121321400015,uniform,あり,および制服、体操服、靴、鞄等が必要です。,https://www.teikyo-kani-s.ed.jp/introduction/overview/,2026-12-10
+B122110000024,lunch,給食,給食だより,https://fzk.ed.shizuoka.ac.jp/hamasho/%e5%ad%a6%e6%a0%a1%e7%94%9f%e6%b4%bb/,2026-12-10
+B122110000024,uniform,あり,校章に用いられている「星」と「松」には、星＝「人生の目標を遠くにおいてもて」、松＝「浜松」の意味が込められていると広く伝わっており、帽子のバッジや制服のボタンに使用されています。,https://fzk.ed.shizuoka.ac.jp/hamasho/sample-page/,2026-12-10
+B122310000011,afterschool,あり,児童放課後預かり「ドポ・スコーラ」開設。,https://ssalesio.ac.jp/primary/guide/,2026-12-10
+B122310000011,bus,あり,スクールバス運行開始。,https://ssalesio.ac.jp/primary/guide/,2026-12-10
+B122310000011,lunch,給食とお弁当（学校の記載を確認）,1994年、児童会の発案で「ハッピーランチデイ」と称し、1週間に1度おかずなしのおにぎり弁当とし、そのおかずの分のお金を献金する活動を開始しました。,https://ssalesio.ac.jp/primary/life/hoshinoko/,2026-12-10
+B122310000011,religion,キリスト教（カトリック）,サレジオ会は、青少年、特に貧しく不利な立場にいる青少年のために生涯をささげて働く、カトリックの神父・修道士による修道会です。,https://ssalesio.ac.jp/primary/strongpoint/englishteaching/,2026-12-10
+B122310000011,uniform,あり,昼食・制服,https://ssalesio.ac.jp/primary/life/uniform/,2026-12-10
+B122310000020,bus,あり,スクールバス,https://www.shizuoka-shoyo.tokai.ed.jp/ele/,2026-12-10
+B122310000020,uniform,あり,制服紹介,https://www.shizuoka-shoyo.tokai.ed.jp/ele/life/timetable.html,2026-12-10
+B122310000048,bus,あり,スクールバス路線図,https://www.tokoha.ac.jp/fuzoku/admission/,2026-12-10
+B122310000048,classes,1クラス20人程度の少人数編制で、一人一人にきめ細かく丁寧な学習指導を行います。,1クラス20人程度の少人数編制で、一人一人にきめ細かく丁寧な学習指導を行います。,https://www.tokoha.ac.jp/fuzoku/attribute/,2026-12-10
+B122310000048,uniform,あり,本校では創立当初から、ランドセルは制服の一部ととらえ、色は、男子＝黒系・女子＝赤系（縦型）としていました。,https://www.tokoha.ac.jp/fuzoku/admission/faq/,2026-12-10
+B122310000057,afterschool,あり,アフタースクール,https://www.seirei.ac.jp/elementary-school/school_life/,2026-12-10
+B122310000057,bus,あり,スクールバス,https://www.seirei.ac.jp/elementary-school/school_life/,2026-12-10
+B122310000057,lunch,お弁当,学校扱いのランチを注文するか、ご家庭で弁当の用意（＊オーガニック弁当または持参）をしてください。,https://www.seirei.ac.jp/elementary-school/school_life/,2026-12-10
+B122310000057,religion,キリスト教,「自分のようにあなたの隣人を愛しなさい」というキリスト教精神に基づく隣人愛を建学の精神としています。,https://www.seirei.ac.jp/elementary-school/introduction/,2026-12-10
+B122310000057,uniform,あり,制服,https://www.seirei.ac.jp/elementary-school/,2026-12-10
+B123110000014,afterschool,あり,１９年 学童疎開始まる,https://www.op.aichi-edu.ac.jp/about/history/,2026-12-10
+B123110000014,lunch,給食,附属小の給食,https://www.op.aichi-edu.ac.jp/%e4%bb%8a%e6%97%a5%e3%81%ae%e3%83%a1%e3%83%8b%e3%83%a5%e3%83%bc/,2026-12-10
+B123110000014,uniform,あり,ランドセル、制服、制帽については、本校指定のものになり、合格後、購入していただくことになります。,https://www.op.aichi-edu.ac.jp/admission/,2026-12-10
+B123110000023,lunch,給食,給食・食育について,https://www.np.aichi-edu.ac.jp/,2026-12-10
+B123110000023,uniform,あり,制服紹介,https://www.np.aichi-edu.ac.jp/,2026-12-10
+B123310000001,afterschool,あり,6.放課後の充実したアフタースクール,https://www.sugiyama-u.ac.jp/primary/about/feature.html,2026-12-10
+B123310000001,classes,1クラス30名の学級編成を基礎に、児童一人一人にきめ細かな指導を行い、基礎学力の充実を図っています。,1クラス30名の学級編成を基礎に、児童一人一人にきめ細かな指導を行い、基礎学力の充実を図っています。,https://www.sugiyama-u.ac.jp/primary/about/feature.html,2026-12-10
+B123310000001,jhs,校長の推薦により椙山女学園中学校への進学、その後も本学園高等学校、大学へと進学できる道が開かれています。,校長の推薦により椙山女学園中学校への進学、その後も本学園高等学校、大学へと進学できる道が開かれています。,https://www.sugiyama-u.ac.jp/primary/about/history.html,2026-12-10
+B123310000001,lunch,給食,給食費,https://www.sugiyama-u.ac.jp/primary/about/tuition.html,2026-12-10
+B123310000010,afterschool,あり,アフタースクール,https://www.nanzan-p.ed.jp/life/,2026-12-10
+B123310000010,religion,キリスト教,将来、世界のどこで活躍することになろうとも、キリスト教精神に基づいて、真の隣人愛を示そうとする人を育てたい―――。,https://www.nanzan-p.ed.jp/summary/,2026-12-10
+B123310000010,uniform,あり,制服,https://www.nanzan-p.ed.jp/summary/,2026-12-10
+B123310000029,bus,あり,・スクールバス,https://www.meishinken.ed.jp/faq/,2026-12-10
+B123310000029,english,Lepton（英語総合学習） 1～3回 全学年 月～金,Lepton（英語総合学習） 1～3回 全学年 月～金,https://www.meishinken.ed.jp/afterschool/,2026-12-10
+B123310000029,lunch,給食,学校給食の安全性や、食物アレルギーへの対応について教えてください。,https://www.meishinken.ed.jp/faq/,2026-12-10
+B123310000029,uniform,あり,※その他、給食費、ランドセル・制服等の制定品費が別途必要です。,https://www.meishinken.ed.jp/faq/,2026-12-10
+B123310000047,afterschool,あり,アフタースクール,https://solan.ac.jp/life/day,2026-12-10
+B123310000047,bus,あり,公共交通機関、スクールバスのいずれかで下校します。,https://solan.ac.jp/life/day,2026-12-10
+B123310000047,jhs,中等部へは初等部からの内部進学のみで、外部からの中等部入学は受け付けていません。,中等部へは初等部からの内部進学のみで、外部からの中等部入学は受け付けていません。,https://solan.ac.jp/admission/,2026-12-10
+B123310000047,lunch,給食とお弁当（学校の記載を確認）,給食（弁当、1食710円）を手配いたします。,https://solan.ac.jp/life/afterschool,2026-12-10
+B123310000047,uniform,あり,多様性を認め合い、自立した子どもを育てるために「制服なし」も真剣に検討しましたが、保護者の負担軽減を優先し、性別に関係なく選べるシンプルな制服を設けました。,https://solan.ac.jp/life/uniform,2026-12-10
+B124110000013,lunch,給食とお弁当（学校の記載を確認）,た、鼓ヶ浦サン・スポーツランドでは、おいしいお弁当を食べたり、アスレチ,https://www.fuzoku.edu.mie-u.ac.jp/sho/,2026-12-10
+B124320225017,afterschool,あり,※アフタースクールは、月に1回から何回でも参加できます。,https://www.akatsuki.ed.jp/akatsuki-e/afterschool/,2026-12-10
+B124320225017,bus,あり,通学方法としては、電車・スクールバス・自家用車による送迎を利用することができます。,https://www.akatsuki.ed.jp/akatsuki-e/uniform/,2026-12-10
+B124320225017,lunch,給食,#暁小学校 です🏫 寒くなってきましたね☃️ 今日の#給食 は#牛丼 大きなお鍋で煮込まれて、とても,https://www.akatsuki.ed.jp/akatsuki-e/,2026-12-10
+B124320225017,uniform,あり,制服・通学方法,https://www.akatsuki.ed.jp/akatsuki-e/afterschool/,2026-12-10
+B124320525014,afterschool,あり,（利用者の乗降地域別料金） アフタースクール 16時以降30分150円,https://tsudagakuen.ac.jp/shougaku/bosyu.html,2026-12-10
+B124320525014,bus,あり,公共交通機関やスクールバス、保護者の送迎などで登校します。,https://tsudagakuen.ac.jp/shougaku/schoollife01.html,2026-12-10
+B124320525014,english,ますます進むグローバル時代を見据え、その基本となる英語学習を1年生から週2時間実施し、計画的系統的に指導を行っています。,ますます進むグローバル時代を見据え、その基本となる英語学習を1年生から週2時間実施し、計画的系統的に指導を行っています。,https://tsudagakuen.ac.jp/shougaku/ict.html,2026-12-10
+B124320525014,lunch,給食,料金：1日・・・1律1400円（給食費を含む）,https://tsudagakuen.ac.jp/shougaku/schoollife03.html,2026-12-10
+B124320525014,uniform,あり,機能的でスタイリッシュな人気の制服です,https://tsudagakuen.ac.jp/shougaku/schoollife02.html,2026-12-10
+B125110000012,classes,令和９年４月入学生の募集人員は、学級数を２学級（１学級３０名）編成とする予定です。,令和９年４月入学生の募集人員は、学級数を２学級（１学級３０名）編成とする予定です。,https://www.edu.shiga-u.ac.jp/fs/enrollment-guide/,2026-12-10
+B126110000011,lunch,給食,給食の献立内容,https://www.momosyo.com/%E5%AD%A6%E6%A0%A1%E7%94%9F%E6%B4%BB/,2026-12-10
+B126110000011,uniform,あり,即日発表 ※合格された場合、2月3日（水）午後に制服採寸が13時45分から行われます。,https://www.momosyo.com/%E5%85%A5%E5%AD%A6%E6%A1%88%E5%86%85/,2026-12-10
+B126310000035,lunch,給食,給食費、教材費、生徒会費（中高のみ）等が別途必要になります。,https://ittoen.ed.jp/gakuhi.htm,2026-12-10
+B126310000044,afterschool,あり,アフタースクール,https://kyojo-fusho.ed.jp/guideline,2026-12-10
+B126310000044,classes,1クラス20人（5・6年生）,1クラス20人（5・6年生）,https://kyojo-fusho.ed.jp/,2026-12-10
+B126310000044,lunch,給食,給食,https://kyojo-fusho.ed.jp/oneday,2026-12-10
+B126310000044,religion,キリスト教,,,2026-12-10
+B126310000044,uniform,あり,制服に着られているようだった小さな身体が、6年間でこんなにも大きく、たくましく成長できたのは、先生方の温かいご指導のおかげだと感じています。,https://kyojo-fusho.ed.jp/voice,2026-12-10
+B126310000053,afterschool,あり,学童保育「プチパ」,https://www.seibo.ed.jp/kyoto-es/,2026-12-10
+B126310000053,religion,キリスト教（カトリック）,カトリック教育では、全ての人は神に愛されていると学びます。,https://www.seibo.ed.jp/kyoto-es/,2026-12-10
+B126310000053,uniform,あり,※制服・カバン・その他の制定品は、約15万円です。,https://www.seibo.ed.jp/kyoto-es/guide,2026-12-10
+B126310000062,afterschool,あり,アフタースクール,https://ps.koka.ac.jp/life/oneday/,2026-12-10
+B126310000062,lunch,給食,給食費（年額）,https://ps.koka.ac.jp/admission/guide/,2026-12-10
+B126310000062,religion,仏教,光華小学校では、仏教教育と非認知能力（SEL教育）を通して、,https://ps.koka.ac.jp/education/liberal/,2026-12-10
+B126310000062,uniform,あり,"制服（一式） 約75,000円",https://ps.koka.ac.jp/admission/guide/,2026-12-10
+B126310000071,afterschool,あり,アフタースクールは、児童が帰宅する時間に、就労等により保護者が不在である家庭の児童及び、その他の理由で居場所を必要とする児童を対象に、放課後や長期休暇中の適切な生活や遊び、学びの場…,https://kyotobunkyo-sho.ed.jp/event/,2026-12-10
+B126310000071,classes,本校では1学年1学級の小規模教育を土台にした「全ての教職員が全児童をよく知る」環境の下、児童一人一人に応じた丁寧な指導を展開。,本校では1学年1学級の小規模教育を土台にした「全ての教職員が全児童をよく知る」環境の下、児童一人一人に応じた丁寧な指導を展開。,https://kyotobunkyo-sho.ed.jp/,2026-12-10
+B126310000071,lunch,給食,【今日の給食「とりささみのピカタ」】,https://kyotobunkyo-sho.ed.jp/12-3%e6%9c%a8%e3%80%90%e6%9c%88%e3%81%8b%e3%81%92%e9%9b%86%e4%bc%9a-assembly-about-exercising-empathy-for-others%e3%80%91/,2026-12-10
+B126310000071,religion,仏教,本学園は明治37年（1904）、仏教精神による質実な家庭婦人の育成を目標とする「高等家政女学校」として誕生して以来、阿弥陀様と浄土宗祖師・法然上人の教えに基づく、すみずみまで行き届…,https://kyotobunkyo-sho.ed.jp/info/,2026-12-10
+B126310000071,uniform,あり,伝統的に受け継がれてきたデザインをいかしながら、着心地と機能性を追求した制服です。,https://kyotobunkyo-sho.ed.jp/info/,2026-12-10
+B126310000080,afterschool,あり,アフタースクール,https://www.ritsumei.ac.jp/primary/life/,2026-12-10
+B126310000080,lunch,給食,給食,https://www.ritsumei.ac.jp/primary/life/day/,2026-12-10
+B126310000080,uniform,あり,制服・制定品,https://www.ritsumei.ac.jp/primary/life/event/,2026-12-10
+B126310000106,religion,キリスト教,同志社国際学院（DIA）では、同志社が掲げる「キリスト教主義」、「自由主義」、「国際主義」を教育理念とし、建学の精神である“良心教育”を実践しています。,https://www.dia.doshisha.ac.jp/about/message/,2026-12-10
+B126310000124,afterschool,あり,アフタースクール,https://www.notredame-e.ed.jp/schoollife/,2026-12-10
+B126310000124,lunch,給食とお弁当（学校の記載を確認）,長期休暇中もご希望の方に昼食をご用意します（有料）ので、お弁当を用意する必要がありません。,https://www.notredame-e.ed.jp/schoollife/afterschool/,2026-12-10
+B126310000124,religion,キリスト教（カトリック）,カトリック総合教育センター「イエスのみこころとの出会い」更新のお知らせ（リレー通信／折々の言葉）,https://www.notredame-e.ed.jp/,2026-12-10
+B126310000124,uniform,あり,"制定品（制服・かばんその他）（初年度） 約150,000円",https://www.notredame-e.ed.jp/admissions/application/,2026-12-10
+B127110000038,lunch,給食,★豊かな感性を拓く教育環境： 五感を刺激する校内の自然や広場、できたての温かい給食が紡ぐ確かな日常。,https://f-ikeda-e.oku.ed.jp/,2026-12-10
+B127110000038,uniform,あり,制服・アクセス・通学区域,https://f-ikeda-e.oku.ed.jp/,2026-12-10
+B127310000016,lunch,給食,※この他、給食費、PTA諸費、学年費（教材費）等があります。,https://www.otemon-e.ed.jp/entrance/,2026-12-10
+B127310000025,afterschool,あり,オラトリオとは、城星学園小学校の「放課後学童保育サービス」です。,https://www.josei.ed.jp/html-e/index.html,2026-12-10
+B127310000025,lunch,給食とお弁当（学校の記載を確認）,長期休業期間・短縮授業時の預かり時の昼食は、基本、お弁当やパン、おにぎりなどを持参。,https://www.josei.ed.jp/html-e/after.html,2026-12-10
+B127310000025,religion,キリスト教（カトリック）,,,2026-12-10
+B127310000025,uniform,あり,制服採寸 2026年10月17日（土）午前9時～,https://www.josei.ed.jp/html-e/information.html,2026-12-10
+B127310000034,afterschool,あり,学童保育（ベルナルディヌクラブ）通信 更新中,https://el.osaka-shinai.ed.jp/,2026-12-10
+B127310000034,bus,あり,{ スクールバスのエリア },https://el.osaka-shinai.ed.jp/about/feature/,2026-12-10
+B127310000034,religion,キリスト教（カトリック）,カトリックの精神に基づく人生観をもたせ、一人ひとりが主体性を確立し、それぞれの可能性を最大限に伸ばして自己形成を図るとともに、人間としての豊かな心をもって、進んで国際社会の建設に貢…,https://el.osaka-shinai.ed.jp/about/philosophy/,2026-12-10
+B127310000034,uniform,あり,制服紹介,https://el.osaka-shinai.ed.jp/about/feature/,2026-12-10
+B127310000043,afterschool,あり,4月 TASC(帝塚山放課後クラブ)開講。,https://www.tezukayama.ac.jp/grade_school/about/mind/,2026-12-10
+B127310000043,lunch,給食とお弁当（学校の記載を確認）,お弁当の日,https://www.tezukayama.ac.jp/grade_school/schoollife/lunch/,2026-12-10
+B127310000043,uniform,あり,制服紹介,https://www.tezukayama.ac.jp/grade_school/schoollife/,2026-12-10
+B127310000052,afterschool,あり,学童,https://keonguk.ac.jp/primary/school-life/,2026-12-10
+B127310000052,bus,あり,"スクールバス運行協力費 70,000円 スクールバス利用者のみ",https://keonguk.ac.jp/primary/admissions/enty-primary/,2026-12-10
+B127310000052,english,英語も1 ～ 4 年は週2 時間、5・6 年は週3時間実施。,英語も1 ～ 4 年は週2 時間、5・6 年は週3時間実施。,https://keonguk.ac.jp/primary/curriculum-primary/,2026-12-10
+B127310000052,lunch,給食,本校では、食も教育の一環であるという考えに基づき、毎日温かい米飯給食を提供しています。,https://keonguk.ac.jp/primary/school-life/,2026-12-10
+B127310000052,uniform,あり,新しい教科書、ノート、制服、靴･･･少し緊張気味の瞳。,https://keonguk.ac.jp/primary/certification/,2026-12-10
+B127310000070,afterschool,あり,アフタースクール,https://www.kongogakuen.ed.jp/elementary/education/,2026-12-10
+B127310000070,bus,あり,"・スクールバスを利用する場合は、別途6,000円（１か月）が必要になります。",https://www.kongogakuen.ed.jp/elementary/requirements/,2026-12-10
+B127310000070,lunch,給食,給食 給食は希望者のみ学校から注文します。,https://www.kongogakuen.ed.jp/elementary/requirements/,2026-12-10
+B127310000070,uniform,あり,制服,https://www.kongogakuen.ed.jp/elementary/requirements/,2026-12-10
+B127310000089,afterschool,あり,アフタースクールプラス,https://kenmei.jp/elementary/,2026-12-10
+B127310000089,lunch,給食とお弁当（学校の記載を確認）,12:05 昼食（給食・お弁当 選択制）,https://kenmei.jp/elementary/life/,2026-12-10
+B127310000089,religion,キリスト教（カトリック）,カトリックの教えをもとに、祈る心と自他を認める心を育み、一人ひとりが自分らしく考え、まわりの人のために行動できる児童を育成します。,https://kenmei.jp/elementary/,2026-12-10
+B127310000089,uniform,あり,校歌・制服紹介,https://kenmei.jp/elementary/about/,2026-12-10
+B127310000098,afterschool,あり,アフタースクールの充実,https://www.mino-jiyu.ed.jp/ps/,2026-12-10
+B127310000098,bus,あり,"※スクールバスをご利用の方は、スクールバス協力金として月額8,800円が別途必要となります。",https://www.mino-jiyu.ed.jp/ps/entry/index.html,2026-12-10
+B127310000098,lunch,給食,"給食費 7,500円/月 自園の栄養士が栄養のバランスに配慮して工夫したメニューに従って、",https://www.mino-jiyu.ed.jp/ps/entry/index.html,2026-12-10
+B127310000098,uniform,あり,※制服、制定品代が別途必要です。,https://www.mino-jiyu.ed.jp/ps/entry/index.html,2026-12-10
+B127310000114,afterschool,あり,学童保育プチパ,https://www.seibo.ed.jp/nevers-es/entrance/guide,2026-12-10
+B127310000114,lunch,給食,給食は希望制で、学期ごとの申し込みです。,https://www.seibo.ed.jp/nevers-es/faq,2026-12-10
+B127310000114,uniform,あり,"※制服・かばん・その他の制定品、指定品等の費用は約170,000円です。",https://www.seibo.ed.jp/nevers-es/entrance/guide,2026-12-10
+B127310000123,afterschool,あり,授業が終了した後、希望する子どもたちは、放課後教室に参加します。,https://www.ps.shijonawate-gakuen.ac.jp/faq/index.html,2026-12-10
+B127310000123,english,英語・音楽・書道・水泳については、全学年です。,英語・音楽・書道・水泳については、全学年です。,https://www.ps.shijonawate-gakuen.ac.jp/faq/index.html,2026-12-10
+B127310000123,lunch,給食とお弁当（学校の記載を確認）,その他の児童は、お弁当を持たせてください。,https://www.ps.shijonawate-gakuen.ac.jp/faq/index.html,2026-12-10
+B127310000123,uniform,あり,上記以外に制服・制定品代、児童会費・コンピュータ費・PTA会費等が必要になります。,https://www.ps.shijonawate-gakuen.ac.jp/boshuu/index.html,2026-12-10
+B127310000132,afterschool,あり,アフタースクール,https://www.assumption.ed.jp/primary/,2026-12-10
+B127310000132,bus,あり,公共交通機関やスクールバスで、地区別の集団登校をしています。,https://www.assumption.ed.jp/primary/schoollife/timetable/,2026-12-10
+B127310000132,lunch,お弁当,お弁当は各クラスの温蔵庫で保管でき、常に温かいお弁当 が食べられます。,https://www.assumption.ed.jp/primary/schoollife/timetable/,2026-12-10
+B127310000132,religion,キリスト教,,,2026-12-10
+B127310000132,uniform,あり,制服,https://www.assumption.ed.jp/primary/,2026-12-10
+B127310000141,afterschool,あり,関西創価小学校アフタースクール（放課後Lab.）は、コアネット教育総合研究所による運営で、関西創価小学校の教育方針に基づいた放課後の預かりを行います。,https://kansai-elementary.soka.ed.jp/life/afterschool/,2026-12-10
+B127310000141,lunch,給食,"給食費： 5,800円（8月は除く）",https://kansai-elementary.soka.ed.jp/guidance/requirements/,2026-12-10
+B127310000141,uniform,あり,"制服・靴・かばん・体操服等 男子：約106,400円",https://kansai-elementary.soka.ed.jp/guidance/requirements/,2026-12-10
+B127310000150,bus,あり,※スクールバスの利用を希望される方は、ご希望されるバスコースの協力金もお振込みください。,https://www.rishogakuen.ed.jp/primary/student/boshu/,2026-12-10
+B127310000150,uniform,あり,※物品購入、制服採寸ほか、諸手続きについては、合格発表後、詳細をお知らせします。,https://www.rishogakuen.ed.jp/primary/student/boshu/,2026-12-10
+B127310000178,lunch,給食,月曜日から金曜日まで、専門の業者による給食を実施します。,https://www.kansai-u.ac.jp/elementary/faq/index.html,2026-12-10
+B127310000178,uniform,あり,※制服制定品や修学旅行等の積立金が別途必要となります。,https://www.kansai-u.ac.jp/elementary/about/basic.html,2026-12-10
+B128110000019,afterschool,あり,アフタースクールについて,https://www.hyogo-u.ac.jp/element/entrance/,2026-12-10
+B128110000019,lunch,給食,給食だより,https://www.hyogo-u.ac.jp/element/life/kyusyokudayori/,2026-12-10
+B128310000024,afterschool,あり,アフタースクール（学童保育）,https://www.kobekaisei.ed.jp/elem/life/daily/,2026-12-10
+B128310000024,lunch,お弁当,みんなでお弁当,https://www.kobekaisei.ed.jp/elem/life/daily/,2026-12-10
+B128310000024,religion,キリスト教（カトリック）,カトリック教育,https://www.kobekaisei.ed.jp/elem/school/prospectus/,2026-12-10
+B128310000024,uniform,あり,合格者は下記日時に入学手続と制服申し込みの説明を行います。,https://www.kobekaisei.ed.jp/elem/admissions/guide/,2026-12-10
+B128310000033,lunch,給食,給食試食会,https://sumaura.ed.jp/topics2/%e7%b5%a6%e9%a3%9f%e8%a9%a6%e9%a3%9f%e4%bc%9a-2/,2026-12-10
+B128310000042,afterschool,あり,{ アフタースクールについて },https://el.aitokugakuen.ed.jp/schoollife/a-day-of-charity/,2026-12-10
+B128310000042,bus,あり,スクールバス,https://el.aitokugakuen.ed.jp/introduction/supporting-parents-lifestyles/,2026-12-10
+B128310000042,lunch,給食,おいしい完全給食,https://el.aitokugakuen.ed.jp/introduction/supporting-parents-lifestyles/,2026-12-10
+B128310000042,religion,キリスト教（カトリック）,カトリック教育,https://el.aitokugakuen.ed.jp/,2026-12-10
+B128310000042,uniform,あり,（合格通知を受け取ってから）書類提出・制服採寸等：本校が設定する日,https://el.aitokugakuen.ed.jp/admissions/recruitment/,2026-12-10
+B128310000060,afterschool,あり,本校では、放課後の時間を子どもたちの好奇心や得意を伸ばす貴重な機会と捉え、専門の外部機関と連携し、校内にてアフタースクールを実施しています。,https://www.koshiengakuin-e.ed.jp/news/%e3%82%a2%e3%83%95%e3%82%bf%e3%83%bc%e3%82%b9%e3%82%af%e3%83%bc%e3%83%ab-2/,2026-12-10
+B128310000060,bus,あり,・スクールバスを利用できます（阪神甲子園方面・阪急西宮北口方面）,https://www.koshiengakuin-e.ed.jp/admission/guide/,2026-12-10
+B128310000060,uniform,あり,"・制服、制靴、ランドセル等 約 220,000円",https://www.koshiengakuin-e.ed.jp/admission/guide/,2026-12-10
+B128310000079,afterschool,あり,アフタースクール,https://www.nigawa.ac.jp/elementary/,2026-12-10
+B128310000079,lunch,給食とお弁当（学校の記載を確認）,また、お弁当宅配サービスも利⽤できます（ただし水曜日を除く）。,https://www.nigawa.ac.jp/elementary/schoollife/oneday/,2026-12-10
+B128310000079,religion,キリスト教（カトリック）,この3つの能力を⼈格の柱とし、建学の精神である「和と善」の⼈格的特性を持って育てること、それがカトリック校である仁川学院⼩学校の⽬標です。,https://www.nigawa.ac.jp/elementary/about/philosophy/,2026-12-10
+B128310000079,uniform,あり,制服紹介,https://www.nigawa.ac.jp/elementary/schoollife/uniform/,2026-12-10
+B128310000088,lunch,給食とお弁当（学校の記載を確認）,基本的には、保護者の方にお弁当の用意をお願いしております。,https://www.oby-sacred-heart.ed.jp/faq/,2026-12-10
+B128310000088,religion,キリスト教（カトリック）,また、姉妹校以外の日本各地のカトリック学校には、準姉妹校として、推薦による転学が認められる場合があります。,https://www.oby-sacred-heart.ed.jp/faq/,2026-12-10
+B128310000088,uniform,あり,制服,https://www.oby-sacred-heart.ed.jp/,2026-12-10
+B128310000097,afterschool,あり,学童保育においても児童の成長できる場であるように、さまざまな設備を揃えた施設です。,https://hibari-els.ed.jp/about/school-tour/,2026-12-10
+B128310000097,lunch,お弁当,雲雀丘学園小学校ではケータリング弁当やパンの購買などご利用いただけます。,https://hibari-els.ed.jp/life/,2026-12-10
+B128310000097,uniform,あり,制服紹介,https://hibari-els.ed.jp/life/,2026-12-10
+B128310000104,lunch,給食とお弁当（学校の記載を確認）,毎日のお弁当作りのご負担軽減のため、給食（お弁当）もご利用いただけます。,https://es.kwansei.ac.jp/about/data.html,2026-12-10
+B128310000104,religion,キリスト教,初等部のキリスト教主義教育の中心は、一人ひとりを価値ある存在として、ありのままを受け入れ、誰ひとり取り残さない教育です。,https://es.kwansei.ac.jp/about/greetings.html,2026-12-10
+B128310000104,uniform,あり,制服・制定品,https://es.kwansei.ac.jp/about/,2026-12-10
+B128310000113,afterschool,あり,人間形成において重要な幼児期、学童期をとおし、人としての考え方、そして学力をしっかり身につけるためには、「幼小一貫教育」に取り組むことが使命であると考えています。,https://takaha-youchien.ed.jp/profile,2026-12-10
+B128310000113,classes,高羽六甲アイランド小学校は、1クラス20名の少人数制。,高羽六甲アイランド小学校は、1クラス20名の少人数制。,https://takaha-youchien.ed.jp/school/school-trait,2026-12-10
+B128310000113,lunch,給食とお弁当（学校の記載を確認）,月2回程、お弁当の日があります。,https://takaha-youchien.ed.jp/takaha-kindergarten/takaha-flow-uniform,2026-12-10
+B128310000113,uniform,あり,制服・行事・1日の流れ,https://takaha-youchien.ed.jp/school/school-entry_guide,2026-12-10
+B129110000018,lunch,給食,11月13日（金）の給食紹介 ～ 植村牧場の牛乳 ～,https://www.nara-edu.ac.jp/ES/index.html,2026-12-10
+B129110000018,uniform,あり,白いポロシャツも制服として加えられています。,https://www.nara-edu.ac.jp/ES/profile/uniform.html,2026-12-10
+B129310000014,lunch,給食,給食・昼休み,https://naraikuei-global.jp/school-life/,2026-12-10
+B129310000014,uniform,あり,制服紹介,https://naraikuei-global.jp/school-life/,2026-12-10
+B129310000023,afterschool,あり,18時までの預かり保育,https://www.tezukayama-e.ed.jp/information/course/,2026-12-10
+B129310000023,lunch,給食とお弁当（学校の記載を確認）,弁当を持参することもできます。,https://www.tezukayama-e.ed.jp/school_life/day/,2026-12-10
+B129310000023,uniform,あり,制服,https://www.tezukayama-e.ed.jp/introduction/,2026-12-10
+B129310000041,afterschool,あり,アフタースクール「キッズアフターカレッジ」,https://www.chiben.ac.jp/naracollege-el/about/kidsaftercollege/,2026-12-10
+B129310000041,lunch,給食とお弁当（学校の記載を確認）,お弁当を食べたり、ボール遊びをすることができます。,https://www.chiben.ac.jp/naracollege-el/about/schoollife/,2026-12-10
+B129310000041,religion,キリスト教,,,2026-12-10
+B129310000041,uniform,あり,制服紹介,https://www.chiben.ac.jp/naracollege-el/about/schoollife/,2026-12-10
+B129310000050,afterschool,あり,ならとみアフタースクール,https://www.naragakuen.jp/tomigaoka/t_ele/,2026-12-10
+B129310000050,bus,あり,スクールバス,https://www.naragakuen.jp/tomigaoka/t_ele/,2026-12-10
+B129310000050,lunch,給食,給食,https://www.naragakuen.jp/tomigaoka/t_ele/,2026-12-10
+B129310000050,uniform,あり,上記以外に制服・制定品代、宿泊研修費等が必要になります。,https://www.naragakuen.jp/tomigaoka/t_ele/test/test.html,2026-12-10
+B129310000069,afterschool,あり,学童保育,https://www.fes-kinder.kindai.ac.jp/fes/life/school-day.html,2026-12-10
+B129310000069,lunch,お弁当,月・火・木曜日のケータリング弁当は、好き嫌いなくしっかりと、水・金曜日のお弁当は、お家の人に感謝していただきます。,https://www.fes-kinder.kindai.ac.jp/fes/life/school-day.html,2026-12-10
+B129310000069,uniform,あり,制服,https://www.fes-kinder.kindai.ac.jp/fes/life/school-day.html,2026-12-10
+B130310000020,afterschool,あり,アフタースクール_pc,https://www.chiben.ac.jp/wakayama-el/,2026-12-10
+B130310000020,bus,あり,スクールバスの運行は、現在検討中です。,https://www.chiben.ac.jp/wakayama-el/futures/faq,2026-12-10
+B130310000020,lunch,給食とお弁当（学校の記載を確認）,本校では、ご家庭でお弁当の準備をお願いしております。,https://www.chiben.ac.jp/wakayama-el/futures/faq,2026-12-10
+B130310000020,religion,仏教,本校では仏教の教えに基づいた宗教的情操による”情感をはぐくむ教育”の実践を通して、心の豊かな、品性をもった、人間の育成をはかります。,https://www.chiben.ac.jp/wakayama-el/about,2026-12-10
+B130310000020,uniform,あり,"制服、制定品代 約170,000円",https://www.chiben.ac.jp/wakayama-el/futures/faq,2026-12-10
+B130310000039,afterschool,あり,通学/給食/アフタースクール,https://utsuho.ac.jp/life/timeline/,2026-12-10
+B130310000039,bus,あり,スクールバスが16：15に出発します。,https://utsuho.ac.jp/life/timeline/,2026-12-10
+B130310000039,lunch,給食,給食の時間,https://utsuho.ac.jp/life/timeline/,2026-12-10
+B130310000039,uniform,なし（私服）,うつほの杜学園には制服はありません。,https://utsuho.ac.jp/life/service/,2026-12-10
+B131110000014,lunch,給食,2年生は生活科で野菜を育てたり、給食で魚を食べたりしている経験と結び付けながら、身近な問題として捉えることができました。,https://torifusho.fuzoku.tottori-u.ac.jp/%E5%AD%A6%E6%A0%A1%E7%94%9F%E6%B4%BB%E3%81%AE%E6%A7%98%E5%AD%90,2026-12-10
+B133310000018,bus,あり,スクールバスは運行していませんが、駅やバス停からの条件がいいので、児童はほとんど最寄の交通機関を利用して通学しています。,https://ndsu-e.ed.jp/faq/,2026-12-10
+B133310000018,religion,キリスト教,私たちの学校は、創立以来キリスト教の精神である愛を基盤にした全人教育(生きる力をはぐくむ)を目指し、一人ひとりを大切にした教育を進めてきました。,https://ndsu-e.ed.jp/nyushi/,2026-12-10
+B133310000018,uniform,あり,制服について,https://ndsu-e.ed.jp/seifuku/,2026-12-10
+B133310000036,afterschool,あり,学童保育の時間には、イングリッシュスポーツや体操教室にも利用しています。,https://www.asahijuku.ac.jp/primary/introduction/,2026-12-10
+B133310000036,bus,あり,スクールバスご案内,https://www.asahijuku.ac.jp/primary/,2026-12-10
+B133310000036,english,本校では2025年度新入生から、ネイティブ講師による英語イマージョン教育を、英語・図工・体育科で週8時間実施しています。,本校では2025年度新入生から、ネイティブ講師による英語イマージョン教育を、英語・図工・体育科で週8時間実施しています。,https://www.asahijuku.ac.jp/primary/policy/,2026-12-10
+B133310000036,lunch,給食,"3. 給食費 10,500円",https://www.asahijuku.ac.jp/primary/entry/exam/,2026-12-10
+B133310000036,uniform,あり,制服等,https://www.asahijuku.ac.jp/primary/entry/exam/,2026-12-10
+B134310000017,afterschool,あり,アフタースクール活動ブログを更新しました。,https://www.yasuda-u.ac.jp/es/,2026-12-10
+B134310000017,lunch,給食とお弁当（学校の記載を確認）,"一般的なランドセルに比べ、重さ約960gと非常に軽量（ランドセルは約1,200～2,000グラム）かつ、教科書・ノート類に加え弁当箱や体育着なども収められる収納力が特長です。",https://www.yasuda-u.ac.jp/es/uniform/,2026-12-10
+B134310000017,uniform,あり,制服紹介,https://www.yasuda-u.ac.jp/es/uniform/,2026-12-10
+B134310000035,uniform,あり,なぎさっ子の一日 年間行事 教育環境 制服,https://www.nagisa.ed.jp/elementary/schoollife/,2026-12-10
+B134310000044,lunch,お弁当,お昼はお弁当を持参します。,https://www.hsaniku.com/elementary/ichinichi.php,2026-12-10
+B134310000044,religion,キリスト教（セブンスデー・アドベンチスト）,三育学院小学校はプロテスタント系の宗派であるセブンスデー・アドベンティスト教会を母体にして出来た学校です。,https://www.hsaniku.com/elementary/faq.php,2026-12-10
+B134310000053,bus,あり,スクールバス,https://www.akenohoshi-sho.ed.jp/,2026-12-10
+B134310000053,english,本校では、1年生から英語学習をスタートし、全学年で週2時間英語に親しみます。,本校では、1年生から英語学習をスタートし、全学年で週2時間英語に親しみます。,https://www.akenohoshi-sho.ed.jp/features/english/,2026-12-10
+B134310000053,religion,キリスト教,本校では、キリスト教の教えに基づいた「豊かな人間性を育むこと」を教育の根幹に置いています。,https://www.akenohoshi-sho.ed.jp/features/catholic/,2026-12-10
+B134310000053,uniform,あり,制服・ランドセルのご紹介,https://www.akenohoshi-sho.ed.jp/guide/,2026-12-10
+B134310000062,uniform,あり,制服について,https://www.eisu-ejs.ac.jp/elementary,2026-12-10
+B134310000080,religion,キリスト教（セブンスデー・アドベンチスト）,本校は、聖書の言葉を土台とし、神様が創造された豊かな大自然の環境の中で、キリスト教教育・寮教育・学校教育という三つの柱を大切にする全寮制の学校であります。,https://www.saniku.ac.jp/hiroshima/daiwa/,2026-12-10
+B134310000099,uniform,あり,プライベートレッスン、制服・平服、トリップの費用などは、デポジットとしてお預かりいたします。,https://jinis.jp/plan/qa/,2026-12-10
+B135110000010,lunch,給食,給食室より,https://ds.cc.yamaguchi-u.ac.jp/~yamasyo/,2026-12-10
+B135310000016,religion,キリスト教（カトリック）,一人ひとりの個性を尊重しつつ、カトリック精神を基盤として、知識だけでなく、他者への思いやりや豊かな情操を持つ生徒の育成を図ります。,https://hagikoen.com/wp/%e6%95%99%e8%82%b2%e3%81%ae%e7%89%b9%e8%89%b2-2/,2026-12-10
+B136110000019,lunch,給食とお弁当（学校の記載を確認）,はじめての５時間目とお弁当,https://www.elesch.naruto-u.ac.jp/life/album_list.html,2026-12-10
+B136110000019,uniform,あり,27.5.21 「制服に関する規定」を制定する。,https://www.elesch.naruto-u.ac.jp/intro/enkaku.html,2026-12-10
+B136320100013,bus,あり,スクールバス,https://www.seikogakuen.ac.jp/primary_home/primary_examination_guide/primary_examination_literature/,2026-12-10
+B136320100013,uniform,あり,合格通知書と一緒に、制服・学用品等の申込書をご送付いたしますので、ご提出ください。,https://www.seikogakuen.ac.jp/primary_home/primary_examination_guide/primary_examination_literature/,2026-12-10
+B136320100022,afterschool,あり,放課後預かり教室,https://bunri-e.ed.jp/,2026-12-10
+B136320100022,english,開校以来、教科として特設された英語の時間に1年生から6年生まで段階的・発展的に授業が展開されています。,開校以来、教科として特設された英語の時間に1年生から6年生まで段階的・発展的に授業が展開されています。,https://bunri-e.ed.jp/education/feature/,2026-12-10
+B136320100022,lunch,給食とお弁当（学校の記載を確認）,※この期間は給食がないので、お弁当持参、または業者弁当注文が選択できます。,https://bunri-e.ed.jp/admission/guideline/,2026-12-10
+B136320100022,uniform,あり,令和3年12月より、制服や体操服等が「徳島菅公学生服Webオーダーサイト」より、ご購入できるようになりました。,https://bunri-e.ed.jp/life/koubaikakakuhyou/,2026-12-10
+B138110000017,lunch,給食,学校給食を開始する,https://fusyo.edc.ehime-u.ac.jp/about/,2026-12-10
+B139110000016,bus,あり,スクールバス,https://www.kochi-u.ac.jp/fusho/school/index.html,2026-12-10
+B139110000016,lunch,給食,給食 12：20～13：00,https://www.kochi-u.ac.jp/fusho/life/index.html,2026-12-10
+B139310000012,afterschool,あり,アフタースクール,https://kochigakuen.ed.jp/education/after-school/,2026-12-10
+B139310000012,english,英語授業は全学年で週2時間実施,英語授業は全学年で週2時間実施,https://kochigakuen.ed.jp/education/content/,2026-12-10
+B139310000012,jhs,高知中学校への内部進学はもちろん、県内外への私立中学校への進学実績もあります。,高知中学校への内部進学はもちろん、県内外への私立中学校への進学実績もあります。,https://kochigakuen.ed.jp/,2026-12-10
+B139310000012,lunch,給食とお弁当（学校の記載を確認）,お弁当のお申し込み・支払いについて,https://kochigakuen.ed.jp/school/lunch/,2026-12-10
+B139310000021,bus,あり,スクールバス紹介,https://tosajiyu.jp/tosa.html,2026-12-10
+B139310000021,lunch,給食,"入学検定料 5,000円 給食費（２日分1,000円） 振り込み総額：6,000円",https://tosajiyu.jp/nyugaku.html,2026-12-10
+B140110000031,lunch,給食,昭和7年 他校に先駆け学校給食を開始,https://kurumees.fukuoka-edu.ac.jp/school/about.html,2026-12-10
+B140310000019,afterschool,あり,学童保育について教えてください,https://www.keiai.net/syo/schoollife.html,2026-12-10
+B140310000019,lunch,給食,※その他、保護者会費、給食費、制服・学用品代等が別途必要となります。,https://www.keiai.net/syo/nyu.html,2026-12-10
+B140310000019,religion,仏教,仏教のみ教えを基盤に、確かな学力と,https://www.keiai.net/syo/index.html,2026-12-10
+B140310000019,uniform,あり,※その他、保護者会費、給食費、制服・学用品代等が別途必要となります。,https://www.keiai.net/syo/nyu.html,2026-12-10
+B140310000028,religion,キリスト教（カトリック）,カトリックの普遍的な価値観をもとに、次のことを柱とし、「人々のための人」になることを目指していきます。,https://meijigakuen.ed.jp/elementary/about/greeting/,2026-12-10
+B140310000028,uniform,あり,校章・制服・校歌紹介,https://meijigakuen.ed.jp/elementary/about/greeting/,2026-12-10
+B140310000046,bus,あり,・スクールバスルート,https://shimeikan.hakata.ed.jp/,2026-12-10
+B140310000046,lunch,給食,公開授業・給食体験を開催します。,https://shimeikan.hakata.ed.jp/,2026-12-10
+B140310000046,uniform,あり,制服,https://shimeikan.hakata.ed.jp/question/,2026-12-10
+B140313000013,afterschool,あり,アフタースクール紹介,https://www.fukuokafutaba.ed.jp/elementary/,2026-12-10
+B140313000013,bus,あり,1年生と2年生のためにスクールバスを運行しています。,https://www.fukuokafutaba.ed.jp/elementary/about/faq.html,2026-12-10
+B140313000013,lunch,給食とお弁当（学校の記載を確認）,福岡雙葉小学校では、基本的にはご家庭で用意していただいた手作り弁当を持ってくることにしていますが、希望者は、お弁当の給食を注文することができます。,https://www.fukuokafutaba.ed.jp/elementary/about/faq.html,2026-12-10
+B140313000013,religion,キリスト教（カトリック）,,,2026-12-10
+B140313000022,afterschool,あり,・放課後教室開始,https://f-kaisei.ed.jp/shogakko/about,2026-12-10
+B140313000022,bus,あり,スクールバスの利用につきましては、本校が定める「スクールバスの利用に関する規則」について、お子さまと保護者の方とでご確認していただきます。,https://f-kaisei.ed.jp/shogakko/about,2026-12-10
+B140313000022,religion,キリスト教（カトリック）,海星小学校は、「最も弱い立場の人」を大切にするマリアの宣教者フランシスコ修道会のシスター方によって創立され、以来59年、カトリック校として歩んできました。,https://f-kaisei.ed.jp/shogakko/about,2026-12-10
+B140320500013,lunch,給食,小学校で、全学年を対象とした特別な「バイキング給食」を実施しました！,https://i-nisshinkan.com/information/article/1212,2026-12-10
+B140320500013,uniform,あり,飯塚日新館小学校の制服,https://i-nisshinkan.com/elementary/elementary_life/,2026-12-10
+B140321600010,uniform,あり,制服,https://www.el.aso.ac.jp/,2026-12-10
+B140322100013,afterschool,あり,そして、クラブ活動、および、アフタースクールも各種用意しています。,https://lindenhall.ed.jp/elementary/education/,2026-12-10
+B140322100013,bus,あり,スクールバスや、教職員添乗の電車通学で,https://lindenhall.ed.jp/elementary/school-life/commuting/,2026-12-10
+B140322100013,lunch,給食,"給食費 ： 10,000円",https://lindenhall.ed.jp/elementary/admission/,2026-12-10
+B140322100013,uniform,あり,制服の3R活動「Second Hands Uniform」,https://lindenhall.ed.jp/elementary/about/sdgs/,2026-12-10
+B142310000017,afterschool,あり,1号認定さん早朝預かり保育,https://seimaria.net/kodomoen/life/,2026-12-10
+B142310000017,bus,あり,スクールバスを運行し、園児の送迎をしています。,https://seimaria.net/kodomoen/faq-kodomoen/,2026-12-10
+B142310000017,english,また、本校が、実用英語検定試験の会場校となっていますので、1年生から受験しています。,また、本校が、実用英語検定試験の会場校となっていますので、1年生から受験しています。,https://seimaria.net/primary-school/faq-school/,2026-12-10
+B142310000017,lunch,給食とお弁当（学校の記載を確認）,手洗い・お弁当タイム。,https://seimaria.net/primary-school/school-life/,2026-12-10
+B142310000017,religion,キリスト教（カトリック）,聖マリア学院は市内で最初の私立小学校で、長崎市若草町の丘の上にあり、構内ではカトリック城山教会を中心に、小学校・こども園といろいろな年齢の人々とのふれあいがあります。,https://seimaria.net/,2026-12-10
+B142310000017,uniform,あり,・聖マリア学院児童で制服から私服に着替えたい,https://seimaria.net/primary-school/school-life/,2026-12-10
+B142310000026,bus,あり,スクールバスについて,https://www.nagasakinanzan2.ed.jp/es/qa/scbus.php,2026-12-10
+B142310000026,lunch,給食,"⑤給食費 8,600円",https://www.nagasakinanzan2.ed.jp/es/entrance/bosyu.php,2026-12-10
+B142310000026,religion,キリスト教（カトリック）,長崎南山第二学園メニュー ＞長崎南山認定こども園 ＞長崎南山小学校 ＞カトリック西町教会,https://www.nagasakinanzan2.ed.jp/es/,2026-12-10
+B142310000026,uniform,あり,制服採寸,https://www.nagasakinanzan2.ed.jp/es/entrance/bosyu.php,2026-12-10
+B142310000035,bus,あり,スクールバス,https://www.nagasaki-seido.ed.jp/about/,2026-12-10
+B142310000035,lunch,給食,調理したての美味しい給食。,https://www.nagasaki-seido.ed.jp/about/,2026-12-10
+B142310000035,religion,キリスト教（カトリック）,カトリックの人間観に基づき、知・情・意（考える力・感じる力・選び、愛する力）の三分野の調和のもと、全人格的な成長を促す教育を実践します。,https://www.nagasaki-seido.ed.jp/about/,2026-12-10
+B142310000044,bus,あり,スクールバス,https://seido.ed.jp/overview-access/,2026-12-10
+B142310000062,afterschool,あり,学童クラブで利用します。,https://kyubun-ejhs.ed.jp/about/facilities/,2026-12-10
+B142310000062,lunch,給食,陽の光が注ぐカフェをイメージした開放的なダイニングで1日に１度、子どもたちが集まって、給食をいただきます。,https://kyubun-ejhs.ed.jp/about/facilities/,2026-12-10
+B142310000062,uniform,あり,制服紹介,https://kyubun-ejhs.ed.jp/,2026-12-10
+B144110000019,lunch,給食,給食便り,https://kitchom.ed.oita-u.ac.jp/fusyo/,2026-12-10
+B144110000019,uniform,あり,制服検討委員会,https://kitchom.ed.oita-u.ac.jp/fusyo/,2026-12-10
+B144310000015,afterschool,あり,放課後学童クラブも19時まで利用できます。,https://myojo-es.jp/annai/annai.html,2026-12-10
+B144310000015,lunch,給食,"給食費 10,800円",https://myojo-es.jp/bosyu/bosyu.html,2026-12-10
+B144310000015,uniform,あり,本校指定の制服を着用し、明星小学校児童としての誇りと気品を持って通学するようにしています。,https://myojo-es.jp/bosyu/bosyu.html,2026-12-10
+B145320331013,bus,あり,※その他、制服代、月々のスクールバス代、昼食費、諸費などが必要です。,https://www.shogakkan-s.jp/entrance-examination/,2026-12-10
+B145320331013,lunch,給食,● 参観日(1年給食参観）,https://www.shogakkan-s.jp/event-schedule/,2026-12-10
+B145320331013,uniform,あり,※その他、制服代、月々のスクールバス代、昼食費、諸費などが必要です。,https://www.shogakkan-s.jp/entrance-examination/,2026-12-10
+B146110000017,lunch,給食,2026年12月1日令和８年12月分学校給食献立予定表,https://edu.kagoshima-u.ac.jp/eschool/,2026-12-10
+B146310000022,bus,あり,スクールバス,https://ikeda-p.ed.jp/,2026-12-10
+B146310000022,lunch,給食,楽しみな給食です。,https://ikeda-p.ed.jp/pg57.html,2026-12-10
+B146310000031,bus,あり,登校(スクールバス・JR),https://angel.kamimura.ac.jp/el/life/index.html,2026-12-10
+B146310000031,english,１年生から英語の授業を週４時間実施！,１年生から英語の授業を週４時間実施！,https://angel.kamimura.ac.jp/el/,2026-12-10
+B146310000031,lunch,給食,給食時間,https://angel.kamimura.ac.jp/el/life/index.html,2026-12-10
+B147320500016,afterschool,あり,沖縄カトリック小学校では、放課後の時間帯を学校で安全に過ごし、年齢が異なっても仲間となって楽しく遊び、共に過ごすことで豊かに育つために、学童クラブを運営しています。,https://www.catholic-okinawa.ed.jp/elementary-school/after-school/,2026-12-10
+B147320500016,lunch,給食,[給食],https://www.catholic-okinawa.ed.jp/elementary-school/life-at-school/,2026-12-10
+B147320500016,religion,キリスト教（カトリック）,沖縄カトリック小学校は、,https://www.catholic-okinawa.ed.jp/elementary-school/,2026-12-10
+B147321300016,afterschool,あり,● 学童保育スタッフ（直接電話にてお問い合わせください）,https://www.amicus.ed.jp/about/recruit/,2026-12-10
+B147321300016,bus,あり,スクールバス,https://www.amicus.ed.jp/,2026-12-10
+B147321300016,lunch,お弁当,もう一方の日はお弁当の持参をお願いいたします。,https://www.amicus.ed.jp/about/winterschool/,2026-12-10
+B147321300016,uniform,あり,制服,https://www.amicus.ed.jp/,2026-12-10
+B147332700019,bus,あり,スクールバス,https://es.okinawa-saniku.ed.jp/about.php,2026-12-10
+B147332700019,classes,１クラス２０名程度という恵まれた環境を生かし、個々の必要や弱点を見逃すことがないように指導しています。,１クラス２０名程度という恵まれた環境を生かし、個々の必要や弱点を見逃すことがないように指導しています。,https://es.okinawa-saniku.ed.jp/,2026-12-10
+B147332700019,english,本校の英語は1年生から4年生は週に１マス、５，６年生は週に２マス学んでいます。,本校の英語は1年生から4年生は週に１マス、５，６年生は週に２マス学んでいます。,https://es.okinawa-saniku.ed.jp/,2026-12-10
+B147332700019,lunch,給食,給食・特別教育・三育交流,https://es.okinawa-saniku.ed.jp/,2026-12-10
+B147332700019,religion,キリスト教（セブンスデー・アドベンチスト）,本校の母体であるセブンスデー・アドベンチストが提唱する穀菜食に乳製品を加えた卵乳菜食を実施。,https://es.okinawa-saniku.ed.jp/,2026-12-10
+C218110000018,lunch,給食,1990～93 体育館、給食用厨房、児童玄関、普通教室、多目的ホール、情報ルーム等改修,https://www.f-edu.u-fukui.ac.jp/~fuzoku-g/about/history/,2026-12-10
+C220332100013,afterschool,あり,また夏休み等、長期休み期間中の預かり保育は実施いたしません。,https://kazakoshi.ed.jp/campus/faq/,2026-12-10
+C220332100013,bus,あり,なお、寮の併設、スクールバス運行の予定はありません。,https://kazakoshi.ed.jp/campus/faq/,2026-12-10
+C220332100013,lunch,お弁当,外で弁当を食べていると、スープジャーを手にした幼児たちから声をかけられる。,https://kazakoshi.ed.jp/,2026-12-10
+C220332100013,uniform,あり,※指定の制服、体操服、上履き、鞄などはありません。,https://kazakoshi.ed.jp/campus/guide2027/,2026-12-10
+C221110000013,afterschool,あり,アフタースクール（部活動計画）〈１２月〉,https://www.fuzoku.gifu-u.ac.jp/topics/20261117103042.html,2026-12-10
+C226110000018,lunch,給食,北校舎・給食室を改修。,https://www.fuzokukyoto.jp/school/,2026-12-10
+C226110000018,uniform,あり,制服を変更，５年生から制服を導入。,https://www.fuzokukyoto.jp/school/,2026-12-10
+C232110000010,lunch,給食,<description><![CDATA[１２月給食だより（献立表）はこちらです。,https://www.shimane-fuzoku.ed.jp/chidori/feed/?post_type=info,2026-12-10
