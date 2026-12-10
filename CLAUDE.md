@@ -14,7 +14,8 @@
 - 本体 iekanko.jp は別リポジトリ（takkenshiken2026-sudo/iekanko.jp）。
   **本体リポジトリの Pages 設定の Custom domain は絶対に変更しない**（変えると iekanko.jp が止まる）。
 - 受験情報は学校の公式情報（募集要項・公式サイト）を出典に、確認日つきで載せる。推測で埋めない。
-- 中身ができるまでトップは `noindex`。公開準備ができたら外す。
+- 2026-12-10 にトップと小学校受験ページ（shogaku/）を公開（index）。未完成の新セクションは `noindex` で作り、ユーザーの指示で公開する。
+- `sitemap.xml` は `scripts/build_shogaku.py` が生成する（新セクションを足したらそこに含める）。
 
 ## データ（小学校受験）
 - 対象校マスタ: `data/schools_master.csv`（文科省学校コード一覧から抽出、327校）

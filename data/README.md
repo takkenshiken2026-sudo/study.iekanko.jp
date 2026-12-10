@@ -72,4 +72,4 @@ python3 scripts/build_shogaku.py
 - 入力: `schools_master.csv` / `schools_exam.csv` / `school_images.csv`
 - 出力: `shogaku/`（全国一覧・都道府県ページ47・学校ページ327）。毎回作り直すため手で編集しない。
 - CSV を直したら再実行してコミットする。
-- 公開準備中は `noindex,follow`。検索に載せるときは `build_shogaku.py` の `ROBOTS` を `index,follow` に変えて再生成する。
+- 2026-12-10 から `index,follow`（公開）。`sitemap.xml` も同時に生成される。

@@ -15,7 +15,7 @@ from school_media import school_header_html  # noqa: E402
 
 OUT = os.path.join(ROOT, "shogaku")
 SITE = "https://study.iekanko.jp"
-ROBOTS = "noindex,follow"  # 公開準備中。公開時に "index,follow" に変える
+ROBOTS = "index,follow"  # 2026-12-10 公開
 
 PREF = [  # (コード, ローマ字, 表示名)
     ("01", "hokkaido", "北海道"), ("02", "aomori", "青森県"), ("03", "iwate", "岩手県"),
@@ -220,6 +220,14 @@ def main():
         "全国の小学校受験 学校一覧（都道府県別）｜まなびナビ",
         f"全国の国立・私立小学校{len(master)}校の入試情報を都道府県別にまとめています。募集人数・試験日・出願期間などを公式の募集要項をもとに掲載。",
         "/shogaku/", body, top))
+    # サイトマップ（トップ＋shogaku 以下の全ページ）
+    locs = ["/"] + sorted(
+        "/" + os.path.relpath(os.path.join(d, f), ROOT).replace(os.sep, "/").replace("index.html", "")
+        for d, _, fs in os.walk(OUT) for f in fs if f.endswith(".html"))
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as fp:
+        fp.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+        fp.write("".join(f"<url><loc>{SITE}{u}</loc></url>\n" for u in locs))
+        fp.write("</urlset>\n")
     print(f"学校ページ {n_pages}、都道府県ページ {len(by_pref)}、一覧 1")
 
 
