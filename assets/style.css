@@ -17,3 +17,11 @@ header .wrap{display:flex;align-items:center;height:60px}
 .intro .learn h2{color:var(--main)}
 .intro .exam h2{color:#c2410c}
 footer{border-top:1px solid var(--line);padding:24px 0;font-size:.85rem;color:var(--muted);text-align:center}
+/* 学校ページ：校章＋学校名＋風景写真（枠線は使わない） */
+.school-head{display:flex;align-items:center;gap:14px;margin:32px 0 16px}
+.school-head h1{margin:0;font-size:clamp(1.4rem,3.5vw,1.9rem);line-height:1.4}
+.school-emblem{width:56px;height:56px;object-fit:contain;flex:none}
+.school-photo{margin:0 0 32px}
+.school-photo img{display:block;width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:10px;background:#eee}
+.school-photo figcaption{margin-top:6px;font-size:.8rem;color:var(--muted)}
+.school-photo figcaption a{color:inherit}
