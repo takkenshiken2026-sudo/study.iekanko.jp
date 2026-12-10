@@ -3,6 +3,7 @@
 
   python3 scripts/fetch_school_images.py            # 掲載可の行だけ取得
   python3 scripts/fetch_school_images.py --dry-run  # 何を取得するか表示だけ
+  python3 scripts/fetch_school_images.py --codes=B1..,B1..  # 指定した学校だけ取得
 
 対象: data/school_images.csv で use_status が 出典明記で掲載 / 許諾済 / 規約で利用可 の行。
 保存先: assets/schools/<school_code>/emblem.png（256px以内）, photo.webp（幅1000px以内）
@@ -42,6 +43,9 @@ def save_photo(b, path):
 def main():
     dry = "--dry-run" in sys.argv
     rows = [r for r in csv.DictReader(open(CSV, encoding="utf-8")) if r["use_status"] in PUBLISHABLE]
+    only = next((a.split("=", 1)[1].split(",") for a in sys.argv if a.startswith("--codes=")), None)
+    if only:
+        rows = [r for r in rows if r["school_code"] in only]
     print(f"掲載可: {len(rows)}校")
     for r in rows:
         d = os.path.join(ROOT, "assets", "schools", r["school_code"])
