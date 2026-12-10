@@ -60,3 +60,7 @@ table.list td[data-label]::before{content:attr(data-label)"：";color:var(--mute
 table.facts{table-layout:fixed}table.facts td{overflow-wrap:anywhere}
 table.list.kakomon{min-width:0;table-layout:auto}
 table.list.kakomon td:first-child{width:13em}table.list.kakomon td:nth-child(2){width:6em;white-space:nowrap}
+table.list col.c-name{width:28%}table.list col.c-hs{width:9%}table.list col.c-cap{width:22%}table.list col.c-date{width:30%}table.list col.c-coed{width:11%}
+table.list.hsrank{min-width:0;table-layout:auto}
+table.list.hsrank td:first-child{width:3.5em}
+table.facts.hs th{font-weight:400}
