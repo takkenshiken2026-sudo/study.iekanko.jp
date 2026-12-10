@@ -27,3 +27,34 @@ footer{border-top:1px solid var(--line);padding:24px 0;font-size:.85rem;color:va
 .school-photo img{display:block;width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:10px;background:#eee}
 .school-credit{margin:6px 0 32px;font-size:.8rem;color:var(--muted)}
 .school-credit a{color:inherit}
+/* 小学校受験ページ（表は線ではなく背景色で区切る） */
+.crumbs{font-size:.8rem;color:var(--muted);margin:16px 0 0}
+.crumbs a{color:var(--muted)}
+main h1{font-size:clamp(1.4rem,3.5vw,1.9rem);line-height:1.4;margin:24px 0 8px}
+main h2{font-size:1.2rem;margin:36px 0 10px}
+.lead{color:var(--muted)}
+.status-note{background:#fff6e5;padding:12px 16px;border-radius:8px}
+.small{font-size:.85rem;color:var(--muted)}
+table.facts,table.list{width:100%;border-collapse:collapse;font-size:.95rem}
+table.facts th,table.facts td,table.list th,table.list td{padding:10px 12px;text-align:left;vertical-align:top}
+table.facts th{width:11em;font-weight:600;color:#444}
+table.facts tr:nth-child(odd),table.list tbody tr:nth-child(odd){background:#f1efe8}
+table.list thead th{font-size:.85rem;color:var(--muted);font-weight:600}
+.table-scroll{overflow-x:auto}
+table.list td:first-child{min-width:12em}
+.tag{display:inline-block;margin-left:6px;font-size:.75rem;background:#eee;color:#555;padding:0 8px;border-radius:999px}
+ul.sources{padding-left:1.2em;word-break:break-all}
+ul.pref-list{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px 22px}
+ul.pref-list .count{margin-left:4px;font-size:.8rem;color:var(--muted)}
+@media (max-width:600px){table.facts th{width:7em}table.facts th,table.facts td{padding:8px}}
+table.list{table-layout:fixed;min-width:640px}
+table.list col.c-name{width:30%}table.list col.c-cap{width:25%}table.list col.c-date{width:33%}table.list col.c-coed{width:12%}
+table.list td:first-child{min-width:0}
+@media (max-width:600px){
+table.list{min-width:0}table.list colgroup,table.list thead{display:none}
+table.list,table.list tbody,table.list tr,table.list td{display:block;width:auto}
+table.list tr{padding:10px 12px}table.list td{padding:2px 0;font-size:.9rem}
+table.list td:first-child{font-size:1rem;padding-bottom:4px}
+table.list td[data-label]::before{content:attr(data-label)"：";color:var(--muted);font-size:.8rem}
+}
+table.facts{table-layout:fixed}table.facts td{overflow-wrap:anywhere}

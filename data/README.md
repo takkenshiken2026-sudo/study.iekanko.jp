@@ -62,3 +62,14 @@
 - 学校から削除の依頼があったら、`use_status` を `不可`、`use_note` に経緯を書き、
   `assets/schools/<school_code>/` の画像を消して再生成する。
 - 写真や表記を差し替えるときは、該当行の URL を直して取得スクリプトを再実行する。
+
+## 小学校受験ページの生成
+
+```bash
+python3 scripts/build_shogaku.py
+```
+
+- 入力: `schools_master.csv` / `schools_exam.csv` / `school_images.csv`
+- 出力: `shogaku/`（全国一覧・都道府県ページ47・学校ページ327）。毎回作り直すため手で編集しない。
+- CSV を直したら再実行してコミットする。
+- 公開準備中は `noindex,follow`。検索に載せるときは `build_shogaku.py` の `ROBOTS` を `index,follow` に変えて再生成する。
