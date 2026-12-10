@@ -117,7 +117,8 @@ def page(title, desc, path, body, crumbs):
 """
 
 
-HS, PROF = {}, {}
+HS, PROF, FEES, RES = {}, {}, {}, {}
+PRI = {"自治体": 0, "公式": 1, "民間": 2}
 PROF_LABEL = [("religion", "宗教・教育の背景"), ("uniform", "制服"), ("lunch", "昼食"), ("bus", "スクールバス"),
               ("afterschool", "アフタースクール・学童"), ("english", "英語教育"), ("classes", "学級編成"),
               ("jhs", "系列中学への進学"), ("applicants", "志願者数・倍率")]
@@ -133,6 +134,122 @@ def hs_summary(code):
     med = mids[k // 2] if k % 2 else (mids[k // 2 - 1] + mids[k // 2]) / 2
     return {"med": int(med + 0.5), "lo": min(int(r["value_min"]) for r in rows),
             "hi": max(int(r["value_max"]) for r in rows), "n": len(rows)}
+
+
+def yen(v):
+    return f"{int(v):,}円" if v not in ("", None) else ""
+
+
+def fee_primary(code):
+    """一覧に出す授業料：自治体＞公式＞民間の順で、授業料（年額）がある最初の出典"""
+    for r in FEES.get(code, []):
+        if r["tuition_year"]:
+            return r
+    return None
+
+
+def fees_html(m):
+    code = m["school_code"]
+    rows = FEES.get(code, [])
+    h = '<h2>学費</h2>'
+    if m["establishment"] in ("国立", "公立"):
+        h += ('<p>国立・公立の小学校なので、授業料はかかりません（教育基本法第5条第4項）。'
+              '給食費・教材費・PTA会費・後援会費などの実費はかかります。</p>')
+        if not rows:
+            return h
+    elif not rows:
+        return h + '<p>学費を確認できる資料は見つかりませんでした。学校の募集要項・説明会でご確認ください。</p>'
+    pr = fee_primary(code)
+    if pr:
+        bits = [f'授業料（年額）<strong>{yen(pr["tuition_year"])}</strong>']
+        if pr["entrance_fee"]:
+            bits.append(f'入学金 {yen(pr["entrance_fee"])}')
+        h += f'<p>{"　".join(bits)}<span class="small">（{esc(pr["source"])}{"・" + esc(pr["fiscal_year"]) if pr["fiscal_year"] else ""}）</span></p>'
+    h += '<table class="facts fee"><tbody>'
+    for r in rows:
+        nums = []
+        if r["entrance_fee"]:
+            nums.append(f'入学金 {yen(r["entrance_fee"])}')
+        if r["tuition_year"]:
+            nums.append(f'授業料（年額） {yen(r["tuition_year"])}')
+        if r["first_year_total"]:
+            nums.append(f'初年度合計 {yen(r["first_year_total"])}')
+        head = "　".join(nums)
+        sub = r["breakdown"] + (f'（{r["note"]}）' if r["note"] else "")
+        lab = {"自治体": "自治体の公表資料", "公式": "学校の公式資料", "民間": "民間サイト"}[r["source_type"]]
+        h += (f'<tr><th><a href="{esc(r["source_url"])}" rel="nofollow noopener" target="_blank">{esc(r["source"])}</a>'
+              f'<br><span class="small">{lab}{"・" + esc(r["fiscal_year"]) if r["fiscal_year"] else ""}</span></th>'
+              f'<td>{head}{"<br>" if head and sub else ""}<span class="small">{esc(sub)}</span></td></tr>')
+    h += ('</tbody></table><p class="small">金額は各出典の時点のものです。授業料が月額で示されている場合は12か月分に換算しています。'
+          '給食費・制服代・スクールバス代・寄付金などが別にかかることがあります。最新の金額は学校の募集要項でご確認ください。</p>')
+    return h
+
+
+def ratio_of(r):
+    """倍率：受験者数÷合格者数（受験者数が無いときは志願者数÷合格者数）"""
+    try:
+        ps = int(r["passed"])
+        if ps <= 0:
+            return None, ""
+        if r["examinees"]:
+            return int(r["examinees"]) / ps, "受験者"
+        if r["applicants"]:
+            return int(r["applicants"]) / ps, "志願者"
+    except ValueError:
+        pass
+    return None, ""
+
+
+def res_primary(code):
+    for r in RES.get(code, []):
+        v, basis = ratio_of(r)
+        if v:
+            return r, v, basis
+    return None
+
+
+def results_html(code):
+    rows = RES.get(code, [])
+    if not rows:
+        return ""
+    pub, seen = [], set()
+    for r in rows:
+        if r["disclosed"] == "公表" and r["entry_year"] not in seen:
+            seen.add(r["entry_year"]); pub.append(r)
+    h = '<h2>入試結果（志願者数・倍率）</h2>'
+    if not pub:
+        return h + (f'<p>志願者数・合格者数は公表されていません'
+                    f'（<a href="{esc(rows[0]["source_url"])}" rel="nofollow noopener" target="_blank">{esc(rows[0]["source"])}</a>より）。</p>')
+    h += ('<div class="table-scroll"><table class="list res"><thead><tr><th>入学年度</th><th>志願者数</th><th>受験者数</th>'
+          '<th>合格者数</th><th>倍率</th></tr></thead><tbody>')
+    for r in pub:
+        v, basis = ratio_of(r)
+        mf = ""
+        if r["applicants_m"] and r["applicants_f"]:
+            mf = f'<br><span class="small">男子{r["applicants_m"]}・女子{r["applicants_f"]}</span>'
+        h += (f'<tr><td>{esc(r["entry_year"])}年度<br><span class="small">{esc(r["exam_month"])}実施</span></td>'
+              f'<td data-label="志願者数">{esc(r["applicants"]) or "—"}{mf}</td><td data-label="受験者数">{esc(r["examinees"]) or "—"}</td>'
+              f'<td data-label="合格者数">{esc(r["passed"]) or "—"}</td>'
+              f'<td data-label="倍率">{f"{v:.1f}倍" + ("※" if basis == "志願者" else "") if v else "—"}</td></tr>')
+    srcs = {r["source"]: r["source_url"] for r in pub}
+    h += ('</tbody></table></div><p class="small">倍率は受験者数÷合格者数です（※は受験者数が公表されていないため志願者数÷合格者数）。'
+          '合格者数には補欠・繰り上げ合格を含まない場合があります。出典：' +
+          "、".join(f'<a href="{esc(u)}" rel="nofollow noopener" target="_blank">{esc(n)}</a>' for n, u in srcs.items()) +
+          (f'（民間サイト。学校の発表や取材をもとにまとめた数値）' if any(r["source_type"] == "民間" for r in pub) else "") +
+          f'。取得日：{esc(pub[0]["retrieved_on"])}</p>')
+    return h
+
+
+def list_fee(m):
+    if m["establishment"] in ("国立", "公立"):
+        return "なし"
+    pr = fee_primary(m["school_code"])
+    return f'{int(pr["tuition_year"]) / 10000:.1f}万円'.replace(".0万", "万") if pr else "—"
+
+
+def list_ratio(code):
+    x = res_primary(code)
+    return f'{x[1]:.1f}倍' if x else "—"
 
 
 def hensachi_html(code):
@@ -213,6 +330,8 @@ def school_page(m, e, img, crumbs, pq=None):
         body += f'<h2>{esc(reiwa(y) or "")}入試の概要</h2><table class="facts"><tbody>'
         body += "".join(f"<tr><th>{esc(lab)}</th><td>{esc(v)}</td></tr>" for lab, v in rows)
         body += "</tbody></table>"
+    body += fees_html(m)
+    body += results_html(m["school_code"])
     body += hensachi_html(m["school_code"])
     body += profile_html(m["school_code"])
     if (e or {}).get("research_status") != "募集停止":
@@ -245,8 +364,16 @@ def main():
     exam = {r["school_code"]: r for r in read("schools_exam.csv")}
     imgs = {r["school_code"]: r for r in read("school_images.csv")}
     pqs = {r["school_code"]: r for r in read("school_pastexam.csv")}
-    global HS, PROF
-    HS, PROF = {}, {}
+    global HS, PROF, FEES, RES
+    HS, PROF, FEES, RES = {}, {}, {}, {}
+    for r in read("school_fees.csv"):
+        FEES.setdefault(r["school_code"], []).append(r)
+    for v in FEES.values():
+        v.sort(key=lambda r: PRI[r["source_type"]])
+    for r in read("school_results.csv"):
+        RES.setdefault(r["school_code"], []).append(r)
+    for v in RES.values():
+        v.sort(key=lambda r: (-int(r["entry_year"]), PRI[r["source_type"]]))
     for r in read("school_hensachi.csv"):
         HS.setdefault(r["school_code"], []).append(r)
     if os.path.exists(os.path.join(ROOT, "data", "school_profile.csv")):
@@ -270,7 +397,7 @@ def main():
             group = [m for m in schools if m["establishment"] == est]
             if not group:
                 continue
-            t = f'<h2>{est}小学校（{len(group)}校）</h2><div class="table-scroll"><table class="list"><colgroup><col class="c-name"><col class="c-hs"><col class="c-cap"><col class="c-date"><col class="c-coed"></colgroup><thead><tr><th>学校名</th><th>偏差値目安</th><th>募集人数</th><th>試験日</th><th>共学・別学</th></tr></thead><tbody>'
+            t = f'<h2>{est}小学校（{len(group)}校）</h2><div class="table-scroll"><table class="list"><colgroup><col class="c-name"><col class="c-hs"><col class="c-fee"><col class="c-ratio"><col class="c-cap"><col class="c-date"><col class="c-coed"></colgroup><thead><tr><th>学校名</th><th>偏差値目安</th><th>授業料（年額）</th><th>倍率</th><th>募集人数</th><th>試験日</th><th>共学・別学</th></tr></thead><tbody>'
             for m in group:
                 e = exam.get(m["school_code"], {})
                 code = m["school_code"].lower()
@@ -279,6 +406,7 @@ def main():
                 sm = hs_summary(m["school_code"])
                 t += (f'<tr><td><a href="/shogaku/{slug}/{code}.html">{esc(m["name"])}</a>{mark}</td>'
                       f'<td data-label="偏差値目安">{sm["med"] if sm else "—"}</td>'
+                      f'<td data-label="授業料（年額）">{list_fee(m)}</td><td data-label="倍率">{list_ratio(m["school_code"])}</td>'
                       f'<td data-label="募集人数">{esc(short(e.get("capacity"), 24)) or "—"}</td><td data-label="試験日">{esc(short(e.get("exam_dates"), 34)) or "—"}</td>'
                       f'<td data-label="共学・別学">{esc(clean("coed", e.get("coed"))) or "—"}</td></tr>')
                 path = f"/shogaku/{slug}/{code}.html"
@@ -302,11 +430,13 @@ def main():
         body += f'<h2>{rname}</h2><ul class="pref-list">{"".join(items)}</ul>'
     body += ('<h2>偏差値について</h2><p>小学校受験の偏差値は公式には公表されていません。民間サイトの推定値を集めた'
              '<a href="/shogaku/hensachi/">偏差値ランキング（全国・地域別）</a>をご覧ください。</p>')
+    body += ('<h2>学費・倍率について</h2><p>私立小学校の授業料・入学金は<a href="/shogaku/gakuhi/">学費一覧</a>に、'
+             '志願者数・合格者数は<a href="/shogaku/bairitsu/">倍率一覧</a>にまとめています。</p>')
     body += ('<h2>過去問について</h2><p>過去問を公式サイトで公開したり、説明会で紹介したりしている学校は一部です。'
              '<a href="/shogaku/kakomon/">過去問を公開・紹介している小学校の一覧</a>にまとめています。</p>')
     body += ('<h2>このページの情報について</h2><p>対象は、文部科学省の学校コード一覧に載っている国立・私立の小学校'
-             '（義務教育学校を含む）と、入学者選抜を行う公立小学校です。出典は各校の公式情報に限り、'
-             '学校ページごとに出典と確認日を載せています。</p>')
+             '（義務教育学校を含む）と、入学者選抜を行う公立小学校です。入試日程・募集人数などは各校の公式情報をもとにしています。'
+             '偏差値・倍率・学費の一部は民間サイトの数値で、学校ページごとに出典と確認日を載せています。</p>')
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(page(
         "全国の小学校受験 学校一覧（都道府県別）｜まなびナビ",
         f"全国の国立・私立小学校{len(master)}校の入試情報を都道府県別にまとめています。募集人数・試験日・出願期間などを公式の募集要項をもとに掲載。",
@@ -369,6 +499,59 @@ def main():
         "小学校受験 偏差値ランキング（全国・地域別）｜まなびナビ",
         "全国の国立・私立小学校の偏差値の目安を地域別に一覧。複数の民間サイトの推定値をまとめ、出典ごとの数値も確認できます。",
         "/shogaku/hensachi/", body, top + [("偏差値ランキング", "/shogaku/hensachi/")]))
+    # 学費一覧
+    def link(m):
+        return f'<a href="/shogaku/{SLUG[m["pref_code"]]}/{m["school_code"].lower()}.html">{esc(m["name"])}</a>'
+    gdir = os.path.join(OUT, "gakuhi"); os.makedirs(gdir)
+    fr = [(fee_primary(c), mm[c]) for c in FEES if c in mm and mm[c]["establishment"] == "私立" and fee_primary(c)]
+    n_priv = sum(1 for m in master if m["establishment"] == "私立")
+    body = ('<h1>私立小学校の学費一覧（授業料・入学金）</h1>'
+            f'<p class="lead">全国の私立小学校{n_priv}校のうち、学費を確認できた{len(fr)}校の授業料（年額）と入学金を、地域ごとに授業料の安い順に並べています。'
+            '国立・公立の小学校は授業料がかかりません。</p>'
+            '<p class="small">出典は、自治体の公表資料（千葉県）、学校の公式サイト・募集要項、民間サイト（お受験じょうほう）の順に優先しています。'
+            '授業料が月額で示されている場合は12か月分に換算しました。施設費・給食費・寄付金などは含みません。'
+            '学校ページで内訳と出典を確認できます。</p>')
+    for reg, a, b in REGIONS:
+        part = sorted((x for x in fr if a <= int(x[1]["pref_code"]) <= b), key=lambda x: (int(x[0]["tuition_year"]), x[1]["name"]))
+        if not part:
+            continue
+        body += (f'<h2>{reg}（{len(part)}校）</h2><div class="table-scroll"><table class="list rank"><thead><tr>'
+                 '<th>学校名</th><th>都道府県</th><th>授業料（年額）</th><th>入学金</th><th>出典</th></tr></thead><tbody>')
+        for r, m in part:
+            body += (f'<tr><td>{link(m)}</td><td data-label="都道府県">{esc(PNAME[m["pref_code"]])}</td>'
+                     f'<td data-label="授業料（年額）"><strong>{yen(r["tuition_year"])}</strong></td>'
+                     f'<td data-label="入学金">{yen(r["entrance_fee"]) or "—"}</td>'
+                     f'<td data-label="出典"><span class="small">{esc(r["source"].split("（")[0])}{"・" + esc(r["fiscal_year"]) if r["fiscal_year"] else ""}</span></td></tr>')
+        body += '</tbody></table></div>'
+    open(os.path.join(gdir, "index.html"), "w", encoding="utf-8").write(page(
+        "私立小学校の学費一覧（授業料・入学金）｜小学校受験｜まなびナビ",
+        "全国の私立小学校の授業料（年額）と入学金を地域別に一覧。学校の公式資料・自治体の公表資料などをもとに、出典つきで掲載。",
+        "/shogaku/gakuhi/", body, top + [("学費一覧", "/shogaku/gakuhi/")]))
+    # 倍率一覧
+    bdir = os.path.join(OUT, "bairitsu"); os.makedirs(bdir)
+    rr = [(res_primary(c), mm[c]) for c in RES if c in mm and res_primary(c)]
+    body = ('<h1>小学校受験の倍率一覧（志願者数・合格者数）</h1>'
+            f'<p class="lead">志願者数・合格者数がわかった{len(rr)}校の倍率を、地域ごとに高い順に並べています。'
+            '各校の最新の入試（多くは2027年度入学＝2026年秋の入試）の数値です。</p>'
+            '<p class="small">倍率は受験者数÷合格者数です（※は受験者数が公表されていないため志願者数÷合格者数）。'
+            '数値の多くは民間サイト（お受験じょうほう）が学校の発表や取材をもとにまとめたものです。'
+            '志願者数・合格者数を公表していない学校は載っていません（雙葉・白百合・青山学院など）。</p>')
+    for reg, a, b in REGIONS:
+        part = sorted((x for x in rr if a <= int(x[1]["pref_code"]) <= b), key=lambda x: -x[0][1])
+        if not part:
+            continue
+        body += (f'<h2>{reg}（{len(part)}校）</h2><div class="table-scroll"><table class="list rank"><thead><tr>'
+                 '<th>学校名</th><th>都道府県</th><th>倍率</th><th>志願者数</th><th>合格者数</th><th>入学年度</th></tr></thead><tbody>')
+        for (r, v, basis), m in part:
+            body += (f'<tr><td>{link(m)}</td><td data-label="都道府県">{esc(PNAME[m["pref_code"]])}</td>'
+                     f'<td data-label="倍率"><strong>{v:.1f}倍</strong>{"※" if basis == "志願者" else ""}</td>'
+                     f'<td data-label="志願者数">{esc(r["applicants"]) or "—"}</td><td data-label="合格者数">{esc(r["passed"])}</td>'
+                     f'<td data-label="入学年度">{esc(r["entry_year"])}年度</td></tr>')
+        body += '</tbody></table></div>'
+    open(os.path.join(bdir, "index.html"), "w", encoding="utf-8").write(page(
+        "小学校受験の倍率一覧（志願者数・合格者数）｜まなびナビ",
+        "国立・私立小学校の入試倍率を地域別に一覧。志願者数・合格者数・入学年度つき。",
+        "/shogaku/bairitsu/", body, top + [("倍率一覧", "/shogaku/bairitsu/")]))
     # サイトマップ（トップ＋shogaku 以下の全ページ）
     locs = ["/"] + sorted(
         "/" + os.path.relpath(os.path.join(d, f), ROOT).replace(os.sep, "/").replace("index.html", "")

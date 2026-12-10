@@ -64,3 +64,7 @@ table.list col.c-name{width:28%}table.list col.c-hs{width:9%}table.list col.c-ca
 table.list.hsrank{min-width:0;table-layout:auto}
 table.list.hsrank td:first-child{width:3.5em}
 table.facts.hs th{font-weight:400}
+table.list col.c-name{width:24%}table.list col.c-hs{width:8%}table.list col.c-fee{width:10%}table.list col.c-ratio{width:7%}table.list col.c-cap{width:16%}table.list col.c-date{width:25%}table.list col.c-coed{width:10%}
+table.facts.fee th{font-weight:400}
+table.list.res{min-width:0;table-layout:auto}
+table.list.rank{min-width:0;table-layout:auto}table.list.rank td:first-child{min-width:12em}
