@@ -196,6 +196,61 @@ def _enpitsu():
             f'<path d="M18 82 L26 62 L38 74 Z" fill="#e8c9a0" {S}/><path d="M18 82 L21 75 L25 79 Z" fill="#333"/>')
 
 
+def _tomato():
+    return (f'<circle cx="50" cy="56" r="34" fill="#e5484d" {S}/>'
+            f'<path d="M34 28 L42 32 L50 22 L58 32 L66 28 L62 38 L50 36 L38 38 Z" fill="#46a758" {S}/>')
+
+
+def _nasu():
+    return (f'<path d="M40 30 C22 40 14 72 30 86 C46 98 70 88 72 66 C74 50 66 40 58 30 Z" fill="#8e4ec6" {S}/>'
+            f'<path d="M36 32 C42 20 60 20 64 32 C56 36 44 36 36 32Z" fill="#46a758" {S}/>'
+            f'<path d="M50 22 L52 10" fill="none" {S}/>')
+
+
+def _daikon():
+    return (f'<path d="M36 34 L64 34 C66 60 58 84 50 94 C42 84 34 60 36 34Z" fill="#fff" {S}/>'
+            f'<path d="M50 34 C40 20 34 14 30 6 M50 34 C50 20 50 12 50 4 M50 34 C60 20 66 14 70 6" fill="none" stroke="#46a758" stroke-width="7" stroke-linecap="round"/>')
+
+
+def _densha():
+    return (f'<rect x="10" y="24" width="80" height="50" rx="12" fill="#46a758" {S}/>'
+            f'<rect x="18" y="32" width="18" height="16" rx="2" fill="#fff" {S}/><rect x="41" y="32" width="18" height="16" rx="2" fill="#fff" {S}/><rect x="64" y="32" width="18" height="16" rx="2" fill="#fff" {S}/>'
+            f'<path d="M10 60 L90 60" fill="none" stroke="#ffd60a" stroke-width="5"/>'
+            f'<circle cx="28" cy="78" r="7" fill="#333"/><circle cx="72" cy="78" r="7" fill="#333"/>'
+            f'<path d="M4 88 L96 88" fill="none" {S}/>')
+
+
+def _hikouki():
+    return (f'<path d="M10 50 C10 44 80 42 90 50 C80 58 10 56 10 50Z" fill="#fff" {S}/>'
+            f'<path d="M44 48 L30 18 L40 18 L64 48 Z M44 52 L30 82 L40 82 L64 52 Z" fill="#7cc4fa" {S}/>'
+            f'<path d="M14 48 L8 34 L16 34 L24 47 Z" fill="#7cc4fa" {S}/>')
+
+
+def _fune():
+    return (f'<path d="M10 58 L90 58 L76 80 L24 80 Z" fill="#e5484d" {S}/>'
+            f'<path d="M50 58 L50 14" fill="none" {S}/><path d="M52 16 L80 50 L52 50 Z" fill="#fff" {S}/>'
+            f'<path d="M6 90 C16 84 26 96 36 90 C46 84 56 96 66 90 C76 84 86 96 94 90" fill="none" stroke="#0090ff" stroke-width="4"/>')
+
+
+def _hasami():
+    return (f'<path d="M40 52 L78 12 M60 52 L22 12" fill="none" stroke="#333" stroke-width="7" stroke-linecap="round"/>'
+            f'<circle cx="34" cy="70" r="14" fill="none" stroke="#e5484d" stroke-width="8"/><circle cx="66" cy="70" r="14" fill="none" stroke="#e5484d" stroke-width="8"/>')
+
+
+def _chouchou():
+    return (f'<path d="M50 50 C30 16 6 24 12 46 C16 58 34 56 50 50Z" fill="#ffd60a" {S}/>'
+            f'<path d="M50 50 C70 16 94 24 88 46 C84 58 66 56 50 50Z" fill="#ffd60a" {S}/>'
+            f'<path d="M50 52 C36 60 24 80 36 84 C44 86 48 70 50 52Z" fill="#ffd60a" {S}/>'
+            f'<path d="M50 52 C64 60 76 80 64 84 C56 86 52 70 50 52Z" fill="#ffd60a" {S}/>'
+            f'<path d="M50 34 L50 80" stroke="#333" stroke-width="6" stroke-linecap="round"/>'
+            f'<path d="M50 34 C46 24 42 20 38 18 M50 34 C54 24 58 20 62 18" fill="none" {S}/>')
+
+
+def _tebukuro():
+    return (f'<path d="M30 86 L30 50 C22 46 18 38 24 34 C30 30 34 40 34 40 L34 22 C34 14 44 14 44 22 L44 36 L46 16 C46 8 56 8 56 16 L56 36 L58 20 C58 12 68 12 68 20 L68 40 L70 28 C70 20 80 20 80 28 L78 60 C76 74 70 80 70 86 Z" fill="#e5484d" {S}/>'
+            f'<rect x="28" y="80" width="44" height="12" rx="3" fill="#fff" {S}/>')
+
+
 ICONS = {
     "りんご": _apple, "みかん": _mikan, "ぶどう": _budou, "バナナ": _banana, "いちご": _ichigo, "にんじん": _ninjin,
     "かき": _kaki, "すいか": _suika, "おにぎり": _onigiri,
@@ -203,7 +258,17 @@ ICONS = {
     "はな": _hana, "き": _ki, "ほし": _hoshi, "さかな": _sakana, "ふうせん": _fusen, "くるま": _kuruma,
     "うさぎ": _usagi, "くま": _kuma, "ねこ": _neko, "いぬ": _inu, "とり": _tori,
     "たいよう": _taiyou, "あめ": _ame, "ゆきだるま": _yukidaruma, "もみじ": _momiji,
+    "トマト": _tomato, "なす": _nasu, "だいこん": _daikon, "でんしゃ": _densha, "ひこうき": _hikouki, "ふね": _fune,
+    "はさみ": _hasami, "ちょうちょ": _chouchou, "てぶくろ": _tebukuro,
 }
+
+# 名前の読み（言語の問題で使う。小さい「ゃゅょっ」や「ー」をふくむ名前は、音の数の問題に使わない）
+YOMI = {"りんご": "りんご", "みかん": "みかん", "ぶどう": "ぶどう", "バナナ": "ばなな", "いちご": "いちご", "にんじん": "にんじん",
+        "かき": "かき", "すいか": "すいか", "おにぎり": "おにぎり", "かさ": "かさ", "ぼうし": "ぼうし", "ほん": "ほん",
+        "コップ": "こっぷ", "くつ": "くつ", "えんぴつ": "えんぴつ", "はな": "はな", "ほし": "ほし", "さかな": "さかな",
+        "ふうせん": "ふうせん", "くるま": "くるま", "うさぎ": "うさぎ", "くま": "くま", "ねこ": "ねこ", "いぬ": "いぬ", "とり": "とり",
+        "ゆきだるま": "ゆきだるま", "もみじ": "もみじ", "トマト": "とまと", "なす": "なす", "だいこん": "だいこん",
+        "でんしゃ": "でんしゃ", "ひこうき": "ひこうき", "ふね": "ふね", "はさみ": "はさみ", "ちょうちょ": "ちょうちょ", "てぶくろ": "てぶくろ"}
 
 # 数える問題に向くもの（形がはっきりしていて、重ねずに並べやすいもの）
 COUNTABLE = ["りんご", "みかん", "いちご", "ボール", "ほし", "さかな", "はな", "ふうせん", "とり", "おにぎり", "かき", "くつ"]

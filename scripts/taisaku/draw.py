@@ -84,3 +84,35 @@ def dots(segs, x, y, size, n=4, target=False):
     else:
         out += [f'<circle cx="{x + j * c:.1f}" cy="{y + i * c:.1f}" r="5" fill="#333"/>' for i in range(n) for j in range(n)]
     return "".join(out)
+
+
+def icon_grid(names, x, y, size, n):
+    """n×n のマスに絵を並べる。names は行ごと（左上から）の名前のリスト。None は空き"""
+    c = size / n
+    out = [f'<rect x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" fill="#fff"/>']
+    for i, nm in enumerate(names):
+        if nm:
+            out.append(icon_in(nm, x + (i % n) * c, y + (i // n) * c, c, .12))
+    for i in range(n + 1):
+        out.append(f'<path d="M{x + i * c:.1f} {y:.1f} V{y + size:.1f} M{x:.1f} {y + i * c:.1f} H{x + size:.1f}" stroke="#9a9488" stroke-width="2"/>')
+    return "".join(out)
+
+
+def tap_cells(x, y, size, n):
+    """画面でタップできる透明なマス（答えをかく側）。class="cell" に行・列を持たせる"""
+    c = size / n
+    return "".join(f'<rect class="cell" data-r="{r}" data-c="{k}" x="{x + k * c:.1f}" y="{y + r * c:.1f}" width="{c:.1f}" height="{c:.1f}" fill="transparent"/>'
+                   for r in range(n) for k in range(n))
+
+
+def unique_problems(rng, plan):
+    """plan の関数で1問ずつ作る。同じ答えの文（＝同じ中身）の問題が1つの段階で重ならないよう、作り直す"""
+    out, seen = [], set()
+    for f in plan:
+        for _ in range(100):
+            p = f(rng)
+            if p["type"] + p["answer"] not in seen:
+                break
+        seen.add(p["type"] + p["answer"])
+        out.append(p)
+    return out

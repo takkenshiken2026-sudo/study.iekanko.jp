@@ -43,7 +43,7 @@ table.list.check .src a{color:inherit}
  table.list.check tbody tr:nth-child(odd){background:#f3f3f3}
 }
 /* 画面で解く（タップで○・こたえあわせ） */
-svg.fig g.opt,svg.fig rect.box,svg.fig circle.hit{cursor:pointer}
+svg.fig g.opt,svg.fig rect.box,svg.fig rect.cell,svg.fig circle.hit{cursor:pointer}
 svg.fig circle.hit{fill:transparent}
 svg.fig circle.dot.on{fill:#e5484d}
 svg.fig .mark{fill:none;stroke:#e5484d;stroke-width:5;pointer-events:none}

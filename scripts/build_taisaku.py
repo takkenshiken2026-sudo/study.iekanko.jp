@@ -21,7 +21,7 @@ import csv, html, json, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts", "taisaku"))
-import kazu, zukei, draw  # noqa: E402
+import kazu, zukei, joshiki, gengo, suiri, ichi, draw  # noqa: E402
 
 SITE = "https://study.iekanko.jp"
 OUT = os.path.join(ROOT, "shogaku", "taisaku")
@@ -187,7 +187,7 @@ def renshu_pages(area, label, mod, crumbs):
             elif p["kind"] == "choice":
                 assert p["svg"].count('class="opt"') > p["key"] >= 0, p
             else:
-                assert p["kind"] == "dots" and p["key"], p
+                assert p["kind"] in ("dots", "cells") and p["key"], p
         path = f"/shogaku/taisaku/{area}/renshu-{lv}.html"
         types = "・".join(dict.fromkeys(p["type"] for p in ps))
         body = (f'<h1>{label}の練習問題（{LEVELS[lv]}）</h1>'
@@ -286,7 +286,8 @@ def build():
     WRITTEN.clear()
     top = [("ホーム", "/"), ("小学校受験", "/shogaku/"), ("対策ガイド", "/shogaku/taisaku/")]
     guide("index", "/shogaku/taisaku/", top, {"hashira": hashira})
-    for area, label, mod in (("kazu", "数量", kazu), ("zukei", "図形", zukei)):
+    for area, label, mod in (("kazu", "数量", kazu), ("zukei", "図形", zukei), ("joshiki", "常識", joshiki),
+                             ("gengo", "言語", gengo), ("suiri", "推理", suiri), ("ichi", "位置・観察", ichi)):
         cr = top + [(label, f"/shogaku/taisaku/{area}/")]
         links = renshu_pages(area, label, mod, cr)
         guide(area, f"/shogaku/taisaku/{area}/", cr, {"renshu": lambda links=links: links})

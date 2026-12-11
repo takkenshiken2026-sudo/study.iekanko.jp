@@ -44,6 +44,17 @@
         say('');
       }));
     }
+    if (kind === 'cells') {
+      svg.querySelectorAll('rect.cell').forEach(b => b.addEventListener('click', () => {
+        if (b._mark) { b._mark.remove(); b._mark = null; }
+        else {
+          const x = +b.getAttribute('x'), y = +b.getAttribute('y'), w = +b.getAttribute('width');
+          b._mark = el('circle', { class: 'mark', cx: x + w / 2, cy: y + w / 2, r: w * .34, 'data-rc': b.dataset.r + ',' + b.dataset.c });
+          svg.appendChild(b._mark);
+        }
+        say('');
+      }));
+    }
     if (kind === 'dots') {
       const layer = svg.querySelector('g.drawn');
       const segKey = (a, b) => [a, b].map(d => d.dataset.r + ',' + d.dataset.c).sort().join('-');
@@ -76,6 +87,12 @@
         if (!n) return say('四角をタップして、○をかいてね');
         return n === key ? say('せいかい！', true) : say('ざんねん。もういちど かぞえてみよう', false);
       }
+      if (kind === 'cells') {
+        const mine = [...svg.querySelectorAll('.mark')].map(m => m.dataset.rc).sort();
+        if (!mine.length) return say('マスをタップして、○をかいてね');
+        const ans = key.map(rc => rc.join(',')).sort();
+        return JSON.stringify(mine) === JSON.stringify(ans) ? say('せいかい！', true) : say('ざんねん。もういちど よく見てみよう', false);
+      }
       if (kind === 'dots') {
         const mine = [...svg.querySelectorAll('g.drawn line')].map(l => l.dataset.k).sort();
         if (!mine.length) return say('点を2つじゅんにタップして、線をひいてね');
@@ -85,7 +102,7 @@
     });
     q.querySelector('button.clear').addEventListener('click', () => {
       svg.querySelectorAll('.mark, g.drawn line').forEach(m => m.remove());
-      svg.querySelectorAll('rect.box').forEach(b => { b._mark = null; });
+      svg.querySelectorAll('rect.box, rect.cell').forEach(b => { b._mark = null; });
       svg.querySelectorAll('circle.dot.on').forEach(d => d.classList.remove('on'));
       sel = null; start = null; say('');
     });
