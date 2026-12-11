@@ -1095,11 +1095,11 @@ B113310900013,events,7,文化祭,,official,公式サイト,https://elementarysch
 B113310900013,events,8,社会科見学,,official,公式サイト,https://elementaryschool.shinagawa-shouei.ac.jp/schoollife/event/,行事名のみ（語彙照合）,中,2026-12-11
 B113310900013,exam_age,,なし,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/shinagawashoei/examination/,,中,2026-12-11
 B113310900013,exam_behavior,,有,,公式,学校の公式資料・お受験じょうほう,https://elementaryschool.shinagawa-shouei.ac.jp/entrance/application/,指示行動、課題作業など 集団と個別,高,2026-12-11
-B113310900013,exam_date,1,2026-11-01,,公式,学校の公式資料（募集要項）,https://elementaryschool.shinagawa-shouei.ac.jp/entrance/application/,第1回 2026-11-01・11-02（午前/午後から1枠選択）、面接 10-17・10-24／第2回 2026-11-22 午前,中,2026-12-07
-B113310900013,exam_date,2,2026-11-02,,公式,学校の公式資料（募集要項）,https://elementaryschool.shinagawa-shouei.ac.jp/entrance/application/,第1回 2026-11-01・11-02（午前/午後から1枠選択）、面接 10-17・10-24／第2回 2026-11-22 午前,中,2026-12-07
-B113310900013,exam_date,3,2026-10-17,,公式,学校の公式資料（募集要項）,https://elementaryschool.shinagawa-shouei.ac.jp/entrance/application/,第1回 2026-11-01・11-02（午前/午後から1枠選択）、面接 10-17・10-24／第2回 2026-11-22 午前,中,2026-12-07
-B113310900013,exam_date,4,2026-10-24,,公式,学校の公式資料（募集要項）,https://elementaryschool.shinagawa-shouei.ac.jp/entrance/application/,第1回 2026-11-01・11-02（午前/午後から1枠選択）、面接 10-17・10-24／第2回 2026-11-22 午前,中,2026-12-07
-B113310900013,exam_date,5,2026-11-22,,公式,学校の公式資料（募集要項）,https://elementaryschool.shinagawa-shouei.ac.jp/entrance/application/,第1回 2026-11-01・11-02（午前/午後から1枠選択）、面接 10-17・10-24／第2回 2026-11-22 午前,中,2026-12-07
+B113310900013,exam_date,1,2026-11-01,,公式,学校の公式資料（募集要項）,https://elementaryschool.shinagawa-shouei.ac.jp/entrance/application/,第1回 2026-11-01・11-02（午前/午後から1枠選択）、面接 10-17・10-24／第2回 2026-11-22 午前,中,2026-12-11
+B113310900013,exam_date,2,2026-11-02,,公式,学校の公式資料（募集要項）,https://elementaryschool.shinagawa-shouei.ac.jp/entrance/application/,第1回 2026-11-01・11-02（午前/午後から1枠選択）、面接 10-17・10-24／第2回 2026-11-22 午前,中,2026-12-11
+B113310900013,exam_date,3,2026-10-17,,公式,学校の公式資料（募集要項）,https://elementaryschool.shinagawa-shouei.ac.jp/entrance/application/,第1回 2026-11-01・11-02（午前/午後から1枠選択）、面接 10-17・10-24／第2回 2026-11-22 午前,中,2026-12-11
+B113310900013,exam_date,4,2026-10-24,,公式,学校の公式資料（募集要項）,https://elementaryschool.shinagawa-shouei.ac.jp/entrance/application/,第1回 2026-11-01・11-02（午前/午後から1枠選択）、面接 10-17・10-24／第2回 2026-11-22 午前,中,2026-12-11
+B113310900013,exam_date,5,2026-11-22,,公式,学校の公式資料（募集要項）,https://elementaryschool.shinagawa-shouei.ac.jp/entrance/application/,第1回 2026-11-01・11-02（午前/午後から1枠選択）、面接 10-17・10-24／第2回 2026-11-22 午前,中,2026-12-11
 B113310900013,exam_exercise,,無,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/shinagawashoei/examination/,個別 有 巧緻性、生活力、対話力,中,2026-12-11
 B113310900013,exam_individual,,有,,公式,学校の公式資料・お受験じょうほう,https://elementaryschool.shinagawa-shouei.ac.jp/entrance/application/,巧緻性、生活力、対話力,高,2026-12-11
 B113310900013,exam_interview,,有,,公式,学校の公式資料・お受験じょうほう,https://elementaryschool.shinagawa-shouei.ac.jp/entrance/application/,本人と保護者,高,2026-12-11
@@ -2381,7 +2381,8 @@ B114315000038,events,11,社会科見学,,official,公式サイト,https://www.sa
 B114315000038,events,12,6年生を送る会,,official,公式サイト,https://www.sagami-wu.ac.jp/sho/schoollife/schedule/,行事名のみ（語彙照合）,中,2026-12-11
 B114315000038,exam_age,,あり,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/sagamijoshidaigaku/examination/,,中,2026-12-11
 B114315000038,exam_behavior,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/sagamijoshidaigaku/examination/,自由遊び、集団行動,中,2026-12-11
-B114315000038,exam_date,1,2026-10-20,,公式,学校の公式資料（募集要項）,https://www.sagami-wu.ac.jp/sho/admission/requirements/,第1回 2026-10-20／第2回 2026-11月／第3回あり,中,2026-12-07
+B114315000038,exam_date,1,2026-10-20,,公式,学校の公式資料（募集要項）,https://www.sagami-wu.ac.jp/sho/admission/requirements/,第1回 2026-10-20／第2回 2026-11-12（午後）／第3回あり（日程は出願の手引き）,中,2026-12-11
+B114315000038,exam_date,2,2026-11-12,,公式,学校の公式資料（募集要項）,https://www.sagami-wu.ac.jp/sho/admission/requirements/,第1回 2026-10-20／第2回 2026-11-12（午後）／第3回あり（日程は出願の手引き）,中,2026-12-11
 B114315000038,exam_exercise,,無,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/sagamijoshidaigaku/examination/,個別 有 絵画、工作、口頭試問,中,2026-12-11
 B114315000038,exam_individual,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/sagamijoshidaigaku/examination/,絵画、工作、口頭試問,中,2026-12-11
 B114315000038,exam_interview,,有,,公式,学校の公式資料・お受験じょうほう,https://www.sagami-wu.ac.jp/sho/admission/requirements/,親子面接,高,2026-12-11
@@ -2419,10 +2420,11 @@ B114320400016,events,7,音楽会,,official,公式サイト,https://www.kamakura-
 B114320400016,events,8,学園祭,,official,公式サイト,https://www.kamakura-u.ac.jp/elementary/admission_info/event/index.html,行事名のみ（語彙照合）,中,2026-12-11
 B114320400016,exam_age,,なし,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/kamakurajoshidaigaku/examination/,,中,2026-12-11
 B114320400016,exam_behavior,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/kamakurajoshidaigaku/examination/,集団５～8名。クイズゲーム、スキップ等 約,中,2026-12-11
-B114320400016,exam_date,1,2026-09-25,,公式,学校の公式資料（募集要項）,https://www.kamakura-u.ac.jp/elementary/admission_info/index.html,第I期 面接 2026-09-25または09-26／考査 10-20または10-21（午前）,中,2026-12-07
-B114320400016,exam_date,2,2026-09-26,,公式,学校の公式資料（募集要項）,https://www.kamakura-u.ac.jp/elementary/admission_info/index.html,第I期 面接 2026-09-25または09-26／考査 10-20または10-21（午前）,中,2026-12-07
-B114320400016,exam_date,3,2026-10-20,,公式,学校の公式資料（募集要項）,https://www.kamakura-u.ac.jp/elementary/admission_info/index.html,第I期 面接 2026-09-25または09-26／考査 10-20または10-21（午前）,中,2026-12-07
-B114320400016,exam_date,4,2026-10-21,,公式,学校の公式資料（募集要項）,https://www.kamakura-u.ac.jp/elementary/admission_info/index.html,第I期 面接 2026-09-25または09-26／考査 10-20または10-21（午前）,中,2026-12-07
+B114320400016,exam_date,1,2026-09-25,,公式,学校の公式資料（募集要項）,https://www.kamakura-u.ac.jp/elementary/admission_info/index.html,第I期 面接 2026-09-25または09-26／考査 10-20または10-21（午前）。第II期 考査・面接 2026-11-19,中,2026-12-11
+B114320400016,exam_date,2,2026-09-26,,公式,学校の公式資料（募集要項）,https://www.kamakura-u.ac.jp/elementary/admission_info/index.html,第I期 面接 2026-09-25または09-26／考査 10-20または10-21（午前）。第II期 考査・面接 2026-11-19,中,2026-12-11
+B114320400016,exam_date,3,2026-10-20,,公式,学校の公式資料（募集要項）,https://www.kamakura-u.ac.jp/elementary/admission_info/index.html,第I期 面接 2026-09-25または09-26／考査 10-20または10-21（午前）。第II期 考査・面接 2026-11-19,中,2026-12-11
+B114320400016,exam_date,4,2026-10-21,,公式,学校の公式資料（募集要項）,https://www.kamakura-u.ac.jp/elementary/admission_info/index.html,第I期 面接 2026-09-25または09-26／考査 10-20または10-21（午前）。第II期 考査・面接 2026-11-19,中,2026-12-11
+B114320400016,exam_date,5,2026-11-19,,公式,学校の公式資料（募集要項）,https://www.kamakura-u.ac.jp/elementary/admission_info/index.html,第I期 面接 2026-09-25または09-26／考査 10-20または10-21（午前）。第II期 考査・面接 2026-11-19,中,2026-12-11
 B114320400016,exam_exercise,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/kamakurajoshidaigaku/examination/,個人。かけっこ、ケンパ、ボール投げ、マット等 約,中,2026-12-11
 B114320400016,exam_interview,,有,,公式,学校の公式資料・お受験じょうほう,https://www.kamakura-u.ac.jp/elementary/admission_info/index.html,親子面接（保護者と志願者一緒）・志願者面接（個別面接） 道具を箱に片づける・かたちの書かれた紙を切り、はる等 親子面接：約 志願者面接：約,高,2026-12-11
 B114320400016,exam_paper,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/kamakurajoshidaigaku/examination/,数量（数の比較、同数分配等） 言語（文字の数、しりとり等） 推理・思考（パズル、並び順） 話の記憶（童話等） 常識（生き物の住む所、動物のしっぽや足 等） 約,中,2026-12-11
@@ -3313,7 +3315,12 @@ B126310000115,station,2,洛西口駅（阪急電鉄 京都線）,619,公的デ�
 B126310000115,station,3,向日町駅（JR東海道線）,646,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B126310000124,aerial,0,/assets/aerial/b126310000124.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,中,2026-12-11
 B126310000124,exam_behavior,,有,,公式,学校の公式資料・お受験じょうほう,https://www.notredame-e.ed.jp/application,運動 有,高,2026-12-11
-B126310000124,exam_date,1,2026-08-29,,公式,学校の公式資料（募集要項）,https://www.notredame-e.ed.jp/application,A日程 適性検査 2026/8/29,中,2026-12-07
+B126310000124,exam_date,1,2026-08-28,,公式,学校の公式資料（募集要項）,https://www.notredame-e.ed.jp/application,A日程 2026-08-28（午前）・08-29（終日）・08-31〜09-03（各日午後）のうち受験票の日時に適性検査・親子面接／B日程 2026-10-03／C日程 2027-01-27（午後）,中,2026-12-11
+B126310000124,exam_date,2,2026-08-29,,公式,学校の公式資料（募集要項）,https://www.notredame-e.ed.jp/application,A日程 2026-08-28（午前）・08-29（終日）・08-31〜09-03（各日午後）のうち受験票の日時に適性検査・親子面接／B日程 2026-10-03／C日程 2027-01-27（午後）,中,2026-12-11
+B126310000124,exam_date,3,2026-08-31,,公式,学校の公式資料（募集要項）,https://www.notredame-e.ed.jp/application,A日程 2026-08-28（午前）・08-29（終日）・08-31〜09-03（各日午後）のうち受験票の日時に適性検査・親子面接／B日程 2026-10-03／C日程 2027-01-27（午後）,中,2026-12-11
+B126310000124,exam_date,4,2026-09-03,,公式,学校の公式資料（募集要項）,https://www.notredame-e.ed.jp/application,A日程 2026-08-28（午前）・08-29（終日）・08-31〜09-03（各日午後）のうち受験票の日時に適性検査・親子面接／B日程 2026-10-03／C日程 2027-01-27（午後）,中,2026-12-11
+B126310000124,exam_date,5,2026-10-03,,公式,学校の公式資料（募集要項）,https://www.notredame-e.ed.jp/application,A日程 2026-08-28（午前）・08-29（終日）・08-31〜09-03（各日午後）のうち受験票の日時に適性検査・親子面接／B日程 2026-10-03／C日程 2027-01-27（午後）,中,2026-12-11
+B126310000124,exam_date,6,2027-01-27,,公式,学校の公式資料（募集要項）,https://www.notredame-e.ed.jp/application,A日程 2026-08-28（午前）・08-29（終日）・08-31〜09-03（各日午後）のうち受験票の日時に適性検査・親子面接／B日程 2026-10-03／C日程 2027-01-27（午後）,中,2026-12-11
 B126310000124,exam_exercise,,有,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/notredamegakuin/examination/,個別,中,2026-12-11
 B126310000124,exam_interview,,有,,公式,学校の公式資料・お受験じょうほう,https://www.notredame-e.ed.jp/application,親子面接,高,2026-12-11
 B126310000124,exam_paper,,有,,公式,学校の公式資料・お受験じょうほう,https://www.notredame-e.ed.jp/application,行動観察 有,高,2026-12-11
@@ -3548,11 +3555,11 @@ B127310000105,station,3,富田林西口駅（近畿日本鉄道 長野線）,244
 B127310000114,aerial,0,/assets/aerial/b127310000114.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B127310000114,exam_age,,なし,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/korineversgakuin/examination/,,中,2026-12-11
 B127310000114,exam_behavior,,有,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/korineversgakuin/examination/,運動 無,中,2026-12-11
-B127310000114,exam_date,1,2026-09-05,,公式,学校の公式資料（募集要項）,https://www.seibo.ed.jp/nevers-es/entrance/guide,A日程 面接 2026/9/5または9/12・入学試験 9/18／B日程 10/24／C日程 2027/1/30,中,2026-12-07
-B127310000114,exam_date,2,2026-09-12,,公式,学校の公式資料（募集要項）,https://www.seibo.ed.jp/nevers-es/entrance/guide,A日程 面接 2026/9/5または9/12・入学試験 9/18／B日程 10/24／C日程 2027/1/30,中,2026-12-07
-B127310000114,exam_date,3,2026-09-18,,公式,学校の公式資料（募集要項）,https://www.seibo.ed.jp/nevers-es/entrance/guide,A日程 面接 2026/9/5または9/12・入学試験 9/18／B日程 10/24／C日程 2027/1/30,中,2026-12-07
-B127310000114,exam_date,4,2026-10-24,,公式,学校の公式資料（募集要項）,https://www.seibo.ed.jp/nevers-es/entrance/guide,A日程 面接 2026/9/5または9/12・入学試験 9/18／B日程 10/24／C日程 2027/1/30,中,2026-12-07
-B127310000114,exam_date,5,2027-01-30,,公式,学校の公式資料（募集要項）,https://www.seibo.ed.jp/nevers-es/entrance/guide,A日程 面接 2026/9/5または9/12・入学試験 9/18／B日程 10/24／C日程 2027/1/30,中,2026-12-07
+B127310000114,exam_date,1,2026-09-05,,公式,学校の公式資料（募集要項）,https://www.seibo.ed.jp/nevers-es/entrance/guide,A日程 面接 2026/9/5または9/12・入学試験 9/18／B日程 面接・入学試験 10/24／C日程 面接・入学試験 2027/1/30,中,2026-12-11
+B127310000114,exam_date,2,2026-09-12,,公式,学校の公式資料（募集要項）,https://www.seibo.ed.jp/nevers-es/entrance/guide,A日程 面接 2026/9/5または9/12・入学試験 9/18／B日程 面接・入学試験 10/24／C日程 面接・入学試験 2027/1/30,中,2026-12-11
+B127310000114,exam_date,3,2026-09-18,,公式,学校の公式資料（募集要項）,https://www.seibo.ed.jp/nevers-es/entrance/guide,A日程 面接 2026/9/5または9/12・入学試験 9/18／B日程 面接・入学試験 10/24／C日程 面接・入学試験 2027/1/30,中,2026-12-11
+B127310000114,exam_date,4,2026-10-24,,公式,学校の公式資料（募集要項）,https://www.seibo.ed.jp/nevers-es/entrance/guide,A日程 面接 2026/9/5または9/12・入学試験 9/18／B日程 面接・入学試験 10/24／C日程 面接・入学試験 2027/1/30,中,2026-12-11
+B127310000114,exam_date,5,2027-01-30,,公式,学校の公式資料（募集要項）,https://www.seibo.ed.jp/nevers-es/entrance/guide,A日程 面接 2026/9/5または9/12・入学試験 9/18／B日程 面接・入学試験 10/24／C日程 面接・入学試験 2027/1/30,中,2026-12-11
 B127310000114,exam_exercise,,無,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/korineversgakuin/examination/,個別 有,中,2026-12-11
 B127310000114,exam_individual,,有,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/korineversgakuin/examination/,面接 有 親子,中,2026-12-11
 B127310000114,exam_interview,,有,,公式,学校の公式資料・お受験じょうほう,https://www.seibo.ed.jp/nevers-es/entrance/guide,親子,高,2026-12-11
