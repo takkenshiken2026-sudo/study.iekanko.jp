@@ -237,6 +237,9 @@ def results_html(code):
           "、".join(f'<a href="{esc(u)}" rel="nofollow noopener" target="_blank">{esc(n)}</a>' for n, u in srcs.items()) +
           (f'（民間サイト。学校の発表や取材をもとにまとめた数値）' if any(r["source_type"] == "民間" for r in pub) else "") +
           f'。取得日：{esc(pub[0]["retrieved_on"])}</p>')
+    notes = [f'{r["entry_year"]}年度：{r["note"]}' for r in pub if r["source_type"] != "民間" and r["note"]]
+    if notes:
+        h += '<p class="small">' + esc("／".join(notes)) + '</p>'
     return h
 
 

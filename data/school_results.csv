@@ -1,343 +1,345 @@
 school_code,entry_year,exam_month,applicants,examinees,passed,applicants_m,applicants_f,passed_m,passed_f,disclosed,source,source_type,source_url,note,retrieved_on
-B108321700019,2026,2025年9月(第1回)･11月(第2回),,,118,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/edogawagakuentoride//examination/,系列幼稚園なし,2026-12-10
-B108321700019,2025,2024年9月(第1回)･11月(第2回),,,113,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/edogawagakuentoride//examination/,系列幼稚園なし,2026-12-10
-B108321700019,2024,2023年9月(第1回)･11月(第2回),,166,105,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/edogawagakuentoride//examination/,系列幼稚園なし,2026-12-10
-B108323500017,2026,2025年9月(第1回)･11月(第2回)･12月(第3回),,,174,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kaichinozomi//examination/,系列幼稚園なし ※倍率は志願者数で計算,2026-12-10
-B108323500017,2025,2024年9月(第1回)･10月(第2回)･11月(第3回),,,100,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kaichinozomi//examination/,系列幼稚園なし ※倍率は志願者数で計算,2026-12-10
-B108323500017,2024,2023年9月(第1回)･10月(第2回)･11月(第3回),,,93,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kaichinozomi//examination/,系列幼稚園なし ※倍率は志願者数で計算,2026-12-10
-B111310200012,2027,2026年10月,612,612,185,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/satoegakuen//examination/,系列幼稚園なし,2026-12-10
-B111310200012,2026,2025年10月,517,517,157,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/satoegakuen//examination/,系列幼稚園なし,2026-12-10
-B111310200012,2025,2024年10月,505,505,193,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/satoegakuen//examination/,系列幼稚園なし,2026-12-10
-B111310900015,2027,2026年9月,316,311,181,105,211,75,106,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/urawaruterugakuin//examination/,系列幼稚園なし,2026-12-10
-B111310900015,2026,2025年9月,281,270,175,115,166,70,105,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/urawaruterugakuin//examination/,系列幼稚園なし,2026-12-10
-B111310900015,2025,2024年9月,309,295,160,120,189,69,91,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/urawaruterugakuin//examination/,系列幼稚園なし,2026-12-10
-B111311000012,2027,2026年9月(第1回)･11月(第2回),,432,303,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kaichi//examination/,系列幼稚園なし,2026-12-10
-B111311000012,2026,2025年9月(第1回)･11月(第2回),,422,291,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kaichi//examination/,系列幼稚園なし,2026-12-10
-B111311000012,2025,2024年9月(第1回)･11月(第2回),,380,263,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kaichi//examination/,系列幼稚園なし,2026-12-10
-B111320100012,2026,2025年9月(第1回)･10月(第2回･第3回),,7,3,,110,97,1,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/hoshinogakuen//examination/,,2026-12-10
-B111320100012,2025,2024年9月(第1回･第2回)･10月(第3回),,7,4,,80,76,6,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/hoshinogakuen//examination/,,2026-12-10
-B111320100012,2024,2023年9月(第1回)･10月(第2回･第3回)･12月(第4回),25,67,64,,,20,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/hoshinogakuen//examination/,,2026-12-10
-B111320800015,2027,2026年9月(第1回)･11月(第2回),,635,314,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kaichitokorozawa//examination/,系列幼稚園なし,2026-12-10
-B111320800015,2026,2025年9月(第1回)･11月(第2回),,,181,,353,164,11,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kaichitokorozawa//examination/,系列幼稚園なし,2026-12-10
-B111320800015,2025,2024年9月(第1回)･11月(第2回) ※第1回は開智小学校(総合部)との併願を含む,,568,245,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kaichitokorozawa//examination/,系列幼稚園なし,2026-12-10
-B111321500016,2026,2025年9月(第1回).10月(第2回).11月(SS),671,638,544,322,349,239,305,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seibugakuenbunri//examination/,,2026-12-10
-B111321500016,2025,2024年9月(第1回).10月(第2回).11月(第3回),625,582,516,320,305,245,271,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seibugakuenbunri//examination/,,2026-12-10
-B111321500016,2024,2023年9月(第1回).10月(第2回).11月(第3回),650,615,532,345,305,263,269,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seibugakuenbunri//examination/,,2026-12-10
-B112310000013,2027,2026年10月(第1志望･第1回一般)･11月(第2回一般),,4,3,,56,50,41,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/hinodegakuen//examination/,,2026-12-10
-B112310000013,2026,2025年10月(第1志望･第1回一般)･11月(第2回一般)･12月(第3回一般),,4,2,,43,38,38,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/hinodegakuen//examination/,,2026-12-10
-B112310000013,2025,2024年10月(第1志望･第1回一般)･11月(第2回一般),,4,2,,45,42,43,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/hinodegakuen//examination/,,2026-12-10
-B112310000022,2026,2025年10月(推薦)･11月(一般),,48,40,,46,38,21,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/showagakuin//examination/,系列幼稚園からの進学者を含む,2026-12-10
-B112310000022,2025,2024年10月(推薦)･11月(一般),,49,41,,50,35,22,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/showagakuin//examination/,系列幼稚園からの進学者を含む,2026-12-10
-B112310000022,2024,2023年10月(推薦)･11月(一般),,62,45,,62,38,12,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/showagakuin//examination/,系列幼稚園からの進学者を含む,2026-12-10
-B112310000040,2026,2025年10月(第1回).11月(第2回),141,16,7,,,,103,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/konodaijoshigakuin//examination/,系列幼稚園なし,2026-12-10
-B112310000040,2025,2024年10月(第1回)･11月(第2回),116,11,5,,,,93,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/konodaijoshigakuin//examination/,系列幼稚園なし,2026-12-10
-B112310000040,2024,2023年10月(第1回)･11月(第2回),109,10,8,,,,82,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/konodaijoshigakuin//examination/,系列幼稚園なし,2026-12-10
-B112310000059,2026,2025年10月(前期･後期),,16,16,,13,11,1,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/naritakotogakkofuzoku//examination/,系列幼稚園なし,2026-12-10
-B112310000059,2025,2024年10月,45,43,38,16,29,14,24,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/naritakotogakkofuzoku//examination/,系列幼稚園なし,2026-12-10
-B112310000059,2024,2023年10月,39,37,35,19,20,16,19,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/naritakotogakkofuzoku//examination/,系列幼稚園なし,2026-12-10
-B112310000068,2026,2025年10月(1期･2期),,53,51,,53,47,9,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/chibanihondaigakudaiichi//examination/,系列幼稚園なし,2026-12-10
-B112310000077,2026,2022年10月(専願.I期).11月(II期).12月(III期).2023年1月(Ⅳ期),,2,2,,10,10,13,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seitokudaigakufuzoku//examination/,,2026-12-10
-B112310000077,2025,2024年10月(専願.I期).11月(II期).12月(III期),,5,5,,7,7,13,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seitokudaigakufuzoku//examination/,,2026-12-10
-B112310000077,2024,2023年9月(内部進学)･10月(専願.I期).11月(II期).12月(III期).2024年1月(Ⅳ期),,12,12,,12,12,12,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seitokudaigakufuzoku//examination/,,2026-12-10
-B112310000086,2027,2026年9月(推薦)･10月(第1回)･11月(第2回),,6,6,,11,7,3,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/gyoseikokusai//examination/,,2026-12-10
-B112310000086,2026,2025年10月(第1回)･11月(第2回),,22,20,,18,15,2,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/gyoseikokusai//examination/,,2026-12-10
-B112310000086,2025,2024年10月(第1回)･11月(第2回),,18,16,,23,19,2,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/gyoseikokusai//examination/,,2026-12-10
-B113110000025,2025,2024年11月,2188,,,1088,1100,,267,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/national-school/tokyogakugeidaigakufuzokutakehaya//examination/,,2026-12-10
-B113110000025,2024,2023年11月,2524,,,1299,1225,,281,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/national-school/tokyogakugeidaigakufuzokutakehaya//examination/,,2026-12-10
-B113110000025,2023,2022年11月,2644,,,1392,1252,,198,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/national-school/tokyogakugeidaigakufuzokutakehaya//examination/,,2026-12-10
-B113110000043,2025,2024年10月･11月,,,45,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/national-school/tokyogakugeidaigakufuzokuoizumi//examination/,,2026-12-10
-B113110000061,2024,2023年11月･12月,2777,,,1143,1634,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/national-school/ochanomizujoshidaigakufuzoku//examination/,,2026-12-10
-B113110000061,2023,2022年11月･12月,3159,,,1361,1798,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/national-school/ochanomizujoshidaigakufuzoku//examination/,,2026-12-10
-B113299900018,2025,2024年11月,682,,,,,,200,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/national-school/tachikawakokusaichutokyoikugakkofuzoku//examination/,系列幼稚園なし,2026-12-10
-B113310300019,2027,2026年11月,501,,,,501,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seishinjoshigakuin//examination/,系列幼稚園なし,2026-12-10
-B113310300019,2026,2025年11月,454,,,,454,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seishinjoshigakuin//examination/,系列幼稚園なし,2026-12-10
-B113310300019,2025,2024年11月,433,,,,433,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seishinjoshigakuin//examination/,系列幼稚園なし,2026-12-10
-B113310300028,2027,2026年11月,582,,50,,582,,50,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/toyoeiwajogakuin//examination/,系列幼稚園からの進学者(30名)を除く ※倍率は志願者数で計算,2026-12-10
-B113310300028,2026,2025年11月,561,,50,,561,,50,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/toyoeiwajogakuin//examination/,系列幼稚園からの進学者(30名)を除く ※倍率は志願者数で計算,2026-12-10
-B113310300028,2025,2024年11月,642,,50,,642,,50,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/toyoeiwajogakuin//examination/,系列幼稚園からの進学者(30名)を除く ※倍率は志願者数で計算,2026-12-10
-B113310500017,2026,2025年11月,273,,54,,273,,54,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/nihonjoshidaigakufuzokuhomei//examination/,,2026-12-10
-B113310500017,2025,2024年11月,298,,54,,298,,54,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/nihonjoshidaigakufuzokuhomei//examination/,,2026-12-10
-B113310500017,2024,2023年11月,327,,54,,327,,54,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/nihonjoshidaigakufuzokuhomei//examination/,,2026-12-10
-B113310900013,2027,2026年11月(第1回･第2回),,24,20,,52,40,16,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/shinagawashoei//examination/,,2026-12-10
-B113310900013,2026,2025年11月(第1回.第2回),,10,5,,31,18,14,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/shinagawashoei//examination/,,2026-12-10
-B113310900013,2025,2024年11月(第1回-1.2・第2回),,,55,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/shinagawashoei//examination/,,2026-12-10
-B113311000010,2027,2026年11月,140,,,81,59,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokiwamatsugakuen//examination/,系列幼稚園なし,2026-12-10
-B113311000010,2026,2025年11月,141,,,82,59,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokiwamatsugakuen//examination/,系列幼稚園なし,2026-12-10
-B113311000010,2025,2024年11月,140,,,80,60,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokiwamatsugakuen//examination/,系列幼稚園なし,2026-12-10
-B113311000029,2027,2026年11月(A･B日程),,52,,,170,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/meguroseibigakuen//examination/,系列幼稚園なし,2026-12-10
-B113311000029,2026,2025年11月(A･B日程),,68,,,160,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/meguroseibigakuen//examination/,系列幼稚園なし,2026-12-10
-B113311000029,2025,2024年11月(A･B日程),,67,,,125,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/meguroseibigakuen//examination/,系列幼稚園なし,2026-12-10
-B113311100028,2027,2026年11月(第1･2回),216,178,56,118,98,26,30,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/bunkyodaigakufuzoku//examination/,,2026-12-10
-B113311100028,2026,2025年11月(第1･2回),163,130,56,93,70,29,27,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/bunkyodaigakufuzoku//examination/,,2026-12-10
-B113311100028,2025,2024年11月(第1･2回),199,150,56,121,78,31,25,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/bunkyodaigakufuzoku//examination/,,2026-12-10
-B113311200018,2023,2022年11月,,39,27,,73,25,2,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kunimoto//examination/,,2026-12-10
-B113311200027,2026,2025年11月,813,,100,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/showajoshidaigakufuzokushowa//examination/,,2026-12-10
-B113311200027,2025,2024年11月,777,,100,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/showajoshidaigakufuzokushowa//examination/,,2026-12-10
-B113311200027,2024,2023年11月,862,,100,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/showajoshidaigakufuzokushowa//examination/,,2026-12-10
-B113311200036,2027,2026年11月,411,,68,207,204,34,34,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seijogakuen//examination/,,2026-12-10
-B113311200036,2026,2025年11月,387,,68,186,201,34,34,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seijogakuen//examination/,,2026-12-10
-B113311200036,2025,2024年11月,366,,72,193,173,36,36,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seijogakuen//examination/,,2026-12-10
-B113311200045,2026,2025年11月(入試A･B1･B2･C),,4,3,,14,6,4,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/dominic//examination/,複数回受験を含む 2026年度：系列幼稚園からの進学者(志願者15名・受験者15名・合格者15名)を除く 2025年度：系列幼稚園からの進学者(合格者21名)を除く 2024年度：系列幼稚園からの進学者を除く,2026-12-10
-B113311200045,2025,2024年11月(入試A･B1･B2･C),,4,4,,18,11,8,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/dominic//examination/,複数回受験を含む 2026年度：系列幼稚園からの進学者(志願者15名・受験者15名・合格者15名)を除く 2025年度：系列幼稚園からの進学者(合格者21名)を除く 2024年度：系列幼稚園からの進学者を除く,2026-12-10
-B113311200045,2024,2023年11月(入試A･B1･B2･C),,5,3,,26,16,3,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/dominic//examination/,複数回受験を含む 2026年度：系列幼稚園からの進学者(志願者15名・受験者15名・合格者15名)を除く 2025年度：系列幼稚園からの進学者(合格者21名)を除く 2024年度：系列幼稚園からの進学者を除く,2026-12-10
-B113311200054,2027,2026年11月,608,441,110,372,236,53,57,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokyotoshidaigakufuzoku//examination/,,2026-12-10
-B113311200054,2026,2025年11月,515,396,106,311,204,51,55,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokyotoshidaigakufuzoku//examination/,,2026-12-10
-B113311200054,2025,2024年11月,545,403,98,373,172,48,50,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokyotoshidaigakufuzoku//examination/,,2026-12-10
-B113311200063,2026,2025年11月,257,253,,,257,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/denenchofufutaba//examination/,系列幼稚園からの進学者を除く,2026-12-10
-B113311200063,2025,2024年11月,271,269,,,271,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/denenchofufutaba//examination/,系列幼稚園からの進学者を除く,2026-12-10
-B113311200063,2024,2023年11月,280,275,,,280,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/denenchofufutaba//examination/,系列幼稚園からの進学者を除く,2026-12-10
-B113311200072,2027,2026年11月(第1回･第2回),,94,69,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/wako//examination/,,2026-12-10
-B113311200072,2025,2024年11月(第1回･第2回),,108,69,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/wako//examination/,,2026-12-10
-B113311200081,2026,2025年11月,1006,870,103,529,477,53,50,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokyonogyodaigakutoka//examination/,系列幼稚園なし,2026-12-10
-B113311200081,2025,2024年11月,995,881,94,551,444,54,40,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokyonogyodaigakutoka//examination/,系列幼稚園なし,2026-12-10
-B113311200081,2024,2023年11月,879,798,90,481,398,51,39,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokyonogyodaigakutoka//examination/,系列幼稚園なし,2026-12-10
-B113311300026,2026,2025年11月,1438,1312,144,846,592,96,48,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/keiogijuku//examination/,系列幼稚園なし,2026-12-10
-B113311300026,2025,2024年11月,1600,1447,144,924,676,96,48,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/keiogijuku//examination/,系列幼稚園なし,2026-12-10
-B113311300026,2024,2023年11月,1532,1383,144,934,598,96,48,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/keiogijuku//examination/,系列幼稚園なし,2026-12-10
-B113311300035,2026,2025年11月,544,,72,,544,,72,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokyojogakkan//examination/,系列幼稚園なし ※「倍率」は志願者数で計算,2026-12-10
-B113311300035,2025,2024年11月,490,,72,,490,,72,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokyojogakkan//examination/,系列幼稚園なし ※「倍率」は志願者数で計算,2026-12-10
-B113311300035,2024,2023年11月,424,,72,,424,,72,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokyojogakkan//examination/,系列幼稚園なし ※「倍率」は志願者数で計算,2026-12-10
-B113311400016,2026,2025年11月(第1回･第2回)･12月(第3回),183,,62,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/nitobebunka//examination/,,2026-12-10
-B113311400016,2025,2024年11月(第1回･第2回)･12月(第3回),195,,,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/nitobebunka//examination/,,2026-12-10
-B113311400016,2024,2023年11月.12月,203,,60,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/nitobebunka//examination/,,2026-12-10
-B113311400025,2026,2025年11月(推薦･一般),,19,17,,22,18,6,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/hosengakuen//examination/,系列幼稚園からの進学者をを除く,2026-12-10
-B113311400025,2025,2024年11月(推薦･一般),,23,20,,18,14,17,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/hosengakuen//examination/,系列幼稚園からの進学者をを除く,2026-12-10
-B113311500015,2026,2025年11月,358,,,,358,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/koenjoshigakuin//examination/,系列幼稚園からの進学者を含む,2026-12-10
-B113311500015,2025,2024年11月,267,,,,267,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/koenjoshigakuin//examination/,系列幼稚園からの進学者を含む,2026-12-10
-B113311500015,2024,2023年11月,284,,,,284,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/koenjoshigakuin//examination/,系列幼稚園からの進学者を含む,2026-12-10
-B113311500024,2027,2026年11月,537,,,,544,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/rikkyojogakuin//examination/,系列幼稚園なし,2026-12-10
-B113311500024,2026,2025年11月,480,,,,480,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/rikkyojogakuin//examination/,系列幼稚園なし,2026-12-10
-B113311500024,2025,2024年11月,524,,,,524,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/rikkyojogakuin//examination/,系列幼稚園なし,2026-12-10
-B113311600014,2027,2026年11月(自己推薦･一般前期･一般後期),50,,78,,,,47,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kawamura//examination/,,2026-12-10
-B113311600014,2026,2025年11月(自己推薦･一般前期･一般後期),42,,102,,,,38,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kawamura//examination/,,2026-12-10
-B113311600014,2025,2024年11月(自己推薦･一般前期･一般後期),48,,73,,,,42,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kawamura//examination/,,2026-12-10
-B113311600023,2027,2026年11月,459,,108,459,,108,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/rikkyo//examination/,系列幼稚園なし ※倍率は志願者数で計算,2026-12-10
-B113311600023,2026,2025年11月,515,,120,515,,120,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/rikkyo//examination/,系列幼稚園なし ※倍率は志願者数で計算,2026-12-10
-B113311600023,2025,2024年11月,429,,120,429,,120,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/rikkyo//examination/,系列幼稚園なし ※倍率は志願者数で計算,2026-12-10
-B113311700013,2027,2026年11月,150,,83,84,66,53,30,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seigakuin//examination/,,2026-12-10
-B113311700013,2026,2025年11月,125,,88,64,61,41,47,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seigakuin//examination/,,2026-12-10
-B113311700013,2025,2024年11月,136,,89,73,63,51,38,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seigakuin//examination/,,2026-12-10
-B113311700022,2025,2024年11月(一次)･12月(二次),147,,80,83,64,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seibigakuen//examination/,,2026-12-10
-B113311700022,2024,2023年11月(一次.二次).12月(三次),,7,3,,99,34,3,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seibigakuen//examination/,,2026-12-10
-B113311900011,2027,2026年11月(単願.一般.一般二次),266,,135,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/shukutoku//examination/,,2026-12-10
-B113311900011,2026,2025年11月(単願.一般.一般二次),194,,133,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/shukutoku//examination/,,2026-12-10
-B113311900011,2025,2024年11月(単願･一般･一般二次),,89,80,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/shukutoku//examination/,,2026-12-10
-B113320300027,2027,2026年11月,625,,132,305,320,66,66,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seikei//examination/,系列幼稚園なし ※倍率：志願者数で計算,2026-12-10
-B113320300027,2026,2025年11月,683,,132,357,326,66,66,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seikei//examination/,系列幼稚園なし ※倍率：志願者数で計算,2026-12-10
-B113320300027,2025,2024年11月,613,,132,338,275,66,66,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seikei//examination/,系列幼稚園なし ※倍率：志願者数で計算,2026-12-10
-B113320300036,2025,2024年11月(1～3回),,4,4,,24,19,2,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kichijojigakuen//examination/,,2026-12-10
-B113320400017,2026,2025年11月(A･B入試)･12月(二次)･2026年1月(二次)･3月(二次),,33,30,,57,31,5,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/myojogakuen//examination/,系列幼稚園なし,2026-12-10
-B113320400017,2025,2024年11月(A入試･B入試).12月(二次).2025年1月(二次),,7,2,,36,21,6,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/myojogakuen//examination/,系列幼稚園なし,2026-12-10
-B113320400017,2024,2023年11月(A入試･B入試),,39,31,,48,25,14,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/myojogakuen//examination/,系列幼稚園なし,2026-12-10
-B113320600015,2027,2026年11月,398,,,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/meisei//examination/,,2026-12-10
-B113320600015,2026,2025年11月,385,,,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/meisei//examination/,,2026-12-10
-B113320600015,2025,2024年11月,312,,,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/meisei//examination/,,2026-12-10
-B113320600024,2023,2022年11月(1次.2次).12月(3次),,26,21,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/musashinogakuen//examination/,,2026-12-10
-B113320700014,2026,2025年11月(第1回･第2回)･12月(第3回)･2026年1月(第4回),,2,2,,11,8,1,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/keimeigakuen//examination/,,2026-12-10
-B113320700014,2024,2023年11月(第1回～3回),,1,0,,14,9,1,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/keimeigakuen//examination/,,2026-12-10
-B113320800013,2027,2026年11月(第1回･第2回),,89,56,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kokagakuen//examination/,,2026-12-10
-B113320800013,2026,2025年11月(第1回･第2回),,85,35,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kokagakuen//examination/,,2026-12-10
-B113320800013,2025,2024年11月(第1回･第2回),,75,38,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kokagakuen//examination/,,2026-12-10
-B113320800022,2026,2025年11月,530,,72,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/toho//examination/,系列幼稚園からの進学者を含む ※倍率は志願者数で計算,2026-12-10
-B113320800022,2025,2024年11月,524,,72,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/toho//examination/,系列幼稚園からの進学者を含む ※倍率は志願者数で計算,2026-12-10
-B113320800022,2024,2023年11月,544,,72,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/toho//examination/,系列幼稚園からの進学者を含む ※倍率は志願者数で計算,2026-12-10
-B113320900012,2027,2026年11月,,,59,,113,79,8,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tamagawagakuen//examination/,,2026-12-10
-B113320900012,2026,2025年11月(第1回･第2回),,,66,,100,68,6,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tamagawagakuen//examination/,,2026-12-10
-B113320900012,2025,2024年11月,218,,124,117,101,56,68,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tamagawagakuen//examination/,,2026-12-10
-B113321100027,2027,2026年11月,192,192,84,100,92,42,42,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokyosoka//examination/,系列幼稚園なし,2026-12-10
-B113321100027,2026,2025年11月,183,182,96,107,76,48,48,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokyosoka//examination/,系列幼稚園なし,2026-12-10
-B113321100027,2025,2024年11月,218,214,96,122,96,48,48,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokyosoka//examination/,系列幼稚園なし,2026-12-10
-B113321400015,2025,2024年11月,1191,958,,629,562,,123,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/wasedajitsugyogakko//examination/,系列幼稚園なし,2026-12-10
-B113321400015,2024,2023年11月,1150,909,,654,496,,121,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/wasedajitsugyogakko//examination/,系列幼稚園なし,2026-12-10
-B113321500023,2027,2026年11月(推薦･一般Ⅰ･Ⅱ･Ⅲ),,,105,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kunitachigakuen//examination/,,2026-12-10
-B113321500023,2026,2025年11月(推薦･一般Ⅰ･Ⅱ･Ⅲ),,44,41,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kunitachigakuen//examination/,,2026-12-10
-B113321500023,2025,2024年11月,219,,105,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kunitachigakuen//examination/,,2026-12-10
-B113321500032,2027,2026年11月,662,,68,449,213,34,34,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tohogakuen//examination/,系列幼稚園なし ※倍率は志願者数で計算,2026-12-10
-B113321500032,2026,2025年11月,654,,68,463,191,34,34,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tohogakuen//examination/,系列幼稚園なし ※倍率は志願者数で計算,2026-12-10
-B113321500032,2025,2024年11月,670,,68,456,214,34,34,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tohogakuen//examination/,系列幼稚園なし ※倍率は志願者数で計算,2026-12-10
-B113322200015,2027,2026年11月(第1回･第2回),,11,11,,13,12,4,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/jiyugakuen//examination/,,2026-12-10
-B113322200015,2026,2025年11月(第1回･第2回)･12月(12月入試),,0,0,,13,11,6,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/jiyugakuen//examination/,,2026-12-10
-B113322200015,2025,2024年11月(第1回.第2回),,8,8,,15,11,3,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/jiyugakuen//examination/,,2026-12-10
-B113322400013,2026,2025年11月(Ⅰ期.Ⅱ期.Ⅲ期).12月(Ⅳ期),,5,3,,25,20,8,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/teikyodaigaku//examination/,,2026-12-10
-B113322400013,2025,2024年11月(Ⅰ期･Ⅱ期･Ⅲ期･Ⅳ期),,11,7,,42,30,7,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/teikyodaigaku//examination/,,2026-12-10
-B113322400013,2024,2023年11月(Ⅰ期.Ⅱ期.Ⅲ期).12月(Ⅳ期),,7,3,,37,24,13,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/teikyodaigaku//examination/,,2026-12-10
-B113322800019,2026,2025年11月(第1回.第2回)･12月(第3回),,2,0,,13,10,3,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/sugaogakuen//examination/,系列幼稚園なし,2026-12-10
-B113322800019,2025,2024年11月(第1回.第2回)・12月(.第3回),,2,1,,15,13,3,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/sugaogakuen//examination/,系列幼稚園なし,2026-12-10
-B113322800019,2024,2023年11月(第1回.第2回.特別入試),,5,3,,17,14,2,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/sugaogakuen//examination/,系列幼稚園なし,2026-12-10
-B114310000020,2026,2025年10月,306,,,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seika//examination/,系列幼稚園なし,2026-12-10
-B114310000020,2025,2024年10月,309,,,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seika//examination/,系列幼稚園なし,2026-12-10
-B114310000020,2024,2023年10月,316,,,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seika//examination/,系列幼稚園なし,2026-12-10
-B114310000039,2027,2026年10月(A日程第1回.第2回･B日程)･11月(C日程),,10,,,32,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/soshin//examination/,系列幼稚園なし,2026-12-10
-B114310000039,2026,2025年10月(A日程1回･2回)･11月(B日程･C日程),,17,,,23,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/soshin//examination/,系列幼稚園なし,2026-12-10
-B114310000039,2025,2024年10月(A日程第1回.第2回･B日程)･11月(C日程),,11,,,19,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/soshin//examination/,系列幼稚園なし,2026-12-10
-B114310000048,2027,2026年10月,373,,,,373,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/yokohamafutaba//examination/,系列幼稚園なし,2026-12-10
-B114310000048,2026,2025年10月,374,,,,374,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/yokohamafutaba//examination/,系列幼稚園なし,2026-12-10
-B114310000048,2025,2024年10月,365,,,,365,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/yokohamafutaba//examination/,系列幼稚園なし,2026-12-10
-B114310000057,2026,2025年10月(A試験).11月(B試験),,42,39,,72,51,13,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kantogakuin//examination/,,2026-12-10
-B114310000057,2025,2024年10月(A試験).11月(B試験),,36,33,,63,48,12,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kantogakuin//examination/,,2026-12-10
-B114310000057,2024,2023年10月(A試験).11月(B試験),,37,33,,58,49,8,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kantogakuin//examination/,,2026-12-10
-B114310000066,2027,2026年10月,274,237,81,92,182,18,63,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/yokohamaeiwa//examination/,系列幼稚園からの進学者を含む,2026-12-10
-B114310000066,2026,2025年10月,238,208,81,101,137,27,54,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/yokohamaeiwa//examination/,系列幼稚園からの進学者を含む,2026-12-10
-B114310000066,2025,2024年10月,222,203,72,95,127,27,45,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/yokohamaeiwa//examination/,系列幼稚園からの進学者を含む,2026-12-10
-B114310000075,2026,2025年10月(A日程.B日程).12月(C日程).2026年1月(二次),,6,5,,9,8,7,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kantogakuinmutsuura//examination/,,2026-12-10
-B114310000075,2025,2024年10月(A日程.B日程).11月(C日程).12月(二次),,3,3,,12,9,5,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kantogakuinmutsuura//examination/,,2026-12-10
-B114310000075,2024,2023年10月(A日程.B日程)･11月(C日程)･12月(二次),,,5,,9,6,4,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kantogakuinmutsuura//examination/,,2026-12-10
-B114310000093,2026,2025年10月,572,521,159,335,237,81,78,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/morimuragakuen//examination/,,2026-12-10
-B114310000093,2025,2024年10月,545,479,147,323,222,79,68,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/morimuragakuen//examination/,,2026-12-10
-B114310000093,2024,2023年10月,575,527,141,325,250,75,66,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/morimuragakuen//examination/,,2026-12-10
-B114310000100,2026,2025年10月(一般入試)･11月(ｱﾄﾞﾍﾞﾝﾁｬｰ入試),,204,54,,293,44,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/toingakuen//examination/,系列幼稚園からの進学者を除く,2026-12-10
-B114310000100,2025,2024年10月(一般入試)･11月(ｱﾄﾞﾍﾞﾝﾁｬｰ入試),,156,51,,271,50,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/toingakuen//examination/,系列幼稚園からの進学者を除く,2026-12-10
-B114310000100,2024,2023年10月(一般入試)･11月(ｱﾄﾞﾍﾞﾝﾁｬｰ入試),,164,53,,266,50,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/toingakuen//examination/,系列幼稚園からの進学者を除く,2026-12-10
-B114310000119,2026,2025年11月,1364,,108,738,626,66,42,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/keiogijukuyokohama//examination/,系列幼稚園なし ※倍率は志願者数で計算,2026-12-10
-B114310000119,2025,2024年10月,1381,,108,730,651,66,42,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/keiogijukuyokohama//examination/,系列幼稚園なし ※倍率は志願者数で計算,2026-12-10
-B114310000119,2024,2023年11月,1429,,108,804,625,66,42,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/keiogijukuyokohama//examination/,系列幼稚園なし ※倍率は志願者数で計算,2026-12-10
-B114313000024,2026,2025年10月,602,,,321,281,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/senzoku//examination/,,2026-12-10
-B114313000024,2025,2024年10月 ※2次試験は1次試験合格者のみ,649,,,353,296,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/senzoku//examination/,,2026-12-10
-B114313000024,2024,2023年10月 ※2次試験は1次試験合格者のみ,674,,,343,331,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/senzoku//examination/,,2026-12-10
-B114313000033,2025,2024年10月,433,,,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/caritas//examination/,,2026-12-10
-B114313000033,2024,2023年10月,479,,,65,414,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/caritas//examination/,,2026-12-10
-B114313000033,2023,2022年10月,442,,,57,385,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/caritas//examination/,,2026-12-10
-B114313000042,2026,2025年10月,246,232,,163,83,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokogakuen//examination/,,2026-12-10
-B114313000042,2025,2024年10月,231,217,,154,77,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokogakuen//examination/,,2026-12-10
-B114313000042,2024,2023年10月,228,216,,141,87,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokogakuen//examination/,,2026-12-10
-B114315000038,2027,2026年10月(第1回)･11月(第2回)･12月(第3回),,2,0,,16,13,1,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/sagamijoshidaigaku//examination/,,2026-12-10
-B114315000038,2026,2025年10月(第1回).11月(第2回･第3回).2026年1月(第４回),,0,0,,16,12,3,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/sagamijoshidaigaku//examination/,,2026-12-10
-B114315000038,2025,2024年10月(第1･2回).11月(第3回),,7,4,,26,17,2,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/sagamijoshidaigaku//examination/,,2026-12-10
-B114320100019,2025,2024年10月(A.B入試).11月(C入試).12月(追加入試).2025年1月(追加入試),,4,2,,12,8,0,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/yokosukagakuin//examination/,系列幼稚園なし,2026-12-10
-B114320100019,2023,2022年10月(A.B.C入試).12月(追加入試1).2023年1月(追加入試2),,0,0,,18,15,1,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/yokosukagakuin//examination/,系列幼稚園なし,2026-12-10
-B114320400016,2026,2025年10月(第Ⅰ期).11月(第Ⅱ期),,38,37,,62,52,4,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kamakurajoshidaigaku//examination/,,2026-12-10
-B114320400016,2025,2024年10月(第Ⅰ期)･11月(第Ⅱ期),,34,34,,44,43,5,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kamakurajoshidaigaku//examination/,,2026-12-10
-B114320400016,2024,2023年10月(第Ⅰ期.第Ⅱ期),,29,27,,44,39,13,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kamakurajoshidaigaku//examination/,,2026-12-10
-B114320400025,2026,2025年10月(A.B.C日程).11月(D日程),,1,1,,19,17,4,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seisen//examination/,系列幼稚園なし,2026-12-10
-B114320400025,2025,2024年10月(A.B.C日程).11月(D日程),,,2,,9,7,9,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seisen//examination/,系列幼稚園なし,2026-12-10
-B114320400025,2024,2023年10月(A.B.C日程).11月(D日程),,5,2,,13,11,5,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seisen//examination/,系列幼稚園なし,2026-12-10
-B114320500015,2027,2026年10月(A.B.C入試),,62,55,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/shonangakuen//examination/,系列幼稚園からの進学者を含む,2026-12-10
-B114320500015,2026,2025年10月(A.B入試)･11月(C入試),105,101,81,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/shonangakuen//examination/,系列幼稚園からの進学者を含む,2026-12-10
-B114320500015,2025,2024年10月(A･B入試)･11月(C･追加入試),112,95,88,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/shonangakuen//examination/,系列幼稚園からの進学者を含む,2026-12-10
-B114320500024,2026,2025年10月(A日程･B日程)･2026年1月(C日程),108,,45,,,,74,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/shonanshirayurigakuen//examination/,,2026-12-10
-B114320500024,2025,2024年10月(A日程.B日程),108,,36,,,,81,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/shonanshirayurigakuen//examination/,,2026-12-10
-B114320500024,2024,2023年10月(A日程.B日程)･2024年1月(C日程),97,,46,,,,78,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/shonanshirayurigakuen//examination/,,2026-12-10
-B114320500033,2027,2026年10月,116,103,85,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/nihondaigakufujisawa//examination/,,2026-12-10
-B114320500033,2026,2025年10月,87,78,66,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/nihondaigakufujisawa//examination/,,2026-12-10
-B114320500033,2025,2024年10月,74,66,55,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/nihondaigakufujisawa//examination/,,2026-12-10
-B114320800012,2026,2025年10月(A日程)･11月(B日程)･12月(C日程)･2026年2月(D日程),,2,1,,13,9,1,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seimaria//examination/,,2026-12-10
-B114320800012,2024,2023年10月,,7,7,,7,7,0,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seimaria//examination/,,2026-12-10
-B114321300015,2026,2025年10月(A･B日程)･11月(C日程･)2026年1月(D日程),,33,25,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/st-cecilia//examination/,,2026-12-10
-B114321300015,2025,2024年10月(A･B日程).11月(C日程).12月(D日程),77,71,46,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/st-cecilia//examination/,,2026-12-10
-B114321300015,2024,2023年10月(A･B日程).11月(C日程).2024年1月(D日程),64,57,50,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/st-cecilia//examination/,,2026-12-10
-B125110000012,2024,2023年1月,,,68,,,29,39,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/national-school/shigadaigakufuzoku//examination/,,2026-12-10
-B126310000062,2027,2026年7月(専願)･8月(A)･10月(B)･2027年1月(C),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/koka//examination/,,2026-12-10
-B126310000062,2026,2025年7月(専)･8月(A)･9月(A2)･10月(B)･11月(B2)･2026年1月(C),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/koka//examination/,,2026-12-10
-B126310000062,2025,2024年7月(専)･8月(A)･9月(A2)･10月(B)･2024年1月(C),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/koka//examination/,,2026-12-10
-B126310000071,2027,2026年8月･9月･10月･2027年1月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kyotobunkyotankidaigakufuzoku//examination/,,2026-12-10
-B126310000071,2026,2025年8月･9月･2026年1月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kyotobunkyotankidaigakufuzoku//examination/,,2026-12-10
-B126310000071,2025,2024年8月･9月･2025年1月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kyotobunkyotankidaigakufuzoku//examination/,,2026-12-10
-B126310000080,2027,2026年9月･10月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/ritsumeikan//examination/,,2026-12-10
-B126310000080,2026,2025年9月･10月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/ritsumeikan//examination/,,2026-12-10
-B126310000080,2025,2024年9月･10月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/ritsumeikan//examination/,,2026-12-10
-B126310000099,2027,2026年8月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/doshisha//examination/,,2026-12-10
-B126310000099,2026,2025年8月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/doshisha//examination/,,2026-12-10
-B126310000099,2025,2024年8月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/doshisha//examination/,,2026-12-10
-B126310000106,2027,2026年9月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/doshishakokusaigakuin//examination/,,2026-12-10
-B126310000106,2026,2025年9月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/doshishakokusaigakuin//examination/,,2026-12-10
-B126310000106,2025,2024年9月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/doshishakokusaigakuin//examination/,,2026-12-10
-B126310000115,2027,2026年9月,171,166,98,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/rakunan//examination/,系列幼稚園なし,2026-12-10
-B126310000115,2026,2025年9月,136,135,97,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/rakunan//examination/,系列幼稚園なし,2026-12-10
-B126310000115,2025,2024年9月,167,163,99,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/rakunan//examination/,系列幼稚園なし,2026-12-10
-B126310000124,2027,2026年8月(A日程)･10月(B日程)･2027年1月(C日程),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/notredamegakuin//examination/,,2026-12-10
-B126310000124,2026,2025年8月(A日程)･9月(B日程)･2026年1月(C日程),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/notredamegakuin//examination/,,2026-12-10
-B126310000124,2025,2024年9月(A日程)･10月(B日程)･2025年1月(C日程),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/notredamegakuin//examination/,,2026-12-10
-B127110000010,2026,2026年1月,290,288,105,139,151,51,54,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/national-school/osakakyoikudaigakufuzoku-tennoji//examination/,,2026-12-10
-B127110000010,2025,2025年1月,310,297,105,165,145,54,51,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/national-school/osakakyoikudaigakufuzoku-tennoji//examination/,,2026-12-10
-B127110000010,2024,2024年1月,313,307,105,149,164,51,54,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/national-school/osakakyoikudaigakufuzoku-tennoji//examination/,,2026-12-10
-B127110000029,2026,2026年1月 ※（）内の数字は連絡進学者の人数,99,99,56,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/national-school/osakakyoikudaigakufuzoku-hirano//examination/,,2026-12-10
-B127110000029,2025,2025年1月 ※（）内の数字は連絡進学者の人数,85,85,51,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/national-school/osakakyoikudaigakufuzoku-hirano//examination/,,2026-12-10
-B127110000029,2024,2024年1月,128,127,47,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/national-school/osakakyoikudaigakufuzoku-hirano//examination/,,2026-12-10
-B127110000038,2025,2025年1月,240,240,100,133,107,50,50,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/national-school/osakakyoikudaigakufuzoku-ikeda//examination/,,2026-12-10
-B127310000016,2027,2026年9月 ※[]内は内部進学者数,157,151,,84,73,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/otemongakuin//examination/,,2026-12-10
-B127310000016,2026,2025年9月 ※[]内は内部進学者数,79,73,,94,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/otemongakuin//examination/,,2026-12-10
-B127310000016,2025,2024年9月 ※[]内は内部進学者数,99,96,,96,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/otemongakuin//examination/,,2026-12-10
-B127310000025,2027,2026年10月,200,,129,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/joseigakuen//examination/,,2026-12-10
-B127310000025,2026,2025年9月,184,,130,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/joseigakuen//examination/,,2026-12-10
-B127310000025,2025,2024年10月,,207,,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/joseigakuen//examination/,,2026-12-10
-B127310000034,2026,2025年9月･10月･2026年1月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/osakashinaigakuin//examination/,,2026-12-10
-B127310000034,2025,2024年9月･10月･2025年1月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/osakashinaigakuin//examination/,,2026-12-10
-B127310000043,2027,2026年9月(1次)･2027年1月(2次),,,122,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/tezukayamagakuin//examination/,,2026-12-10
-B127310000043,2026,2025年9月(1次)･2026年1月(2次),128,,116,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/tezukayamagakuin//examination/,,2026-12-10
-B127310000043,2025,2024年9月(1次)･2025年1月(2次),,131,119,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/tezukayamagakuin//examination/,,2026-12-10
-B127310000052,2027,2026年10月(1次)･11月(2次),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kenkoku//examination/,,2026-12-10
-B127310000052,2026,2025年10月(1次)･11月(2次),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kenkoku//examination/,,2026-12-10
-B127310000052,2025,2024年,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kenkoku//examination/,,2026-12-10
-B127310000061,2026,2025年9月(1次).2026年1月(2次),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/jonangakuen//examination/,,2026-12-10
-B127310000061,2025,2024年9月(1次).2025年1月(2次),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/jonangakuen//examination/,,2026-12-10
-B127310000061,2024,2023年9月(1次)･2024年1月(2次),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/jonangakuen//examination/,,2026-12-10
-B127310000089,2027,2026年9月(A日程)･11月(B日程)･2027年2月(C日程),,29,23,,10,9,14,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kenmeigakuin//examination/,,2026-12-10
-B127310000089,2026,2025年9月(A日程)･11月(B日程)･2026年2月(C日程),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kenmeigakuin//examination/,,2026-12-10
-B127310000089,2025,2024年9月(A日程)･10月(B日程)･2025年1月(C日程),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kenmeigakuin//examination/,,2026-12-10
-B127310000098,2027,2026年9月(A日程：9/5･9/6),,,61,,50,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/minojiyugakuen//examination/,,2026-12-10
-B127310000098,2026,2025年9月(A日程：9/6･9/7),,,68,,32,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/minojiyugakuen//examination/,,2026-12-10
-B127310000098,2025,2024年9月(A日程：9/7･9/8),,,80,,40,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/minojiyugakuen//examination/,,2026-12-10
-B127310000114,2027,2026年9月･10月･2027年1月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/korineversgakuin//examination/,,2026-12-10
-B127310000114,2026,2025年9月(A日程前期)･10月(A日程後期)･2026年1月(B日程),,2,2,,14,13,2,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/korineversgakuin//examination/,,2026-12-10
-B127310000114,2025,2024年9月･10月･2025年2月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/korineversgakuin//examination/,,2026-12-10
-B127310000123,2026,2025年9月(A日程)･11月(B日程)･2026年1月(C日程),,35,35,,24,23,2,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/shijonawategakuen//examination/,,2026-12-10
-B127310000123,2025,2024年9月(A日程)･11月(B日程)･2025年1月(C日程),74,73,70,40,34,37,33,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/shijonawategakuen//examination/,,2026-12-10
-B127310000123,2024,2023年9月,90,82,79,42,48,37,42,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/shijonawategakuen//examination/,,2026-12-10
-B127310000141,2027,2026年9月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kansaisoka//examination/,,2026-12-10
-B127310000141,2026,2025年9月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kansaisoka//examination/,,2026-12-10
-B127310000141,2025,2024年9月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kansaisoka//examination/,,2026-12-10
-B127310000150,2026,2025年9月(A日程)･11月(B日程)･2026年1月(C日程),,92,90,,50,47,43,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/hatsushibagakuen//examination/,,2026-12-10
-B127310000150,2025,2024年9月(A日程)･11月(B日程)･2025年1月(C日程),93,93,90,50,43,47,43,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/hatsushibagakuen//examination/,,2026-12-10
-B127310000150,2024,2023年9月(1次)･11月(2次)･2024年2月(3次),108,106,97,48,60,41,56,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/hatsushibagakuen//examination/,,2026-12-10
-B127310000169,2027,2026年9月(A日程)･11月(B日程)･2027年1月(C日程),,78,66,,24,17,49,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/shitennoji//examination/,,2026-12-10
-B127310000169,2026,2025年9月(A日程) ･11月(B日程)･2026年1月(C日程),,65,60,,18,16,44,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/shitennoji//examination/,,2026-12-10
-B127310000169,2025,2024年9月(A日程)･11月(B日程)･2025年1月(C日程),,55,50,,27,24,26,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/shitennoji//examination/,,2026-12-10
-B127310000178,2027,2026年9月(A日程)･2027年1月(B日程),,,62,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kansaidaigaku//examination/,,2026-12-10
-B127310000178,2026,2025年9月(A日程)・2026年1月(B日程),,,62,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kansaidaigaku//examination/,,2026-12-10
-B127310000178,2025,2024年9月(A日程)･2025年1月(B日程),,,62,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kansaidaigaku//examination/,,2026-12-10
-B128310000015,2027,2026年9月(A日程)･2027年1月(B日程),,44,39,,18,15,24,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/konan//examination/,,2026-12-10
-B128310000015,2026,2025年9月(A日程)･2026年1月(B日程),,41,36,,26,22,14,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/konan//examination/,,2026-12-10
-B128310000015,2025,2024年9月(A日程)･2025年2月(B日程),,40,36,,21,17,19,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/konan//examination/,,2026-12-10
-B128310000024,2027,2026年9月(1次)･10月(2次前期)･12月(2次後期),50,2,1,,,,44,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kobekaiseijoshigakuin//examination/,,2026-12-10
-B128310000024,2026,2025年9月,56,56,56,,56,,56,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kobekaiseijoshigakuin//examination/,,2026-12-10
-B128310000033,2027,2026年9月(1次A･B)･2027年1月(2次A)･2月(2次B),,10,10,,12,11,1,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/sumaura//examination/,,2026-12-10
-B128310000033,2026,2025年9月(1次A･B)･2026年1月(2次A),,0,0,,10,10,0,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/sumaura//examination/,,2026-12-10
-B128310000033,2025,2024年9月(1次A)･10月(1次B)･2025年1月(2次A)･2月(2次B),,9,9,,19,15,1,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/sumaura//examination/,,2026-12-10
-B128310000042,2026,2025年9月(A･B日程)･12月(C日程)･2026年1月(D日程),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/aitokugakuen//examination/,,2026-12-10
-B128310000042,2024,2023年9月･12月･2024年1月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/aitokugakuen//examination/,,2026-12-10
-B128310000051,2025,2024年9月(A日程)･11月(B日程)･2025年2月(C日程),8,,,,,,8,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/yurigakuin//examination/,,2026-12-10
-B128310000051,2024,2023年9月(A/B日程)･2024年2月(C日程),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/yurigakuin//examination/,,2026-12-10
-B128310000060,2027,2026年9月(一次)･2027年1月(二次),,16,14,,13,11,3,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/koshiengakuin//examination/,,2026-12-10
-B128310000060,2026,2025年9月(一次)･2026年1月(二次),12,12,11,7,5,6,5,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/koshiengakuin//examination/,,2026-12-10
-B128310000060,2025,2024年9月(一次)･2025年1月(二次),19,19,17,13,6,12,5,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/koshiengakuin//examination/,,2026-12-10
-B128310000079,2025,2024年9月(1次)･10月(2次)･2025年2月(3次),,25,22,,30,23,1,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/nigawagakuin//examination/,,2026-12-10
-B128310000088,2027,2026年9月(A日程)･10月(B日程)･11月(C日程),58,4,1,,,,54,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/obayashiseishinjoshigakuin//examination/,系列幼稚園なし,2026-12-10
-B128310000088,2026,2025年9月(A日程･B日程)･2026年1月(C日程) ※B日程の志願者数はAB日程両出願者を含む,43,4,1,,,,34,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/obayashiseishinjoshigakuin//examination/,系列幼稚園なし,2026-12-10
-B128310000088,2025,2024年9月(A日程･B日程) ※B日程の志願者数はAB日程両出願者を含む,50,4,3,,,,46,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/obayashiseishinjoshigakuin//examination/,系列幼稚園なし,2026-12-10
-B128310000097,2027,2026年9月(A日程 前期･後期),188,182,174,102,86,93,81,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/hibarigaokagakuen//examination/,,2026-12-10
-B128310000097,2026,2025年9月(A日程前期 専願 / 後期 専願･併願),,14,10,,69,67,4,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/hibarigaokagakuen//examination/,,2026-12-10
-B128310000097,2025,2024年9月(A日程),175,171,155,88,87,75,80,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/hibarigaokagakuen//examination/,,2026-12-10
-B128310000113,2026,2025年9月･12月,4,4,4,3,1,3,1,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/takaharokkoisland//examination/,,2026-12-10
-B129310000014,2026,2025年8月･12月･2026年1月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/naraikuei//examination/,,2026-12-10
-B129310000014,2025,2024年9月･2025年2月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/naraikuei//examination/,,2026-12-10
-B129310000014,2024,2023年9月･11月･2024年1月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/naraikuei//examination/,,2026-12-10
-B129310000023,2026,2025年9月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/tezukayama//examination/,,2026-12-10
-B129310000023,2025,2024年9月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/tezukayama//examination/,,2026-12-10
-B129310000023,2024,2023年9月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/tezukayama//examination/,,2026-12-10
-B129310000041,2027,2026年9月・2027年2月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/chibengakuen-naracollege//examination/,,2026-12-10
-B129310000041,2026,2025年9月･2026年1月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/chibengakuen-naracollege//examination/,,2026-12-10
-B129310000041,2025,2024年9月･2025年2月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/chibengakuen-naracollege//examination/,,2026-12-10
-B129310000050,2027,2026年9月(A日程)･11月(B日程)･2027年2月(C日程),,45,41,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/naragakuen//examination/,,2026-12-10
-B129310000050,2026,2025年9月(A日程)･11月(B日程)･2026年2月(C日程),61,59,52,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/naragakuen//examination/,,2026-12-10
-B129310000050,2025,2024年9月(A日程)･11月(B日程)･2025年2月(C日程),47,47,46,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/naragakuen//examination/,,2026-12-10
-B129310000069,2027,2026年9月(1次)･10月(2次),,52,50,,59,54,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kinkidaigakufuzoku//examination/,,2026-12-10
-B129310000069,2026,2025年9月(1次)･12月(2次),,,85,,55,46,39,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kinkidaigakufuzoku//examination/,,2026-12-10
-B129310000069,2025,2024年9月(1次)･2025年2月(2次),,,84,,62,54,30,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kinkidaigakufuzoku//examination/,,2026-12-10
-B130110000015,2026,2025年1月,110,,,55,55,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/national-school/wakayamadaigakufuzoku//examination/,,2026-12-10
-B130110000015,2024,2023年12月,127,,,59,68,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/national-school/wakayamadaigakufuzoku//examination/,,2026-12-10
-B130310000020,2027,2026年9月(A日程)･11月(B日程)･2027年1月(C日程),,54,48,,29,26,22,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/chibengakuen-wakayama//examination/,系列幼稚園なし,2026-12-10
-B130310000020,2026,2025年9月(A日程)･2026年1月(B日程),,21,20,,26,24,1,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/chibengakuen-wakayama//examination/,系列幼稚園なし,2026-12-10
-B130310000020,2025,2024年9月(A日程)･2025年1月(B日程),,29,28,,25,23,2,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/chibengakuen-wakayama//examination/,系列幼稚園なし,2026-12-10
-B130310000039,2027,2026年10月(第1回)･2027年1月(第2回),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/utsuhonomorigakuen//examination/,2025年4月開校,2026-12-10
-B130310000039,2026,2025年10月(第1回)･12月(第2回)･2026年2月(第3回),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/utsuhonomorigakuen//examination/,2025年4月開校,2026-12-10
-B130310000039,2025,2024年12月(第1回)･2025年2月(第2回)･3月(第3回),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/utsuhonomorigakuen//examination/,2025年4月開校,2026-12-10
+B108321700019,2026,2025年9月(第1回)･11月(第2回),,,118,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/edogawagakuentoride/examination/,系列幼稚園なし,2026-12-10
+B108321700019,2025,2024年9月(第1回)･11月(第2回),,,113,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/edogawagakuentoride/examination/,系列幼稚園なし,2026-12-10
+B108321700019,2024,2023年9月(第1回)･11月(第2回),,166,105,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/edogawagakuentoride/examination/,系列幼稚園なし,2026-12-10
+B108323500017,2026,2025年9月(第1回)･11月(第2回)･12月(第3回),,,174,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kaichinozomi/examination/,系列幼稚園なし ※倍率は志願者数で計算,2026-12-10
+B108323500017,2025,2024年9月(第1回)･10月(第2回)･11月(第3回),,,100,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kaichinozomi/examination/,系列幼稚園なし ※倍率は志願者数で計算,2026-12-10
+B108323500017,2024,2023年9月(第1回)･10月(第2回)･11月(第3回),,,93,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kaichinozomi/examination/,系列幼稚園なし ※倍率は志願者数で計算,2026-12-10
+B111310200012,2027,2026年10月,612,612,185,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/satoegakuen/examination/,系列幼稚園なし,2026-12-10
+B111310200012,2026,2025年10月,517,517,157,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/satoegakuen/examination/,系列幼稚園なし,2026-12-10
+B111310200012,2025,2024年10月,505,505,193,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/satoegakuen/examination/,系列幼稚園なし,2026-12-10
+B111310900015,2027,2026年9月,316,311,181,105,211,75,106,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/urawaruterugakuin/examination/,系列幼稚園なし,2026-12-10
+B111310900015,2026,2025年9月,281,270,175,115,166,70,105,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/urawaruterugakuin/examination/,系列幼稚園なし,2026-12-10
+B111310900015,2025,2024年9月,309,295,160,120,189,69,91,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/urawaruterugakuin/examination/,系列幼稚園なし,2026-12-10
+B111311000012,2027,2026年9月(第1回)･11月(第2回),,432,303,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kaichi/examination/,系列幼稚園なし,2026-12-10
+B111311000012,2026,2025年9月(第1回)･11月(第2回),,422,291,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kaichi/examination/,系列幼稚園なし,2026-12-10
+B111311000012,2025,2024年9月(第1回)･11月(第2回),,380,263,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kaichi/examination/,系列幼稚園なし,2026-12-10
+B111320100012,2026,2025年9月(第1回)･10月(第2回･第3回),,7,3,,110,97,1,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/hoshinogakuen/examination/,,2026-12-10
+B111320100012,2025,2024年9月(第1回･第2回)･10月(第3回),,7,4,,80,76,6,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/hoshinogakuen/examination/,,2026-12-10
+B111320100012,2024,2023年9月(第1回)･10月(第2回･第3回)･12月(第4回),25,67,64,,,20,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/hoshinogakuen/examination/,,2026-12-10
+B111320800015,2027,2026年9月(第1回)･11月(第2回),,635,314,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kaichitokorozawa/examination/,系列幼稚園なし,2026-12-10
+B111320800015,2026,2025年9月(第1回)･11月(第2回),,,181,,353,164,11,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kaichitokorozawa/examination/,系列幼稚園なし,2026-12-10
+B111320800015,2025,2024年9月(第1回)･11月(第2回) ※第1回は開智小学校(総合部)との併願を含む,,568,245,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kaichitokorozawa/examination/,系列幼稚園なし,2026-12-10
+B111321500016,2026,2025年9月(第1回).10月(第2回).11月(SS),671,638,544,322,349,239,305,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seibugakuenbunri/examination/,,2026-12-10
+B111321500016,2025,2024年9月(第1回).10月(第2回).11月(第3回),625,582,516,320,305,245,271,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seibugakuenbunri/examination/,,2026-12-10
+B111321500016,2024,2023年9月(第1回).10月(第2回).11月(第3回),650,615,532,345,305,263,269,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seibugakuenbunri/examination/,,2026-12-10
+B112310000013,2027,2026年10月(第1志望･第1回一般)･11月(第2回一般),,4,3,,56,50,41,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/hinodegakuen/examination/,,2026-12-10
+B112310000013,2026,2025年10月(第1志望･第1回一般)･11月(第2回一般)･12月(第3回一般),,4,2,,43,38,38,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/hinodegakuen/examination/,,2026-12-10
+B112310000013,2025,2024年10月(第1志望･第1回一般)･11月(第2回一般),,4,2,,45,42,43,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/hinodegakuen/examination/,,2026-12-10
+B112310000022,2026,2025年10月(推薦)･11月(一般),,48,40,,46,38,21,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/showagakuin/examination/,系列幼稚園からの進学者を含む,2026-12-10
+B112310000022,2025,2024年10月(推薦)･11月(一般),,49,41,,50,35,22,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/showagakuin/examination/,系列幼稚園からの進学者を含む,2026-12-10
+B112310000022,2024,2023年10月(推薦)･11月(一般),,62,45,,62,38,12,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/showagakuin/examination/,系列幼稚園からの進学者を含む,2026-12-10
+B112310000040,2026,2025年10月(第1回).11月(第2回),141,16,7,,,,103,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/konodaijoshigakuin/examination/,系列幼稚園なし,2026-12-10
+B112310000040,2025,2024年10月(第1回)･11月(第2回),116,11,5,,,,93,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/konodaijoshigakuin/examination/,系列幼稚園なし,2026-12-10
+B112310000040,2024,2023年10月(第1回)･11月(第2回),109,10,8,,,,82,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/konodaijoshigakuin/examination/,系列幼稚園なし,2026-12-10
+B112310000059,2026,2025年10月(前期･後期),,16,16,,13,11,1,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/naritakotogakkofuzoku/examination/,系列幼稚園なし,2026-12-10
+B112310000059,2025,2024年10月,45,43,38,16,29,14,24,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/naritakotogakkofuzoku/examination/,系列幼稚園なし,2026-12-10
+B112310000059,2024,2023年10月,39,37,35,19,20,16,19,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/naritakotogakkofuzoku/examination/,系列幼稚園なし,2026-12-10
+B112310000068,2026,2025年10月(1期･2期),,53,51,,53,47,9,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/chibanihondaigakudaiichi/examination/,系列幼稚園なし,2026-12-10
+B112310000077,2026,2022年10月(専願.I期).11月(II期).12月(III期).2023年1月(Ⅳ期),,2,2,,10,10,13,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seitokudaigakufuzoku/examination/,,2026-12-10
+B112310000077,2025,2024年10月(専願.I期).11月(II期).12月(III期),,5,5,,7,7,13,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seitokudaigakufuzoku/examination/,,2026-12-10
+B112310000077,2024,2023年9月(内部進学)･10月(専願.I期).11月(II期).12月(III期).2024年1月(Ⅳ期),,12,12,,12,12,12,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seitokudaigakufuzoku/examination/,,2026-12-10
+B112310000086,2027,2026年9月(推薦)･10月(第1回)･11月(第2回),,6,6,,11,7,3,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/gyoseikokusai/examination/,,2026-12-10
+B112310000086,2026,2025年10月(第1回)･11月(第2回),,22,20,,18,15,2,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/gyoseikokusai/examination/,,2026-12-10
+B112310000086,2025,2024年10月(第1回)･11月(第2回),,18,16,,23,19,2,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/gyoseikokusai/examination/,,2026-12-10
+B113110000025,2025,2024年11月,2188,,,1088,1100,,267,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/national-school/tokyogakugeidaigakufuzokutakehaya/examination/,,2026-12-10
+B113110000025,2024,2023年11月,2524,,,1299,1225,,281,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/national-school/tokyogakugeidaigakufuzokutakehaya/examination/,,2026-12-10
+B113110000025,2023,2022年11月,2644,,,1392,1252,,198,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/national-school/tokyogakugeidaigakufuzokutakehaya/examination/,,2026-12-10
+B113110000043,2025,2024年10月･11月,,,45,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/national-school/tokyogakugeidaigakufuzokuoizumi/examination/,,2026-12-10
+B113110000061,2024,2023年11月･12月,2777,,,1143,1634,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/national-school/ochanomizujoshidaigakufuzoku/examination/,,2026-12-10
+B113110000061,2023,2022年11月･12月,3159,,,1361,1798,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/national-school/ochanomizujoshidaigakufuzoku/examination/,,2026-12-10
+B113299900018,2027,2026年11月,1173,,58,564,609,29,29,公表,東京都教育委員会（都立小学校 入学者決定 応募状況・合格発表）,公式,https://www.kyoiku.metro.tokyo.lg.jp/admission/primary_school/20261130_01,一般枠。第1次抽選で男女各200名に絞った後、第2次（適性検査）受検者359名,2026-12-10
+B113299900018,2026,2025年11月,1275,,59,662,613,30,29,公表,東京都教育委員会（都立小学校 入学者決定 応募状況・合格発表）,公式,https://www.kyoiku.metro.tokyo.lg.jp/admission/primary_school/20261130_01,一般枠。第2次（適性検査）受検者358名（前年度値として公表）,2026-12-10
+B113299900018,2025,2024年11月,682,,,,,,200,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/national-school/tachikawakokusaichutokyoikugakkofuzoku/examination/,系列幼稚園なし,2026-12-10
+B113310300019,2027,2026年11月,501,,,,501,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seishinjoshigakuin/examination/,系列幼稚園なし,2026-12-10
+B113310300019,2026,2025年11月,454,,,,454,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seishinjoshigakuin/examination/,系列幼稚園なし,2026-12-10
+B113310300019,2025,2024年11月,433,,,,433,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seishinjoshigakuin/examination/,系列幼稚園なし,2026-12-10
+B113310300028,2027,2026年11月,582,,50,,582,,50,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/toyoeiwajogakuin/examination/,系列幼稚園からの進学者(30名)を除く ※倍率は志願者数で計算,2026-12-10
+B113310300028,2026,2025年11月,561,,50,,561,,50,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/toyoeiwajogakuin/examination/,系列幼稚園からの進学者(30名)を除く ※倍率は志願者数で計算,2026-12-10
+B113310300028,2025,2024年11月,642,,50,,642,,50,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/toyoeiwajogakuin/examination/,系列幼稚園からの進学者(30名)を除く ※倍率は志願者数で計算,2026-12-10
+B113310500017,2026,2025年11月,273,,54,,273,,54,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/nihonjoshidaigakufuzokuhomei/examination/,,2026-12-10
+B113310500017,2025,2024年11月,298,,54,,298,,54,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/nihonjoshidaigakufuzokuhomei/examination/,,2026-12-10
+B113310500017,2024,2023年11月,327,,54,,327,,54,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/nihonjoshidaigakufuzokuhomei/examination/,,2026-12-10
+B113310900013,2027,2026年11月(第1回･第2回),,24,20,,52,40,16,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/shinagawashoei/examination/,,2026-12-10
+B113310900013,2026,2025年11月(第1回.第2回),,10,5,,31,18,14,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/shinagawashoei/examination/,,2026-12-10
+B113310900013,2025,2024年11月(第1回-1.2・第2回),,,55,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/shinagawashoei/examination/,,2026-12-10
+B113311000010,2027,2026年11月,140,,,81,59,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokiwamatsugakuen/examination/,系列幼稚園なし,2026-12-10
+B113311000010,2026,2025年11月,141,,,82,59,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokiwamatsugakuen/examination/,系列幼稚園なし,2026-12-10
+B113311000010,2025,2024年11月,140,,,80,60,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokiwamatsugakuen/examination/,系列幼稚園なし,2026-12-10
+B113311000029,2027,2026年11月(A･B日程),,52,,,170,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/meguroseibigakuen/examination/,系列幼稚園なし,2026-12-10
+B113311000029,2026,2025年11月(A･B日程),,68,,,160,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/meguroseibigakuen/examination/,系列幼稚園なし,2026-12-10
+B113311000029,2025,2024年11月(A･B日程),,67,,,125,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/meguroseibigakuen/examination/,系列幼稚園なし,2026-12-10
+B113311100028,2027,2026年11月(第1･2回),216,178,56,118,98,26,30,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/bunkyodaigakufuzoku/examination/,,2026-12-10
+B113311100028,2026,2025年11月(第1･2回),163,130,56,93,70,29,27,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/bunkyodaigakufuzoku/examination/,,2026-12-10
+B113311100028,2025,2024年11月(第1･2回),199,150,56,121,78,31,25,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/bunkyodaigakufuzoku/examination/,,2026-12-10
+B113311200018,2023,2022年11月,,39,27,,73,25,2,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kunimoto/examination/,,2026-12-10
+B113311200027,2026,2025年11月,813,,100,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/showajoshidaigakufuzokushowa/examination/,,2026-12-10
+B113311200027,2025,2024年11月,777,,100,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/showajoshidaigakufuzokushowa/examination/,,2026-12-10
+B113311200027,2024,2023年11月,862,,100,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/showajoshidaigakufuzokushowa/examination/,,2026-12-10
+B113311200036,2027,2026年11月,411,,68,207,204,34,34,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seijogakuen/examination/,,2026-12-10
+B113311200036,2026,2025年11月,387,,68,186,201,34,34,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seijogakuen/examination/,,2026-12-10
+B113311200036,2025,2024年11月,366,,72,193,173,36,36,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seijogakuen/examination/,,2026-12-10
+B113311200045,2026,2025年11月(入試A･B1･B2･C),,4,3,,14,6,4,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/dominic/examination/,複数回受験を含む 2026年度：系列幼稚園からの進学者(志願者15名・受験者15名・合格者15名)を除く 2025年度：系列幼稚園からの進学者(合格者21名)を除く 2024年度：系列幼稚園からの進学者を除く,2026-12-10
+B113311200045,2025,2024年11月(入試A･B1･B2･C),,4,4,,18,11,8,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/dominic/examination/,複数回受験を含む 2026年度：系列幼稚園からの進学者(志願者15名・受験者15名・合格者15名)を除く 2025年度：系列幼稚園からの進学者(合格者21名)を除く 2024年度：系列幼稚園からの進学者を除く,2026-12-10
+B113311200045,2024,2023年11月(入試A･B1･B2･C),,5,3,,26,16,3,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/dominic/examination/,複数回受験を含む 2026年度：系列幼稚園からの進学者(志願者15名・受験者15名・合格者15名)を除く 2025年度：系列幼稚園からの進学者(合格者21名)を除く 2024年度：系列幼稚園からの進学者を除く,2026-12-10
+B113311200054,2027,2026年11月,608,441,110,372,236,53,57,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokyotoshidaigakufuzoku/examination/,,2026-12-10
+B113311200054,2026,2025年11月,515,396,106,311,204,51,55,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokyotoshidaigakufuzoku/examination/,,2026-12-10
+B113311200054,2025,2024年11月,545,403,98,373,172,48,50,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokyotoshidaigakufuzoku/examination/,,2026-12-10
+B113311200063,2026,2025年11月,257,253,,,257,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/denenchofufutaba/examination/,系列幼稚園からの進学者を除く,2026-12-10
+B113311200063,2025,2024年11月,271,269,,,271,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/denenchofufutaba/examination/,系列幼稚園からの進学者を除く,2026-12-10
+B113311200063,2024,2023年11月,280,275,,,280,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/denenchofufutaba/examination/,系列幼稚園からの進学者を除く,2026-12-10
+B113311200072,2027,2026年11月(第1回･第2回),,94,69,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/wako/examination/,,2026-12-10
+B113311200072,2025,2024年11月(第1回･第2回),,108,69,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/wako/examination/,,2026-12-10
+B113311200081,2026,2025年11月,1006,870,103,529,477,53,50,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokyonogyodaigakutoka/examination/,系列幼稚園なし,2026-12-10
+B113311200081,2025,2024年11月,995,881,94,551,444,54,40,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokyonogyodaigakutoka/examination/,系列幼稚園なし,2026-12-10
+B113311200081,2024,2023年11月,879,798,90,481,398,51,39,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokyonogyodaigakutoka/examination/,系列幼稚園なし,2026-12-10
+B113311300026,2026,2025年11月,1438,1312,144,846,592,96,48,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/keiogijuku/examination/,系列幼稚園なし,2026-12-10
+B113311300026,2025,2024年11月,1600,1447,144,924,676,96,48,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/keiogijuku/examination/,系列幼稚園なし,2026-12-10
+B113311300026,2024,2023年11月,1532,1383,144,934,598,96,48,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/keiogijuku/examination/,系列幼稚園なし,2026-12-10
+B113311300035,2026,2025年11月,544,,72,,544,,72,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokyojogakkan/examination/,系列幼稚園なし ※「倍率」は志願者数で計算,2026-12-10
+B113311300035,2025,2024年11月,490,,72,,490,,72,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokyojogakkan/examination/,系列幼稚園なし ※「倍率」は志願者数で計算,2026-12-10
+B113311300035,2024,2023年11月,424,,72,,424,,72,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokyojogakkan/examination/,系列幼稚園なし ※「倍率」は志願者数で計算,2026-12-10
+B113311400016,2026,2025年11月(第1回･第2回)･12月(第3回),183,,62,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/nitobebunka/examination/,,2026-12-10
+B113311400016,2025,2024年11月(第1回･第2回)･12月(第3回),195,,,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/nitobebunka/examination/,,2026-12-10
+B113311400016,2024,2023年11月.12月,203,,60,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/nitobebunka/examination/,,2026-12-10
+B113311400025,2026,2025年11月(推薦･一般),,19,17,,22,18,6,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/hosengakuen/examination/,系列幼稚園からの進学者をを除く,2026-12-10
+B113311400025,2025,2024年11月(推薦･一般),,23,20,,18,14,17,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/hosengakuen/examination/,系列幼稚園からの進学者をを除く,2026-12-10
+B113311500015,2026,2025年11月,358,,,,358,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/koenjoshigakuin/examination/,系列幼稚園からの進学者を含む,2026-12-10
+B113311500015,2025,2024年11月,267,,,,267,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/koenjoshigakuin/examination/,系列幼稚園からの進学者を含む,2026-12-10
+B113311500015,2024,2023年11月,284,,,,284,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/koenjoshigakuin/examination/,系列幼稚園からの進学者を含む,2026-12-10
+B113311500024,2027,2026年11月,537,,,,544,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/rikkyojogakuin/examination/,系列幼稚園なし,2026-12-10
+B113311500024,2026,2025年11月,480,,,,480,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/rikkyojogakuin/examination/,系列幼稚園なし,2026-12-10
+B113311500024,2025,2024年11月,524,,,,524,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/rikkyojogakuin/examination/,系列幼稚園なし,2026-12-10
+B113311600014,2027,2026年11月(自己推薦･一般前期･一般後期),50,,78,,,,47,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kawamura/examination/,,2026-12-10
+B113311600014,2026,2025年11月(自己推薦･一般前期･一般後期),42,,102,,,,38,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kawamura/examination/,,2026-12-10
+B113311600014,2025,2024年11月(自己推薦･一般前期･一般後期),48,,73,,,,42,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kawamura/examination/,,2026-12-10
+B113311600023,2027,2026年11月,459,,108,459,,108,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/rikkyo/examination/,系列幼稚園なし ※倍率は志願者数で計算,2026-12-10
+B113311600023,2026,2025年11月,515,,120,515,,120,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/rikkyo/examination/,系列幼稚園なし ※倍率は志願者数で計算,2026-12-10
+B113311600023,2025,2024年11月,429,,120,429,,120,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/rikkyo/examination/,系列幼稚園なし ※倍率は志願者数で計算,2026-12-10
+B113311700013,2027,2026年11月,150,,83,84,66,53,30,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seigakuin/examination/,,2026-12-10
+B113311700013,2026,2025年11月,125,,88,64,61,41,47,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seigakuin/examination/,,2026-12-10
+B113311700013,2025,2024年11月,136,,89,73,63,51,38,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seigakuin/examination/,,2026-12-10
+B113311700022,2025,2024年11月(一次)･12月(二次),147,,80,83,64,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seibigakuen/examination/,,2026-12-10
+B113311700022,2024,2023年11月(一次.二次).12月(三次),,7,3,,99,34,3,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seibigakuen/examination/,,2026-12-10
+B113311900011,2027,2026年11月(単願.一般.一般二次),266,,135,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/shukutoku/examination/,,2026-12-10
+B113311900011,2026,2025年11月(単願.一般.一般二次),194,,133,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/shukutoku/examination/,,2026-12-10
+B113311900011,2025,2024年11月(単願･一般･一般二次),,89,80,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/shukutoku/examination/,,2026-12-10
+B113320300027,2027,2026年11月,625,,132,305,320,66,66,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seikei/examination/,系列幼稚園なし ※倍率：志願者数で計算,2026-12-10
+B113320300027,2026,2025年11月,683,,132,357,326,66,66,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seikei/examination/,系列幼稚園なし ※倍率：志願者数で計算,2026-12-10
+B113320300027,2025,2024年11月,613,,132,338,275,66,66,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seikei/examination/,系列幼稚園なし ※倍率：志願者数で計算,2026-12-10
+B113320300036,2025,2024年11月(1～3回),,4,4,,24,19,2,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kichijojigakuen/examination/,,2026-12-10
+B113320400017,2026,2025年11月(A･B入試)･12月(二次)･2026年1月(二次)･3月(二次),,33,30,,57,31,5,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/myojogakuen/examination/,系列幼稚園なし,2026-12-10
+B113320400017,2025,2024年11月(A入試･B入試).12月(二次).2025年1月(二次),,7,2,,36,21,6,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/myojogakuen/examination/,系列幼稚園なし,2026-12-10
+B113320400017,2024,2023年11月(A入試･B入試),,39,31,,48,25,14,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/myojogakuen/examination/,系列幼稚園なし,2026-12-10
+B113320600015,2027,2026年11月,398,,,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/meisei/examination/,,2026-12-10
+B113320600015,2026,2025年11月,385,,,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/meisei/examination/,,2026-12-10
+B113320600015,2025,2024年11月,312,,,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/meisei/examination/,,2026-12-10
+B113320600024,2023,2022年11月(1次.2次).12月(3次),,26,21,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/musashinogakuen/examination/,,2026-12-10
+B113320700014,2026,2025年11月(第1回･第2回)･12月(第3回)･2026年1月(第4回),,2,2,,11,8,1,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/keimeigakuen/examination/,,2026-12-10
+B113320700014,2024,2023年11月(第1回～3回),,1,0,,14,9,1,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/keimeigakuen/examination/,,2026-12-10
+B113320800013,2027,2026年11月(第1回･第2回),,89,56,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kokagakuen/examination/,,2026-12-10
+B113320800013,2026,2025年11月(第1回･第2回),,85,35,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kokagakuen/examination/,,2026-12-10
+B113320800013,2025,2024年11月(第1回･第2回),,75,38,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kokagakuen/examination/,,2026-12-10
+B113320800022,2026,2025年11月,530,,72,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/toho/examination/,系列幼稚園からの進学者を含む ※倍率は志願者数で計算,2026-12-10
+B113320800022,2025,2024年11月,524,,72,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/toho/examination/,系列幼稚園からの進学者を含む ※倍率は志願者数で計算,2026-12-10
+B113320800022,2024,2023年11月,544,,72,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/toho/examination/,系列幼稚園からの進学者を含む ※倍率は志願者数で計算,2026-12-10
+B113320900012,2027,2026年11月,,,59,,113,79,8,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tamagawagakuen/examination/,,2026-12-10
+B113320900012,2026,2025年11月(第1回･第2回),,,66,,100,68,6,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tamagawagakuen/examination/,,2026-12-10
+B113320900012,2025,2024年11月,218,,124,117,101,56,68,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tamagawagakuen/examination/,,2026-12-10
+B113321100027,2027,2026年11月,192,192,84,100,92,42,42,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokyosoka/examination/,系列幼稚園なし,2026-12-10
+B113321100027,2026,2025年11月,183,182,96,107,76,48,48,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokyosoka/examination/,系列幼稚園なし,2026-12-10
+B113321100027,2025,2024年11月,218,214,96,122,96,48,48,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokyosoka/examination/,系列幼稚園なし,2026-12-10
+B113321400015,2025,2024年11月,1191,958,,629,562,,123,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/wasedajitsugyogakko/examination/,系列幼稚園なし,2026-12-10
+B113321400015,2024,2023年11月,1150,909,,654,496,,121,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/wasedajitsugyogakko/examination/,系列幼稚園なし,2026-12-10
+B113321500023,2027,2026年11月(推薦･一般Ⅰ･Ⅱ･Ⅲ),,,105,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kunitachigakuen/examination/,,2026-12-10
+B113321500023,2026,2025年11月(推薦･一般Ⅰ･Ⅱ･Ⅲ),,44,41,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kunitachigakuen/examination/,,2026-12-10
+B113321500023,2025,2024年11月,219,,105,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kunitachigakuen/examination/,,2026-12-10
+B113321500032,2027,2026年11月,662,,68,449,213,34,34,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tohogakuen/examination/,系列幼稚園なし ※倍率は志願者数で計算,2026-12-10
+B113321500032,2026,2025年11月,654,,68,463,191,34,34,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tohogakuen/examination/,系列幼稚園なし ※倍率は志願者数で計算,2026-12-10
+B113321500032,2025,2024年11月,670,,68,456,214,34,34,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tohogakuen/examination/,系列幼稚園なし ※倍率は志願者数で計算,2026-12-10
+B113322200015,2027,2026年11月(第1回･第2回),,11,11,,13,12,4,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/jiyugakuen/examination/,,2026-12-10
+B113322200015,2026,2025年11月(第1回･第2回)･12月(12月入試),,0,0,,13,11,6,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/jiyugakuen/examination/,,2026-12-10
+B113322200015,2025,2024年11月(第1回.第2回),,8,8,,15,11,3,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/jiyugakuen/examination/,,2026-12-10
+B113322400013,2026,2025年11月(Ⅰ期.Ⅱ期.Ⅲ期).12月(Ⅳ期),,5,3,,25,20,8,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/teikyodaigaku/examination/,,2026-12-10
+B113322400013,2025,2024年11月(Ⅰ期･Ⅱ期･Ⅲ期･Ⅳ期),,11,7,,42,30,7,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/teikyodaigaku/examination/,,2026-12-10
+B113322400013,2024,2023年11月(Ⅰ期.Ⅱ期.Ⅲ期).12月(Ⅳ期),,7,3,,37,24,13,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/teikyodaigaku/examination/,,2026-12-10
+B113322800019,2026,2025年11月(第1回.第2回)･12月(第3回),,2,0,,13,10,3,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/sugaogakuen/examination/,系列幼稚園なし,2026-12-10
+B113322800019,2025,2024年11月(第1回.第2回)・12月(.第3回),,2,1,,15,13,3,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/sugaogakuen/examination/,系列幼稚園なし,2026-12-10
+B113322800019,2024,2023年11月(第1回.第2回.特別入試),,5,3,,17,14,2,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/sugaogakuen/examination/,系列幼稚園なし,2026-12-10
+B114310000020,2026,2025年10月,306,,,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seika/examination/,系列幼稚園なし,2026-12-10
+B114310000020,2025,2024年10月,309,,,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seika/examination/,系列幼稚園なし,2026-12-10
+B114310000020,2024,2023年10月,316,,,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seika/examination/,系列幼稚園なし,2026-12-10
+B114310000039,2027,2026年10月(A日程第1回.第2回･B日程)･11月(C日程),,10,,,32,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/soshin/examination/,系列幼稚園なし,2026-12-10
+B114310000039,2026,2025年10月(A日程1回･2回)･11月(B日程･C日程),,17,,,23,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/soshin/examination/,系列幼稚園なし,2026-12-10
+B114310000039,2025,2024年10月(A日程第1回.第2回･B日程)･11月(C日程),,11,,,19,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/soshin/examination/,系列幼稚園なし,2026-12-10
+B114310000048,2027,2026年10月,373,,,,373,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/yokohamafutaba/examination/,系列幼稚園なし,2026-12-10
+B114310000048,2026,2025年10月,374,,,,374,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/yokohamafutaba/examination/,系列幼稚園なし,2026-12-10
+B114310000048,2025,2024年10月,365,,,,365,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/yokohamafutaba/examination/,系列幼稚園なし,2026-12-10
+B114310000057,2026,2025年10月(A試験).11月(B試験),,42,39,,72,51,13,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kantogakuin/examination/,,2026-12-10
+B114310000057,2025,2024年10月(A試験).11月(B試験),,36,33,,63,48,12,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kantogakuin/examination/,,2026-12-10
+B114310000057,2024,2023年10月(A試験).11月(B試験),,37,33,,58,49,8,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kantogakuin/examination/,,2026-12-10
+B114310000066,2027,2026年10月,274,237,81,92,182,18,63,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/yokohamaeiwa/examination/,系列幼稚園からの進学者を含む,2026-12-10
+B114310000066,2026,2025年10月,238,208,81,101,137,27,54,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/yokohamaeiwa/examination/,系列幼稚園からの進学者を含む,2026-12-10
+B114310000066,2025,2024年10月,222,203,72,95,127,27,45,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/yokohamaeiwa/examination/,系列幼稚園からの進学者を含む,2026-12-10
+B114310000075,2026,2025年10月(A日程.B日程).12月(C日程).2026年1月(二次),,6,5,,9,8,7,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kantogakuinmutsuura/examination/,,2026-12-10
+B114310000075,2025,2024年10月(A日程.B日程).11月(C日程).12月(二次),,3,3,,12,9,5,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kantogakuinmutsuura/examination/,,2026-12-10
+B114310000075,2024,2023年10月(A日程.B日程)･11月(C日程)･12月(二次),,,5,,9,6,4,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kantogakuinmutsuura/examination/,,2026-12-10
+B114310000093,2026,2025年10月,572,521,159,335,237,81,78,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/morimuragakuen/examination/,,2026-12-10
+B114310000093,2025,2024年10月,545,479,147,323,222,79,68,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/morimuragakuen/examination/,,2026-12-10
+B114310000093,2024,2023年10月,575,527,141,325,250,75,66,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/morimuragakuen/examination/,,2026-12-10
+B114310000100,2026,2025年10月(一般入試)･11月(ｱﾄﾞﾍﾞﾝﾁｬｰ入試),,204,54,,293,44,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/toingakuen/examination/,系列幼稚園からの進学者を除く,2026-12-10
+B114310000100,2025,2024年10月(一般入試)･11月(ｱﾄﾞﾍﾞﾝﾁｬｰ入試),,156,51,,271,50,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/toingakuen/examination/,系列幼稚園からの進学者を除く,2026-12-10
+B114310000100,2024,2023年10月(一般入試)･11月(ｱﾄﾞﾍﾞﾝﾁｬｰ入試),,164,53,,266,50,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/toingakuen/examination/,系列幼稚園からの進学者を除く,2026-12-10
+B114310000119,2026,2025年11月,1364,,108,738,626,66,42,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/keiogijukuyokohama/examination/,系列幼稚園なし ※倍率は志願者数で計算,2026-12-10
+B114310000119,2025,2024年10月,1381,,108,730,651,66,42,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/keiogijukuyokohama/examination/,系列幼稚園なし ※倍率は志願者数で計算,2026-12-10
+B114310000119,2024,2023年11月,1429,,108,804,625,66,42,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/keiogijukuyokohama/examination/,系列幼稚園なし ※倍率は志願者数で計算,2026-12-10
+B114313000024,2026,2025年10月,602,,,321,281,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/senzoku/examination/,,2026-12-10
+B114313000024,2025,2024年10月 ※2次試験は1次試験合格者のみ,649,,,353,296,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/senzoku/examination/,,2026-12-10
+B114313000024,2024,2023年10月 ※2次試験は1次試験合格者のみ,674,,,343,331,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/senzoku/examination/,,2026-12-10
+B114313000033,2025,2024年10月,433,,,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/caritas/examination/,,2026-12-10
+B114313000033,2024,2023年10月,479,,,65,414,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/caritas/examination/,,2026-12-10
+B114313000033,2023,2022年10月,442,,,57,385,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/caritas/examination/,,2026-12-10
+B114313000042,2026,2025年10月,246,232,,163,83,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokogakuen/examination/,,2026-12-10
+B114313000042,2025,2024年10月,231,217,,154,77,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokogakuen/examination/,,2026-12-10
+B114313000042,2024,2023年10月,228,216,,141,87,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/tokogakuen/examination/,,2026-12-10
+B114315000038,2027,2026年10月(第1回)･11月(第2回)･12月(第3回),,2,0,,16,13,1,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/sagamijoshidaigaku/examination/,,2026-12-10
+B114315000038,2026,2025年10月(第1回).11月(第2回･第3回).2026年1月(第４回),,0,0,,16,12,3,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/sagamijoshidaigaku/examination/,,2026-12-10
+B114315000038,2025,2024年10月(第1･2回).11月(第3回),,7,4,,26,17,2,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/sagamijoshidaigaku/examination/,,2026-12-10
+B114320100019,2025,2024年10月(A.B入試).11月(C入試).12月(追加入試).2025年1月(追加入試),,4,2,,12,8,0,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/yokosukagakuin/examination/,系列幼稚園なし,2026-12-10
+B114320100019,2023,2022年10月(A.B.C入試).12月(追加入試1).2023年1月(追加入試2),,0,0,,18,15,1,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/yokosukagakuin/examination/,系列幼稚園なし,2026-12-10
+B114320400016,2026,2025年10月(第Ⅰ期).11月(第Ⅱ期),,38,37,,62,52,4,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kamakurajoshidaigaku/examination/,,2026-12-10
+B114320400016,2025,2024年10月(第Ⅰ期)･11月(第Ⅱ期),,34,34,,44,43,5,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kamakurajoshidaigaku/examination/,,2026-12-10
+B114320400016,2024,2023年10月(第Ⅰ期.第Ⅱ期),,29,27,,44,39,13,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/kamakurajoshidaigaku/examination/,,2026-12-10
+B114320400025,2026,2025年10月(A.B.C日程).11月(D日程),,1,1,,19,17,4,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seisen/examination/,系列幼稚園なし,2026-12-10
+B114320400025,2025,2024年10月(A.B.C日程).11月(D日程),,,2,,9,7,9,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seisen/examination/,系列幼稚園なし,2026-12-10
+B114320400025,2024,2023年10月(A.B.C日程).11月(D日程),,5,2,,13,11,5,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seisen/examination/,系列幼稚園なし,2026-12-10
+B114320500015,2027,2026年10月(A.B.C入試),,62,55,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/shonangakuen/examination/,系列幼稚園からの進学者を含む,2026-12-10
+B114320500015,2026,2025年10月(A.B入試)･11月(C入試),105,101,81,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/shonangakuen/examination/,系列幼稚園からの進学者を含む,2026-12-10
+B114320500015,2025,2024年10月(A･B入試)･11月(C･追加入試),112,95,88,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/shonangakuen/examination/,系列幼稚園からの進学者を含む,2026-12-10
+B114320500024,2026,2025年10月(A日程･B日程)･2026年1月(C日程),108,,45,,,,74,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/shonanshirayurigakuen/examination/,,2026-12-10
+B114320500024,2025,2024年10月(A日程.B日程),108,,36,,,,81,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/shonanshirayurigakuen/examination/,,2026-12-10
+B114320500024,2024,2023年10月(A日程.B日程)･2024年1月(C日程),97,,46,,,,78,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/shonanshirayurigakuen/examination/,,2026-12-10
+B114320500033,2027,2026年10月,116,103,85,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/nihondaigakufujisawa/examination/,,2026-12-10
+B114320500033,2026,2025年10月,87,78,66,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/nihondaigakufujisawa/examination/,,2026-12-10
+B114320500033,2025,2024年10月,74,66,55,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/nihondaigakufujisawa/examination/,,2026-12-10
+B114320800012,2026,2025年10月(A日程)･11月(B日程)･12月(C日程)･2026年2月(D日程),,2,1,,13,9,1,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seimaria/examination/,,2026-12-10
+B114320800012,2024,2023年10月,,7,7,,7,7,0,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/seimaria/examination/,,2026-12-10
+B114321300015,2026,2025年10月(A･B日程)･11月(C日程･)2026年1月(D日程),,33,25,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/st-cecilia/examination/,,2026-12-10
+B114321300015,2025,2024年10月(A･B日程).11月(C日程).12月(D日程),77,71,46,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/st-cecilia/examination/,,2026-12-10
+B114321300015,2024,2023年10月(A･B日程).11月(C日程).2024年1月(D日程),64,57,50,,,,,公表,お受験じょうほう（首都圏版）,民間,https://www.ojuken.jp/school/st-cecilia/examination/,,2026-12-10
+B125110000012,2024,2023年1月,,,68,,,29,39,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/national-school/shigadaigakufuzoku/examination/,,2026-12-10
+B126310000062,2027,2026年7月(専願)･8月(A)･10月(B)･2027年1月(C),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/koka/examination/,,2026-12-10
+B126310000062,2026,2025年7月(専)･8月(A)･9月(A2)･10月(B)･11月(B2)･2026年1月(C),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/koka/examination/,,2026-12-10
+B126310000062,2025,2024年7月(専)･8月(A)･9月(A2)･10月(B)･2024年1月(C),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/koka/examination/,,2026-12-10
+B126310000071,2027,2026年8月･9月･10月･2027年1月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kyotobunkyotankidaigakufuzoku/examination/,,2026-12-10
+B126310000071,2026,2025年8月･9月･2026年1月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kyotobunkyotankidaigakufuzoku/examination/,,2026-12-10
+B126310000071,2025,2024年8月･9月･2025年1月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kyotobunkyotankidaigakufuzoku/examination/,,2026-12-10
+B126310000080,2027,2026年9月･10月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/ritsumeikan/examination/,,2026-12-10
+B126310000080,2026,2025年9月･10月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/ritsumeikan/examination/,,2026-12-10
+B126310000080,2025,2024年9月･10月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/ritsumeikan/examination/,,2026-12-10
+B126310000099,2027,2026年8月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/doshisha/examination/,,2026-12-10
+B126310000099,2026,2025年8月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/doshisha/examination/,,2026-12-10
+B126310000099,2025,2024年8月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/doshisha/examination/,,2026-12-10
+B126310000106,2027,2026年9月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/doshishakokusaigakuin/examination/,,2026-12-10
+B126310000106,2026,2025年9月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/doshishakokusaigakuin/examination/,,2026-12-10
+B126310000106,2025,2024年9月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/doshishakokusaigakuin/examination/,,2026-12-10
+B126310000115,2027,2026年9月,171,166,98,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/rakunan/examination/,系列幼稚園なし,2026-12-10
+B126310000115,2026,2025年9月,136,135,97,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/rakunan/examination/,系列幼稚園なし,2026-12-10
+B126310000115,2025,2024年9月,167,163,99,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/rakunan/examination/,系列幼稚園なし,2026-12-10
+B126310000124,2027,2026年8月(A日程)･10月(B日程)･2027年1月(C日程),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/notredamegakuin/examination/,,2026-12-10
+B126310000124,2026,2025年8月(A日程)･9月(B日程)･2026年1月(C日程),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/notredamegakuin/examination/,,2026-12-10
+B126310000124,2025,2024年9月(A日程)･10月(B日程)･2025年1月(C日程),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/notredamegakuin/examination/,,2026-12-10
+B127110000010,2026,2026年1月,290,288,105,139,151,51,54,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/national-school/osakakyoikudaigakufuzoku-tennoji/examination/,,2026-12-10
+B127110000010,2025,2025年1月,310,297,105,165,145,54,51,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/national-school/osakakyoikudaigakufuzoku-tennoji/examination/,,2026-12-10
+B127110000010,2024,2024年1月,313,307,105,149,164,51,54,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/national-school/osakakyoikudaigakufuzoku-tennoji/examination/,,2026-12-10
+B127110000029,2026,2026年1月 ※（）内の数字は連絡進学者の人数,99,99,56,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/national-school/osakakyoikudaigakufuzoku-hirano/examination/,,2026-12-10
+B127110000029,2025,2025年1月 ※（）内の数字は連絡進学者の人数,85,85,51,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/national-school/osakakyoikudaigakufuzoku-hirano/examination/,,2026-12-10
+B127110000029,2024,2024年1月,128,127,47,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/national-school/osakakyoikudaigakufuzoku-hirano/examination/,,2026-12-10
+B127110000038,2025,2025年1月,240,240,100,133,107,50,50,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/national-school/osakakyoikudaigakufuzoku-ikeda/examination/,,2026-12-10
+B127310000016,2027,2026年9月 ※[]内は内部進学者数,157,151,,84,73,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/otemongakuin/examination/,,2026-12-10
+B127310000016,2026,2025年9月 ※[]内は内部進学者数,79,73,,94,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/otemongakuin/examination/,,2026-12-10
+B127310000016,2025,2024年9月 ※[]内は内部進学者数,99,96,,96,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/otemongakuin/examination/,,2026-12-10
+B127310000025,2027,2026年10月,200,,129,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/joseigakuen/examination/,,2026-12-10
+B127310000025,2026,2025年9月,184,,130,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/joseigakuen/examination/,,2026-12-10
+B127310000025,2025,2024年10月,,207,,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/joseigakuen/examination/,,2026-12-10
+B127310000034,2026,2025年9月･10月･2026年1月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/osakashinaigakuin/examination/,,2026-12-10
+B127310000034,2025,2024年9月･10月･2025年1月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/osakashinaigakuin/examination/,,2026-12-10
+B127310000043,2027,2026年9月(1次)･2027年1月(2次),,,122,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/tezukayamagakuin/examination/,,2026-12-10
+B127310000043,2026,2025年9月(1次)･2026年1月(2次),128,,116,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/tezukayamagakuin/examination/,,2026-12-10
+B127310000043,2025,2024年9月(1次)･2025年1月(2次),,131,119,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/tezukayamagakuin/examination/,,2026-12-10
+B127310000052,2027,2026年10月(1次)･11月(2次),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kenkoku/examination/,,2026-12-10
+B127310000052,2026,2025年10月(1次)･11月(2次),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kenkoku/examination/,,2026-12-10
+B127310000052,2025,2024年,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kenkoku/examination/,,2026-12-10
+B127310000061,2026,2025年9月(1次).2026年1月(2次),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/jonangakuen/examination/,,2026-12-10
+B127310000061,2025,2024年9月(1次).2025年1月(2次),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/jonangakuen/examination/,,2026-12-10
+B127310000061,2024,2023年9月(1次)･2024年1月(2次),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/jonangakuen/examination/,,2026-12-10
+B127310000089,2027,2026年9月(A日程)･11月(B日程)･2027年2月(C日程),,29,23,,10,9,14,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kenmeigakuin/examination/,,2026-12-10
+B127310000089,2026,2025年9月(A日程)･11月(B日程)･2026年2月(C日程),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kenmeigakuin/examination/,,2026-12-10
+B127310000089,2025,2024年9月(A日程)･10月(B日程)･2025年1月(C日程),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kenmeigakuin/examination/,,2026-12-10
+B127310000098,2027,2026年9月(A日程：9/5･9/6),,,61,,50,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/minojiyugakuen/examination/,,2026-12-10
+B127310000098,2026,2025年9月(A日程：9/6･9/7),,,68,,32,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/minojiyugakuen/examination/,,2026-12-10
+B127310000098,2025,2024年9月(A日程：9/7･9/8),,,80,,40,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/minojiyugakuen/examination/,,2026-12-10
+B127310000114,2027,2026年9月･10月･2027年1月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/korineversgakuin/examination/,,2026-12-10
+B127310000114,2026,2025年9月(A日程前期)･10月(A日程後期)･2026年1月(B日程),,2,2,,14,13,2,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/korineversgakuin/examination/,,2026-12-10
+B127310000114,2025,2024年9月･10月･2025年2月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/korineversgakuin/examination/,,2026-12-10
+B127310000123,2026,2025年9月(A日程)･11月(B日程)･2026年1月(C日程),,35,35,,24,23,2,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/shijonawategakuen/examination/,,2026-12-10
+B127310000123,2025,2024年9月(A日程)･11月(B日程)･2025年1月(C日程),74,73,70,40,34,37,33,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/shijonawategakuen/examination/,,2026-12-10
+B127310000123,2024,2023年9月,90,82,79,42,48,37,42,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/shijonawategakuen/examination/,,2026-12-10
+B127310000141,2027,2026年9月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kansaisoka/examination/,,2026-12-10
+B127310000141,2026,2025年9月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kansaisoka/examination/,,2026-12-10
+B127310000141,2025,2024年9月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kansaisoka/examination/,,2026-12-10
+B127310000150,2026,2025年9月(A日程)･11月(B日程)･2026年1月(C日程),,92,90,,50,47,43,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/hatsushibagakuen/examination/,,2026-12-10
+B127310000150,2025,2024年9月(A日程)･11月(B日程)･2025年1月(C日程),93,93,90,50,43,47,43,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/hatsushibagakuen/examination/,,2026-12-10
+B127310000150,2024,2023年9月(1次)･11月(2次)･2024年2月(3次),108,106,97,48,60,41,56,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/hatsushibagakuen/examination/,,2026-12-10
+B127310000169,2027,2026年9月(A日程)･11月(B日程)･2027年1月(C日程),,78,66,,24,17,49,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/shitennoji/examination/,,2026-12-10
+B127310000169,2026,2025年9月(A日程) ･11月(B日程)･2026年1月(C日程),,65,60,,18,16,44,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/shitennoji/examination/,,2026-12-10
+B127310000169,2025,2024年9月(A日程)･11月(B日程)･2025年1月(C日程),,55,50,,27,24,26,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/shitennoji/examination/,,2026-12-10
+B127310000178,2027,2026年9月(A日程)･2027年1月(B日程),,,62,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kansaidaigaku/examination/,,2026-12-10
+B127310000178,2026,2025年9月(A日程)・2026年1月(B日程),,,62,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kansaidaigaku/examination/,,2026-12-10
+B127310000178,2025,2024年9月(A日程)･2025年1月(B日程),,,62,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kansaidaigaku/examination/,,2026-12-10
+B128310000015,2027,2026年9月(A日程)･2027年1月(B日程),,44,39,,18,15,24,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/konan/examination/,,2026-12-10
+B128310000015,2026,2025年9月(A日程)･2026年1月(B日程),,41,36,,26,22,14,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/konan/examination/,,2026-12-10
+B128310000015,2025,2024年9月(A日程)･2025年2月(B日程),,40,36,,21,17,19,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/konan/examination/,,2026-12-10
+B128310000024,2027,2026年9月(1次)･10月(2次前期)･12月(2次後期),50,2,1,,,,44,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kobekaiseijoshigakuin/examination/,,2026-12-10
+B128310000024,2026,2025年9月,56,56,56,,56,,56,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kobekaiseijoshigakuin/examination/,,2026-12-10
+B128310000033,2027,2026年9月(1次A･B)･2027年1月(2次A)･2月(2次B),,10,10,,12,11,1,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/sumaura/examination/,,2026-12-10
+B128310000033,2026,2025年9月(1次A･B)･2026年1月(2次A),,0,0,,10,10,0,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/sumaura/examination/,,2026-12-10
+B128310000033,2025,2024年9月(1次A)･10月(1次B)･2025年1月(2次A)･2月(2次B),,9,9,,19,15,1,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/sumaura/examination/,,2026-12-10
+B128310000042,2026,2025年9月(A･B日程)･12月(C日程)･2026年1月(D日程),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/aitokugakuen/examination/,,2026-12-10
+B128310000042,2024,2023年9月･12月･2024年1月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/aitokugakuen/examination/,,2026-12-10
+B128310000051,2025,2024年9月(A日程)･11月(B日程)･2025年2月(C日程),8,,,,,,8,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/yurigakuin/examination/,,2026-12-10
+B128310000051,2024,2023年9月(A/B日程)･2024年2月(C日程),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/yurigakuin/examination/,,2026-12-10
+B128310000060,2027,2026年9月(一次)･2027年1月(二次),,16,14,,13,11,3,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/koshiengakuin/examination/,,2026-12-10
+B128310000060,2026,2025年9月(一次)･2026年1月(二次),12,12,11,7,5,6,5,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/koshiengakuin/examination/,,2026-12-10
+B128310000060,2025,2024年9月(一次)･2025年1月(二次),19,19,17,13,6,12,5,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/koshiengakuin/examination/,,2026-12-10
+B128310000079,2025,2024年9月(1次)･10月(2次)･2025年2月(3次),,25,22,,30,23,1,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/nigawagakuin/examination/,,2026-12-10
+B128310000088,2027,2026年9月(A日程)･10月(B日程)･11月(C日程),58,4,1,,,,54,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/obayashiseishinjoshigakuin/examination/,系列幼稚園なし,2026-12-10
+B128310000088,2026,2025年9月(A日程･B日程)･2026年1月(C日程) ※B日程の志願者数はAB日程両出願者を含む,43,4,1,,,,34,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/obayashiseishinjoshigakuin/examination/,系列幼稚園なし,2026-12-10
+B128310000088,2025,2024年9月(A日程･B日程) ※B日程の志願者数はAB日程両出願者を含む,50,4,3,,,,46,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/obayashiseishinjoshigakuin/examination/,系列幼稚園なし,2026-12-10
+B128310000097,2027,2026年9月(A日程 前期･後期),188,182,174,102,86,93,81,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/hibarigaokagakuen/examination/,,2026-12-10
+B128310000097,2026,2025年9月(A日程前期 専願 / 後期 専願･併願),,14,10,,69,67,4,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/hibarigaokagakuen/examination/,,2026-12-10
+B128310000097,2025,2024年9月(A日程),175,171,155,88,87,75,80,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/hibarigaokagakuen/examination/,,2026-12-10
+B128310000113,2026,2025年9月･12月,4,4,4,3,1,3,1,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/takaharokkoisland/examination/,,2026-12-10
+B129310000014,2026,2025年8月･12月･2026年1月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/naraikuei/examination/,,2026-12-10
+B129310000014,2025,2024年9月･2025年2月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/naraikuei/examination/,,2026-12-10
+B129310000014,2024,2023年9月･11月･2024年1月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/naraikuei/examination/,,2026-12-10
+B129310000023,2026,2025年9月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/tezukayama/examination/,,2026-12-10
+B129310000023,2025,2024年9月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/tezukayama/examination/,,2026-12-10
+B129310000023,2024,2023年9月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/tezukayama/examination/,,2026-12-10
+B129310000041,2027,2026年9月・2027年2月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/chibengakuen-naracollege/examination/,,2026-12-10
+B129310000041,2026,2025年9月･2026年1月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/chibengakuen-naracollege/examination/,,2026-12-10
+B129310000041,2025,2024年9月･2025年2月,,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/chibengakuen-naracollege/examination/,,2026-12-10
+B129310000050,2027,2026年9月(A日程)･11月(B日程)･2027年2月(C日程),,45,41,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/naragakuen/examination/,,2026-12-10
+B129310000050,2026,2025年9月(A日程)･11月(B日程)･2026年2月(C日程),61,59,52,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/naragakuen/examination/,,2026-12-10
+B129310000050,2025,2024年9月(A日程)･11月(B日程)･2025年2月(C日程),47,47,46,,,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/naragakuen/examination/,,2026-12-10
+B129310000069,2027,2026年9月(1次)･10月(2次),,52,50,,59,54,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kinkidaigakufuzoku/examination/,,2026-12-10
+B129310000069,2026,2025年9月(1次)･12月(2次),,,85,,55,46,39,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kinkidaigakufuzoku/examination/,,2026-12-10
+B129310000069,2025,2024年9月(1次)･2025年2月(2次),,,84,,62,54,30,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/kinkidaigakufuzoku/examination/,,2026-12-10
+B130110000015,2026,2025年1月,110,,,55,55,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/national-school/wakayamadaigakufuzoku/examination/,,2026-12-10
+B130110000015,2024,2023年12月,127,,,59,68,,,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/national-school/wakayamadaigakufuzoku/examination/,,2026-12-10
+B130310000020,2027,2026年9月(A日程)･11月(B日程)･2027年1月(C日程),,54,48,,29,26,22,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/chibengakuen-wakayama/examination/,系列幼稚園なし,2026-12-10
+B130310000020,2026,2025年9月(A日程)･2026年1月(B日程),,21,20,,26,24,1,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/chibengakuen-wakayama/examination/,系列幼稚園なし,2026-12-10
+B130310000020,2025,2024年9月(A日程)･2025年1月(B日程),,29,28,,25,23,2,公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/chibengakuen-wakayama/examination/,系列幼稚園なし,2026-12-10
+B130310000039,2027,2026年10月(第1回)･2027年1月(第2回),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/utsuhonomorigakuen/examination/,2025年4月開校,2026-12-10
+B130310000039,2026,2025年10月(第1回)･12月(第2回)･2026年2月(第3回),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/utsuhonomorigakuen/examination/,2025年4月開校,2026-12-10
+B130310000039,2025,2024年12月(第1回)･2025年2月(第2回)･3月(第3回),,,,,,,,非公表,お受験じょうほう（関西版）,民間,https://www.ojuken.jp/kansai/school/utsuhonomorigakuen/examination/,2025年4月開校,2026-12-10
