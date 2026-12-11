@@ -18,6 +18,7 @@
     nenchu: { rate: .85, pitch: 1.05, auto: false, fill: true, young: true },
     nencho: { rate: .9, pitch: 1, auto: false, fill: false, young: false },
     '6sai': { rate: .9, pitch: 1, auto: false, fill: false, young: false },
+    '1nen': { rate: .95, pitch: 1, auto: false, fill: false, young: false },
   };
   let AGE = '', CFG = {}, PRAISE = [], RETRY = '';
   const setAge = drill => {
@@ -275,7 +276,7 @@
     const t = document.querySelector('.story-text');
     const hidden = t.classList.toggle('closed');
     b.textContent = hidden ? 'お話をもういちど見る' : 'お話をかくして、しつもんへ';
-    if (hidden) { stopSpeak(); document.querySelector('.sheet').scrollIntoView({ behavior: 'smooth' }); }
+    if (hidden) { stopSpeak(); (document.querySelector('.sheet') || document.querySelector('.drill')).scrollIntoView({ behavior: 'smooth' }); }
   }));
   };
 

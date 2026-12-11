@@ -189,7 +189,7 @@ def short(t, n=60):
     return t if len(t) <= n else t[:n - 1] + "…"
 
 
-def problem_pages(hub, ps, age, crumbs, h1, title, desc, back, robots=None):
+def problem_pages(hub, ps, age, crumbs, h1, title, desc, back, robots=None, pre=None):
     """1問ずつのページ（{一覧のURL から .html をとったもの}/{番号}.html）。こたえと考え方（保護者の方へ）つき"""
     base, total = hub[:-5], len(ps)
     for i, p in enumerate(ps):
@@ -199,7 +199,7 @@ def problem_pages(hub, ps, age, crumbs, h1, title, desc, back, robots=None):
         nxt = f'<a class="next" data-pj href="{base}/{n + 1}.html">つぎへ</a>' if n < total else '<button type="button" class="next">おわる</button>'
         dots = "".join(f'<a data-pj href="{base}/{k}.html"' + (' class="cur" aria-current="page"' if k == n else "") + f' aria-label="{k}もんめ"></a>'
                        for k in range(1, total + 1))
-        body = (f'<h1 class="qh1">{esc(h1(n, p))}</h1>'
+        body = (f'<h1 class="qh1">{esc(h1(n, p))}</h1>' + (pre(n, p) if pre else "") +
                 f'<div class="drill single" data-age="{age}" data-set="{hub}" data-n="{n}" data-total="{total}">'
                 f'<div class="qtop noprint"><a class="quit" href="{hub}">やめる</a><span class="count">{n} / {total}</span></div>'
                 + problem_html(n, p) +
@@ -247,7 +247,7 @@ def ohanashi_pages(crumbs):
     links = []
     for s in stories:
         path = f"/shogaku/taisaku/ohanashi/hanashi-{s['id']}.html"
-        qs, ans = [], []
+        qs, ans, ps = [], [], []
         for j, q in enumerate(s["questions"]):
             if "count" in q:
                 fig = draw.svg(draw.answer_boxes(5), 60)
@@ -262,16 +262,25 @@ def ohanashi_pages(crumbs):
                 ans.append(q["choices"][q["answer"]])
                 kind, key = "choice", q["answer"]
             qs.append(f'<section class="q"{q_attrs(kind, key)}><h3>しつもん {j + 1}</h3><p class="yomiage"><span>読み上げ</span>{esc(q["read"])}</p>{fig}{CTRL}</section>')
-        body = (f'<h1>お話の記憶「{esc(s["title"])}」（{LEVELS[s["level"]]}）</h1>' + PRINT_NOTE +
-                f'<section class="story"><h2>お話（保護者の方が読みます）</h2><p class="small">子どもには見せずに、1回だけゆっくり読み上げてください。読み終わったら、次の質問のページを渡します。</p>'
-                f'<p class="story-text">{esc(s["text"])}</p>'
-                '<p class="noprint"><button type="button" class="speak-story">お話をよみあげる</button>'
-                '<button type="button" class="hide-story">お話をかくして、しつもんへ</button></p></section>'
+            ps.append(dict(type="お話の記憶", read=q["read"], svg=fig, answer=ans[-1], kind=kind, key=key))
+        story = (f'<section class="story"><h2>お話（保護者の方が読みます）</h2><p class="small">子どもには見せずに、1回だけゆっくり読み上げてください。読み終わったら、次の質問のページを渡します。</p>'
+                 f'<p class="story-text">{esc(s["text"])}</p>'
+                 '<p class="noprint"><button type="button" class="speak-story">お話をよみあげる</button>'
+                 '<button type="button" class="hide-story">お話をかくして、しつもんへ</button></p></section>')
+        body = (f'<h1>お話の記憶「{esc(s["title"])}」（{LEVELS[s["level"]]}）</h1>' + start_html(path, len(ps)) + PRINT_NOTE + story +
                 f'<div class="sheet drill" data-age="hanashi"><h2>しつもん</h2>{"".join(qs)}</div>' + answers_html(ans) +
                 '<p class="noprint"><a href="/shogaku/taisaku/ohanashi/">お話の記憶のガイドにもどる</a></p>')
         write(path, page(f"お話の記憶「{s['title']}」（{LEVELS[s['level']]}）｜小学校受験の対策｜まなびナビ",
                          f"小学校受験のお話の記憶の練習。自作のお話「{s['title']}」と質問{len(s['questions'])}問（印刷用・答えつき）。",
                          path, body, crumbs + [(s["title"], path)]))
+        again = (f'<details class="story-again noprint"><summary>お話をもういちど見る（保護者の方へ）</summary>'
+                 f'<p class="story-text">{esc(s["text"])}</p></details>')
+        problem_pages(path, ps, "hanashi", crumbs + [(s["title"], path)],
+                      h1=lambda n, p, s=s: f"お話の記憶「{s['title']}」しつもん{n}",
+                      title=lambda n, p, s=s: f"お話の記憶「{s['title']}」しつもん{n}（{LEVELS[s['level']]}）｜小学校受験の対策｜まなびナビ",
+                      desc=lambda n, p, s=s: f"{short(p['read'])} 自作のお話「{s['title']}」の{n}問目。画面で答えられて、こたえと考え方つき。",
+                      back=f"「{s['title']}」（お話と全{len(ps)}問・印刷）にもどる",
+                      pre=lambda n, p, story=story, again=again: story if n == 1 else again)
         links.append((s["level"], f'<li><a href="{path}">「{esc(s["title"])}」</a><span class="small">（質問{len(s["questions"])}問）</span></li>'))
     # 段階ごとにまとめて並べる（URLの番号は、前からあるお話のURLを変えないために、作った順のまま）
     return "".join(f'<h3>{LEVELS[lv]}（{sum(1 for l, _ in links if l == lv)}話）</h3><ul class="renshu">' + "".join(h for l, h in links if l == lv) + "</ul>"

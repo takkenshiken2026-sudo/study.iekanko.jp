@@ -54,6 +54,33 @@ def _onaji(rng):
                 svg=svg(body, 395), answer=f"{POS2[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
 
 
+FOOD = ["りんご", "バナナ", "いちご", "みかん", "ぶどう", "おにぎり", "トマト", "すいか", "にんじん"]
+NOT_FOOD = ["くつ", "ぼうし", "くるま", "ボール", "かさ", "ほん", "コップ", "でんしゃ", "ふうせん"]
+ANIMALS = ["いぬ", "ねこ", "うさぎ", "くま", "とり", "さかな"]
+VEHICLES = ["くるま", "でんしゃ", "ひこうき", "ふね"]
+
+
+def _taberu(rng):
+    t = rng.choice(FOOD)
+    opts = [t, rng.choice(NOT_FOOD)]
+    rng.shuffle(opts)
+    body = choices(10, opts, size=200, draw=icon_in)
+    return dict(type="たべもの", read="もぐもぐ たべられるのは どっち？ ゆびで さわってね。",
+                svg=svg(body, 220), answer=f"{POS2[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
+
+
+def _doubutsu(rng):
+    if rng.random() < .5:
+        t, other, read = rng.choice(ANIMALS), rng.choice([v for v in VEHICLES if v != "くるま"] + ["くるま"]), "どうぶつは どっち？"
+    else:
+        t, other, read = rng.choice(VEHICLES), rng.choice(ANIMALS), "のりものは どっち？"
+    opts = [t, other]
+    rng.shuffle(opts)
+    body = choices(10, opts, size=200, draw=icon_in)
+    return dict(type="どうぶつ・のりもの", read=f"{read} ゆびで さわってね。",
+                svg=svg(body, 220), answer=f"{POS2[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
+
+
 def _sets():
     def make(seed, plan):
         return lambda: uniq_problems(random.Random(seed), plan)
@@ -64,6 +91,10 @@ def _sets():
          make("1sai-oto", [_oto] * COUNT)),
         ("onaji", "おなじは どっち", "上の絵と同じ絵を、2つの絵から選ぶ",
          make("1sai-onaji", [_onaji] * COUNT)),
+        ("taberu", "たべもの", "「もぐもぐ たべられるのは どっち？」2つの絵から食べものを選ぶ",
+         make("1sai-taberu", [_taberu] * COUNT)),
+        ("nakama", "どうぶつ・のりもの", "「どうぶつは どっち？」「のりものは どっち？」2つの絵から選ぶ",
+         make("1sai-nakama", [_doubutsu] * COUNT)),
     ]
 
 
