@@ -1282,6 +1282,7 @@ B113311200036,station,2,成城学園前駅（小田急電鉄 小田原線）,722
 B113311200036,station,3,喜多見駅（小田急電鉄 小田原線）,1802,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113311200036,students,1,639名,639,公式,成城学園初等学校「児童数・通学」,https://www.seijogakuen.ed.jp/shoto/about/students-area/,2026年5月現在 学年別児童数の合計,中,2026-12-11
 B113311200045,aerial,0,/assets/aerial/b113311200045.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B113311200045,classes,1,全12学級,,公式,聖ドミニコ学園小学校「Webパンフレット」,https://www.dominic.ed.jp/assets/files/elementary/web-pamphlet.pdf,2025年4月現在 学級数,中,2026-12-11
 B113311200045,events,1,運動会,,official,公式サイト,https://www.dominic.ed.jp/elementary/campuslife/event/,行事名のみ（語彙照合）,中,2026-12-11
 B113311200045,events,2,林間学校,,official,公式サイト,https://www.dominic.ed.jp/elementary/campuslife/event/,行事名のみ（語彙照合）,中,2026-12-11
 B113311200045,events,3,修学旅行,,official,公式サイト,https://www.dominic.ed.jp/elementary/campuslife/event/,行事名のみ（語彙照合）,中,2026-12-11
@@ -1304,6 +1305,7 @@ B113311200045,location,0,"35.623830,139.620474",,公的データ,国土数値情
 B113311200045,station,1,用賀駅（東急電鉄 田園都市線）,1282,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113311200045,station,2,二子玉川駅（東急電鉄 大井町線・東急電鉄 田園都市線）,1474,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113311200045,station,3,二子新地駅（東急電鉄 田園都市線）,1852,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B113311200045,students,1,461名,461,公式,聖ドミニコ学園小学校「Webパンフレット」,https://www.dominic.ed.jp/assets/files/elementary/web-pamphlet.pdf,2025年4月現在 学級別在籍児童数の合計,中,2026-12-11
 B113311200054,aerial,0,/assets/aerial/b113311200054.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B113311200054,events,1,運動会,,official,公式サイト,https://www.tcu-elementary.ed.jp/student-life/school-life.html,行事名のみ（語彙照合）,中,2026-12-11
 B113311200054,events,2,遠足,,official,公式サイト,https://www.tcu-elementary.ed.jp/student-life/school-life.html,行事名のみ（語彙照合）,中,2026-12-11
@@ -4836,7 +4838,7 @@ B144110000019,station,1,西大分駅（JR日豊線）,1256,公的データ,国�
 B144110000019,station,2,大分駅（JR久大線・JR日豊線・JR豊肥線）,1461,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B144110000019,station,3,古国府駅（JR久大線）,2298,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B144310000015,aerial,0,/assets/aerial/b144310000015.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
-B144310000015,classes,1,1学年2クラス,2,official,公式サイト,,「各学年/1学年○クラス」の記述,中,2026-12-11
+B144310000015,classes,1,1学年2クラス（全12学級）,2,公式,明星小学校（大分）「学校案内2026」,https://myojo-es.jp/annai/gakkouannnai2026.pdf,令和8年5月1日現在 学級数,中,2026-12-11
 B144310000015,events,1,運動会,,official,公式サイト,https://myojo-es.jp/gyouji/gyouji.html,行事名のみ（語彙照合）,中,2026-12-11
 B144310000015,events,2,遠足,,official,公式サイト,https://myojo-es.jp/gyouji/gyouji.html,行事名のみ（語彙照合）,中,2026-12-11
 B144310000015,events,3,宿泊学習,,official,公式サイト,https://myojo-es.jp/gyouji/gyouji.html,行事名のみ（語彙照合）,中,2026-12-11
@@ -4853,6 +4855,7 @@ B144310000015,location,0,"33.285286,131.483478",,公的データ,国土数値情
 B144310000015,station,1,雲泉寺駅（ラクテンチ 別府ラクテンチケーブル線）,1181,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B144310000015,station,2,乙原駅（ラクテンチ 別府ラクテンチケーブル線）,1206,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B144310000015,station,3,別府駅（JR日豊線）,1688,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B144310000015,students,1,216名,216,公式,明星小学校（大分）「学校案内2026」,https://myojo-es.jp/annai/gakkouannnai2026.pdf,令和8年5月1日現在 学年別児童数の合計,中,2026-12-11
 B145110000018,aerial,0,/assets/aerial/b145110000018.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B145110000018,exam_date,1,2026-12-06,,公式,学校の公式資料（募集要項）,https://www.miyazaki-u.ac.jp/fes/page-2192/page-3184/,2026/12/6（男女別に午前・午後）,中,2026-12-07
 B145110000018,location,0,"31.924529,131.416974",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 66m,高,2026-12-11
