@@ -96,7 +96,7 @@ for p in glob.glob('shogaku/**/*.html', recursive=True):
 # 対策ガイド：ページがそろっているか・使わない表現がないか・出典があるか
 tp = glob.glob('shogaku/taisaku/**/*.html', recursive=True)
 info.append(f'対策ガイド {len(tp)}ページ')
-if len(tp) < 19: fail.append(f'対策ガイドのページが足りない（{len(tp)}）')
+if len(tp) < 47: fail.append(f'対策ガイドのページが足りない（{len(tp)}）')
 for p in tp:
     t = open(p, encoding='utf-8').read()
     for w in ('合格できる', '必ず合格', '必勝', '絶対に受か', '合格保証', '確実に合格'):

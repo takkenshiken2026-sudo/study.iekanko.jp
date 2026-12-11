@@ -302,6 +302,145 @@ def mensetsu_kei():
             '形は年度や入試の回によって変わることがあります。</p>')
 
 
+
+# ---------- 学校の一覧・時期の集計（カレンダー・読み物・試験の形で探す） ----------
+SHUTO = {"東京", "神奈川", "埼玉", "千葉"}
+KANSAI = {"大阪", "京都", "兵庫", "奈良", "和歌山", "滋賀"}
+
+
+def _csv(name):
+    return list(csv.DictReader(open(os.path.join(ROOT, "data", name), encoding="utf-8")))
+
+
+def master():
+    return {r["school_code"]: r for r in _csv("schools_master.csv")}
+
+
+def school_url():
+    d = json.load(open(os.path.join(ROOT, "shogaku", "sagasu", "schools.json"), encoding="utf-8"))
+    return {re.search(r"/([a-z]\d+)\.html", x["u"]).group(1).upper(): x["u"] for x in d["schools"]}
+
+
+def group_of(m):
+    if m["establishment"] == "国立":
+        return "国立"
+    if m["establishment"] == "私立":
+        return "首都圏の私立" if m["pref"] in SHUTO else "関西の私立" if m["pref"] in KANSAI else "そのほかの地域の私立"
+    return ""
+
+
+ENTRY_YEAR = 2027  # 集計の対象にする入学年度（データを翌年度分に更新したら変える）
+GROUPS = ["首都圏の私立", "関西の私立", "そのほかの地域の私立", "国立"]
+
+
+def month_table(kind):
+    """kind=exam: 最初の試験日の月 / app: 出願開始の月（入学年度の前年4月〜入学年1月の範囲）"""
+    ms = master()
+    first = {}
+    if kind == "exam":
+        for r in _csv("school_facts.csv"):
+            if r["field"] == "exam_date" and r["value"]:
+                first[r["school_code"]] = min(first.get(r["school_code"], "9"), r["value"])
+    else:
+        for r in _csv("schools_exam.csv"):
+            d = re.findall(r"20\d\d-\d\d-\d\d", r["application_period"])
+            if d:
+                first[r["school_code"]] = min(d)
+    y0 = ENTRY_YEAR - 1
+    months = [f"{y0}-{m:02d}" for m in range(4, 13)] + [f"{int(y0) + 1}-01", f"{int(y0) + 1}-02"]
+    cnt = {g: {mm: 0 for mm in months} for g in GROUPS}
+    tot = {g: 0 for g in GROUPS}
+    for c, v in first.items():
+        g = group_of(ms[c]) if c in ms else ""
+        if g in cnt and v[:7] in cnt[g]:
+            cnt[g][v[:7]] += 1
+            tot[g] += 1
+    used = [mm for mm in months if any(cnt[g][mm] for g in GROUPS)]
+    head = "".join(f"<th>{int(mm[5:])}月</th>" for mm in used)
+    rows = ""
+    for g in GROUPS:
+        cells = ""
+        for mm in used:
+            n = cnt[g][mm]
+            share = n / tot[g] if tot[g] else 0
+            cls = ' class="hi"' if share >= .25 else ""
+            cells += f"<td{cls}>{n or ''}</td>"
+        rows += f"<tr><th>{g}</th>{cells}<td>{tot[g]}校</td></tr>"
+    what = "最初の試験日（面接を先に行う学校は面接の日）" if kind == "exam" else "出願の受付が始まる日"
+    return (f'<div class="table-scroll"><table class="list guide months"><thead><tr><th></th>{head}<th>計</th></tr></thead><tbody>{rows}</tbody></table></div>'
+            f'<p class="small">{what}が各月にある学校の数（{int(y0) + 1}年4月入学の入試。学校の公式資料から当サイトが集めたデータ）。色のついた月は、その地域の学校の4分の1以上が集まる月です。'
+            '首都圏＝東京・神奈川・埼玉・千葉、関西＝大阪・京都・兵庫・奈良・和歌山・滋賀。</p>')
+
+
+def school_list(codes, note=""):
+    ms, url = master(), school_url()
+    by = {}
+    for c in codes:
+        if c in ms:
+            by.setdefault((ms[c]["pref_code"], ms[c]["pref"]), []).append(c)
+    out = []
+    for (pc, pn), cs in sorted(by.items()):
+        items = "、".join(f'<a href="{url[c]}">{esc(ms[c]["name"])}</a>' if c in url else esc(ms[c]["name"]) for c in sorted(cs, key=lambda c: ms[c]["name"]))
+        out.append(f"<li><strong>{esc(pn)}</strong>：{items}</li>")
+    return f'<p class="small">{len(codes)}校{note}</p><ul class="schools">' + "".join(out) + "</ul>"
+
+
+def _fact_codes(field, value=None, pred=None):
+    out = set()
+    for r in _csv("school_facts.csv"):
+        if r["field"] == field and (value is None or r["value"] == value) and (pred is None or pred(r)):
+            out.add(r["school_code"])
+    return out
+
+
+def interview_kind(e):
+    if any(k in e for k in ("親子", "一緒", "同伴")):
+        return 0
+    oya = any(k in e for k in ("保護者", "親", "両親"))
+    ko = any(k in e for k in ("児童", "本人", "志願者", "子ども", "子供", "幼児", "受験者"))
+    return 3 if oya and ko else 1 if oya else 2 if ko else 4
+
+
+def katachi_list(key):
+    ex = _csv("schools_exam.csv")
+    if key == "nopaper":
+        return school_list(_fact_codes("exam_paper", "無"), "（ペーパーテストを「行わない」と分かった学校）")
+    if key == "oyako":
+        return school_list(_fact_codes("exam_interview", "有", lambda r: r["evidence"] and interview_kind(r["evidence"]) == 0), "（親子面接と記載のある学校）")
+    if key == "hogosha":
+        return school_list(_fact_codes("exam_interview", "有", lambda r: r["evidence"] and interview_kind(r["evidence"]) == 1), "（保護者のみの面接と記載のある学校）")
+    if key == "chusen":
+        return school_list({r["school_code"] for r in ex if r["lottery"].startswith("あり")}, "（募集要項に抽選があると書かれている学校）")
+    if key == "getsurei":
+        return school_list(_fact_codes("exam_age", "あり"), "（民間サイトで「月齢を考慮する」とされている学校）")
+    if key == "seisaku":
+        f = ("exam_exercise", "exam_behavior", "exam_individual", "exam_paper")
+        return school_list(set().union(*[_fact_codes(x, "有", lambda r: any(w in r["evidence"] for w in ("制作", "工作", "絵画", "巧緻"))) for x in f]),
+                           "（試験の中身に制作・工作・絵画・巧緻性の記載がある学校）")
+    raise KeyError(key)
+
+
+def kokuritsu_stats():
+    ms = master()
+    ex = [r for r in _csv("schools_exam.csv") if ms.get(r["school_code"], {}).get("establishment") == "国立"]
+    n = len(ex)
+    lot = sum(r["lottery"].startswith("あり") for r in ex)
+    area = sum(bool(r["eligibility_area"].strip()) for r in ex)
+    return ('<div class="table-scroll"><table class="list guide"><thead><tr><th>項目</th><th>学校の数</th></tr></thead><tbody>'
+            f'<tr><td>当サイトに載っている国立の小学校</td><td>{n}校</td></tr>'
+            f'<tr><td>募集要項に「抽選がある」と書かれている学校</td><td>{lot}校</td></tr>'
+            f'<tr><td>住んでいる地域（通学区域）の条件がある学校</td><td>{area}校</td></tr>'
+            '</tbody></table></div><p class="small">当サイトが各校の募集要項などの公式資料から集めたデータ。'
+            '抽選の有無が書かれていない学校もあるため、抽選がある学校は実際にはもっと多い可能性があります。</p>')
+
+
+def getsurei_stats():
+    rows = [r for r in _csv("school_facts.csv") if r["field"] == "exam_age"]
+    y = sum(r["value"] == "あり" for r in rows)
+    return (f'<p>民間サイトの情報では、月齢の考慮について分かった{len(rows)}校のうち、「考慮あり」が{y}校、「考慮なし」が{len(rows) - y}校です。'
+            '学校ごとの情報は、各学校のページの「試験で行うこと」に載せています。</p>')
+
+
 # ---------- 出力 ----------
 WRITTEN = []
 
@@ -352,6 +491,15 @@ NONPAPER = (
         ("言語", ["言語"]), ("常識", ["常識"]), ("推理・思考", ["推理", "思考"])], "記載されている内容")}),
     ("mensetsu", "面接", {"kei": mensetsu_kei}),
 )
+READING = (
+    ("jiki", "時期別の準備カレンダー", {"exam": lambda: month_table("exam"), "app": lambda: month_table("app")}),
+    ("junbi", "準備は必要？学校の考え方", {}),
+    ("tsukirei", "早生まれ・月齢", {"stats": getsurei_stats}),
+    ("kyoushitsu", "幼児教室を使う・使わない", {}),
+    ("kokuritsu", "国立附属小学校のしくみ", {"stats": kokuritsu_stats, "chusen": lambda: katachi_list("chusen")}),
+    ("shutsugan", "出願の流れと願書の準備", {}),
+    ("katachi", "試験の形から学校を見る", {k: (lambda k=k: katachi_list(k)) for k in ("nopaper", "oyako", "hogosha", "chusen", "getsurei", "seisaku")}),
+)
 
 
 def build():
@@ -369,7 +517,7 @@ def build():
     links = ohanashi_pages(cr)
     guide("ohanashi", "/shogaku/taisaku/ohanashi/", cr, {"renshu": lambda: links})
     guide("seikatsu", "/shogaku/taisaku/seikatsu/", top + [("生活習慣のチェック表", "/shogaku/taisaku/seikatsu/")], {"checklist": checklist})
-    for name, label, hooks in NONPAPER:
+    for name, label, hooks in NONPAPER + READING:
         guide(name, f"/shogaku/taisaku/{name}/", top + [(label, f"/shogaku/taisaku/{name}/")], hooks)
     print(f"対策ガイド {len(WRITTEN)}ページ（{ROBOTS}）")
     return WRITTEN

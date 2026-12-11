@@ -254,6 +254,26 @@ def exam_html(code):
     return h
 
 
+# 受験対策ガイド（/shogaku/taisaku/）への案内。ガイドを公開（index）にするときに True にする
+TAISAKU_PUBLIC = False
+TAISAKU_LINKS = {"ペーパー": ("ペーパーテスト", "/shogaku/taisaku/"), "行動観察": ("行動観察", "/shogaku/taisaku/koudou/"),
+                 "運動": ("運動", "/shogaku/taisaku/undou/"), "個別テスト": ("個別テスト・口頭試問", "/shogaku/taisaku/kobetsu/"),
+                 "面接": ("面接", "/shogaku/taisaku/mensetsu/")}
+
+
+def taisaku_html(code):
+    if not TAISAKU_PUBLIC:
+        return ""
+    yes, _ = exam_kinds(code)
+    links = [TAISAKU_LINKS[l] for l, _ in yes if l in TAISAKU_LINKS]
+    h = '<h3>この学校の試験に向けた準備</h3><p>'
+    if links:
+        h += "この学校の試験で行う内容について、家庭での準備のしかたをまとめています："
+        h += "、".join(f'<a href="{u}">{esc(n)}</a>' for n, u in links) + "。"
+    h += '分野ごとの練習問題やチェック表は<a href="/shogaku/taisaku/">受験対策ガイド</a>にあります。</p>'
+    return h
+
+
 def yen(v):
     return f"{int(v):,}円" if v not in ("", None) else ""
 
@@ -531,6 +551,7 @@ def school_page(m, e, img, crumbs, pq=None):
         body += "".join(f"<tr><th>{esc(lab)}</th><td>{esc(v)}</td></tr>" for lab, v in rows)
         body += "</tbody></table>"
     body += exam_html(m["school_code"])
+    body += taisaku_html(m["school_code"])
     body += fees_html(m)
     body += results_html(m["school_code"])
     body += hensachi_html(m["school_code"])
@@ -639,6 +660,9 @@ def main():
              '<a href="/shogaku/hensachi/">偏差値ランキング（全国・地域別）</a>をご覧ください。</p>')
     body += ('<h2>条件で探す・地図で探す</h2><p>地域・授業料・試験の内容・駅からの距離などで絞り込める<a href="/shogaku/sagasu/">条件で探す・比べる</a>と、'
              '<a href="/shogaku/chizu/">地図から探す</a>があります。</p>')
+    if TAISAKU_PUBLIC:
+        body += ('<h2>受験対策ガイド</h2><p>試験で何を見られるのか、家庭でどんな練習ができるのかを分野ごとにまとめた'
+                 '<a href="/shogaku/taisaku/">受験対策ガイド</a>があります。画面で解ける練習問題や印刷できるチェック表もあります。</p>')
     body += ('<h2>試験日・併願について</h2><p>全国の試験日を日付順に並べた<a href="/shogaku/calendar/">併願カレンダー</a>があります。</p>')
     body += ('<h2>学費・倍率について</h2><p>私立小学校の授業料・入学金は<a href="/shogaku/gakuhi/">学費一覧</a>に、'
              '志願者数・合格者数は<a href="/shogaku/bairitsu/">倍率一覧</a>にまとめています。</p>')

@@ -57,3 +57,10 @@ svg.fig g.drawn line{stroke:#e5484d;stroke-width:5;stroke-linecap:round;pointer-
 .story-text.closed{display:none}
 .story .noprint button{margin-right:8px}
 @media print{.answers{display:block!important}.story-text.closed{display:block!important}svg.fig .mark,svg.fig g.drawn line{display:none}svg.fig circle.dot.on{fill:#333}}
+/* 時期の表・学校の一覧 */
+table.months td,table.months th{text-align:center;white-space:nowrap}
+table.months tbody th{text-align:left}
+table.months td.hi{background:#dff0e6;font-weight:700}
+ul.schools{padding-left:1.2em}
+ul.schools li{margin:.35em 0;line-height:1.8}
+@media print{h2,h3{break-after:avoid;page-break-after:avoid}table.check tr{break-inside:avoid}}
