@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
+# サイト運営用のファイル（ページではないもの）は検索の対象外にする
+Disallow: /CLAUDE.md
+Disallow: /README.md
+Disallow: /scripts/
+Disallow: /data/
 
 Sitemap: https://study.iekanko.jp/sitemap.xml

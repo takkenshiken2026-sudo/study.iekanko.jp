@@ -11,6 +11,8 @@
 
 ## 注意
 - `CNAME`（study.iekanko.jp）は削除しない。
+- リポジトリは公開で、GitHub Pages がルートをそのまま配信する（`CLAUDE.md`・`scripts/`・`data/` もURLを開けば見える）。
+  パスワード・個人情報は絶対に置かない。運営用ファイルは `robots.txt` で検索の対象外にしてある（新しい運営用フォルダを足したらそこにも追加）。
 - 本体 iekanko.jp は別リポジトリ（takkenshiken2026-sudo/iekanko.jp）。
   **本体リポジトリの Pages 設定の Custom domain は絶対に変更しない**（変えると iekanko.jp が止まる）。
 - 受験情報は学校の公式情報（募集要項・公式サイト）を出典に、確認日つきで載せる。推測で埋めない。
