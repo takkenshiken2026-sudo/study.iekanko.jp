@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts", "youji"))
 import build_taisaku as bt  # noqa: E402
 import nensho, nenchu, nencho  # noqa: E402
 
-ROBOTS = "noindex,follow"  # 未公開（ユーザーの指示で index にする）
+ROBOTS = "index,follow"  # 2026-12-11 公開（ユーザーの指示）
 OUT = os.path.join(ROOT, "youji")
 DATA = os.path.join(ROOT, "data", "youji")
 esc = bt.esc
