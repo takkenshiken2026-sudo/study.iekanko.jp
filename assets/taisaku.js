@@ -202,16 +202,24 @@
     q._read = () => { if (sp) speak(readText(q), sp); };
   });
 
-  // ---- 1もんずつ（小さい子が、たくさんの問題を見て迷ったり、まちがえて先へ進んだりしないように） ----
+  // ---- 1もんずつ（1問ごとに画面が切りかわる。小さい子が、たくさんの問題を見て迷ったり、まちがえて先へ進んだりしないように） ----
+  // 問題だけを画面いっぱいに出し、「つぎへ」で次の問題に切りかわる。アドレスに #q3 のように問題の番号がつくので、
+  // ブラウザの「もどる」で前の問題にもどれ、ページを読みこみ直しても同じ問題から続けられる。
   if (drill && qs.length > 1 && AGE !== 'hanashi') {
+    const N = qs.length;
     const bar = h('div', 'modebar noprint');
-    const bOne = h('button', 'mode', '1もんずつ とく'), bAll = h('button', 'mode', 'ぜんぶ ならべる');
-    bOne.type = bAll.type = 'button';
+    const bOne = h('button', 'mode on', '1もんずつ とく'); bOne.type = 'button';
+    bar.append(bOne);
+    drill.before(bar);
+
+    const top = h('div', 'focustop noprint');
+    const quit = h('button', 'quit', 'やめる'); quit.type = 'button';
+    const count = h('span', 'count');
     const autoLab = h('label', 'autoread');
     const autoBox = document.createElement('input'); autoBox.type = 'checkbox'; autoBox.checked = CFG.young && canSpeak;
-    autoLab.append(autoBox, document.createTextNode(' もんだいを じどうで よむ'));
-    bar.append(bOne, bAll); if (canSpeak) bar.append(autoLab);
-    drill.before(bar);
+    autoLab.append(autoBox, document.createTextNode(' じどうで よむ'));
+    top.append(quit, count); if (canSpeak) top.append(autoLab);
+    drill.prepend(top);
 
     const nav = h('div', 'focusnav noprint');
     const prev = h('button', 'prev', 'まえへ'), next = h('button', 'next', 'つぎへ'), dots = h('div', 'dots');
@@ -223,47 +231,68 @@
 
     let cur = 0, focus = false;
     const backA = [...document.querySelectorAll('main p.noprint a')].pop();
-    const show = (i, read) => {
-      cur = Math.max(0, Math.min(qs.length - 1, i));
-      qs.forEach((q, j) => { q.hidden = focus && j !== cur; });
-      done.hidden = true; nav.hidden = !focus;
+    const hashOf = i => (i >= N ? '#owari' : `#q${i + 1}`);
+    const fromHash = () => { const m = /^#q(\d+)$/.exec(location.hash); return m ? Math.min(N, Math.max(1, +m[1])) - 1 : location.hash === '#owari' ? N : null; };
+    const go = (i, read, push) => {
+      if (push && location.hash !== hashOf(i)) history.pushState({ q: i }, '', hashOf(i));
+      if (i >= N) return finish();
+      stopSpeak();
+      cur = Math.max(0, Math.min(N - 1, i));
+      qs.forEach((q, j) => { q.hidden = j !== cur; q.classList.remove('enter'); });
+      void qs[cur].offsetWidth; qs[cur].classList.add('enter');
+      done.hidden = true; nav.hidden = false;
+      count.textContent = `${cur + 1} / ${N}`;
+      paint();
+      window.scrollTo(0, 0);
+      if (read && autoBox.checked) setTimeout(() => qs[cur]._read(), 400);
+    };
+    const paint = () => {
       [...dots.children].forEach((d, j) => { d.className = (qs[j]._solved ? 'ok ' : '') + (j === cur ? 'cur' : ''); });
       prev.disabled = cur === 0;
-      next.textContent = cur === qs.length - 1 ? 'おわる' : 'つぎへ';
+      next.textContent = cur === N - 1 ? 'おわる' : 'つぎへ';
       next.classList.toggle('go', !!qs[cur]._solved);
-      if (focus) {
-        stopSpeak();
-        bar.scrollIntoView({ block: 'start', behavior: 'smooth' });
-        if (read && autoBox.checked) setTimeout(() => qs[cur]._read(), 350);
-      }
     };
-    const finish = () => {
+    function finish() {
       stopSpeak();
       const n = qs.filter(q => q._solved).length;
       qs.forEach(q => { q.hidden = true; }); nav.hidden = true; done.hidden = false;
+      count.textContent = 'おわり';
       done.innerHTML = '';
       const stars = h('p', 'stars'); qs.forEach(q => stars.appendChild(h('span', q._solved ? 'ok' : '')));
-      const msg = n === qs.length ? 'ぜんぶ できたね！' : `${qs.length}もんのうち、${n}もん できたね`;
+      const msg = n === N ? 'ぜんぶ できたね！' : `${N}もんのうち、${n}もん できたね`;
       const again = h('button', 'next go', 'もういちど さいしょから'); again.type = 'button';
-      again.addEventListener('click', () => { qs.forEach(q => { q.querySelector('button.clear').click(); q._solved = false; }); show(0, true); });
+      again.addEventListener('click', () => { qs.forEach(q => { q.querySelector('button.clear').click(); q._solved = false; }); go(0, true, true); });
       done.append(h('p', 'msg', msg), stars, again);
       if (backA) { const back = document.createElement('a'); back.href = backA.href; back.textContent = 'もどる'; back.className = 'back'; done.append(back); }
+      window.scrollTo(0, 0);
       speak(msg, null, 1);
-      bar.scrollIntoView({ block: 'start', behavior: 'smooth' });
-    };
-    const setMode = f => {
+    }
+    const setMode = (f, at) => {
       focus = f; stopSpeak();
       document.body.classList.toggle('focus', f);
-      bOne.classList.toggle('on', f); bAll.classList.toggle('on', !f);
-      if (f) show(cur, false); else { qs.forEach(q => { q.hidden = false; }); nav.hidden = true; done.hidden = true; }
+      top.hidden = !f;
+      if (f) go(at == null ? cur : at, false, false);
+      else {
+        qs.forEach(q => { q.hidden = false; q.classList.remove('enter'); }); nav.hidden = true; done.hidden = true;
+        if (location.hash) history.pushState(null, '', location.pathname);
+      }
     };
-    bOne.addEventListener('click', () => { setMode(true); if (autoBox.checked) qs[cur]._read(); });
-    bAll.addEventListener('click', () => setMode(false));
-    prev.addEventListener('click', () => show(cur - 1, true));
-    next.addEventListener('click', () => (cur === qs.length - 1 ? finish() : show(cur + 1, true)));
-    dots.addEventListener('click', e => { const i = [...dots.children].indexOf(e.target); if (i >= 0) show(i, true); });
-    qs.forEach(q => q.addEventListener('solved', () => { if (focus) show(cur, false); }));
-    setMode(CFG.focus);
+    bOne.addEventListener('click', () => { setMode(true, 0); history.pushState({ q: 0 }, '', hashOf(0)); if (autoBox.checked) qs[0]._read(); });
+    quit.addEventListener('click', () => setMode(false));
+    prev.addEventListener('click', () => go(cur - 1, true, true));
+    next.addEventListener('click', () => go(cur + 1, true, true));
+    dots.addEventListener('click', e => { const i = [...dots.children].indexOf(e.target); if (i >= 0) go(i, true, true); });
+    qs.forEach(q => q.addEventListener('solved', () => { if (focus) paint(); }));
+    window.addEventListener('popstate', () => {
+      const i = fromHash();
+      if (i == null) { if (focus) setMode(false); }
+      else if (!focus) setMode(true, i);
+      else go(i, false, false);
+    });
+    const start = fromHash();
+    if (start != null) setMode(true, start);
+    else if (CFG.focus) { setMode(true, 0); history.replaceState({ q: 0 }, '', hashOf(0)); }
+    else setMode(false);
   }
 
   // ---- 練習の一覧に、せいかいした数を出す ----

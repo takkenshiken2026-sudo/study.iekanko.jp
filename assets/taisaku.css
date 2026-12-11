@@ -107,3 +107,18 @@ body.focus .show-ans,body.focus .answers{display:none!important}
 .focusnav button{white-space:nowrap}
 body.focus .pnote{display:none}
 @media (max-width:600px){.focusnav{gap:6px}.focusnav button{min-width:0;padding:.65em .9em;font-size:1rem}.focusnav .dots{gap:4px}.focusnav .dots span{width:11px;height:11px}}
+
+/* ---- 1もんずつ：問題だけを画面いっぱいに（1問ごとに画面が切りかわる） ---- */
+body.focus .crumbs,body.focus main>h1,body.focus main>.lead,body.focus .pnote,body.focus .modebar,body.focus footer,
+body.focus main>p.noprint,body.focus main>.answers{display:none!important}
+body.focus main{padding-top:4px}
+.focustop{display:flex;align-items:center;gap:12px;margin:6px 0 2px}
+.focustop .quit{font:inherit;font-size:.9rem;padding:.4em 1em;border:0;border-radius:999px;background:#ece8dd;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.focustop .count{font-weight:700;font-size:1.05rem}
+.focustop .autoread{margin-left:auto;font-size:.9rem}
+body.focus .q{margin:8px 0 12px}
+body.focus .q h3{font-size:1.15rem}
+body.focus .q.enter{animation:slidein .28s ease-out}
+@keyframes slidein{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){body.focus .q.enter{animation:none}}
+@media print{.focustop{display:none!important}}
