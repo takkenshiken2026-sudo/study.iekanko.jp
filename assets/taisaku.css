@@ -71,9 +71,9 @@ ul.schools li{margin:.35em 0;line-height:1.8}
 .q svg.fig g.opt,.q svg.fig rect.box,.q svg.fig rect.cell,.q svg.fig circle.hit{cursor:pointer}
 .ctrl button.speak.on,button.speak-story.on{background:#ffe2b8}
 /* 年少・年中：ボタンを大きく、問題を聞くボタンを目立たせる */
-.age-nensho .ctrl button,.age-nenchu .ctrl button{font-size:1.05rem;padding:.6em 1.3em}
-.age-nensho .ctrl button.speak,.age-nenchu .ctrl button.speak{background:#ffefc9;font-weight:700}
-.age-nensho .fb,.age-nenchu .fb{font-size:1.15rem;flex-basis:100%;text-align:center}
+.age-1sai .ctrl button,.age-2sai .ctrl button,.age-nensho .ctrl button,.age-nenchu .ctrl button{font-size:1.05rem;padding:.6em 1.3em}
+.age-1sai .ctrl button.speak,.age-2sai .ctrl button.speak,.age-nensho .ctrl button.speak,.age-nenchu .ctrl button.speak{background:#ffefc9;font-weight:700}
+.age-1sai .fb,.age-2sai .fb,.age-nensho .fb,.age-nenchu .fb{font-size:1.15rem;flex-basis:100%;text-align:center}
 /* こたえあわせの合図 */
 .fb.ok::before{content:"◎ "}
 .fb.ng::before{content:"△ "}

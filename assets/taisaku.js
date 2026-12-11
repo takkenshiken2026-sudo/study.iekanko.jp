@@ -10,11 +10,14 @@
   };
 
   // ---- 年齢ごとの設定（ページの .drill の data-age で決まる） ----
-  // auto：○をつけたらすぐ答え合わせ（年少）／fill：数の四角は左から順にうまる（年少・年中）／young：声でほめる・はげます
+  // auto：○をつけたらすぐ答え合わせ（1歳・2歳・年少）／fill：数の四角は左から順にうまる（年少・年中）／young：声でほめる・はげます
   const CFGS = {
+    '1sai': { rate: .75, pitch: 1.15, auto: true, fill: true, young: true },
+    '2sai': { rate: .75, pitch: 1.15, auto: true, fill: true, young: true },
     nensho: { rate: .8, pitch: 1.1, auto: true, fill: true, young: true },
     nenchu: { rate: .85, pitch: 1.05, auto: false, fill: true, young: true },
     nencho: { rate: .9, pitch: 1, auto: false, fill: false, young: false },
+    '6sai': { rate: .9, pitch: 1, auto: false, fill: false, young: false },
   };
   let AGE = '', CFG = {}, PRAISE = [], RETRY = '';
   const setAge = drill => {
@@ -109,7 +112,7 @@
       if (ok) {
         const m = PRAISE[Math.floor(Math.random() * PRAISE.length)];
         say(m, true); celebrate(); locked = CFG.young; q._solved = true; markDone(qi);
-        if (CFG.young || AGE === 'nencho') speak(m, null, 1);
+        if (CFG.young || AGE === 'nencho' || AGE === '6sai') speak(m, null, 1);
         q.dispatchEvent(new CustomEvent('solved'));
       } else {
         say(RETRY, false);
