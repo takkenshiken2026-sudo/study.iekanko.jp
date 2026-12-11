@@ -1,0 +1,82 @@
+"""練習問題の図を組み立てる共通部品（SVG）。幅 600 の座標系で描く。"""
+from icons import use, color_dot
+
+W = 600
+BOX = 'fill="#fff" stroke="#9a9488" stroke-width="2"'
+
+
+def svg(body, h):
+    return f'<svg class="fig" viewBox="0 0 {W} {h}" xmlns="http://www.w3.org/2000/svg" role="img">{body}</svg>'
+
+
+def label(x, y, t, size=18, anchor="middle"):
+    return f'<text x="{x}" y="{y}" font-size="{size}" text-anchor="{anchor}" fill="#555">{t}</text>'
+
+
+def answer_boxes(y, n=10, size=40):
+    """○をかく四角を横に n 個（数の答えを書く欄）"""
+    gap = 8
+    x0 = (W - (n * size + (n - 1) * gap)) / 2
+    return "".join(f'<rect x="{x0 + i * (size + gap):.1f}" y="{y}" width="{size}" height="{size}" rx="4" {BOX}/>' for i in range(n))
+
+
+def scatter(rng, n, x, y, w, h, size):
+    """n 個の位置を、重ならないように枠の中へばらまく（格子＋少しずらす）"""
+    cols = max(1, int(w // (size * 1.25)))
+    rows = max(1, int(h // (size * 1.25)))
+    cells = rng.sample(range(cols * rows), n)
+    cw, ch = w / cols, h / rows
+    out = []
+    for c in cells:
+        cx = x + (c % cols) * cw + (cw - size) / 2 + rng.uniform(-1, 1) * (cw - size) * .3
+        cy = y + (c // cols) * ch + (ch - size) / 2 + rng.uniform(-1, 1) * (ch - size) * .3
+        out.append((cx, cy))
+    return out
+
+
+def area(x, y, w, h):
+    """絵を入れる枠（うすい背景）"""
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="#f6f4ee"/>'
+
+
+def choices(y, items, size=110, draw=None):
+    """選択肢を横に並べる。items は描画用の値、draw(item, x, y, size) で中身を描く。番号も振る"""
+    n = len(items)
+    gap = 24
+    x0 = (W - (n * size + (n - 1) * gap)) / 2
+    out = []
+    for i, it in enumerate(items):
+        x = x0 + i * (size + gap)
+        out.append(f'<rect x="{x:.1f}" y="{y}" width="{size}" height="{size}" rx="8" {BOX}/>')
+        out.append(draw(it, x, y, size))
+    return "".join(out)
+
+
+def icon_in(name, x, y, size, pad=.16):
+    return use(name, x + size * pad, y + size * pad, size * (1 - 2 * pad))
+
+
+def color_in(c, x, y, size):
+    return color_dot(c, x + size * .1, y + size * .1, size * .8)
+
+
+def grid(cells, x, y, size, n=3, mark="fill"):
+    """n×n のマス目。cells は (行, 列) の集合。mark=fill は黒くぬる、dot は●"""
+    c = size / n
+    out = [f'<rect x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" fill="#fff"/>']
+    for r, k in cells:
+        if mark == "fill":
+            out.append(f'<rect x="{x + k * c:.1f}" y="{y + r * c:.1f}" width="{c:.1f}" height="{c:.1f}" fill="#555"/>')
+        else:
+            out.append(f'<circle cx="{x + (k + .5) * c:.1f}" cy="{y + (r + .5) * c:.1f}" r="{c * .3:.1f}" fill="#333"/>')
+    for i in range(n + 1):
+        out.append(f'<path d="M{x + i * c:.1f} {y:.1f} V{y + size:.1f} M{x:.1f} {y + i * c:.1f} H{x + size:.1f}" stroke="#9a9488" stroke-width="2"/>')
+    return "".join(out)
+
+
+def dots(segs, x, y, size, n=4):
+    """n×n の点。segs は ((r1,c1),(r2,c2)) の線のリスト"""
+    c = size / (n - 1)
+    out = [f'<path d="M{x + a[1] * c:.1f} {y + a[0] * c:.1f} L{x + b[1] * c:.1f} {y + b[0] * c:.1f}" stroke="#333" stroke-width="4" stroke-linecap="round"/>' for a, b in segs]
+    out += [f'<circle cx="{x + j * c:.1f}" cy="{y + i * c:.1f}" r="5" fill="#333"/>' for i in range(n) for j in range(n)]
+    return "".join(out)

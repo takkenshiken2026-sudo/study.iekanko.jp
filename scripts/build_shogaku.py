@@ -864,10 +864,14 @@ def main():
         "受験できる全国の国立・私立小学校を地図で表示。地域を選んで近くの学校を探せます。",
         "/shogaku/chizu/", body, top + [("地図から探す", "/shogaku/chizu/")],
         head='<link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">\n<script src="/assets/vendor/leaflet/leaflet.js" defer></script>\n'))
-    # サイトマップ（トップ＋shogaku 以下の全ページ）
+    # 対策ガイド（/shogaku/taisaku/）も作る（上で shogaku/ を作り直したため）
+    import build_taisaku
+    build_taisaku.build()
+    # サイトマップ（トップ＋shogaku 以下の全ページ。noindex のページは入れない）
     locs = ["/"] + sorted(
         "/" + os.path.relpath(os.path.join(d, f), ROOT).replace(os.sep, "/").replace("index.html", "")
-        for d, _, fs in os.walk(OUT) for f in fs if f.endswith(".html"))
+        for d, _, fs in os.walk(OUT) for f in fs if f.endswith(".html")
+        and 'content="noindex' not in open(os.path.join(d, f), encoding="utf-8").read(2000))
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as fp:
         fp.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         fp.write("".join(f"<url><loc>{SITE}{u}</loc></url>\n" for u in locs))

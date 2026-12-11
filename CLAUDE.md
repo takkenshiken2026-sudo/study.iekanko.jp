@@ -57,7 +57,7 @@ python3 scripts/check_update.py       # 公開前チェック（PASS/HOLD/FAIL�
 - 表は罫線ではなく背景色の縞で区切る。スマホでは一覧表を縦積みにする（`td[data-label]`）。
 - 生成されるページ：`/shogaku/`（全国）、都道府県47、学校327、`/shogaku/hensachi/`（偏差値）、
   `/shogaku/gakuhi/`（学費）、`/shogaku/bairitsu/`（倍率）、`/shogaku/kakomon/`（過去問）、
-  `/shogaku/calendar/`（併願カレンダー）、`/shogaku/sagasu/`（条件で探す・比べる。`schools.json` をJSで絞り込み）、`/shogaku/chizu/`（地図から探す）。
+  `/shogaku/calendar/`（併願カレンダー）、`/shogaku/sagasu/`（条件で探す・比べる。`schools.json` をJSで絞り込み）、`/shogaku/chizu/`（地図から探す）、`/shogaku/taisaku/`（受験対策ガイド。下の節）。
 - 地図は Leaflet（`assets/vendor/leaflet/`、BSD-2）＋地理院タイル（淡色地図）。グラフ（倍率の推移）は build がSVGで直接書く。
 
 ## データの再調査
@@ -69,6 +69,20 @@ python3 scripts/check_update.py       # 公開前チェック（PASS/HOLD/FAIL�
 - `WORK=/tmp/work bash scripts/monthly_update.sh` → 結果コードで判断：PASS=main に commit・push／HOLD=差分を抜き取り確認し、正しければ push、迷えば push せず報告／FAIL=push しない。
 - 公式の募集要項（`schools_exam.csv`）の年度の更新は自動では行わない（人が読む作業）。月次タスクでは、入学年度が古い学校を最大30校まで公式サイトで確認して更新する。
 - 詳しくは `scripts/collect/README.md` の「月1回の自動更新」。
+
+## 受験対策ガイド（/shogaku/taisaku/、2026-12-11 作成・noindex で確認待ち）
+- 生成：`build_shogaku.py` の最後に `scripts/build_taisaku.py` が呼ばれる（単独でも実行可）。`noindex` のページは sitemap に入れない。
+  公開するときは `build_taisaku.py` の `ROBOTS` を `index,follow` にする（ユーザーの指示があってから）。
+- 文章：`data/taisaku/*.md`（冒頭に title/description/heading、`---` の後が本文、末尾に `sources:`）。
+  お話：`data/taisaku/ohanashi.json`、チェック表：`data/taisaku/seikatsu.json`。
+- 練習問題：`scripts/taisaku/kazu.py`・`zukei.py` が乱数の種を固定して自動生成（答えもプログラムで計算）。絵は `scripts/taisaku/icons.py` の自作SVG。
+- ルール（ユーザーと決めたこと）：
+  - 過去問・市販問題集・塾の教材の問題は転載しない。練習問題・お話はすべて自作。
+  - 学校の公式文の引用は短く（1つ120字まで、build が検査）「」で示し、出典リンクを付ける。
+  - 分野の分け方・時期の目安は「民間の一般的な分類」と明記する。「合格できる」などの表現は使わない（build と check_update が検査）。
+  - 年齢ごとの「できるべき」基準表は載せない（公的資料で裏づけが取れないため）。
+- 作成済み：トップ、数量（30問）、図形（30問）、お話の記憶（8話）、生活習慣チェック表（15項目）。
+- 残り（手順書の順）：常識・言語・推理・位置／行動観察・運動・絵画制作・口頭試問・面接／学校別の入試ガイド（入試FAQの追加巡回）／時期別カレンダー／保護者向けの読み物。
 
 ## 進み具合（2026-12-11 時点）
 - 済：小学校受験の全国データ（入試情報・校章写真・過去問・偏差値・学校生活・学費・倍率）を収集し公開。

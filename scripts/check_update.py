@@ -86,13 +86,22 @@ for r in csv.DictReader(open('data/school_facts.csv', encoding='utf-8')):
         ev = json.loads(r['evidence'])
         if not ev.get('license') or not ev.get('artist') or not r['source_url']: fail.append(f'写真の帰属表示が欠けている: {r["school_code"]}')
 # 生成ページ
-n_school = sum(1 for p in glob.glob('shogaku/*/*.html') if not p.endswith('index.html'))
+n_school = sum(1 for p in glob.glob('shogaku/*/*.html') if not p.endswith('index.html') and '/taisaku/' not in p)
 n_master = sum(1 for _ in csv.DictReader(open('data/schools_master.csv', encoding='utf-8')))
 if n_school != n_master: fail.append(f'学校ページ数 {n_school} が名簿 {n_master} と合わない')
 for p in glob.glob('shogaku/**/*.html', recursive=True):
     t = open(p, encoding='utf-8').read()
     if '</html>' not in t or re.search(r'>[^<]*\bNone\b[^<]*<', re.sub(r'<script.*?</script>', '', t, flags=re.S)):
         fail.append(f'ページが壊れている／None が出ている: {p}'); break
+# 対策ガイド：ページがそろっているか・使わない表現がないか・出典があるか
+tp = glob.glob('shogaku/taisaku/**/*.html', recursive=True)
+info.append(f'対策ガイド {len(tp)}ページ')
+if len(tp) < 19: fail.append(f'対策ガイドのページが足りない（{len(tp)}）')
+for p in tp:
+    t = open(p, encoding='utf-8').read()
+    for w in ('合格できる', '必ず合格', '必勝', '絶対に受か', '合格保証', '確実に合格'):
+        if w in t: fail.append(f'使わない表現「{w}」: {p}')
+    if p.endswith('index.html') and '<h2>出典</h2>' not in t: fail.append(f'出典がない: {p}')
 r = subprocess.run([sys.executable, 'scripts/check_links.py'], capture_output=True, text=True)
 info.append('リンク確認: ' + r.stdout.strip().splitlines()[-1])
 if r.returncode: fail.append('サイト内のリンク切れ・画像切れがある')
