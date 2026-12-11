@@ -444,7 +444,8 @@ def basics_rows(code):
         h += f'<tr><th>児童数</th><td>{esc(f[0]["value"])}<span class="small">（{esc(asof)}）</span>{src_link(f[0])}</td></tr>'
     f = fact(code, "classes")
     if f:
-        h += f'<tr><th>学級数</th><td>{esc(f[0]["value"])}<span class="small">（公式サイトの記載）</span></td></tr>'
+        asof = f[0]["evidence"].split("現在")[0] + "現在" if "現在" in f[0]["evidence"] else "公式サイト掲載時点"
+        h += f'<tr><th>学級数</th><td>{esc(f[0]["value"])}<span class="small">（{esc(asof)}）</span>{src_link(f[0])}</td></tr>'
     return h
 
 

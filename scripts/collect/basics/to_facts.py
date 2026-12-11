@@ -1,7 +1,9 @@
 """extract.py の cand.json を判定して data/school_facts.csv に書く。
  founded   : 公式本文の年とWikidata(学校名が完全一致する項目のみ)が一致→高。公式のみ(学校名を含む記述)→中。Wikidataのみ→中。食い違い→載せない。
- students  : 公式本文の「児童数○名」。値が1つに定まるときだけ 中。
- classes   : 1学年のクラス数。値が1つに定まるときだけ 中。
+ students  : data/school_enrollment.csv（県の学校便覧など公的資料＝高、学校公式の学校概要・要覧＝中）があればそれを使う。
+             無ければ公式本文の「児童数○名」。値が1つに定まるときだけ 中。
+ classes   : 公的資料の学級数（全○学級）があれば 高。無ければ公式本文の1学年のクラス数（値が1つに定まるときだけ 中）。
+             公的資料の学級数は学年をまたぐクラスや特別支援学級の数え方が学校で違うため、6で割って1学年の数にはしない。
  events    : 行事ページ等にある行事名（決まった語彙）。どの学校にもある式典は除く。3件以上あるとき 中。
 使い方: cd <cand.jsonのある作業dir> && python3 to_facts.py"""
 import json, csv, os, re, sys, datetime, unicodedata
@@ -20,6 +22,7 @@ SKIP_EV = {'入学式', '始業式', '終業式', '修了式', '卒業式'}
 ALIAS = {'餅つき': 'もちつき', 'いも掘り': '芋掘り', '六年生を送る会': '6年生を送る会'}
 WD = 'Wikidata'
 rows = []
+ENR = {r['school_code']: r for r in csv.DictReader(open(os.path.join(REPO, 'data', 'school_enrollment.csv'), encoding='utf-8'))}
 def stale(asof):
     m = re.search(r'(令和|平成)?\s*(\d+)\s*年', nz(asof or ''))
     if not m: return False
@@ -53,11 +56,20 @@ for c, v in cand.items():
     # 沿革ページの児童数は過去の値なので使わない。「令和3年」等の古い時点も使わない（2年以内のみ）
     st = [s for s in v['students'] if s[0] >= 60 and not re.search(r'男子|女子|最大|を\d|定員|多くなった|開校', nz(s[2]))
           and not re.search(r'history|enkaku|ayumi|time_?line|chronolog|nenpyo|沿革|歴史|あゆみ|年表', s[3], re.I) and not stale(s[1])]
-    if len({s[0] for s in st}) == 1:
+    en = ENR.get(c)
+    if en and en['students']:
+        add(c, 'students', 1, f"{int(en['students'])}名", int(en['students']), en['source_type'], en['source'], en['source_url'],
+            (f"{en['asof']}現在 " if en['asof'] else '') + (en['evidence'] or '学年別児童数の合計'), '高' if en['source_type'] == '公的データ' else '中')
+    elif len({s[0] for s in st}) == 1:
         n, asof, ev, url = st[0]
         add(c, 'students', 1, ('約' if re.search(r'約\s*' + str(n), nz(ev)) else '') + f'{n}名', n, 'official', '公式サイト', url, (asof + '現在 ' if asof else '') + ev, '中')
-    if len(v['classes']) == 1:
-        k = int(next(iter(v['classes'])))
+    k = int(next(iter(v['classes']))) if len(v['classes']) == 1 else None
+    if en and en['classes']:
+        t = int(en['classes'])
+        val = f'1学年{k}クラス（全{t}学級）' if k and k * 6 == t else f'全{t}学級'
+        add(c, 'classes', 1, val, k if k and k * 6 == t else '', en['source_type'], en['source'], en['source_url'], (f"{en['asof']}現在 " if en['asof'] else '') + '学級数',
+            '高' if en['source_type'] == '公的データ' else '中')
+    elif k:
         add(c, 'classes', 1, f'1学年{k}クラス', k, 'official', '公式サイト', '', '「各学年/1学年○クラス」の記述', '中')
     evs = []
     for e, url in v['events'].items():

@@ -64,11 +64,16 @@ for r in csv.DictReader(open('data/school_results.csv', encoding='utf-8')):
     base = e or a
     if ps and base and base / ps > 60: fail.append(f'倍率が異常: {r["school_code"]} {r["entry_year"]} {base / ps:.1f}倍')
     if ps and base and base < ps: hold.append(f'志願/受験者数が合格者数より少ない: {r["school_code"]} {r["entry_year"]}')
-RANGE = {'founded': (1860, YEAR), 'students': (20, 3000), 'classes': (1, 8), 'station': (0, 30000)}
+# students の下限は小さなフリースクール系（公的資料で1桁の学校もある）に合わせて1。
+# classes は num が1学年のクラス数（1〜8）。公的資料の「全○学級」だけの行は num が空なので、総数（1〜60）で確かめる。
+RANGE = {'founded': (1860, YEAR), 'students': (1, 3000), 'classes': (1, 8), 'station': (0, 30000)}
 for r in csv.DictReader(open('data/school_facts.csv', encoding='utf-8')):
     f = r['field']
     if f in RANGE:
         v = num(r['num'])
+        if f == 'classes' and v is None:
+            m = re.search(r'全(\d+)学級', r['value'])
+            if m and 1 <= int(m.group(1)) <= 60: continue
         if v is None or not (RANGE[f][0] <= v <= RANGE[f][1]): fail.append(f'{f} が範囲外: {r["school_code"]} {r["num"]}')
     if f == 'location':
         la, lo = map(float, r['value'].split(','))

@@ -68,6 +68,7 @@ B101320200503,location,0,"41.850259,140.735931",,公的データ,国土数値情
 B101320200503,station,1,桔梗駅（JR函館線）,1157,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B101320200503,station,2,大中山駅（JR函館線）,2461,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B101320200503,station,3,七重浜駅（道南いさりび鉄道 道南いさりび鉄道線）,4302,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B101320200503,students,1,31名,31,公式,函館三育小学校「学校紹介」,https://saniku.sakura.ne.jp/intro/,2024年5月現在 児童数,中,2026-12-11
 B101342800011,exam_behavior,,有,,公式,学校の公式資料,https://manabinosato.ed.jp/admission/,,中,2026-12-11
 B101342800011,exam_date,1,2026-11-05,,公式,学校の公式資料（募集要項）,https://manabinosato.ed.jp/admission/,1次 体験入学 11/5・6 または 11/12・13、面接 11/21・11/28。2次 体験入学 2027/1/28・29、面接 1/30予定,中,2026-12-10
 B101342800011,exam_date,2,2026-11-12,,公式,学校の公式資料（募集要項）,https://manabinosato.ed.jp/admission/,1次 体験入学 11/5・6 または 11/12・13、面接 11/21・11/28。2次 体験入学 2027/1/28・29、面接 1/30予定,中,2026-12-10
@@ -108,6 +109,7 @@ B103110000018,station,1,山岸駅（JR山田線）,1250,公的データ,国土�
 B103110000018,station,2,上盛岡駅（JR山田線）,1611,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B103110000018,station,3,仙北町駅（JR東北線）,2471,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B104110000017,aerial,0,/assets/aerial/b104110000017.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B104110000017,classes,1,全24学級,,公式,宮城教育大学附属小学校「学校要覧2026」,https://fu-syou.miyakyo-u.ac.jp/school/2026_youran.pdf,令和8年4月1日現在 学級数,中,2026-12-11
 B104110000017,exam_date,1,2026-11-10,,公式,学校の公式資料（募集要項）,https://fu-syou.miyakyo-u.ac.jp/admission/,第1次:2026-11-10（男子9:40〜／女子13:40〜、予備日11-16）／第2次（抽選）:2026-11-27,中,2026-12-07
 B104110000017,exam_date,2,2026-11-16,,公式,学校の公式資料（募集要項）,https://fu-syou.miyakyo-u.ac.jp/admission/,第1次:2026-11-10（男子9:40〜／女子13:40〜、予備日11-16）／第2次（抽選）:2026-11-27,中,2026-12-07
 B104110000017,exam_date,3,2026-11-27,,公式,学校の公式資料（募集要項）,https://fu-syou.miyakyo-u.ac.jp/admission/,第1次:2026-11-10（男子9:40〜／女子13:40〜、予備日11-16）／第2次（抽選）:2026-11-27,中,2026-12-07
@@ -116,6 +118,7 @@ B104110000017,location,0,"38.277969,140.875734",,公的データ,国土数値情
 B104110000017,station,1,北仙台駅（JR仙山線・仙台市 南北線）,781,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B104110000017,station,2,北四番丁駅（仙台市 南北線）,872,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B104110000017,station,3,東照宮駅（JR仙山線）,962,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B104110000017,students,1,704名,704,公式,宮城教育大学附属小学校「学校要覧2026」,https://fu-syou.miyakyo-u.ac.jp/school/2026_youran.pdf,令和8年4月1日現在 学年別児童数の合計,中,2026-12-11
 B104391010011,aerial,0,/assets/aerial/b104391010011.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B104391010011,exam_date,1,2026-10-24,,公式,学校の公式資料（募集要項）,https://elem.dominic.ac.jp/admission/introduce/,一般:2026-10-24／追加募集:2026-12-06 9:00〜11:00（受付8:30〜）,中,2026-12-07
 B104391010011,exam_date,2,2026-12-06,,公式,学校の公式資料（募集要項）,https://elem.dominic.ac.jp/admission/introduce/,一般:2026-10-24／追加募集:2026-12-06 9:00〜11:00（受付8:30〜）,中,2026-12-07
@@ -174,6 +177,7 @@ B104393410013,station,1,丸森駅（阿武隈急行 阿武隈急行線）,2684,�
 B104393410013,station,2,北丸森駅（阿武隈急行 阿武隈急行線）,4126,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B104393410013,station,3,南角田駅（阿武隈急行 阿武隈急行線）,6504,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B105110000016,aerial,0,/assets/aerial/b105110000016.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B105110000016,classes,1,全18学級,,公式,秋田大学教育文化学部附属小学校「学校要覧」,https://www.aes.akita-u.ac.jp/gakko_yoran/yoran.pdf,令和8年5月1日現在 学級数,中,2026-12-11
 B105110000016,events,1,運動会,,official,公式サイト,https://www.aes.akita-u.ac.jp/nenkan_gyouji.html,行事名のみ（語彙照合）,中,2026-12-11
 B105110000016,events,2,修学旅行,,official,公式サイト,https://www.aes.akita-u.ac.jp/nenkan_gyouji.html,行事名のみ（語彙照合）,中,2026-12-11
 B105110000016,events,3,学習発表会,,official,公式サイト,https://www.aes.akita-u.ac.jp/nenkan_gyouji.html,行事名のみ（語彙照合）,中,2026-12-11
@@ -184,6 +188,7 @@ B105110000016,photo,1,/assets/photos/b105110000016.webp,,commons,Wikimedia Commo
 B105110000016,station,1,泉外旭川駅（JR奥羽線）,1404,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B105110000016,station,2,秋田駅（JR奥羽線・JR羽越線）,1473,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B105110000016,station,3,羽後牛島駅（JR羽越線）,3302,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B105110000016,students,1,527名,527,公式,秋田大学教育文化学部附属小学校「学校要覧」,https://www.aes.akita-u.ac.jp/gakko_yoran/yoran.pdf,令和8年5月1日現在 学年別児童数の合計,中,2026-12-11
 B106110000015,aerial,0,/assets/aerial/b106110000015.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B106110000015,exam_date,1,2026-12-23,,公式,学校の公式資料（募集要項）,https://fuzoku.yamagata-u.ac.jp/sho/admission,一般:2026-12-23／附属幼稚園:2026-12-24,中,2026-12-07
 B106110000015,exam_date,2,2026-12-24,,公式,学校の公式資料（募集要項）,https://fuzoku.yamagata-u.ac.jp/sho/admission,一般:2026-12-23／附属幼稚園:2026-12-24,中,2026-12-07
@@ -276,7 +281,7 @@ B108320100017,exam_date,1,2026-10-17,,公式,学校の公式資料（募集要�
 B108320100017,exam_date,2,2026-11-14,,公式,学校の公式資料（募集要項）,https://www.lilyvale.ed.jp/admission/entrance/,一般専願:2026-10-17／一般:2026-11-14,中,2026-12-07
 B108320100017,exam_exercise,,有,,公式,学校の公式資料,https://www.lilyvale.ed.jp/admission/entrance/,,中,2026-12-11
 B108320100017,exam_interview,,有,,公式,学校の公式資料,https://www.lilyvale.ed.jp/admission/entrance/,,中,2026-12-11
-B108320100017,founded,1,2004年,2004,wikidata,Wikidata,https://www.wikidata.org/wiki/Q11348579,Q11348579 設立日(P571),中,2026-12-11
+B108320100017,founded,1,2004年,2004,official,公式サイト,https://www.lilyvale.ed.jp/overview/history/,2004年)	4月	学校法人リリー文化学園がリリーベール小学校を設立 ／Wikidata Q11348579,高,2026-12-11
 B108320100017,location,0,"36.461013,140.392970",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 398m,中,2026-12-11
 B108320100017,station,1,静駅（JR水郡線）,6442,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B108320100017,station,2,瓜連駅（JR水郡線）,6532,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
@@ -343,6 +348,7 @@ B108321700019,photo,1,/assets/photos/b108321700019.webp,,commons,Wikimedia Commo
 B108321700019,station,1,新取手駅（関東鉄道 常総線）,880,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B108321700019,station,2,ゆめみ野駅（関東鉄道 常総線）,906,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B108321700019,station,3,稲戸井駅（関東鉄道 常総線）,1823,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B108321700019,students,1,576名,576,公式,江戸川学園取手小学校「学校概要」,https://edotori.ed.jp/introduction/about/,在籍児童数 計,中,2026-12-11
 B108322400010,aerial,0,/assets/aerial/b108322400010.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B108322400010,exam_behavior,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/tsukubakokusaidaigakuharukaze/examination/,集団行動など,中,2026-12-11
 B108322400010,exam_date,1,2026-09-12,,公式,学校の公式資料（募集要項）,https://harukaze-es.ed.jp/page3_9.html,第1回:2026-09-12（面接09-13）／第2回:11-07（面接同日）／第3回:12-05（面接同日）,中,2026-12-07
@@ -424,6 +430,7 @@ B109310000018,station,1,東武宇都宮駅（東武鉄道 宇都宮線）,2310,�
 B109310000018,station,2,南宇都宮駅（東武鉄道 宇都宮線）,3040,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B109310000018,station,3,鶴田駅（JR日光線）,3374,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B110110000019,aerial,0,/assets/aerial/b110110000019.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B110110000019,classes,1,全18学級,,公式,群馬大学共同教育学部附属小学校「学校紹介」,https://www.es.edu.gunma-u.ac.jp/c20200065/page/gakkousyoukai,令和6年4月18日現在 学級数,中,2026-12-11
 B110110000019,exam_date,1,2026-11-15,,公式,学校の公式資料（募集要項）,https://www.es.edu.gunma-u.ac.jp/c20200065/page/nyuushi,第一次（抽選）:2026-11-15 ※実施せず／第二次:2027-01-15（受付8:25〜8:45、必要に応じ01-16も）,中,2026-12-07
 B110110000019,exam_date,2,2027-01-15,,公式,学校の公式資料（募集要項）,https://www.es.edu.gunma-u.ac.jp/c20200065/page/nyuushi,第一次（抽選）:2026-11-15 ※実施せず／第二次:2027-01-15（受付8:25〜8:45、必要に応じ01-16も）,中,2026-12-07
 B110110000019,exam_date,3,2027-01-16,,公式,学校の公式資料（募集要項）,https://www.es.edu.gunma-u.ac.jp/c20200065/page/nyuushi,第一次（抽選）:2026-11-15 ※実施せず／第二次:2027-01-15（受付8:25〜8:45、必要に応じ01-16も）,中,2026-12-07
@@ -433,6 +440,7 @@ B110110000019,photo,1,/assets/photos/b110110000019.webp,,commons,Wikimedia Commo
 B110110000019,station,1,中央前橋駅（上毛電気鉄道 上毛線）,1148,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B110110000019,station,2,城東駅（上毛電気鉄道 上毛線）,1263,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B110110000019,station,3,三俣駅（上毛電気鉄道 上毛線）,1551,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B110110000019,students,1,602名,602,公式,群馬大学共同教育学部附属小学校「学校紹介」,https://www.es.edu.gunma-u.ac.jp/c20200065/page/gakkousyoukai,令和6年4月18日現在 学年別学級数・児童数の合計,中,2026-12-11
 B110310000015,aerial,0,/assets/aerial/b110310000015.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B110310000015,events,1,遠足,,official,公式サイト,https://www.gka.ed.jp/elementary/events/,行事名のみ（語彙照合）,中,2026-12-11
 B110310000015,events,2,学習発表会,,official,公式サイト,https://www.gka.ed.jp/elementary/events/,行事名のみ（語彙照合）,中,2026-12-11
@@ -491,6 +499,7 @@ B110310000042,station,1,大前駅（JR吾妻線）,7964,公的データ,国土�
 B110310000042,station,2,万座・鹿沢口駅（JR吾妻線）,8541,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B110310000042,station,3,袋倉駅（JR吾妻線）,9185,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B111110000018,aerial,0,/assets/aerial/b111110000018.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B111110000018,classes,1,全18学級,,公的データ,埼玉県「令和8年度 埼玉県学校便覧」国立学校,https://www.pref.saitama.lg.jp/documents/281199/08-03_kokuritugakkou.xlsx,令和8年5月1日現在 学級数,高,2026-12-11
 B111110000018,events,1,運動会,,official,公式サイト,https://www.fusho.saitama-u.ac.jp/gyoji,行事名のみ（語彙照合）,中,2026-12-11
 B111110000018,events,2,遠足,,official,公式サイト,https://www.fusho.saitama-u.ac.jp/gyoji,行事名のみ（語彙照合）,中,2026-12-11
 B111110000018,events,3,林間学校,,official,公式サイト,https://www.fusho.saitama-u.ac.jp/gyoji,行事名のみ（語彙照合）,中,2026-12-11
@@ -509,7 +518,9 @@ B111110000018,photo,1,/assets/photos/b111110000018.webp,,commons,Wikimedia Commo
 B111110000018,station,1,中浦和駅（JR東北線）,1067,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B111110000018,station,2,北浦和駅（JR東北線）,1129,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B111110000018,station,3,南与野駅（JR東北線）,1227,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B111110000018,students,1,629名,629,公的データ,埼玉県「令和8年度 埼玉県学校便覧」国立学校,https://www.pref.saitama.lg.jp/documents/281199/08-03_kokuritugakkou.xlsx,令和8年5月1日現在 学年別児童数の合計,高,2026-12-11
 B111310200012,aerial,0,/assets/aerial/b111310200012.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,中,2026-12-11
+B111310200012,classes,1,全18学級,,公的データ,埼玉県「令和8年度 埼玉県学校便覧」私立小学校,https://www.pref.saitama.lg.jp/documents/281199/08-04_01_siritushou2.xlsx,令和8年5月1日現在 学級数,高,2026-12-11
 B111310200012,exam_behavior,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/satoegakuen/examination/,集団・指示理解および基本的な運動能力 行動観察 運動 合わせて,中,2026-12-11
 B111310200012,exam_date,1,2026-10-01,,公式,学校の公式資料（募集要項）,https://satoe.ed.jp/school_guidance/,男児 2026/10/1・女児 10/2,中,2026-12-07
 B111310200012,exam_date,2,2026-10-02,,公式,学校の公式資料（募集要項）,https://satoe.ed.jp/school_guidance/,男児 2026/10/1・女児 10/2,中,2026-12-07
@@ -522,7 +533,9 @@ B111310200012,location,0,"35.937513,139.627924",,公的データ,国土数値情
 B111310200012,station,1,土呂駅（JR東北線）,732,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B111310200012,station,2,加茂宮駅（埼玉新都市交通 伊奈線）,1008,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B111310200012,station,3,東宮原駅（埼玉新都市交通 伊奈線）,1046,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
+B111310200012,students,1,502名,502,公的データ,埼玉県「令和8年度 埼玉県学校便覧」私立小学校,https://www.pref.saitama.lg.jp/documents/281199/08-04_01_siritushou2.xlsx,令和8年5月1日現在 学年別児童数の合計,高,2026-12-11
 B111310900015,aerial,0,/assets/aerial/b111310900015.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B111310900015,classes,1,全19学級,,公的データ,埼玉県「令和8年度 埼玉県学校便覧」私立小学校,https://www.pref.saitama.lg.jp/documents/281199/08-04_01_siritushou2.xlsx,令和8年5月1日現在 学級数,高,2026-12-11
 B111310900015,events,1,体育祭,,official,公式サイト,https://www.uls.ed.jp/es/schoollife-es/events/,行事名のみ（語彙照合）,中,2026-12-11
 B111310900015,events,2,遠足,,official,公式サイト,https://www.uls.ed.jp/es/schoollife-es/events/,行事名のみ（語彙照合）,中,2026-12-11
 B111310900015,events,3,宿泊学習,,official,公式サイト,https://www.uls.ed.jp/es/schoollife-es/events/,行事名のみ（語彙照合）,中,2026-12-11
@@ -543,7 +556,9 @@ B111310900015,location,0,"35.888227,139.716487",,公的データ,国土数値情
 B111310900015,station,1,浦和美園駅（埼玉高速鉄道 埼玉高速鉄道線）,1187,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B111310900015,station,2,東川口駅（JR武蔵野線・埼玉高速鉄道 埼玉高速鉄道線）,2768,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B111310900015,station,3,東浦和駅（JR武蔵野線）,2895,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B111310900015,students,1,471名,471,公的データ,埼玉県「令和8年度 埼玉県学校便覧」私立小学校,https://www.pref.saitama.lg.jp/documents/281199/08-04_01_siritushou2.xlsx,令和8年5月1日現在 学年別児童数の合計,高,2026-12-11
 B111311000012,aerial,0,/assets/aerial/b111311000012.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,中,2026-12-11
+B111311000012,classes,1,全24学級,,公的データ,埼玉県「令和8年度 埼玉県学校便覧」私立小学校,https://www.pref.saitama.lg.jp/documents/281199/08-04_01_siritushou2.xlsx,令和8年5月1日現在 学級数,高,2026-12-11
 B111311000012,events,1,宿泊学習,,official,公式サイト,https://sougoubu.kaichigakuen.ed.jp/schoollife/,行事名のみ（語彙照合）,中,2026-12-11
 B111311000012,events,2,田植え,,official,公式サイト,https://sougoubu.kaichigakuen.ed.jp/schoollife/,行事名のみ（語彙照合）,中,2026-12-11
 B111311000012,events,3,運動会,,official,公式サイト,https://sougoubu.kaichigakuen.ed.jp/schoollife/gyoji/,行事名のみ（語彙照合）,中,2026-12-11
@@ -564,7 +579,9 @@ B111311000012,location,0,"35.971772,139.712214",,公的データ,国土数値情
 B111311000012,station,1,東岩槻駅（東武鉄道 野田線）,943,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B111311000012,station,2,豊春駅（東武鉄道 野田線）,1324,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B111311000012,station,3,八木崎駅（東武鉄道 野田線）,2811,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
+B111311000012,students,1,683名,683,公的データ,埼玉県「令和8年度 埼玉県学校便覧」私立小学校,https://www.pref.saitama.lg.jp/documents/281199/08-04_01_siritushou2.xlsx,令和8年5月1日現在 学年別児童数の合計,高,2026-12-11
 B111320100012,aerial,0,/assets/aerial/b111320100012.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B111320100012,classes,1,全12学級,,公的データ,埼玉県「令和8年度 埼玉県学校便覧」私立小学校,https://www.pref.saitama.lg.jp/documents/281199/08-04_01_siritushou2.xlsx,令和8年5月1日現在 学級数,高,2026-12-11
 B111320100012,events,1,体育祭,,official,公式サイト,https://www.hoshinogakuen.ed.jp/hes/twelve_year_path,行事名のみ（語彙照合）,中,2026-12-11
 B111320100012,events,2,宿泊学習,,official,公式サイト,https://www.hoshinogakuen.ed.jp/hes/twelve_year_path,行事名のみ（語彙照合）,中,2026-12-11
 B111320100012,events,3,修学旅行,,official,公式サイト,https://www.hoshinogakuen.ed.jp/hes/twelve_year_path,行事名のみ（語彙照合）,中,2026-12-11
@@ -596,8 +613,9 @@ B111320100012,location,0,"35.927305,139.468822",,公的データ,国土数値情
 B111320100012,station,1,西川越駅（JR川越線）,1214,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B111320100012,station,2,川越市駅（東武鉄道 東上本線）,1643,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B111320100012,station,3,本川越駅（西武鉄道 新宿線）,1878,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B111320100012,students,1,384名,384,公的データ,埼玉県「令和8年度 埼玉県学校便覧」私立小学校,https://www.pref.saitama.lg.jp/documents/281199/08-04_01_siritushou2.xlsx,令和8年5月1日現在 学年別児童数の合計,高,2026-12-11
 B111320800015,aerial,0,/assets/aerial/b111320800015.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,中,2026-12-11
-B111320800015,classes,1,1学年4クラス,4,official,公式サイト,,「各学年/1学年○クラス」の記述,中,2026-12-11
+B111320800015,classes,1,1学年4クラス（全24学級）,4,公的データ,埼玉県「令和8年度 埼玉県学校便覧」私立小学校,https://www.pref.saitama.lg.jp/documents/281199/08-04_01_siritushou2.xlsx,令和8年5月1日現在 学級数,高,2026-12-11
 B111320800015,exam_behavior,,有,,公式,学校の公式資料・お受験じょうほう,https://primary.kts.ed.jp/admission/primary-exam-2/,運動 有,高,2026-12-11
 B111320800015,exam_date,1,2026-09-26,,公式,学校の公式資料（募集要項）,https://primary.kts.ed.jp/admission/primary-exam-2/,第1回 2026/9/26（第一志望の事前面接 9/18・19）／第2回 11/7,中,2026-12-07
 B111320800015,exam_date,2,2026-09-18,,公式,学校の公式資料（募集要項）,https://primary.kts.ed.jp/admission/primary-exam-2/,第1回 2026/9/26（第一志望の事前面接 9/18・19）／第2回 11/7,中,2026-12-07
@@ -610,7 +628,9 @@ B111320800015,location,0,"35.801334,139.506973",,公的データ,国土地理院
 B111320800015,station,1,東所沢駅（JR武蔵野線）,990,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B111320800015,station,2,秋津駅（西武鉄道 池袋線）,2699,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B111320800015,station,3,新秋津駅（JR武蔵野線）,2824,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
+B111320800015,students,1,687名,687,公的データ,埼玉県「令和8年度 埼玉県学校便覧」私立小学校,https://www.pref.saitama.lg.jp/documents/281199/08-04_01_siritushou2.xlsx,令和8年5月1日現在 学年別児童数の合計,高,2026-12-11
 B111321500016,aerial,0,/assets/aerial/b111321500016.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B111321500016,classes,1,全12学級,,公的データ,埼玉県「令和8年度 埼玉県学校便覧」私立小学校,https://www.pref.saitama.lg.jp/documents/281199/08-04_01_siritushou2.xlsx,令和8年5月1日現在 学級数,高,2026-12-11
 B111321500016,events,1,校外学習,,official,公式サイト,https://www.seibubunri-es.ed.jp/life/,行事名のみ（語彙照合）,中,2026-12-11
 B111321500016,events,2,もちつき,,official,公式サイト,https://www.seibubunri-es.ed.jp/life/event.html,行事名のみ（語彙照合）,中,2026-12-11
 B111321500016,events,3,収穫祭,,official,公式サイト,https://www.seibubunri-es.ed.jp/life/event.html,行事名のみ（語彙照合）,中,2026-12-11
@@ -638,7 +658,7 @@ B111321500016,location,0,"35.879550,139.431065",,公的データ,国土数値情
 B111321500016,station,1,新狭山駅（西武鉄道 新宿線）,648,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B111321500016,station,2,南大塚駅（西武鉄道 新宿線）,2369,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B111321500016,station,3,狭山市駅（西武鉄道 新宿線）,2939,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
-B111321500016,students,1,約400名,400,official,公式サイト,https://www.seibubunri-es.ed.jp/life/safety.html,全校児童約400人,中,2026-12-11
+B111321500016,students,1,353名,353,公的データ,埼玉県「令和8年度 埼玉県学校便覧」私立小学校,https://www.pref.saitama.lg.jp/documents/281199/08-04_01_siritushou2.xlsx,令和8年5月1日現在 学年別児童数の合計,高,2026-12-11
 B112110000017,aerial,0,/assets/aerial/b112110000017.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,中,2026-12-11
 B112110000017,exam_date,1,2026-12-03,,公式,学校の公式資料（募集要項）,https://www.el.chiba-u.jp/,2026/12/3,中,2026-12-07
 B112110000017,exam_interview,,有,,公式,学校の公式資料,https://www.el.chiba-u.jp/,保護者面接,中,2026-12-11
@@ -805,6 +825,7 @@ B112310000077,location,0,"35.763386,139.924241",,公的データ,国土数値情
 B112310000077,station,1,秋山駅（北総鉄道 北総線）,689,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B112310000077,station,2,北国分駅（北総鉄道 北総線）,906,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B112310000077,station,3,東松戸駅（JR武蔵野線・京成電鉄 成田空港線・北総鉄道 北総線）,1943,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
+B112310000077,students,1,419名,419,公式,聖徳大学附属小学校「学校情報」,https://seitoku-primary.ed.jp/school_info/information/,令和7年5月現在 児童数,中,2026-12-11
 B112310000086,aerial,0,/assets/aerial/b112310000086.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,中,2026-12-11
 B112310000086,events,1,運動会,,official,公式サイト,https://primary.gis.ac.jp/pr_info_life/,行事名のみ（語彙照合）,中,2026-12-11
 B112310000086,events,2,遠足,,official,公式サイト,https://primary.gis.ac.jp/pr_info_life/,行事名のみ（語彙照合）,中,2026-12-11
@@ -885,6 +906,7 @@ B113110000025,station,1,茗荷谷駅（東京メトロ丸ノ内線）,712,公的
 B113110000025,station,2,春日駅（都営三田線・都営大江戸線）,967,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113110000025,station,3,後楽園駅（東京メトロ丸ノ内線・東京メトロ南北線）,1006,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113110000034,aerial,0,/assets/aerial/b113110000034.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,中,2026-12-11
+B113110000034,classes,1,全18学級,,公式,東京学芸大学附属小金井小学校「令和8年度 学校案内」,https://www2.u-gakugei.ac.jp/~kanesyo/wp/wp-content/uploads/2023/04/%E5%AD%A6%E6%A0%A1%E6%A1%88%E5%86%85R6.pdf,令和8年度現在 学級数,中,2026-12-11
 B113110000034,events,1,運動会,,official,公式サイト,https://www2.u-gakugei.ac.jp/~kanesyo/schedule,行事名のみ（語彙照合）,中,2026-12-11
 B113110000034,events,2,遠足,,official,公式サイト,https://www2.u-gakugei.ac.jp/~kanesyo/schedule,行事名のみ（語彙照合）,中,2026-12-11
 B113110000034,events,3,音楽会,,official,公式サイト,https://www2.u-gakugei.ac.jp/~kanesyo/schedule,行事名のみ（語彙照合）,中,2026-12-11
@@ -900,6 +922,7 @@ B113110000034,photo,1,/assets/photos/b113110000034.webp,,commons,Wikimedia Commo
 B113110000034,station,1,武蔵小金井駅（JR中央線）,1042,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B113110000034,station,2,国分寺駅（JR中央線・西武鉄道 国分寺線・西武鉄道 多摩湖線）,1444,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B113110000034,station,3,一橋学園駅（西武鉄道 多摩湖線）,2361,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
+B113110000034,students,1,613名,613,公式,東京学芸大学附属小金井小学校「令和8年度 学校案内」,https://www2.u-gakugei.ac.jp/~kanesyo/wp/wp-content/uploads/2023/04/%E5%AD%A6%E6%A0%A1%E6%A1%88%E5%86%85R6.pdf,令和8年度現在 児童数,中,2026-12-11
 B113110000043,aerial,0,/assets/aerial/b113110000043.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B113110000043,events,1,運動会,,official,公式サイト,https://www.es.oizumi.u-gakugei.ac.jp/school-life/eventreport/,行事名のみ（語彙照合）,中,2026-12-11
 B113110000043,events,2,遠足,,official,公式サイト,https://www.es.oizumi.u-gakugei.ac.jp/school-life/eventreport/,行事名のみ（語彙照合）,中,2026-12-11
@@ -924,6 +947,7 @@ B113110000043,location,0,"35.745503,139.588001",,公的データ,国土数値情
 B113110000043,station,1,大泉学園駅（西武鉄道 池袋線）,451,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113110000043,station,2,石神井公園駅（西武鉄道 池袋線）,1687,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113110000043,station,3,保谷駅（西武鉄道 池袋線）,1810,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B113110000043,students,1,571名,571,公式,東京学芸大学附属大泉小学校「基本情報」,https://www.es.oizumi.u-gakugei.ac.jp/infomation/basic_information/,令和8年4月1日現在 学年別児童数の合計,中,2026-12-11
 B113110000052,aerial,0,/assets/aerial/b113110000052.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B113110000052,classes,1,1学年4クラス,4,official,公式サイト,,「各学年/1学年○クラス」の記述,中,2026-12-11
 B113110000052,events,1,運動会,,official,公式サイト,https://www.elementary-s.tsukuba.ac.jp/schoollife/classes/,行事名のみ（語彙照合）,中,2026-12-11
@@ -1236,6 +1260,7 @@ B113311200027,location,0,"35.642878,139.675192",,公的データ,国土数値情
 B113311200027,station,1,三軒茶屋駅（東急電鉄 世田谷線・東急電鉄 田園都市線）,560,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113311200027,station,2,西太子堂駅（東急電鉄 世田谷線）,820,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113311200027,station,3,池尻大橋駅（東急電鉄 田園都市線）,1224,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B113311200027,students,1,614名,614,公式,昭和女子大学附属昭和小学校「児童数・教員数・通学地域」,https://es.swu.ac.jp/about/data.html,2025年度現在 児童数,中,2026-12-11
 B113311200036,aerial,0,/assets/aerial/b113311200036.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B113311200036,events,1,運動会,,official,公式サイト,https://www.seijogakuen.ed.jp/shoto/school-life/events/,行事名のみ（語彙照合）,中,2026-12-11
 B113311200036,events,2,スキー学校,,official,公式サイト,https://www.seijogakuen.ed.jp/shoto/school-life/events/,行事名のみ（語彙照合）,中,2026-12-11
@@ -1255,6 +1280,7 @@ B113311200036,location,0,"35.645737,139.603115",,公的データ,国土数値情
 B113311200036,station,1,祖師ヶ谷大蔵駅（小田急電鉄 小田原線）,663,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113311200036,station,2,成城学園前駅（小田急電鉄 小田原線）,722,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113311200036,station,3,喜多見駅（小田急電鉄 小田原線）,1802,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B113311200036,students,1,639名,639,公式,成城学園初等学校「児童数・通学」,https://www.seijogakuen.ed.jp/shoto/about/students-area/,2026年5月現在 学年別児童数の合計,中,2026-12-11
 B113311200045,aerial,0,/assets/aerial/b113311200045.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B113311200045,events,1,運動会,,official,公式サイト,https://www.dominic.ed.jp/elementary/campuslife/event/,行事名のみ（語彙照合）,中,2026-12-11
 B113311200045,events,2,林間学校,,official,公式サイト,https://www.dominic.ed.jp/elementary/campuslife/event/,行事名のみ（語彙照合）,中,2026-12-11
@@ -1311,7 +1337,7 @@ B113311200063,exam_exercise,,無,,民間,お受験じょうほう（首都圏版
 B113311200063,exam_individual,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/denenchofufutaba/examination/,口頭試問（言語、動作、社会性、常識）など。,中,2026-12-11
 B113311200063,exam_interview,,有,,公式,学校の公式資料・お受験じょうほう,https://www.denenchofufutaba.ed.jp/elementary/admissions/setsumeikai.html,子ども・保護者,高,2026-12-11
 B113311200063,exam_paper,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/denenchofufutaba/examination/,数量、比較、常識、推理、言語、図形、記憶など。,中,2026-12-11
-B113311200063,founded,1,1941年,1941,wikidata,Wikidata,https://www.wikidata.org/wiki/Q11576440,Q11576440 設立日(P571),中,2026-12-11
+B113311200063,founded,1,1941年,1941,official,公式サイト,https://www.denenchofufutaba.ed.jp/about/history.html,昭和16年)	12月8日	現在地で雙葉第二初等学校開校 ／Wikidata Q11576440,高,2026-12-11
 B113311200063,location,0,"35.600327,139.658778",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 56m,高,2026-12-11
 B113311200063,photo,1,/assets/photos/b113311200063.webp,,commons,Wikimedia Commons,https://commons.wikimedia.org/wiki/File:%E7%94%B0%E5%9C%92%E8%AA%BF%E5%B8%83%E9%9B%99%E8%91%89%E5%B0%8F%E5%AD%A6%E6%A0%A1.jpg,"{""artist"": ""Syced"", ""license"": ""CC0"", ""license_url"": ""http://creativecommons.org/publicdomain/zero/1.0/deed.en"", ""title"": ""田園調布雙葉小学校.jpg"", ""how"": ""Wikidata の画像（P18）""}",高,2026-12-11
 B113311200063,station,1,九品仏駅（東急電鉄 大井町線）,596,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
@@ -1720,6 +1746,7 @@ B113320600015,location,0,"35.686841,139.480374",,公的データ,国土数値情
 B113320600015,station,1,北府中駅（JR武蔵野線）,1021,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B113320600015,station,2,国分寺駅（JR中央線・西武鉄道 国分寺線・西武鉄道 多摩湖線）,1478,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B113320600015,station,3,府中駅（京王電鉄 京王線）,1629,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
+B113320600015,students,1,628名,628,公式,明星小学校「学校概要」,https://www.meisei.ac.jp/es/guide/about/,2025年5月現在 児童数,中,2026-12-11
 B113320600024,aerial,0,/assets/aerial/b113320600024.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B113320600024,events,1,運動会,,official,公式サイト,https://musashino-gakuen.ed.jp/life/years/,行事名のみ（語彙照合）,中,2026-12-11
 B113320600024,events,2,遠足,,official,公式サイト,https://musashino-gakuen.ed.jp/life/years/,行事名のみ（語彙照合）,中,2026-12-11
@@ -1891,6 +1918,7 @@ B113321400015,location,0,"35.701573,139.486648",,公的データ,国土数値情
 B113321400015,station,1,国分寺駅（JR中央線・西武鉄道 国分寺線・西武鉄道 多摩湖線）,573,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113321400015,station,2,武蔵小金井駅（JR中央線）,1742,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113321400015,station,3,西国分寺駅（JR中央線・JR武蔵野線）,1896,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B113321400015,students,1,640名,640,公式,早稲田実業学校「学校概要」,https://www.wasedajg.ed.jp/about/outline/,2025年5月1日現在 初等部 児童数,中,2026-12-11
 B113321500014,aerial,0,/assets/aerial/b113321500014.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B113321500014,exam_age,,なし,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/kunitachiongakudaigakufuzoku/examination/,,中,2026-12-11
 B113321500014,exam_behavior,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/kunitachiongakudaigakufuzoku/examination/,ルールを守ってみんなでなかよく遊ぶ。 音楽に合わせて体を動かす。,中,2026-12-11
@@ -2094,6 +2122,7 @@ B114310000020,location,0,"35.471370,139.617234",,公的データ,国土数値情
 B114310000020,station,1,三ツ沢下町駅（横浜市 3号線）,597,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B114310000020,station,2,横浜駅（JR東海道線・JR根岸線・京浜急行電鉄 本線・東急電鉄 東横線・横浜市 3号線・横浜高速鉄道 みなとみらい21線・相模鉄道 相鉄本線）,718,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B114310000020,station,3,反町駅（東急電鉄 東横線）,801,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B114310000020,students,1,480名,480,official,公式サイト,https://www.seika-net.ed.jp/school/summary.html,全校児童は480名,中,2026-12-11
 B114310000039,aerial,0,/assets/aerial/b114310000039.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B114310000039,exam_age,,あり,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/soshin/examination/,,中,2026-12-11
 B114310000039,exam_behavior,,有,,公式,学校の公式資料・お受験じょうほう,https://soshin.ac.jp/primary/entrance_pr/,絵本の読みきかせ、 共同作業など,高,2026-12-11
@@ -2732,6 +2761,7 @@ B119310000043,station,1,河口湖駅（富士山麓電気鉄道 河口湖線）,
 B119310000043,station,2,富士急ハイランド駅（富士山麓電気鉄道 河口湖線）,3229,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B119310000043,station,3,富士山駅（富士山麓電気鉄道 大月線・富士山麓電気鉄道 河口湖線）,4197,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B120110000017,aerial,0,/assets/aerial/b120110000017.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B120110000017,classes,1,全12学級,,公的データ,長野県「令和7年度 教育要覧」国立・私立小学校,https://www.pref.nagano.lg.jp/kyoiku/kyoiku02/gyose/zenpan/tokei/yoran/documents/r7-3-5-4.pdf,令和7年5月1日現在 学級数,高,2026-12-11
 B120110000017,events,1,運動会,,official,公式サイト,https://www.shinshu-u.ac.jp/faculty/education/naga-sho/information/eventschedule.html,行事名のみ（語彙照合）,中,2026-12-11
 B120110000017,events,2,スキー教室,,official,公式サイト,https://www.shinshu-u.ac.jp/faculty/education/naga-sho/information/eventschedule.html,行事名のみ（語彙照合）,中,2026-12-11
 B120110000017,events,3,音楽会,,official,公式サイト,https://www.shinshu-u.ac.jp/faculty/education/naga-sho/information/eventschedule.html,行事名のみ（語彙照合）,中,2026-12-11
@@ -2745,7 +2775,9 @@ B120110000017,location,0,"36.663417,138.248339",,公的データ,国土数値情
 B120110000017,station,1,附属中学前駅（長野電鉄 長野線）,76,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B120110000017,station,2,朝陽駅（長野電鉄 長野線）,754,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B120110000017,station,3,柳原駅（長野電鉄 長野線）,887,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B120110000017,students,1,425名,425,公的データ,長野県「令和7年度 教育要覧」国立・私立小学校,https://www.pref.nagano.lg.jp/kyoiku/kyoiku02/gyose/zenpan/tokei/yoran/documents/r7-3-5-4.pdf,令和7年5月1日現在 学年別児童数の合計,高,2026-12-11
 B120110000026,aerial,0,/assets/aerial/b120110000026.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B120110000026,classes,1,全12学級,,公的データ,長野県「令和7年度 教育要覧」国立・私立小学校,https://www.pref.nagano.lg.jp/kyoiku/kyoiku02/gyose/zenpan/tokei/yoran/documents/r7-3-5-4.pdf,令和7年5月1日現在 学級数,高,2026-12-11
 B120110000026,events,1,運動会,,official,公式サイト,https://www.shinshu-u.ac.jp/faculty/education/matsu-sho/information/event.html,行事名のみ（語彙照合）,中,2026-12-11
 B120110000026,events,2,修学旅行,,official,公式サイト,https://www.shinshu-u.ac.jp/faculty/education/matsu-sho/information/event.html,行事名のみ（語彙照合）,中,2026-12-11
 B120110000026,events,3,音楽会,,official,公式サイト,https://www.shinshu-u.ac.jp/faculty/education/matsu-sho/information/event.html,行事名のみ（語彙照合）,中,2026-12-11
@@ -2761,7 +2793,9 @@ B120110000026,location,0,"36.250961,137.975855",,公的データ,国土数値情
 B120110000026,station,1,北松本駅（JR大糸線）,2048,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B120110000026,station,2,松本駅（JR大糸線・JR篠ノ井線・アルピコ交通 上高地線）,2464,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B120110000026,station,3,島内駅（JR大糸線）,2824,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B120110000026,students,1,423名,423,公的データ,長野県「令和7年度 教育要覧」国立・私立小学校,https://www.pref.nagano.lg.jp/kyoiku/kyoiku02/gyose/zenpan/tokei/yoran/documents/r7-3-5-4.pdf,令和7年5月1日現在 学年別児童数の合計,高,2026-12-11
 B120320100011,aerial,0,/assets/aerial/b120320100011.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,中,2026-12-11
+B120320100011,classes,1,全3学級,,公的データ,長野県「令和7年度 教育要覧」国立・私立小学校,https://www.pref.nagano.lg.jp/kyoiku/kyoiku02/gyose/zenpan/tokei/yoran/documents/r7-3-5-4.pdf,令和7年5月1日現在 学級数,高,2026-12-11
 B120320100011,exam_date,1,2026-09-12,,公式,学校の公式資料（募集要項）,https://sites.google.com/iizuna-gakuen.ed.jp/greenhills/admissions,第1回:2026-09-12／第2回:2026-11-07／第3回:2027-02-06,中,2026-12-07
 B120320100011,exam_date,2,2026-11-07,,公式,学校の公式資料（募集要項）,https://sites.google.com/iizuna-gakuen.ed.jp/greenhills/admissions,第1回:2026-09-12／第2回:2026-11-07／第3回:2027-02-06,中,2026-12-07
 B120320100011,exam_date,3,2027-02-06,,公式,学校の公式資料（募集要項）,https://sites.google.com/iizuna-gakuen.ed.jp/greenhills/admissions,第1回:2026-09-12／第2回:2026-11-07／第3回:2027-02-06,中,2026-12-07
@@ -2769,8 +2803,9 @@ B120320100011,location,0,"36.717481,138.129838",,公的データ,国土数値情
 B120320100011,station,1,善光寺下駅（長野電鉄 長野線）,8693,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B120320100011,station,2,本郷駅（長野電鉄 長野線）,9004,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B120320100011,station,3,権堂駅（長野電鉄 長野線）,9047,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
+B120320100011,students,1,23名,23,公的データ,長野県「令和7年度 教育要覧」国立・私立小学校,https://www.pref.nagano.lg.jp/kyoiku/kyoiku02/gyose/zenpan/tokei/yoran/documents/r7-3-5-4.pdf,令和7年5月1日現在 学年別児童数の合計,高,2026-12-11
 B120320100020,aerial,0,/assets/aerial/b120320100020.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,中,2026-12-11
-B120320100020,classes,1,1学年1クラス,1,official,公式サイト,,「各学年/1学年○クラス」の記述,中,2026-12-11
+B120320100020,classes,1,1学年1クラス（全6学級）,1,公的データ,長野県「令和7年度 教育要覧」国立・私立小学校,https://www.pref.nagano.lg.jp/kyoiku/kyoiku02/gyose/zenpan/tokei/yoran/documents/r7-3-5-4.pdf,令和7年5月1日現在 学級数,高,2026-12-11
 B120320100020,events,1,春の遠足,,official,公式サイト,https://www.nagano-nichidai.ed.jp/naganosho/year/,行事名のみ（語彙照合）,中,2026-12-11
 B120320100020,events,2,秋の遠足,,official,公式サイト,https://www.nagano-nichidai.ed.jp/naganosho/year/,行事名のみ（語彙照合）,中,2026-12-11
 B120320100020,events,3,ハロウィン,,official,公式サイト,https://www.nagano-nichidai.ed.jp/naganosho/year/,行事名のみ（語彙照合）,中,2026-12-11
@@ -2784,7 +2819,7 @@ B120320100020,location,0,"36.657310,138.223703",,公的データ,国土数値情
 B120320100020,station,1,北長野駅（しなの鉄道 北しなの線）,868,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B120320100020,station,2,信濃吉田駅（長野電鉄 長野線）,1153,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B120320100020,station,3,桐原駅（長野電鉄 長野線）,1328,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
-B120320100020,students,1,140名,140,official,公式サイト,https://www.nagano-nichidai.ed.jp/naganosho/about/,児童数 140名,中,2026-12-11
+B120320100020,students,1,143名,143,公的データ,長野県「令和7年度 教育要覧」国立・私立小学校,https://www.pref.nagano.lg.jp/kyoiku/kyoiku02/gyose/zenpan/tokei/yoran/documents/r7-3-5-4.pdf,令和7年5月1日現在 学年別児童数の合計,高,2026-12-11
 B120320100039,aerial,0,/assets/aerial/b120320100039.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,中,2026-12-11
 B120320100039,exam_behavior,,有,,公式,学校の公式資料,https://www.naganochosei.ed.jp/elementary/exam/,,中,2026-12-11
 B120320100039,exam_date,1,2026-07-25,,公式,学校の公式資料（募集要項）,https://www.naganochosei.ed.jp/elementary/exam/,第1回:2026-07-25／第2回:2026-11-07／第3回:2027-01-16,中,2026-12-07
@@ -2798,6 +2833,7 @@ B120320100039,station,1,本郷駅（長野電鉄 長野線）,286,公的デー�
 B120320100039,station,2,桐原駅（長野電鉄 長野線）,729,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B120320100039,station,3,善光寺下駅（長野電鉄 長野線）,1251,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B120320200010,aerial,0,/assets/aerial/b120320200010.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B120320200010,classes,1,全14学級,,公的データ,長野県「令和7年度 教育要覧」国立・私立小学校,https://www.pref.nagano.lg.jp/kyoiku/kyoiku02/gyose/zenpan/tokei/yoran/documents/r7-3-5-4.pdf,令和7年5月1日現在 学級数,高,2026-12-11
 B120320200010,events,1,体育祭,,official,公式サイト,https://www.saikyo-gakuen.ac.jp/about/schedule.php,行事名のみ（語彙照合）,中,2026-12-11
 B120320200010,events,2,遠足,,official,公式サイト,https://www.saikyo-gakuen.ac.jp/about/schedule.php,行事名のみ（語彙照合）,中,2026-12-11
 B120320200010,events,3,修学旅行,,official,公式サイト,https://www.saikyo-gakuen.ac.jp/about/schedule.php,行事名のみ（語彙照合）,中,2026-12-11
@@ -2811,9 +2847,13 @@ B120320200010,location,0,"36.182641,137.964420",,公的データ,国土数値情
 B120320200010,station,1,平田駅（JR篠ノ井線）,1022,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B120320200010,station,2,村井駅（JR篠ノ井線）,1191,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B120320200010,station,3,南松本駅（JR篠ノ井線）,3156,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B120320200010,students,1,240名,240,公的データ,長野県「令和7年度 教育要覧」国立・私立小学校,https://www.pref.nagano.lg.jp/kyoiku/kyoiku02/gyose/zenpan/tokei/yoran/documents/r7-3-5-4.pdf,令和7年5月1日現在 学年別児童数の合計,高,2026-12-11
+B120320200029,classes,1,全6学級,,公的データ,長野県「令和7年度 教育要覧」国立・私立小学校,https://www.pref.nagano.lg.jp/kyoiku/kyoiku02/gyose/zenpan/tokei/yoran/documents/r7-3-5-4.pdf,令和7年5月1日現在 学級数,高,2026-12-11
 B120320200029,exam_interview,,有,,公式,学校の公式資料,https://isnedu.org/en/admissions-2027/,,中,2026-12-11
 B120320200029,exam_paper,,有,,公式,学校の公式資料,https://isnedu.org/en/admissions-2027/,,中,2026-12-11
+B120320200029,students,1,63名,63,公的データ,長野県「令和7年度 教育要覧」国立・私立小学校,https://www.pref.nagano.lg.jp/kyoiku/kyoiku02/gyose/zenpan/tokei/yoran/documents/r7-3-5-4.pdf,令和7年5月1日現在 学年別児童数の合計,高,2026-12-11
 B120321700013,aerial,0,/assets/aerial/b120321700013.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,中,2026-12-11
+B120321700013,classes,1,全6学級,,公的データ,長野県「令和7年度 教育要覧」国立・私立小学校,https://www.pref.nagano.lg.jp/kyoiku/kyoiku02/gyose/zenpan/tokei/yoran/documents/r7-3-5-4.pdf,令和7年5月1日現在 学級数,高,2026-12-11
 B120321700013,events,1,体育祭,,official,公式サイト,https://sakuchosei.ed.jp/jh/jh-calendar/,行事名のみ（語彙照合）,中,2026-12-11
 B120321700013,events,2,文化祭,,official,公式サイト,https://sakuchosei.ed.jp/jh/jh-calendar/,行事名のみ（語彙照合）,中,2026-12-11
 B120321700013,events,3,収穫祭,,official,公式サイト,https://sakuchosei.ed.jp/jh/jh-calendar/,行事名のみ（語彙照合）,中,2026-12-11
@@ -2828,7 +2868,9 @@ B120321700013,location,0,"36.283577,138.484421",,公的データ,国土地理院
 B120321700013,station,1,岩村田駅（JR小海線）,1476,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B120321700013,station,2,佐久平駅（JR北陸新幹線・JR小海線）,2007,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B120321700013,station,3,中佐都駅（JR小海線）,2778,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
+B120321700013,students,1,171名,171,公的データ,長野県「令和7年度 教育要覧」国立・私立小学校,https://www.pref.nagano.lg.jp/kyoiku/kyoiku02/gyose/zenpan/tokei/yoran/documents/r7-3-5-4.pdf,令和7年5月1日現在 学年別児童数の合計,高,2026-12-11
 B120321700022,aerial,0,/assets/aerial/b120321700022.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,中,2026-12-11
+B120321700022,classes,1,全4学級,,公的データ,長野県「令和7年度 教育要覧」国立・私立小学校,https://www.pref.nagano.lg.jp/kyoiku/kyoiku02/gyose/zenpan/tokei/yoran/documents/r7-3-5-4.pdf,令和7年5月1日現在 学級数,高,2026-12-11
 B120321700022,exam_behavior,,有,,公式,学校の公式資料,https://www.sayakaboshi.ac.jp/admission/,,中,2026-12-11
 B120321700022,exam_date,1,2026-09-13,,公式,学校の公式資料（募集要項）,https://www.sayakaboshi.ac.jp/admission/,第1回 2026/9/13、第2回 11/28（午後）,中,2026-12-10
 B120321700022,exam_date,2,2026-11-28,,公式,学校の公式資料（募集要項）,https://www.sayakaboshi.ac.jp/admission/,第1回 2026/9/13、第2回 11/28（午後）,中,2026-12-10
@@ -2837,7 +2879,9 @@ B120321700022,location,0,"36.179829,138.491867",,公的データ,国土地理院
 B120321700022,station,1,青沼駅（JR小海線）,292,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B120321700022,station,2,羽黒下駅（JR小海線）,1507,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B120321700022,station,3,臼田駅（JR小海線）,1608,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
+B120321700022,students,1,41名,41,公的データ,長野県「令和7年度 教育要覧」国立・私立小学校,https://www.pref.nagano.lg.jp/kyoiku/kyoiku02/gyose/zenpan/tokei/yoran/documents/r7-3-5-4.pdf,令和7年5月1日現在 学年別児童数の合計,高,2026-12-11
 B120330900012,aerial,0,/assets/aerial/b120330900012.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,中,2026-12-11
+B120330900012,classes,1,全6学級,,公的データ,長野県「令和7年度 教育要覧」国立・私立小学校,https://www.pref.nagano.lg.jp/kyoiku/kyoiku02/gyose/zenpan/tokei/yoran/documents/r7-3-5-4.pdf,令和7年5月1日現在 学級数,高,2026-12-11
 B120330900012,exam_date,1,2026-09-28,,公式,学校の公式資料（募集要項）,https://www.jenaplanschool.ac.jp/guide/guidelines/,書類選考結果2026-09-28／秋のがっこう2026-10-10・10-11・10-17のいずれか,中,2026-12-07
 B120330900012,exam_date,2,2026-10-10,,公式,学校の公式資料（募集要項）,https://www.jenaplanschool.ac.jp/guide/guidelines/,書類選考結果2026-09-28／秋のがっこう2026-10-10・10-11・10-17のいずれか,中,2026-12-07
 B120330900012,exam_date,3,2026-10-11,,公式,学校の公式資料（募集要項）,https://www.jenaplanschool.ac.jp/guide/guidelines/,書類選考結果2026-09-28／秋のがっこう2026-10-10・10-11・10-17のいずれか,中,2026-12-07
@@ -2847,7 +2891,9 @@ B120330900012,location,0,"36.143140,138.549901",,公的データ,国土数値情
 B120330900012,station,1,海瀬駅（JR小海線）,5913,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B120330900012,station,2,羽黒下駅（JR小海線）,5996,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B120330900012,station,3,八千穂駅（JR小海線）,6600,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
+B120330900012,students,1,193名,193,公的データ,長野県「令和7年度 教育要覧」国立・私立小学校,https://www.pref.nagano.lg.jp/kyoiku/kyoiku02/gyose/zenpan/tokei/yoran/documents/r7-3-5-4.pdf,令和7年5月1日現在 学年別児童数の合計,高,2026-12-11
 B120341300015,aerial,0,/assets/aerial/b120341300015.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,中,2026-12-11
+B120341300015,classes,1,全1学級,,公的データ,長野県「令和7年度 教育要覧」国立・私立小学校,https://www.pref.nagano.lg.jp/kyoiku/kyoiku02/gyose/zenpan/tokei/yoran/documents/r7-3-5-4.pdf,令和7年5月1日現在 学級数,高,2026-12-11
 B120341300015,events,1,運動会,,official,公式サイト,https://www.donguri-gakuen.jp/%e5%ad%a6%e6%a0%a1%e7%94%9f%e6%b4%bb%ef%bc%88%e5%b0%8f%e4%b8%ad%e5%ad%a6%e6%a0%a1%ef%bc%89/,行事名のみ（語彙照合）,中,2026-12-11
 B120341300015,events,2,スキー教室,,official,公式サイト,https://www.donguri-gakuen.jp/%e5%ad%a6%e6%a0%a1%e7%94%9f%e6%b4%bb%ef%bc%88%e5%b0%8f%e4%b8%ad%e5%ad%a6%e6%a0%a1%ef%bc%89/,行事名のみ（語彙照合）,中,2026-12-11
 B120341300015,events,3,もちつき,,official,公式サイト,https://www.donguri-gakuen.jp/%e5%ad%a6%e6%a0%a1%e7%94%9f%e6%b4%bb%ef%bc%88%e5%b0%8f%e4%b8%ad%e5%ad%a6%e6%a0%a1%ef%bc%89/,行事名のみ（語彙照合）,中,2026-12-11
@@ -2861,6 +2907,7 @@ B120341300015,location,0,"35.246998,137.785685",,公的データ,国土数値情
 B120341300015,station,1,伊那小沢駅（JR飯田線）,4525,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B120341300015,station,2,中井侍駅（JR飯田線）,4639,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B120341300015,station,3,鶯巣駅（JR飯田線）,4833,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
+B120341300015,students,1,5名,5,公的データ,長野県「令和7年度 教育要覧」国立・私立小学校,https://www.pref.nagano.lg.jp/kyoiku/kyoiku02/gyose/zenpan/tokei/yoran/documents/r7-3-5-4.pdf,令和7年5月1日現在 学年別児童数の合計,高,2026-12-11
 B121320100010,aerial,0,/assets/aerial/b121320100010.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B121320100010,classes,1,1学年2クラス,2,official,公式サイト,,「各学年/1学年○クラス」の記述,中,2026-12-11
 B121320100010,events,1,運動会,,official,公式サイト,https://www.shotoku.ac.jp/el/schoollife/schedule.html,行事名のみ（語彙照合）,中,2026-12-11
@@ -3021,7 +3068,9 @@ B123310000001,photo,1,/assets/photos/b123310000001.webp,,commons,Wikimedia Commo
 B123310000001,station,1,覚王山駅（名古屋市 東山線）,232,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B123310000001,station,2,池下駅（名古屋市 東山線）,580,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B123310000001,station,3,本山駅（名古屋市 名城線・名古屋市 東山線）,1143,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B123310000001,students,1,479名,479,公式,椙山女学園大学附属小学校「学校の特色」,https://www.sugiyama-u.ac.jp/primary/about/feature.html,2026年5月1日現在 学年別児童数の合計,中,2026-12-11
 B123310000010,aerial,0,/assets/aerial/b123310000010.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B123310000010,classes,1,1学年3クラス,3,official,公式サイト,,「各学年/1学年○クラス」の記述,中,2026-12-11
 B123310000010,exam_date,1,2026-11-07,,公式,学校の公式資料（募集要項）,https://www.nanzan-p.ed.jp/admission/requirement.html,考査2026-11-07／面接2026-11-14または11-15（指定）,中,2026-12-07
 B123310000010,exam_date,2,2026-11-14,,公式,学校の公式資料（募集要項）,https://www.nanzan-p.ed.jp/admission/requirement.html,考査2026-11-07／面接2026-11-14または11-15（指定）,中,2026-12-07
 B123310000010,exam_date,3,2026-11-15,,公式,学校の公式資料（募集要項）,https://www.nanzan-p.ed.jp/admission/requirement.html,考査2026-11-07／面接2026-11-14または11-15（指定）,中,2026-12-07
@@ -3044,6 +3093,7 @@ B123310000029,photo,1,/assets/photos/b123310000029.webp,,commons,Wikimedia Commo
 B123310000029,station,1,白沢渓谷駅（名古屋ガイドウェイバス ガイドウェイバス志段味線）,433,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B123310000029,station,2,小幡緑地駅（名古屋ガイドウェイバス ガイドウェイバス志段味線）,629,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B123310000029,station,3,喜多山駅（名古屋鉄道 瀬戸線）,1063,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B123310000029,students,1,483名,483,公式,名進研小学校「教育」,https://www.meishinken.ed.jp/education/,2026年4月1日現在 児童数 合計,中,2026-12-11
 B123310000047,aerial,0,/assets/aerial/b123310000047.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,中,2026-12-11
 B123310000047,exam_behavior,,有,,公式,学校の公式資料,https://solan.ac.jp/admission/,,中,2026-12-11
 B123310000047,exam_date,1,2026-06-13,,公式,学校の公式資料（募集要項）,https://solan.ac.jp/admission/,行動観察2026-06-13／保護者面接06-14〜06-19のいずれか,中,2026-12-07
@@ -3387,6 +3437,7 @@ B127310000016,location,0,"34.689922,135.521661",,公的データ,国土数値情
 B127310000016,station,1,天満橋駅（Osaka Metro(谷町線)・京阪電気鉄道 中之島線・京阪電気鉄道 京阪本線）,493,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000016,station,2,大阪城北詰駅（JRJR東西線）,612,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000016,station,3,大阪ビジネスパーク駅（Osaka Metro(長堀鶴見緑地線)）,772,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B127310000016,students,1,819名,819,公的データ,大阪府「令和8年度児童数（小学校）」,https://www.pref.osaka.lg.jp/documents/9411/01_r8_seitosuu-syou.pdf,令和8年5月1日現在 学年別児童数の合計,高,2026-12-11
 B127310000025,aerial,0,/assets/aerial/b127310000025.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B127310000025,events,1,運動会,,official,公式サイト,https://www.josei.ed.jp/html-e/event.html,行事名のみ（語彙照合）,中,2026-12-11
 B127310000025,events,2,音楽会,,official,公式サイト,https://www.josei.ed.jp/html-e/event.html,行事名のみ（語彙照合）,中,2026-12-11
@@ -3405,6 +3456,7 @@ B127310000025,location,0,"34.678305,135.528414",,公的データ,国土数値情
 B127310000025,station,1,森ノ宮駅（JR大阪環状線・Osaka Metro(中央線)・Osaka Metro(長堀鶴見緑地線)）,566,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000025,station,2,玉造駅（JR大阪環状線・Osaka Metro(長堀鶴見緑地線)）,670,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000025,station,3,谷町四丁目駅（Osaka Metro(中央線)・Osaka Metro(谷町線)）,1093,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B127310000025,students,1,683名,683,公的データ,大阪府「令和8年度児童数（小学校）」,https://www.pref.osaka.lg.jp/documents/9411/01_r8_seitosuu-syou.pdf,令和8年5月1日現在 学年別児童数の合計,高,2026-12-11
 B127310000034,aerial,0,/assets/aerial/b127310000034.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B127310000034,events,1,運動会,,official,公式サイト,https://el.osaka-shinai.ed.jp/schoollife/calendar/,行事名のみ（語彙照合）,中,2026-12-11
 B127310000034,events,2,秋の遠足,,official,公式サイト,https://el.osaka-shinai.ed.jp/schoollife/calendar/,行事名のみ（語彙照合）,中,2026-12-11
@@ -3427,6 +3479,7 @@ B127310000034,location,0,"34.711557,135.557633",,公的データ,国土数値情
 B127310000034,station,1,新森古市駅（Osaka Metro(今里筋線)）,415,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000034,station,2,関目駅（京阪電気鉄道 京阪本線）,980,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000034,station,3,森小路駅（京阪電気鉄道 京阪本線）,1033,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B127310000034,students,1,308名,308,公的データ,大阪府「令和8年度児童数（小学校）」,https://www.pref.osaka.lg.jp/documents/9411/01_r8_seitosuu-syou.pdf,令和8年5月1日現在 学年別児童数の合計,高,2026-12-11
 B127310000043,aerial,0,/assets/aerial/b127310000043.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B127310000043,events,1,秋の遠足,,official,公式サイト,https://www.tezukayama.ac.jp/grade_school/schoollife/schedule/,行事名のみ（語彙照合）,中,2026-12-11
 B127310000043,events,2,修学旅行,,official,公式サイト,https://www.tezukayama.ac.jp/grade_school/schoollife/schedule/,行事名のみ（語彙照合）,中,2026-12-11
@@ -3448,6 +3501,7 @@ B127310000043,location,0,"34.620901,135.499025",,公的データ,国土数値情
 B127310000043,station,1,帝塚山駅（南海電気鉄道 高野線）,132,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000043,station,2,帝塚山三丁目駅（阪堺電気軌道 上町線）,162,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000043,station,3,帝塚山四丁目駅（阪堺電気軌道 上町線）,365,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B127310000043,students,1,624名,624,公的データ,大阪府「令和8年度児童数（小学校）」,https://www.pref.osaka.lg.jp/documents/9411/01_r8_seitosuu-syou.pdf,令和8年5月1日現在 学年別児童数の合計,高,2026-12-11
 B127310000052,aerial,0,/assets/aerial/b127310000052.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B127310000052,classes,1,1学年2クラス,2,official,公式サイト,,「各学年/1学年○クラス」の記述,中,2026-12-11
 B127310000052,events,1,運動会,,official,公式サイト,https://keonguk.ac.jp/primary/school-life/annual-events/,行事名のみ（語彙照合）,中,2026-12-11
@@ -3472,6 +3526,7 @@ B127310000052,location,0,"34.597171,135.499443",,公的データ,国土数値情
 B127310000052,station,1,我孫子前駅（南海電気鉄道 高野線）,393,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000052,station,2,杉本町駅（JR阪和線）,567,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000052,station,3,我孫子町駅（JR阪和線）,898,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B127310000052,students,1,130名,130,公的データ,大阪府「令和8年度児童数（小学校）」,https://www.pref.osaka.lg.jp/documents/9411/01_r8_seitosuu-syou.pdf,令和8年5月1日現在 学年別児童数の合計,高,2026-12-11
 B127310000061,aerial,0,/assets/aerial/b127310000061.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B127310000061,exam_age,,なし,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/jonangakuen/examination/,,中,2026-12-11
 B127310000061,exam_behavior,,有,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/jonangakuen/examination/,行動観察,中,2026-12-11
@@ -3484,6 +3539,7 @@ B127310000061,location,0,"34.608764,135.537800",,公的データ,国土数値情
 B127310000061,station,1,矢田駅（近畿日本鉄道 南大阪線）,546,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000061,station,2,針中野駅（近畿日本鉄道 南大阪線）,1018,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000061,station,3,喜連瓜破駅（Osaka Metro(谷町線)）,1309,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B127310000061,students,1,179名,179,公的データ,大阪府「令和8年度児童数（小学校）」,https://www.pref.osaka.lg.jp/documents/9411/01_r8_seitosuu-syou.pdf,令和8年5月1日現在 学年別児童数の合計,高,2026-12-11
 B127310000070,aerial,0,/assets/aerial/b127310000070.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B127310000070,exam_behavior,,有,,公式,学校の公式資料・お受験じょうほう,https://www.kongogakuen.ed.jp/elementary/requirements/,運動 有,高,2026-12-11
 B127310000070,exam_date,1,2026-09-12,,公式,学校の公式資料（募集要項）,https://www.kongogakuen.ed.jp/elementary/requirements/,1次 2026/9/12／2次 11/28／3次 2027/1/23,中,2026-12-07
@@ -3497,6 +3553,7 @@ B127310000070,location,0,"34.639560,135.407333",,公的データ,国土数値情
 B127310000070,station,1,トレードセンター前駅（Osaka Metro南港ポートタウン線）,422,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000070,station,2,コスモスクエア駅（Osaka Metro(中央線)・Osaka Metro南港ポートタウン線）,559,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000070,station,3,中ふ頭駅（Osaka Metro南港ポートタウン線）,1101,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B127310000070,students,1,160名,160,公的データ,大阪府「令和8年度児童数（小学校）」,https://www.pref.osaka.lg.jp/documents/9411/01_r8_seitosuu-syou.pdf,令和8年5月1日現在 学年別児童数の合計,高,2026-12-11
 B127310000089,aerial,0,/assets/aerial/b127310000089.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B127310000089,events,1,遠足,,official,公式サイト,https://kenmei.jp/elementary/life/,行事名のみ（語彙照合）,中,2026-12-11
 B127310000089,events,2,修学旅行,,official,公式サイト,https://kenmei.jp/elementary/life/,行事名のみ（語彙照合）,中,2026-12-11
@@ -3519,6 +3576,7 @@ B127310000089,location,0,"34.551967,135.467802",,公的データ,国土数値情
 B127310000089,station,1,上野芝駅（JR阪和線）,960,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000089,station,2,津久野駅（JR阪和線）,1078,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000089,station,3,石津駅（阪堺電気軌道 阪堺線）,1230,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B127310000089,students,1,216名,216,公的データ,大阪府「令和8年度児童数（小学校）」,https://www.pref.osaka.lg.jp/documents/9411/01_r8_seitosuu-syou.pdf,令和8年5月1日現在 学年別児童数の合計,高,2026-12-11
 B127310000098,aerial,0,/assets/aerial/b127310000098.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B127310000098,events,1,運動会,,official,公式サイト,https://www.mino-jiyu.ed.jp/ps/experience.html,行事名のみ（語彙照合）,中,2026-12-11
 B127310000098,events,2,春の遠足,,official,公式サイト,https://www.mino-jiyu.ed.jp/ps/experience.html,行事名のみ（語彙照合）,中,2026-12-11
@@ -3542,6 +3600,7 @@ B127310000098,location,0,"34.812902,135.463554",,公的データ,国土数値情
 B127310000098,station,1,桜井駅（阪急電鉄 箕面線）,490,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000098,station,2,牧落駅（阪急電鉄 箕面線）,1194,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000098,station,3,少路駅（大阪モノレール 大阪モノレール線）,1442,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B127310000098,students,1,229名,229,公的データ,大阪府「令和8年度児童数（小学校）」,https://www.pref.osaka.lg.jp/documents/9411/01_r8_seitosuu-syou.pdf,令和8年5月1日現在 学年別児童数の合計,高,2026-12-11
 B127310000105,aerial,0,/assets/aerial/b127310000105.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B127310000105,exam_date,1,2026-10-24,,公式,学校の公式資料（募集要項）,https://www.pl-gakuen.ac.jp/entrance/,第一次 2026/10/24、第二次 2027/2/6、第三次 3/3,中,2026-12-07
 B127310000105,exam_date,2,2027-02-06,,公式,学校の公式資料（募集要項）,https://www.pl-gakuen.ac.jp/entrance/,第一次 2026/10/24、第二次 2027/2/6、第三次 3/3,中,2026-12-07
@@ -3552,6 +3611,7 @@ B127310000105,location,0,"34.522274,135.596130",,公的データ,国土数値情
 B127310000105,station,1,喜志駅（近畿日本鉄道 長野線）,1019,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000105,station,2,富田林駅（近畿日本鉄道 長野線）,2039,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000105,station,3,富田林西口駅（近畿日本鉄道 長野線）,2446,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B127310000105,students,1,25名,25,公的データ,大阪府「令和8年度児童数（小学校）」,https://www.pref.osaka.lg.jp/documents/9411/01_r8_seitosuu-syou.pdf,令和8年5月1日現在 学年別児童数の合計,高,2026-12-11
 B127310000114,aerial,0,/assets/aerial/b127310000114.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B127310000114,exam_age,,なし,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/korineversgakuin/examination/,,中,2026-12-11
 B127310000114,exam_behavior,,有,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/korineversgakuin/examination/,運動 無,中,2026-12-11
@@ -3570,6 +3630,7 @@ B127310000114,location,0,"34.780943,135.636241",,公的データ,国土数値情
 B127310000114,station,1,香里園駅（京阪電気鉄道 京阪本線）,629,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000114,station,2,光善寺駅（京阪電気鉄道 京阪本線）,1950,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000114,station,3,寝屋川市駅（京阪電気鉄道 京阪本線）,2354,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B127310000114,students,1,284名,284,公的データ,大阪府「令和8年度児童数（小学校）」,https://www.pref.osaka.lg.jp/documents/9411/01_r8_seitosuu-syou.pdf,令和8年5月1日現在 学年別児童数の合計,高,2026-12-11
 B127310000123,aerial,0,/assets/aerial/b127310000123.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B127310000123,classes,1,1学年3クラス,3,official,公式サイト,,「各学年/1学年○クラス」の記述,中,2026-12-11
 B127310000123,events,1,臨海学校,,official,公式サイト,https://www.ps.shijonawate-gakuen.ac.jp/event/index.html,行事名のみ（語彙照合）,中,2026-12-11
@@ -3596,6 +3657,7 @@ B127310000123,location,0,"34.730964,135.641203",,公的データ,国土数値情
 B127310000123,station,1,四条畷駅（JR片町線）,190,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000123,station,2,野崎駅（JR片町線）,1442,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000123,station,3,忍ヶ丘駅（JR片町線）,1672,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B127310000123,students,1,446名,446,公的データ,大阪府「令和8年度児童数（小学校）」,https://www.pref.osaka.lg.jp/documents/9411/01_r8_seitosuu-syou.pdf,令和8年5月1日現在 学年別児童数の合計,高,2026-12-11
 B127310000132,aerial,0,/assets/aerial/b127310000132.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B127310000132,events,1,運動会,,official,公式サイト,https://www.assumption.ed.jp/primary/schoollife/schedule/,行事名のみ（語彙照合）,中,2026-12-11
 B127310000132,events,2,修学旅行,,official,公式サイト,https://www.assumption.ed.jp/primary/schoollife/schedule/,行事名のみ（語彙照合）,中,2026-12-11
@@ -3612,7 +3674,9 @@ B127310000132,location,0,"34.836955,135.479163",,公的データ,国土数値情
 B127310000132,station,1,箕面駅（阪急電鉄 箕面線）,1042,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000132,station,2,牧落駅（阪急電鉄 箕面線）,1927,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000132,station,3,桜井駅（阪急電鉄 箕面線）,2806,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B127310000132,students,1,344名,344,公的データ,大阪府「令和8年度児童数（小学校）」,https://www.pref.osaka.lg.jp/documents/9411/01_r8_seitosuu-syou.pdf,令和8年5月1日現在 学年別児童数の合計,高,2026-12-11
 B127310000141,aerial,0,/assets/aerial/b127310000141.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B127310000141,classes,1,1学年3クラス,3,official,公式サイト,,「各学年/1学年○クラス」の記述,中,2026-12-11
 B127310000141,exam_age,,なし,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/kansaisoka/examination/,,中,2026-12-11
 B127310000141,exam_behavior,,有,,公式,学校の公式資料・お受験じょうほう,https://kansai-elementary.soka.ed.jp/guidance/requirements/,運動 有,高,2026-12-11
 B127310000141,exam_date,1,2026-08-29,,公式,学校の公式資料（募集要項）,https://kansai-elementary.soka.ed.jp/guidance/requirements/,親子面談 2026/8/29または8/30／行動観察・検査 9/19または9/20,中,2026-12-07
@@ -3628,6 +3692,7 @@ B127310000141,location,0,"34.796078,135.639148",,公的データ,国土数値情
 B127310000141,station,1,光善寺駅（京阪電気鉄道 京阪本線）,841,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000141,station,2,香里園駅（京阪電気鉄道 京阪本線）,1484,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000141,station,3,枚方公園駅（京阪電気鉄道 京阪本線）,1729,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B127310000141,students,1,567名,567,公的データ,大阪府「令和8年度児童数（小学校）」,https://www.pref.osaka.lg.jp/documents/9411/01_r8_seitosuu-syou.pdf,令和8年5月1日現在 学年別児童数の合計,高,2026-12-11
 B127310000150,aerial,0,/assets/aerial/b127310000150.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B127310000150,exam_age,,あり,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/hatsushibagakuen/examination/,,中,2026-12-11
 B127310000150,exam_behavior,,有,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/hatsushibagakuen/examination/,集団あそび,中,2026-12-11
@@ -3644,6 +3709,7 @@ B127310000150,photo,1,/assets/photos/b127310000150.webp,,commons,Wikimedia Commo
 B127310000150,station,1,狭山駅（南海電気鉄道 高野線）,753,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000150,station,2,北野田駅（南海電気鉄道 高野線）,1252,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000150,station,3,大阪狭山市駅（南海電気鉄道 高野線）,1550,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B127310000150,students,1,556名,556,公的データ,大阪府「令和8年度児童数（小学校）」,https://www.pref.osaka.lg.jp/documents/9411/01_r8_seitosuu-syou.pdf,令和8年5月1日現在 学年別児童数の合計,高,2026-12-11
 B127310000169,aerial,0,/assets/aerial/b127310000169.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B127310000169,exam_age,,あり,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/shitennoji/examination/,,中,2026-12-11
 B127310000169,exam_behavior,,有,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/shitennoji/examination/,運動 無,中,2026-12-11
@@ -3655,6 +3721,7 @@ B127310000169,location,0,"34.570746,135.590862",,公的データ,国土数値情
 B127310000169,station,1,藤井寺駅（近畿日本鉄道 南大阪線）,300,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000169,station,2,高鷲駅（近畿日本鉄道 南大阪線）,587,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000169,station,3,恵我ノ荘駅（近畿日本鉄道 南大阪線）,1681,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B127310000169,students,1,301名,301,公的データ,大阪府「令和8年度児童数（小学校）」,https://www.pref.osaka.lg.jp/documents/9411/01_r8_seitosuu-syou.pdf,令和8年5月1日現在 学年別児童数の合計,高,2026-12-11
 B127310000178,aerial,0,/assets/aerial/b127310000178.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B127310000178,classes,1,1学年2クラス,2,official,公式サイト,,「各学年/1学年○クラス」の記述,中,2026-12-11
 B127310000178,events,1,運動会,,official,公式サイト,https://www.kansai-u.ac.jp/elementary/life/plan.html,行事名のみ（語彙照合）,中,2026-12-11
@@ -3677,8 +3744,9 @@ B127310000178,location,0,"34.855126,135.623576",,公的データ,国土数値情
 B127310000178,station,1,高槻市駅（阪急電鉄 京都線）,591,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000178,station,2,高槻駅（JR東海道線）,731,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000178,station,3,摂津富田駅（JR東海道線）,3374,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
-B127310000178,students,1,369名,369,official,公式サイト,https://www.kansai-u.ac.jp/elementary/about/basic.html,2026年5月1日現在 児童数:369名,中,2026-12-11
+B127310000178,students,1,369名,369,公的データ,大阪府「令和8年度児童数（小学校）」,https://www.pref.osaka.lg.jp/documents/9411/01_r8_seitosuu-syou.pdf,令和8年5月1日現在 学年別児童数の合計,高,2026-12-11
 B128110000019,aerial,0,/assets/aerial/b128110000019.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B128110000019,classes,1,全18学級,,公式,兵庫教育大学附属小学校「児童数・学級数」,https://www.hyogo-u.ac.jp/element/intro/children/,令和8年4月現在 学級数,中,2026-12-11
 B128110000019,exam_behavior,,有,,公式,学校の公式資料・お受験じょうほう,https://www.hyogo-u.ac.jp/element/entrance/,集団観察,高,2026-12-11
 B128110000019,exam_date,1,2026-11-21,,公式,学校の公式資料（募集要項）,https://www.hyogo-u.ac.jp/element/entrance/,A日程 2026/11/21、B日程 2027/1/6,中,2026-12-07
 B128110000019,exam_date,2,2027-01-06,,公式,学校の公式資料（募集要項）,https://www.hyogo-u.ac.jp/element/entrance/,A日程 2026/11/21、B日程 2027/1/6,中,2026-12-07
@@ -3689,6 +3757,7 @@ B128110000019,location,0,"34.914196,134.981927",,公的データ,国土数値情
 B128110000019,station,1,滝野駅（JR加古川線）,3868,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B128110000019,station,2,滝駅（JR加古川線）,4238,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B128110000019,station,3,社町駅（JR加古川線）,4368,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B128110000019,students,1,378名,378,公式,兵庫教育大学附属小学校「児童数・学級数」,https://www.hyogo-u.ac.jp/element/intro/children/,令和8年4月現在 学年別児童数の合計,中,2026-12-11
 B128110000028,aerial,0,/assets/aerial/b128110000028.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B128110000028,exam_behavior,,有,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/national-school/kobedaigakufuzoku/examination/,運動 有,中,2026-12-11
 B128110000028,exam_date,1,2026-11-30,,公式,学校の公式資料（募集要項）,https://www.edu.kobe-u.ac.jp/hudev-akashie/,一次抽選 男子11/30・女子12/1、二次 諸検査 12/4、三次抽選 12/15,中,2026-12-07
@@ -3740,6 +3809,7 @@ B128310000024,station,1,王子公園駅（阪急電鉄 神戸線）,682,公的�
 B128310000024,station,2,摩耶ケーブル駅（こうべ未来都市機構 摩耶ケーブル線）,886,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B128310000024,station,3,灘駅（JR東海道線）,890,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B128310000033,aerial,0,/assets/aerial/b128310000033.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B128310000033,classes,1,1学年1クラス,1,official,公式サイト,,「各学年/1学年○クラス」の記述,中,2026-12-11
 B128310000033,exam_behavior,,有,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/sumaura/examination/,運動 有,中,2026-12-11
 B128310000033,exam_exercise,,有,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/sumaura/examination/,個別 有,中,2026-12-11
 B128310000033,exam_individual,,有,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/sumaura/examination/,面接 有 親子,中,2026-12-11
@@ -3770,7 +3840,7 @@ B128310000042,exam_individual,,無,,民間,お受験じょうほう（関西版�
 B128310000042,exam_interview,,有,,公式,学校の公式資料・お受験じょうほう,https://el.aitokugakuen.ed.jp/admissions/recruitment/,親子面接,高,2026-12-11
 B128310000042,exam_number,,願書受付順,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/aitokugakuen/examination/,,中,2026-12-11
 B128310000042,exam_paper,,有,,公式,学校の公式資料・お受験じょうほう,https://el.aitokugakuen.ed.jp/admissions/recruitment/,,高,2026-12-11
-B128310000042,founded,1,1954年,1954,wikidata,Wikidata,https://www.wikidata.org/wiki/Q17190706,Q17190706 設立日(P571),中,2026-12-11
+B128310000042,founded,1,1954年,1954,official,公式サイト,https://el.aitokugakuen.ed.jp/introduction/principal/,1954年、より体系的な初等教育の場としてカルメル学園小学校創設 ／Wikidata Q17190706,高,2026-12-11
 B128310000042,location,0,"34.638443,135.042949",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 39m,高,2026-12-11
 B128310000042,photo,1,/assets/photos/b128310000042.webp,,commons,Wikimedia Commons,https://commons.wikimedia.org/wiki/File:Aitoku_Gakuen_elementary_school_20190101.jpg,"{""artist"": ""KishujiRapid"", ""license"": ""CC BY-SA 4.0"", ""license_url"": ""https://creativecommons.org/licenses/by-sa/4.0"", ""title"": ""Aitoku Gakuen elementary school 20190101.jpg"", ""how"": ""Wikidata の画像（P18）""}",高,2026-12-11
 B128310000042,station,1,霞ヶ丘駅（山陽電気鉄道 本線）,903,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
@@ -4004,6 +4074,7 @@ B129310000023,location,0,"34.695703,135.750303",,公的データ,国土数値情
 B129310000023,station,1,学園前駅（近畿日本鉄道 奈良線）,153,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B129310000023,station,2,菖蒲池駅（近畿日本鉄道 奈良線）,1033,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B129310000023,station,3,富雄駅（近畿日本鉄道 奈良線）,1433,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B129310000023,students,1,385名,385,公式,帝塚山小学校「データで見る帝塚山」,https://www.tezukayama-e.ed.jp/introduction/data/,令和7年度現在 学年別在籍児童数の合計,中,2026-12-11
 B129310000032,aerial,0,/assets/aerial/b129310000032.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B129310000032,events,1,運動会,,official,公式サイト,https://www.tenri-e.ed.jp/seikatsu/ichinichi/,行事名のみ（語彙照合）,中,2026-12-11
 B129310000032,events,2,修学旅行,,official,公式サイト,https://www.tenri-e.ed.jp/seikatsu/ichinichi/,行事名のみ（語彙照合）,中,2026-12-11
@@ -4176,6 +4247,7 @@ B133110000012,location,0,"34.653983,133.943477",,公的データ,国土数値情
 B133110000012,station,1,東山・おかでんミュージアム駅（岡山電気軌道 東山本線）,248,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B133110000012,station,2,門田屋敷駅（岡山電気軌道 東山本線）,477,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B133110000012,station,3,中納言駅（岡山電気軌道 東山本線）,668,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B133110000012,students,1,580名,580,公式,岡山大学附属小学校「学校案内」,https://www.okayama-u.ac.jp/user/fusho/school.html,令和8年4月現在 児童数,中,2026-12-11
 B133310000018,aerial,0,/assets/aerial/b133310000018.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B133310000018,classes,1,1学年2クラス,2,official,公式サイト,,「各学年/1学年○クラス」の記述,中,2026-12-11
 B133310000018,exam_date,1,2026-11-07,,公式,学校の公式資料（募集要項）,https://ndsu-e.ed.jp/nyushi/,第1回: 2026/11/7／第2回: 2027/1/6 午後,中,2026-12-07
@@ -4249,11 +4321,13 @@ B134110000020,station,1,向洋駅（JR山陽線）,1049,公的データ,国土�
 B134110000020,station,2,天神川駅（JR山陽線）,1072,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B134110000020,station,3,矢賀駅（JR芸備線）,2106,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B134110000039,aerial,0,/assets/aerial/b134110000039.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B134110000039,classes,1,全12学級,,公式,広島大学附属三原小学校「小学校在籍児童数」,https://www.hiroshima-u.ac.jp/fu_mihara/gaiyou/number_p,令和8年4月現在 学級数,中,2026-12-11
 B134110000039,exam_date,1,2026-12-11,,公式,学校の公式資料（募集要項）,https://www.hiroshima-u.ac.jp/fu_mihara/syogakko-bosyuuyoukou-r9,調査日 2026/12/11,中,2026-12-07
 B134110000039,location,0,"34.402572,133.084361",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 173m,高,2026-12-11
 B134110000039,station,1,三原駅（JR呉線・JR山陽新幹線・JR山陽線）,271,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B134110000039,station,2,糸崎駅（JR山陽線）,2254,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B134110000039,station,3,須波駅（JR呉線）,3604,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B134110000039,students,1,347名,347,公式,広島大学附属三原小学校「小学校在籍児童数」,https://www.hiroshima-u.ac.jp/fu_mihara/gaiyou/number_p,令和8年4月現在 学級別児童数の合計,中,2026-12-11
 B134310000017,aerial,0,/assets/aerial/b134310000017.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B134310000017,events,1,運動会,,official,公式サイト,https://www.yasuda-u.ac.jp/es/schedule/,行事名のみ（語彙照合）,中,2026-12-11
 B134310000017,events,2,遠足,,official,公式サイト,https://www.yasuda-u.ac.jp/es/schedule/,行事名のみ（語彙照合）,中,2026-12-11
@@ -4428,25 +4502,30 @@ B137110000018,station,1,栗林公園北口駅（JR高徳線）,528,公的デー�
 B137110000018,station,2,瓦町駅（高松琴平電気鉄道 志度線・高松琴平電気鉄道 琴平線・高松琴平電気鉄道 長尾線）,950,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B137110000018,station,3,昭和町駅（JR高徳線）,1066,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B137110000027,aerial,0,/assets/aerial/b137110000027.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B137110000027,classes,1,全12学級,,公式,香川大学教育学部附属坂出小学校「令和8年度学校経営方針」,https://www.ed.kagawa-u.ac.jp/~sakasho/R8gakkoukeiei.pdf,令和8年度現在 学級数,中,2026-12-11
 B137110000027,exam_date,1,2027-01-09,,公式,学校の公式資料（募集要項）,https://www.ed.kagawa-u.ac.jp/~sakasho/nyugaku-guide.html,第1次 2027/1/9、第2次（抽選） 1/10,中,2026-12-11
 B137110000027,exam_date,2,2027-01-10,,公式,学校の公式資料（募集要項）,https://www.ed.kagawa-u.ac.jp/~sakasho/nyugaku-guide.html,第1次 2027/1/9、第2次（抽選） 1/10,中,2026-12-11
 B137110000027,location,0,"34.310328,133.851602",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 58m,高,2026-12-11
 B137110000027,station,1,坂出駅（JR予讃線）,573,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B137110000027,station,2,八十場駅（JR予讃線）,3069,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B137110000027,station,3,宇多津駅（JR予讃線・JR本四備讃線）,3505,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B137110000027,students,1,408名,408,公式,香川大学教育学部附属坂出小学校「令和8年度学校経営方針」,https://www.ed.kagawa-u.ac.jp/~sakasho/R8gakkoukeiei.pdf,令和8年度現在 児童数,中,2026-12-11
 B138110000017,aerial,0,/assets/aerial/b138110000017.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B138110000017,classes,1,全18学級,,公式,愛媛大学教育学部附属小学校「学校要覧」,https://fusyo.edc.ehime-u.ac.jp/wp-content/uploads/2026/06/%E9%99%84%E5%B1%9E%E5%B0%8F%E5%AD%A6%E6%A0%A1%E8%A6%81%E8%A6%A7.pdf,令和8年5月1日現在 学級数,中,2026-12-11
 B138110000017,exam_date,1,2027-01-14,,公式,学校の公式資料（募集要項）,https://fusyo.edc.ehime-u.ac.jp/p-5191/,2027/1/14,中,2026-12-07
 B138110000017,founded,1,1883年,1883,wikidata,Wikidata,https://www.wikidata.org/wiki/Q11493532,Q11493532 設立日(P571),中,2026-12-11
 B138110000017,location,0,"33.843674,132.782684",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 133m,高,2026-12-11
 B138110000017,station,1,南町駅（伊予鉄道 城南線）,506,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B138110000017,station,2,道後公園駅（伊予鉄道 城南線）,559,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B138110000017,station,3,警察署前駅（伊予鉄道 城南線）,684,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B138110000017,students,1,558名,558,公式,愛媛大学教育学部附属小学校「学校要覧」,https://fusyo.edc.ehime-u.ac.jp/wp-content/uploads/2026/06/%E9%99%84%E5%B1%9E%E5%B0%8F%E5%AD%A6%E6%A0%A1%E8%A6%81%E8%A6%A7.pdf,令和8年5月1日現在 児童数,中,2026-12-11
 B139110000016,aerial,0,/assets/aerial/b139110000016.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B139110000016,exam_date,1,2027-01-09,,公式,学校の公式資料（募集要項）,https://www.kochi-u.ac.jp/fusho/,2027/1/9,中,2026-12-07
 B139110000016,location,0,"33.564641,133.528948",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 51m,高,2026-12-11
 B139110000016,station,1,入明駅（JR土讃線）,317,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B139110000016,station,2,円行寺口駅（JR土讃線）,765,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B139110000016,station,3,グランド通駅（とさでん交通 伊野線）,789,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B139110000016,students,1,639名,639,公式,高知大学教育学部附属小学校「学校紹介」,https://www.kochi-u.ac.jp/fusho/school/index.html,令和8年5月現在 学級別在籍の合計,中,2026-12-11
 B139310000012,aerial,0,/assets/aerial/b139310000012.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B139310000012,exam_date,1,2027-01-09,,公式,学校の公式資料（募集要項）,https://kochigakuen.ed.jp/admission/,2027/1/9（受付8:00〜8:30）,中,2026-12-07
 B139310000012,exam_interview,,有,,公式,学校の公式資料,https://kochigakuen.ed.jp/admission/,親子面接,中,2026-12-11
@@ -4464,6 +4543,7 @@ B139310000021,station,1,小村神社前駅（JR土讃線）,5798,公的データ
 B139310000021,station,2,日下駅（JR土讃線）,5912,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B139310000021,station,3,岡花駅（JR土讃線）,6378,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B140110000013,aerial,0,/assets/aerial/b140110000013.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B140110000013,classes,1,全17学級,,公式,福岡教育大学附属福岡小学校「令和8年度 学校要覧」,https://fukuokaes.fukuoka-edu.ac.jp/school/gi9lru00000003sj-att/gi9lru000000062m.pdf,令和8年4月現在 学級数,中,2026-12-11
 B140110000013,events,1,運動会,,official,公式サイト,https://fukuokaes.fukuoka-edu.ac.jp/school/schedule.html,行事名のみ（語彙照合）,中,2026-12-11
 B140110000013,events,2,学芸会,,official,公式サイト,https://fukuokaes.fukuoka-edu.ac.jp/school/schedule.html,行事名のみ（語彙照合）,中,2026-12-11
 B140110000013,events,3,作品展,,official,公式サイト,https://fukuokaes.fukuoka-edu.ac.jp/school/schedule.html,行事名のみ（語彙照合）,中,2026-12-11
@@ -4474,6 +4554,7 @@ B140110000013,location,0,"33.596012,130.373006",,公的データ,国土数値情
 B140110000013,station,1,唐人町駅（福岡市 (空港線)）,717,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B140110000013,station,2,大濠公園駅（福岡市 (空港線)）,910,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B140110000013,station,3,赤坂駅（福岡市 (空港線)）,1798,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
+B140110000013,students,1,446名,446,公式,福岡教育大学附属福岡小学校「令和8年度 学校要覧」,https://fukuokaes.fukuoka-edu.ac.jp/school/gi9lru00000003sj-att/gi9lru000000062m.pdf,令和8年4月現在 学級数及び児童数（帰国児童学級・特別支援学級を含む）,中,2026-12-11
 B140110000022,aerial,0,/assets/aerial/b140110000022.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B140110000022,events,1,運動会,,official,公式サイト,https://kokuraes.fukuoka-edu.ac.jp/schoollife/,行事名のみ（語彙照合）,中,2026-12-11
 B140110000022,events,2,修学旅行,,official,公式サイト,https://kokuraes.fukuoka-edu.ac.jp/schoollife/,行事名のみ（語彙照合）,中,2026-12-11
