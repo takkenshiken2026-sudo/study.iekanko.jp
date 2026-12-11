@@ -1,5 +1,5 @@
 """公式サイト本文（巡回テキスト）＋Wikidata から 創立年・児童数・学級編成・年間行事名 を抽出する。
-使い方: python3 extract.py <巡回テキストdir(txt/*.json)> <wd.json> <wd_urls.json>  → cand.json を出力
+使い方: python3 extract.py <巡回テキストdir（カンマ区切りで複数可）> <wd.json> <wd_urls.json>  → cand.json を出力
 行事は「決まった語彙の名前だけ」を拾う（本文の転載はしない）。"""
 import json, re, sys, glob, os, unicodedata
 from collections import defaultdict, Counter
@@ -46,8 +46,14 @@ for x in wd:
     if 'stu' in x: wstu[c].add((int(float(x['stu']['value'])), x.get('stuT', {}).get('value', '')[:10]))
     if 'label' in x: wlab[c] = x['label']['value']
 out = {}
-for f in sorted(glob.glob(os.path.join(TXT, '*.json'))):
-    d = json.load(open(f)); c = d['code']
+merged = {}
+for dname in TXT.split(','):
+    for f in sorted(glob.glob(os.path.join(dname, '*.json'))):
+        d = json.load(open(f)); m = merged.setdefault(d['code'], {'code': d['code'], 'pages': [], 'seen': set()})
+        for p in d['pages']:
+            if 'text' in p and p['url'] not in m['seen']:
+                m['seen'].add(p['url']); m['pages'].append(p)
+for c, d in sorted(merged.items()):
     fy = Counter(); fev = {}; st = []; cl = Counter(); cs = Counter(); evs = {}
     for p in d['pages']:
         if '/en/' in p['url'] or '/en' == p['url'][-3:]: continue

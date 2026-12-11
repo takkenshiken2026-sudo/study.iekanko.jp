@@ -33,6 +33,8 @@ for c, (title, x, how) in sorted(items.items()):
         tmp = f + '.src'
         u = x.get('thumburl') or x['url']
         if x.get('width', 0) < 640: print('too small', c); continue          # 小さすぎる画像は使わない
+        # 縮小版（/thumb/）が無い画像は原寸ファイルの取得が共有IPだと 429 で止まり続けるので、今回は見送る（翌月に再挑戦）
+        if '/thumb/' not in u: print('no thumb', c); continue
         if not commons.download(u, tmp, tries=3): print('dl fail', c); continue
         time.sleep(1.5); print("ok", c, flush=True)
         im = Image.open(tmp).convert('RGB'); im.thumbnail((960, 720)); im.save(f, 'WEBP', quality=72); os.remove(tmp)

@@ -20,6 +20,11 @@ SKIP_EV = {'入学式', '始業式', '終業式', '修了式', '卒業式'}
 ALIAS = {'餅つき': 'もちつき', 'いも掘り': '芋掘り', '六年生を送る会': '6年生を送る会'}
 WD = 'Wikidata'
 rows = []
+def stale(asof):
+    m = re.search(r'(令和|平成)?\s*(\d+)\s*年', nz(asof or ''))
+    if not m: return False
+    y = int(m.group(2)) + (2018 if m.group(1) == '令和' else 1988 if m.group(1) == '平成' else 0)
+    return y < datetime.date.today().year - 2
 def add(c, field, seq, value, num, st, src, url, ev, conf):
     rows.append(dict(school_code=c, field=field, seq=seq, value=value, num=num, source_type=st, source=src,
                      source_url=url, evidence=ev[:120], confidence=conf, checked_on=TODAY))
@@ -32,7 +37,7 @@ for c, v in cand.items():
     off = {}
     for y, (ev, url) in v['off_ev'].items():
         e = nz(ev)
-        if '前身' in e or '年前' in e: continue
+        if '前身' in e or '年前' in e or re.search(r'学級|分校|校舎|増築|移転', e): continue
         off[int(y)] = (ev, url, any(t in e for t in toks) or '本校' in e)
     wdurl = f'https://www.wikidata.org/wiki/{q}'
     if wdy and wdy[0] in off:
@@ -45,7 +50,9 @@ for c, v in cand.items():
             add(c, 'founded', 1, f'{y}年', y, 'official', '公式サイト', url, ev, '中')
     elif wdy and not off:
         add(c, 'founded', 1, f'{wdy[0]}年', wdy[0], 'wikidata', WD, wdurl, f'{q} 設立日(P571)', '中')
-    st = [s for s in v['students'] if s[0] >= 60 and not re.search(r'男子|女子|最大|を\d|定員', nz(s[2]))]
+    # 沿革ページの児童数は過去の値なので使わない。「令和3年」等の古い時点も使わない（2年以内のみ）
+    st = [s for s in v['students'] if s[0] >= 60 and not re.search(r'男子|女子|最大|を\d|定員|多くなった|開校', nz(s[2]))
+          and not re.search(r'history|enkaku|ayumi|沿革|歴史|あゆみ', s[3], re.I) and not stale(s[1])]
     if len({s[0] for s in st}) == 1:
         n, asof, ev, url = st[0]
         add(c, 'students', 1, f'{n}名', n, 'official', '公式サイト', url, (asof + '現在 ' if asof else '') + ev, '中')

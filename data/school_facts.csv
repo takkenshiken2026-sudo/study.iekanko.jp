@@ -50,6 +50,14 @@ B101310500011,station,1,澄川駅（札幌市 南北線）,1191,公的データ,
 B101310500011,station,2,自衛隊前駅（札幌市 南北線）,1559,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B101310500011,station,3,南平岸駅（札幌市 南北線）,1682,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B101320200503,aerial,0,/assets/aerial/b101320200503.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B101320200503,events,1,運動会,,official,公式サイト,https://saniku.sakura.ne.jp/event/,行事名のみ（語彙照合）,中,2026-12-11
+B101320200503,events,2,宿泊学習,,official,公式サイト,https://saniku.sakura.ne.jp/event/,行事名のみ（語彙照合）,中,2026-12-11
+B101320200503,events,3,修学旅行,,official,公式サイト,https://saniku.sakura.ne.jp/event/,行事名のみ（語彙照合）,中,2026-12-11
+B101320200503,events,4,スキー教室,,official,公式サイト,https://saniku.sakura.ne.jp/event/,行事名のみ（語彙照合）,中,2026-12-11
+B101320200503,events,5,クリスマス会,,official,公式サイト,https://saniku.sakura.ne.jp/event/,行事名のみ（語彙照合）,中,2026-12-11
+B101320200503,events,6,田植え,,official,公式サイト,https://saniku.sakura.ne.jp/event/,行事名のみ（語彙照合）,中,2026-12-11
+B101320200503,events,7,稲刈り,,official,公式サイト,https://saniku.sakura.ne.jp/event/,行事名のみ（語彙照合）,中,2026-12-11
+B101320200503,events,8,感謝祭,,official,公式サイト,https://saniku.sakura.ne.jp/event/,行事名のみ（語彙照合）,中,2026-12-11
 B101320200503,exam_behavior,,有,,公式,学校の公式資料,https://saniku.sakura.ne.jp/guide/,,中,2026-12-11
 B101320200503,exam_date,1,2026-11-08,,公式,学校の公式資料（募集要項）,https://saniku.sakura.ne.jp/guide/,第1回:2026-11-08 9:00〜／第2回:2027-01-17 9:00〜,中,2026-12-07
 B101320200503,exam_date,2,2027-01-17,,公式,学校の公式資料（募集要項）,https://saniku.sakura.ne.jp/guide/,第1回:2026-11-08 9:00〜／第2回:2027-01-17 9:00〜,中,2026-12-07
@@ -87,6 +95,14 @@ B102110000019,station,1,聖愛中高前駅（弘南鉄道 大鰐線）,915,公�
 B102110000019,station,2,弘前学院大前駅（弘南鉄道 大鰐線）,1060,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B102110000019,station,3,弘前東高前駅（弘南鉄道 弘南線）,1395,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B103110000018,aerial,0,/assets/aerial/b103110000018.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B103110000018,events,1,運動会,,official,公式サイト,https://www.edu.iwate-u.ac.jp/fusho/introduction/event/,行事名のみ（語彙照合）,中,2026-12-11
+B103110000018,events,2,遠足,,official,公式サイト,https://www.edu.iwate-u.ac.jp/fusho/introduction/event/,行事名のみ（語彙照合）,中,2026-12-11
+B103110000018,events,3,林間学校,,official,公式サイト,https://www.edu.iwate-u.ac.jp/fusho/introduction/event/,行事名のみ（語彙照合）,中,2026-12-11
+B103110000018,events,4,宿泊学習,,official,公式サイト,https://www.edu.iwate-u.ac.jp/fusho/introduction/event/,行事名のみ（語彙照合）,中,2026-12-11
+B103110000018,events,5,文化祭,,official,公式サイト,https://www.edu.iwate-u.ac.jp/fusho/introduction/event/,行事名のみ（語彙照合）,中,2026-12-11
+B103110000018,events,6,作品展,,official,公式サイト,https://www.edu.iwate-u.ac.jp/fusho/introduction/event/,行事名のみ（語彙照合）,中,2026-12-11
+B103110000018,events,7,球技大会,,official,公式サイト,https://www.edu.iwate-u.ac.jp/fusho/introduction/event/,行事名のみ（語彙照合）,中,2026-12-11
+B103110000018,events,8,6年生を送る会,,official,公式サイト,https://www.edu.iwate-u.ac.jp/fusho/introduction/event/,行事名のみ（語彙照合）,中,2026-12-11
 B103110000018,exam_date,1,2026-12-04,,公式,学校の公式資料（募集要項）,https://www.edu.iwate-u.ac.jp/fusho/entrance/admit/,2026-12-04,中,2026-12-07
 B103110000018,location,0,"39.705869,141.165369",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 67m,高,2026-12-11
 B103110000018,station,1,山岸駅（JR山田線）,1250,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
@@ -115,6 +131,11 @@ B104391030017,events,1,運動会,,official,公式サイト,https://www.st-ursula
 B104391030017,events,2,合唱コンクール,,official,公式サイト,https://www.st-ursula.ac.jp/junior/school_life/jikatsudo/,行事名のみ（語彙照合）,中,2026-12-11
 B104391030017,events,3,学習発表会,,official,公式サイト,https://www.st-ursula.ac.jp/junior/school_life/jikatsudo/,行事名のみ（語彙照合）,中,2026-12-11
 B104391030017,events,4,展覧会,,official,公式サイト,https://www.st-ursula.ac.jp/junior/school_life/jikatsudo/,行事名のみ（語彙照合）,中,2026-12-11
+B104391030017,events,5,遠足,,official,公式サイト,https://www.st-ursula.ac.jp/junior/miryoku/event/,行事名のみ（語彙照合）,中,2026-12-11
+B104391030017,events,6,文化祭,,official,公式サイト,https://www.st-ursula.ac.jp/junior/miryoku/event/,行事名のみ（語彙照合）,中,2026-12-11
+B104391030017,events,7,校外学習,,official,公式サイト,https://www.st-ursula.ac.jp/junior/miryoku/event/,行事名のみ（語彙照合）,中,2026-12-11
+B104391030017,events,8,英語劇,,official,公式サイト,https://www.st-ursula.ac.jp/junior/miryoku/event/,行事名のみ（語彙照合）,中,2026-12-11
+B104391030017,events,9,芸術鑑賞会,,official,公式サイト,https://www.st-ursula.ac.jp/junior/miryoku/event/,行事名のみ（語彙照合）,中,2026-12-11
 B104391030017,exam_behavior,,有,,公式,学校の公式資料,https://www.st-ursula.ac.jp/junior/yoko/yoko01_zenki,,中,2026-12-11
 B104391030017,exam_date,1,2026-10-31,,公式,学校の公式資料（募集要項）,https://www.st-ursula.ac.jp/junior/yoko/yoko01_zenki,前期:2026-10-31／後期:2026-12-05（いずれも8:30より順次）,中,2026-12-07
 B104391030017,exam_date,2,2026-12-05,,公式,学校の公式資料（募集要項）,https://www.st-ursula.ac.jp/junior/yoko/yoko01_zenki,前期:2026-10-31／後期:2026-12-05（いずれも8:30より順次）,中,2026-12-07
@@ -296,6 +317,17 @@ B108320200016,station,1,大甕駅（JR常磐線）,2858,公的データ,国土�
 B108320200016,station,2,東海駅（JR常磐線）,4267,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B108320200016,station,3,常陸多賀駅（JR常磐線）,7203,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B108321700019,aerial,0,/assets/aerial/b108321700019.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B108321700019,events,1,運動会,,official,公式サイト,https://edotori.ed.jp/school-life/events/,行事名のみ（語彙照合）,中,2026-12-11
+B108321700019,events,2,宿泊学習,,official,公式サイト,https://edotori.ed.jp/school-life/events/,行事名のみ（語彙照合）,中,2026-12-11
+B108321700019,events,3,修学旅行,,official,公式サイト,https://edotori.ed.jp/school-life/events/,行事名のみ（語彙照合）,中,2026-12-11
+B108321700019,events,4,文化祭,,official,公式サイト,https://edotori.ed.jp/school-life/events/,行事名のみ（語彙照合）,中,2026-12-11
+B108321700019,events,5,田植え,,official,公式サイト,https://edotori.ed.jp/school-life/events/,行事名のみ（語彙照合）,中,2026-12-11
+B108321700019,events,6,稲刈り,,official,公式サイト,https://edotori.ed.jp/school-life/events/,行事名のみ（語彙照合）,中,2026-12-11
+B108321700019,events,7,校外学習,,official,公式サイト,https://edotori.ed.jp/school-life/events/,行事名のみ（語彙照合）,中,2026-12-11
+B108321700019,events,8,七夕集会,,official,公式サイト,https://edotori.ed.jp/school-life/events/,行事名のみ（語彙照合）,中,2026-12-11
+B108321700019,events,9,読書週間,,official,公式サイト,https://edotori.ed.jp/school-life/events/,行事名のみ（語彙照合）,中,2026-12-11
+B108321700019,events,10,芸術鑑賞会,,official,公式サイト,https://edotori.ed.jp/school-life/events/,行事名のみ（語彙照合）,中,2026-12-11
+B108321700019,events,11,ハロウィン,,official,公式サイト,https://edotori.ed.jp/school-life/events/,行事名のみ（語彙照合）,中,2026-12-11
 B108321700019,exam_behavior,,有,,公式,学校の公式資料・お受験じょうほう,https://edotori.ed.jp/admission/information,,高,2026-12-11
 B108321700019,exam_date,1,2026-09-19,,公式,学校の公式資料（募集要項）,https://edotori.ed.jp/admission/information,第1回:親子面接2026-09-19または09-20、入学試験09-26／第2回:親子面接2026-11-16、入学試験11-21 8:15〜12:00,中,2026-12-07
 B108321700019,exam_date,2,2026-09-20,,公式,学校の公式資料（募集要項）,https://edotori.ed.jp/admission/information,第1回:親子面接2026-09-19または09-20、入学試験09-26／第2回:親子面接2026-11-16、入学試験11-21 8:15〜12:00,中,2026-12-07
@@ -345,6 +377,7 @@ B108323500017,events,3,宿泊学習,,official,公式サイト,https://nozomi.kai
 B108323500017,events,4,学芸会,,official,公式サイト,https://nozomi.kaichigakuen.ed.jp/schoollife/,行事名のみ（語彙照合）,中,2026-12-11
 B108323500017,events,5,校外学習,,official,公式サイト,https://nozomi.kaichigakuen.ed.jp/schoollife/,行事名のみ（語彙照合）,中,2026-12-11
 B108323500017,events,6,ハロウィン,,official,公式サイト,https://nozomi.kaichigakuen.ed.jp/schoollife/,行事名のみ（語彙照合）,中,2026-12-11
+B108323500017,events,7,七夕,,official,公式サイト,https://nozomi.kaichigakuen.ed.jp/schoollife/pyp-event/,行事名のみ（語彙照合）,中,2026-12-11
 B108323500017,exam_age,,あり,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/kaichinozomi/examination/,,中,2026-12-11
 B108323500017,exam_behavior,,有,,公式,学校の公式資料・お受験じょうほう,https://nozomi.kaichigakuen.ed.jp/admission/primary-exam/,Ⅰ型必須,高,2026-12-11
 B108323500017,exam_date,1,2026-09-26,,公式,学校の公式資料（募集要項）,https://nozomi.kaichigakuen.ed.jp/admission/primary-exam/,第1回:2026-09-26（自己発信09-18・受験生/保護者面接09-19のいずれか）／第2回:11-07／第3回:12-12,中,2026-12-07
@@ -370,6 +403,18 @@ B109110000012,station,1,東武宇都宮駅（東武鉄道 宇都宮線）,1404,�
 B109110000012,station,2,宇都宮駅（JR日光線・JR東北新幹線・JR東北線）,2649,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B109110000012,station,3,宇都宮駅東口駅（宇都宮ライトレール 宇都宮芳賀ライトレール線）,2750,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B109310000018,aerial,0,/assets/aerial/b109310000018.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B109310000018,events,1,運動会,,official,公式サイト,https://www.sakushin.ac.jp/elementaryschool/school-life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B109310000018,events,2,春の遠足,,official,公式サイト,https://www.sakushin.ac.jp/elementaryschool/school-life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B109310000018,events,3,林間学校,,official,公式サイト,https://www.sakushin.ac.jp/elementaryschool/school-life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B109310000018,events,4,修学旅行,,official,公式サイト,https://www.sakushin.ac.jp/elementaryschool/school-life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B109310000018,events,5,スキー教室,,official,公式サイト,https://www.sakushin.ac.jp/elementaryschool/school-life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B109310000018,events,6,音楽会,,official,公式サイト,https://www.sakushin.ac.jp/elementaryschool/school-life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B109310000018,events,7,クリスマス礼拝,,official,公式サイト,https://www.sakushin.ac.jp/elementaryschool/school-life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B109310000018,events,8,感謝祭,,official,公式サイト,https://www.sakushin.ac.jp/elementaryschool/school-life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B109310000018,events,9,合唱祭,,official,公式サイト,https://www.sakushin.ac.jp/highschool/school-life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B109310000018,events,10,持久走大会,,official,公式サイト,https://www.sakushin.ac.jp/highschool/school-life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B109310000018,events,11,球技大会,,official,公式サイト,https://www.sakushin.ac.jp/highschool/school-life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B109310000018,events,12,芸術鑑賞会,,official,公式サイト,https://www.sakushin.ac.jp/highschool/school-life/event/,行事名のみ（語彙照合）,中,2026-12-11
 B109310000018,exam_date,1,2026-11-23,,公式,学校の公式資料（募集要項）,https://www.sakushin.ac.jp/elementaryschool/admission/,第1回:2026-11-23（申込順に9:00/10:30/13:30/14:30を指定）／第2回:2027-01-16（9:00/10:30）,中,2026-12-07
 B109310000018,exam_date,2,2027-01-16,,公式,学校の公式資料（募集要項）,https://www.sakushin.ac.jp/elementaryschool/admission/,第1回:2026-11-23（申込順に9:00/10:30/13:30/14:30を指定）／第2回:2027-01-16（9:00/10:30）,中,2026-12-07
 B109310000018,exam_interview,,有,,公式,学校の公式資料,https://www.sakushin.ac.jp/elementaryschool/admission/,保護者面接,中,2026-12-11
@@ -389,6 +434,16 @@ B110110000019,station,1,中央前橋駅（上毛電気鉄道 上毛線）,1148,�
 B110110000019,station,2,城東駅（上毛電気鉄道 上毛線）,1263,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B110110000019,station,3,三俣駅（上毛電気鉄道 上毛線）,1551,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B110310000015,aerial,0,/assets/aerial/b110310000015.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B110310000015,events,1,遠足,,official,公式サイト,https://www.gka.ed.jp/elementary/events/,行事名のみ（語彙照合）,中,2026-12-11
+B110310000015,events,2,学習発表会,,official,公式サイト,https://www.gka.ed.jp/elementary/events/,行事名のみ（語彙照合）,中,2026-12-11
+B110310000015,events,3,持久走大会,,official,公式サイト,https://www.gka.ed.jp/elementary/events/,行事名のみ（語彙照合）,中,2026-12-11
+B110310000015,events,4,社会科見学,,official,公式サイト,https://www.gka.ed.jp/elementary/events/,行事名のみ（語彙照合）,中,2026-12-11
+B110310000015,events,5,七夕,,official,公式サイト,https://www.gka.ed.jp/elementary/events/,行事名のみ（語彙照合）,中,2026-12-11
+B110310000015,events,6,ハロウィン,,official,公式サイト,https://www.gka.ed.jp/elementary/events/,行事名のみ（語彙照合）,中,2026-12-11
+B110310000015,events,7,節分,,official,公式サイト,https://www.gka.ed.jp/elementary/events/,行事名のみ（語彙照合）,中,2026-12-11
+B110310000015,events,8,お別れ会,,official,公式サイト,https://www.gka.ed.jp/elementary/events/,行事名のみ（語彙照合）,中,2026-12-11
+B110310000015,events,9,展覧会,,official,公式サイト,https://www.gka.ed.jp/combined/events/,行事名のみ（語彙照合）,中,2026-12-11
+B110310000015,events,10,校外学習,,official,公式サイト,https://www.gka.ed.jp/combined/events/,行事名のみ（語彙照合）,中,2026-12-11
 B110310000015,exam_date,1,2026-11-06,,公式,学校の公式資料（募集要項）,https://www.gka.ed.jp/admission/e-application/,2026-11-06,中,2026-12-07
 B110310000015,founded,1,2005年,2005,wikidata,Wikidata,https://www.wikidata.org/wiki/Q115156806,Q115156806 設立日(P571),中,2026-12-11
 B110310000015,location,0,"36.292214,139.360208",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 153m,高,2026-12-11
@@ -436,6 +491,14 @@ B110310000042,station,1,大前駅（JR吾妻線）,7964,公的データ,国土�
 B110310000042,station,2,万座・鹿沢口駅（JR吾妻線）,8541,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B110310000042,station,3,袋倉駅（JR吾妻線）,9185,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B111110000018,aerial,0,/assets/aerial/b111110000018.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B111110000018,events,1,運動会,,official,公式サイト,https://www.fusho.saitama-u.ac.jp/gyoji,行事名のみ（語彙照合）,中,2026-12-11
+B111110000018,events,2,遠足,,official,公式サイト,https://www.fusho.saitama-u.ac.jp/gyoji,行事名のみ（語彙照合）,中,2026-12-11
+B111110000018,events,3,林間学校,,official,公式サイト,https://www.fusho.saitama-u.ac.jp/gyoji,行事名のみ（語彙照合）,中,2026-12-11
+B111110000018,events,4,臨海学校,,official,公式サイト,https://www.fusho.saitama-u.ac.jp/gyoji,行事名のみ（語彙照合）,中,2026-12-11
+B111110000018,events,5,音楽会,,official,公式サイト,https://www.fusho.saitama-u.ac.jp/gyoji,行事名のみ（語彙照合）,中,2026-12-11
+B111110000018,events,6,展覧会,,official,公式サイト,https://www.fusho.saitama-u.ac.jp/gyoji,行事名のみ（語彙照合）,中,2026-12-11
+B111110000018,events,7,芸術鑑賞会,,official,公式サイト,https://www.fusho.saitama-u.ac.jp/gyoji,行事名のみ（語彙照合）,中,2026-12-11
+B111110000018,events,8,6年生を送る会,,official,公式サイト,https://www.fusho.saitama-u.ac.jp/gyoji,行事名のみ（語彙照合）,中,2026-12-11
 B111110000018,exam_date,1,2026-11-24,,公式,学校の公式資料（募集要項）,https://www.fusho.saitama-u.ac.jp/nyushi,第一次 2026/11/24／第二次 11/26／抽選 11/27,中,2026-12-07
 B111110000018,exam_date,2,2026-11-26,,公式,学校の公式資料（募集要項）,https://www.fusho.saitama-u.ac.jp/nyushi,第一次 2026/11/24／第二次 11/26／抽選 11/27,中,2026-12-07
 B111110000018,exam_date,3,2026-11-27,,公式,学校の公式資料（募集要項）,https://www.fusho.saitama-u.ac.jp/nyushi,第一次 2026/11/24／第二次 11/26／抽選 11/27,中,2026-12-07
@@ -484,6 +547,10 @@ B111311000012,aerial,0,/assets/aerial/b111311000012.webp,18,公的データ,国�
 B111311000012,events,1,宿泊学習,,official,公式サイト,https://sougoubu.kaichigakuen.ed.jp/schoollife/,行事名のみ（語彙照合）,中,2026-12-11
 B111311000012,events,2,田植え,,official,公式サイト,https://sougoubu.kaichigakuen.ed.jp/schoollife/,行事名のみ（語彙照合）,中,2026-12-11
 B111311000012,events,3,運動会,,official,公式サイト,https://sougoubu.kaichigakuen.ed.jp/schoollife/gyoji/,行事名のみ（語彙照合）,中,2026-12-11
+B111311000012,events,4,スピーチコンテスト,,official,公式サイト,https://sougoubu.kaichigakuen.ed.jp/topics/category/event/,行事名のみ（語彙照合）,中,2026-12-11
+B111311000012,events,5,遠足,,official,公式サイト,https://sougoubu.kaichigakuen.ed.jp/schoollife/1year/,行事名のみ（語彙照合）,中,2026-12-11
+B111311000012,events,6,球技大会,,official,公式サイト,https://sougoubu.kaichigakuen.ed.jp/schoollife/1year/,行事名のみ（語彙照合）,中,2026-12-11
+B111311000012,events,7,百人一首大会,,official,公式サイト,https://sougoubu.kaichigakuen.ed.jp/schoollife/1year/,行事名のみ（語彙照合）,中,2026-12-11
 B111311000012,exam_age,,あり,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/kaichi/examination/,,中,2026-12-11
 B111311000012,exam_behavior,,有,,公式,学校の公式資料・お受験じょうほう,https://sougoubu.kaichigakuen.ed.jp/admission/nyushi/,グループ行動,高,2026-12-11
 B111311000012,exam_date,1,2026-09-26,,公式,学校の公式資料（募集要項）,https://sougoubu.kaichigakuen.ed.jp/admission/nyushi/,第1回 2026/9/26（第一志望の事前面接 9/18・19）／第2回 11/7,中,2026-12-07
@@ -498,6 +565,26 @@ B111311000012,station,1,東岩槻駅（東武鉄道 野田線）,943,公的デ�
 B111311000012,station,2,豊春駅（東武鉄道 野田線）,1324,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B111311000012,station,3,八木崎駅（東武鉄道 野田線）,2811,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B111320100012,aerial,0,/assets/aerial/b111320100012.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B111320100012,events,1,体育祭,,official,公式サイト,https://www.hoshinogakuen.ed.jp/hes/twelve_year_path,行事名のみ（語彙照合）,中,2026-12-11
+B111320100012,events,2,宿泊学習,,official,公式サイト,https://www.hoshinogakuen.ed.jp/hes/twelve_year_path,行事名のみ（語彙照合）,中,2026-12-11
+B111320100012,events,3,修学旅行,,official,公式サイト,https://www.hoshinogakuen.ed.jp/hes/twelve_year_path,行事名のみ（語彙照合）,中,2026-12-11
+B111320100012,events,4,社会科見学,,official,公式サイト,https://www.hoshinogakuen.ed.jp/hes/twelve_year_path,行事名のみ（語彙照合）,中,2026-12-11
+B111320100012,events,5,校外学習,,official,公式サイト,https://www.hoshinogakuen.ed.jp/hes/twelve_year_path,行事名のみ（語彙照合）,中,2026-12-11
+B111320100012,events,6,運動会,,official,公式サイト,https://www.hoshinogakuen.ed.jp/hes/school_events,行事名のみ（語彙照合）,中,2026-12-11
+B111320100012,events,7,春の遠足,,official,公式サイト,https://www.hoshinogakuen.ed.jp/hes/school_events,行事名のみ（語彙照合）,中,2026-12-11
+B111320100012,events,8,秋の遠足,,official,公式サイト,https://www.hoshinogakuen.ed.jp/hes/school_events,行事名のみ（語彙照合）,中,2026-12-11
+B111320100012,events,9,スキー教室,,official,公式サイト,https://www.hoshinogakuen.ed.jp/hes/school_events,行事名のみ（語彙照合）,中,2026-12-11
+B111320100012,events,10,合唱祭,,official,公式サイト,https://www.hoshinogakuen.ed.jp/hes/school_events,行事名のみ（語彙照合）,中,2026-12-11
+B111320100012,events,11,学習発表会,,official,公式サイト,https://www.hoshinogakuen.ed.jp/hes/school_events,行事名のみ（語彙照合）,中,2026-12-11
+B111320100012,events,12,文化祭,,official,公式サイト,https://www.hoshinogakuen.ed.jp/hes/school_events,行事名のみ（語彙照合）,中,2026-12-11
+B111320100012,events,13,水泳大会,,official,公式サイト,https://www.hoshinogakuen.ed.jp/hes/school_events,行事名のみ（語彙照合）,中,2026-12-11
+B111320100012,events,14,マラソン大会,,official,公式サイト,https://www.hoshinogakuen.ed.jp/hes/school_events,行事名のみ（語彙照合）,中,2026-12-11
+B111320100012,events,15,書き初め,,official,公式サイト,https://www.hoshinogakuen.ed.jp/hes/school_events,行事名のみ（語彙照合）,中,2026-12-11
+B111320100012,events,16,芋掘り,,official,公式サイト,https://www.hoshinogakuen.ed.jp/hes/school_events,行事名のみ（語彙照合）,中,2026-12-11
+B111320100012,events,17,田植え,,official,公式サイト,https://www.hoshinogakuen.ed.jp/hes/school_events,行事名のみ（語彙照合）,中,2026-12-11
+B111320100012,events,18,稲刈り,,official,公式サイト,https://www.hoshinogakuen.ed.jp/hes/school_events,行事名のみ（語彙照合）,中,2026-12-11
+B111320100012,events,19,芸術鑑賞会,,official,公式サイト,https://www.hoshinogakuen.ed.jp/hes/school_events,行事名のみ（語彙照合）,中,2026-12-11
+B111320100012,events,20,6年生を送る会,,official,公式サイト,https://www.hoshinogakuen.ed.jp/hes/school_events,行事名のみ（語彙照合）,中,2026-12-11
 B111320100012,exam_age,,あり,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/hoshinogakuen/examination/,,中,2026-12-11
 B111320100012,exam_behavior,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/hoshinogakuen/examination/,指示行動,中,2026-12-11
 B111320100012,exam_exercise,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/hoshinogakuen/examination/,走る、跳ぶ、支える,中,2026-12-11
@@ -583,6 +670,18 @@ B112310000013,station,1,菅野駅（京成電鉄 本線）,394,公的データ,�
 B112310000013,station,2,市川真間駅（京成電鉄 本線）,636,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B112310000013,station,3,市川駅（JR総武線）,1012,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B112310000022,aerial,0,/assets/aerial/b112310000022.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B112310000022,events,1,運動会,,official,公式サイト,https://www.showagakuin.jp/schoollife/event.html,行事名のみ（語彙照合）,中,2026-12-11
+B112310000022,events,2,林間学校,,official,公式サイト,https://www.showagakuin.jp/schoollife/event.html,行事名のみ（語彙照合）,中,2026-12-11
+B112310000022,events,3,スキー教室,,official,公式サイト,https://www.showagakuin.jp/schoollife/event.html,行事名のみ（語彙照合）,中,2026-12-11
+B112310000022,events,4,学習発表会,,official,公式サイト,https://www.showagakuin.jp/schoollife/event.html,行事名のみ（語彙照合）,中,2026-12-11
+B112310000022,events,5,作品展,,official,公式サイト,https://www.showagakuin.jp/schoollife/event.html,行事名のみ（語彙照合）,中,2026-12-11
+B112310000022,events,6,水泳指導,,official,公式サイト,https://www.showagakuin.jp/schoollife/event.html,行事名のみ（語彙照合）,中,2026-12-11
+B112310000022,events,7,校外学習,,official,公式サイト,https://www.showagakuin.jp/schoollife/event.html,行事名のみ（語彙照合）,中,2026-12-11
+B112310000022,events,8,百人一首大会,,official,公式サイト,https://www.showagakuin.jp/schoollife/event.html,行事名のみ（語彙照合）,中,2026-12-11
+B112310000022,events,9,芸術鑑賞会,,official,公式サイト,https://www.showagakuin.jp/schoollife/event.html,行事名のみ（語彙照合）,中,2026-12-11
+B112310000022,events,10,スピーチコンテスト,,official,公式サイト,https://www.showagakuin.jp/schoollife/event.html,行事名のみ（語彙照合）,中,2026-12-11
+B112310000022,events,11,ハロウィン,,official,公式サイト,https://www.showagakuin.jp/schoollife/event.html,行事名のみ（語彙照合）,中,2026-12-11
+B112310000022,events,12,6年生を送る会,,official,公式サイト,https://www.showagakuin.jp/schoollife/event.html,行事名のみ（語彙照合）,中,2026-12-11
 B112310000022,exam_behavior,,有,,公式,学校の公式資料・お受験じょうほう,https://www.showagakuin.jp/nyuushi/summary.html,集団行動,高,2026-12-11
 B112310000022,exam_date,1,2026-10-07,,公式,学校の公式資料（募集要項）,https://www.showagakuin.jp/nyuushi/summary.html,推薦 2026/10/7／一般 11/4（親子面接は推薦 9/29〜10/2・一般 10/27〜10/29）,中,2026-12-07
 B112310000022,exam_date,2,2026-11-04,,公式,学校の公式資料（募集要項）,https://www.showagakuin.jp/nyuushi/summary.html,推薦 2026/10/7／一般 11/4（親子面接は推薦 9/29〜10/2・一般 10/27〜10/29）,中,2026-12-07
@@ -741,6 +840,7 @@ B112310000102,exam_date,3,2027-01-27,,公式,学校の公式資料（募集要�
 B112310000102,exam_exercise,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/gyoseikokusainagareyama/examination/,個別,中,2026-12-11
 B112310000102,exam_interview,,有,,公式,学校の公式資料・お受験じょうほう,https://www.gisn.jp/%e8%a9%a6%e9%a8%93%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/,保護者面接（事前面接,高,2026-12-11
 B112310000102,exam_paper,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/gyoseikokusainagareyama/examination/,ペーパーテスト・英語ペーパーテスト,中,2026-12-11
+B112310000102,founded,1,2016年,2016,official,公式サイト,https://www.gisn.jp/%e5%ad%a6%e5%9c%92%e6%b2%bf%e9%9d%a9/,2016年:暁星国際流山小学校開校,中,2026-12-11
 B112310000102,location,0,"35.855060,139.915723",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 53m,高,2026-12-11
 B112310000102,station,1,流山セントラルパーク駅（首都圏新都市鉄道 常磐新線）,72,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B112310000102,station,2,流山駅（流鉄 流山線）,1255,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
@@ -758,6 +858,11 @@ B113110000016,station,1,尾山台駅（東急電鉄 大井町線）,1450,公的�
 B113110000016,station,2,駒沢大学駅（東急電鉄 田園都市線）,1518,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113110000016,station,3,等々力駅（東急電鉄 大井町線）,1536,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113110000025,aerial,0,/assets/aerial/b113110000025.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B113110000025,events,1,遠足,,official,公式サイト,https://www2.u-gakugei.ac.jp/~takesyo/elementary/event/,行事名のみ（語彙照合）,中,2026-12-11
+B113110000025,events,2,宿泊学習,,official,公式サイト,https://www2.u-gakugei.ac.jp/~takesyo/elementary/event/,行事名のみ（語彙照合）,中,2026-12-11
+B113110000025,events,3,6年生を送る会,,official,公式サイト,https://www2.u-gakugei.ac.jp/~takesyo/elementary/event/,行事名のみ（語彙照合）,中,2026-12-11
+B113110000025,events,4,芋掘り,,official,公式サイト,https://www2.u-gakugei.ac.jp/~takesyo/kindergarten/event/,行事名のみ（語彙照合）,中,2026-12-11
+B113110000025,events,5,お別れ会,,official,公式サイト,https://www2.u-gakugei.ac.jp/~takesyo/kindergarten/event/,行事名のみ（語彙照合）,中,2026-12-11
 B113110000025,exam_behavior,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/national-school/tokyogakugeidaigakufuzokutakehaya/examination/,自由遊び,中,2026-12-11
 B113110000025,exam_date,1,2026-10-17,,公式,学校の公式資料（募集要項）,https://www2.u-gakugei.ac.jp/~takesyo/elementary/recruitment/,第1次抽選 2026-10-17／第2次 男児11-25・女児11-26／第3次抽選 11-28,中,2026-12-07
 B113110000025,exam_date,2,2026-11-25,,公式,学校の公式資料（募集要項）,https://www2.u-gakugei.ac.jp/~takesyo/elementary/recruitment/,第1次抽選 2026-10-17／第2次 男児11-25・女児11-26／第3次抽選 11-28,中,2026-12-07
@@ -774,6 +879,12 @@ B113110000025,station,2,春日駅（都営三田線・都営大江戸線）,967,
 B113110000025,station,3,後楽園駅（東京メトロ丸ノ内線・東京メトロ南北線）,1006,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113110000034,aerial,0,/assets/aerial/b113110000034.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,中,2026-12-11
 B113110000034,classes,1,1学年2クラス,2,official,公式サイト,,「各学年/1学年○クラス」の記述,中,2026-12-11
+B113110000034,events,1,運動会,,official,公式サイト,https://www2.u-gakugei.ac.jp/~kanesyo/schedule,行事名のみ（語彙照合）,中,2026-12-11
+B113110000034,events,2,遠足,,official,公式サイト,https://www2.u-gakugei.ac.jp/~kanesyo/schedule,行事名のみ（語彙照合）,中,2026-12-11
+B113110000034,events,3,音楽会,,official,公式サイト,https://www2.u-gakugei.ac.jp/~kanesyo/schedule,行事名のみ（語彙照合）,中,2026-12-11
+B113110000034,events,4,展覧会,,official,公式サイト,https://www2.u-gakugei.ac.jp/~kanesyo/schedule,行事名のみ（語彙照合）,中,2026-12-11
+B113110000034,events,5,社会科見学,,official,公式サイト,https://www2.u-gakugei.ac.jp/~kanesyo/schedule,行事名のみ（語彙照合）,中,2026-12-11
+B113110000034,events,6,6年生を送る会,,official,公式サイト,https://www2.u-gakugei.ac.jp/~kanesyo/schedule,行事名のみ（語彙照合）,中,2026-12-11
 B113110000034,exam_date,1,2026-11-25,,公式,学校の公式資料（募集要項）,https://www2.u-gakugei.ac.jp/~kanesyo/archives/3841,入学調査 2026-11-25・11-26（2日間とも来校）／抽選会 2026-11-28,中,2026-12-07
 B113110000034,exam_date,2,2026-11-26,,公式,学校の公式資料（募集要項）,https://www2.u-gakugei.ac.jp/~kanesyo/archives/3841,入学調査 2026-11-25・11-26（2日間とも来校）／抽選会 2026-11-28,中,2026-12-07
 B113110000034,exam_date,3,2026-11-28,,公式,学校の公式資料（募集要項）,https://www2.u-gakugei.ac.jp/~kanesyo/archives/3841,入学調査 2026-11-25・11-26（2日間とも来校）／抽選会 2026-11-28,中,2026-12-07
@@ -946,6 +1057,11 @@ B113310400018,station,1,四ツ谷駅（JR中央線・東京メトロ丸ノ内線
 B113310400018,station,2,信濃町駅（JR中央線）,588,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113310400018,station,3,四谷三丁目駅（東京メトロ丸ノ内線）,913,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113310500017,aerial,0,/assets/aerial/b113310500017.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B113310500017,classes,1,1学年2クラス,2,official,公式サイト,,「各学年/1学年○クラス」の記述,中,2026-12-11
+B113310500017,events,1,校外学習,,official,公式サイト,https://www.jwu.ac.jp/elm/school-life/curriculum/index.html,行事名のみ（語彙照合）,中,2026-12-11
+B113310500017,events,2,運動会,,official,公式サイト,https://www.jwu.ac.jp/elm/prospectus/schoollife.html,行事名のみ（語彙照合）,中,2026-12-11
+B113310500017,events,3,作品展,,official,公式サイト,https://www.jwu.ac.jp/elm/exam/consulting/index.html,行事名のみ（語彙照合）,中,2026-12-11
+B113310500017,events,4,書き初め,,official,公式サイト,https://www.jwu.ac.jp/elm/exam/consulting/index.html,行事名のみ（語彙照合）,中,2026-12-11
 B113310500017,exam_age,,あり,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/nihonjoshidaigakufuzokuhomei/examination/,,中,2026-12-11
 B113310500017,exam_behavior,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/nihonjoshidaigakufuzokuhomei/examination/,運動 無,中,2026-12-11
 B113310500017,exam_date,1,2026-10-17,,公式,学校の公式資料（募集要項）,https://www.jwu.ac.jp/elm/exam/exam.html,面接 2026-10-17・10-18のうち1日／考査 2026-11-01,中,2026-12-07
@@ -1235,6 +1351,12 @@ B113311300017,station,2,渋谷駅（JR山手線・京王電鉄 井の頭線・�
 B113311300017,station,3,明治神宮前駅（東京メトロ副都心線・東京メトロ千代田線）,1252,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B113311300026,aerial,0,/assets/aerial/b113311300026.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B113311300026,classes,1,1学年4クラス,4,official,公式サイト,,「各学年/1学年○クラス」の記述,中,2026-12-11
+B113311300026,events,1,運動会,,official,公式サイト,https://www.yochisha.keio.ac.jp/academics/events/,行事名のみ（語彙照合）,中,2026-12-11
+B113311300026,events,2,遠足,,official,公式サイト,https://www.yochisha.keio.ac.jp/academics/events/,行事名のみ（語彙照合）,中,2026-12-11
+B113311300026,events,3,修学旅行,,official,公式サイト,https://www.yochisha.keio.ac.jp/academics/events/,行事名のみ（語彙照合）,中,2026-12-11
+B113311300026,events,4,音楽会,,official,公式サイト,https://www.yochisha.keio.ac.jp/academics/events/,行事名のみ（語彙照合）,中,2026-12-11
+B113311300026,events,5,学習発表会,,official,公式サイト,https://www.yochisha.keio.ac.jp/academics/events/,行事名のみ（語彙照合）,中,2026-12-11
+B113311300026,events,6,作品展,,official,公式サイト,https://www.yochisha.keio.ac.jp/academics/events/,行事名のみ（語彙照合）,中,2026-12-11
 B113311300026,exam_age,,あり,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/keiogijuku/examination/,,中,2026-12-11
 B113311300026,exam_date,1,2026-11-01,,公式,学校の公式資料（募集要項）,https://www.yochisha.keio.ac.jp/admissions/overview/,2026-11-01〜11-10のうち1日,中,2026-12-06
 B113311300026,exam_date,2,2026-11-10,,公式,学校の公式資料（募集要項）,https://www.yochisha.keio.ac.jp/admissions/overview/,2026-11-01〜11-10のうち1日,中,2026-12-06
@@ -1264,6 +1386,7 @@ B113311300035,exam_exercise,,有,,公式,学校の公式資料,https://ps.tjk.ed
 B113311300035,exam_interview,,有,,公式,学校の公式資料,https://ps.tjk.ed.jp/admission/summar/,保護者面接,中,2026-12-11
 B113311300035,exam_paper,,有,,公式,学校の公式資料,https://ps.tjk.ed.jp/admission/summar/,,中,2026-12-11
 B113311300035,location,0,"35.655776,139.716715",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 84m,高,2026-12-11
+B113311300035,photo,1,/assets/photos/b113311300035.webp,,commons,Wikimedia Commons,https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E4%BA%AC%E5%A5%B3%E5%AD%A6%E9%A4%A8%E5%B0%8F%E5%AD%A6%E6%A0%A1.jpg,"{""artist"": ""Syced"", ""license"": ""CC0"", ""license_url"": ""http://creativecommons.org/publicdomain/zero/1.0/deed.en"", ""title"": ""東京女学館小学校.jpg"", ""how"": ""学校の近くで撮られた画像（位置情報と名前で照合）""}",中,2026-12-11
 B113311300035,station,1,広尾駅（東京メトロ日比谷線）,665,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113311300035,station,2,表参道駅（東京メトロ千代田線・東京メトロ半蔵門線・東京メトロ銀座線）,1101,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113311300035,station,3,恵比寿駅（JR山手線・東京メトロ日比谷線）,1230,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
@@ -1336,6 +1459,13 @@ B113311500024,station,1,三鷹台駅（京王電鉄 井の頭線）,234,公的�
 B113311500024,station,2,井の頭公園駅（京王電鉄 井の頭線）,615,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113311500024,station,3,久我山駅（京王電鉄 井の頭線）,1168,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113311600014,aerial,0,/assets/aerial/b113311600014.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B113311600014,events,1,運動会,,official,公式サイト,https://www.kawamura.ac.jp/syougaku/life/event.html,行事名のみ（語彙照合）,中,2026-12-11
+B113311600014,events,2,修学旅行,,official,公式サイト,https://www.kawamura.ac.jp/syougaku/life/event.html,行事名のみ（語彙照合）,中,2026-12-11
+B113311600014,events,3,作品展,,official,公式サイト,https://www.kawamura.ac.jp/syougaku/life/event.html,行事名のみ（語彙照合）,中,2026-12-11
+B113311600014,events,4,マラソン大会,,official,公式サイト,https://www.kawamura.ac.jp/syougaku/life/event.html,行事名のみ（語彙照合）,中,2026-12-11
+B113311600014,events,5,書き初め,,official,公式サイト,https://www.kawamura.ac.jp/syougaku/life/event.html,行事名のみ（語彙照合）,中,2026-12-11
+B113311600014,events,6,社会科見学,,official,公式サイト,https://www.kawamura.ac.jp/syougaku/life/event.html,行事名のみ（語彙照合）,中,2026-12-11
+B113311600014,events,7,学園祭,,official,公式サイト,https://www.kawamura.ac.jp/syougaku/exam/event.html,行事名のみ（語彙照合）,中,2026-12-11
 B113311600014,exam_behavior,,有,,公式,学校の公式資料・お受験じょうほう,https://www.kawamura.ac.jp/syougaku/exam/boshu.html,ゲーム、自由あそび、 指示行動,高,2026-12-11
 B113311600014,exam_date,1,2026-11-01,,公式,学校の公式資料（募集要項）,https://www.kawamura.ac.jp/syougaku/exam/boshu.html,自己推薦 2026-11-01／一般前期 11-02／一般後期 11-05,中,2026-12-07
 B113311600014,exam_date,2,2026-11-02,,公式,学校の公式資料（募集要項）,https://www.kawamura.ac.jp/syougaku/exam/boshu.html,自己推薦 2026-11-01／一般前期 11-02／一般後期 11-05,中,2026-12-07
@@ -1380,6 +1510,18 @@ B113311700013,station,1,駒込駅（JR山手線・東京メトロ南北線）,59
 B113311700013,station,2,上中里駅（JR東北線）,743,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113311700013,station,3,尾久駅（JR東北線）,759,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113311700022,aerial,0,/assets/aerial/b113311700022.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B113311700022,events,1,運動会,,official,公式サイト,https://www.el.seibi.ac.jp/seibi/life/year/,行事名のみ（語彙照合）,中,2026-12-11
+B113311700022,events,2,秋の遠足,,official,公式サイト,https://www.el.seibi.ac.jp/seibi/life/year/,行事名のみ（語彙照合）,中,2026-12-11
+B113311700022,events,3,林間学校,,official,公式サイト,https://www.el.seibi.ac.jp/seibi/life/year/,行事名のみ（語彙照合）,中,2026-12-11
+B113311700022,events,4,宿泊学習,,official,公式サイト,https://www.el.seibi.ac.jp/seibi/life/year/,行事名のみ（語彙照合）,中,2026-12-11
+B113311700022,events,5,雪の学校,,official,公式サイト,https://www.el.seibi.ac.jp/seibi/life/year/,行事名のみ（語彙照合）,中,2026-12-11
+B113311700022,events,6,学習発表会,,official,公式サイト,https://www.el.seibi.ac.jp/seibi/life/year/,行事名のみ（語彙照合）,中,2026-12-11
+B113311700022,events,7,作品展,,official,公式サイト,https://www.el.seibi.ac.jp/seibi/life/year/,行事名のみ（語彙照合）,中,2026-12-11
+B113311700022,events,8,水泳指導,,official,公式サイト,https://www.el.seibi.ac.jp/seibi/life/year/,行事名のみ（語彙照合）,中,2026-12-11
+B113311700022,events,9,マラソン大会,,official,公式サイト,https://www.el.seibi.ac.jp/seibi/life/year/,行事名のみ（語彙照合）,中,2026-12-11
+B113311700022,events,10,クリスマス会,,official,公式サイト,https://www.el.seibi.ac.jp/seibi/life/year/,行事名のみ（語彙照合）,中,2026-12-11
+B113311700022,events,11,社会科見学,,official,公式サイト,https://www.el.seibi.ac.jp/seibi/life/year/,行事名のみ（語彙照合）,中,2026-12-11
+B113311700022,events,12,七夕集会,,official,公式サイト,https://www.el.seibi.ac.jp/seibi/life/year/,行事名のみ（語彙照合）,中,2026-12-11
 B113311700022,exam_behavior,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/seibigakuen/examination/,集団行動・自由遊び 40分×２,中,2026-12-11
 B113311700022,exam_date,1,2026-11-01,,公式,学校の公式資料（募集要項）,https://www.el.seibi.ac.jp/seibi/admission/requirements/,星美A 11/1、星美B 11/20／インターA 11/2、B 11/20、C 2027/1/6,中,2026-12-07
 B113311700022,exam_date,2,2026-11-20,,公式,学校の公式資料（募集要項）,https://www.el.seibi.ac.jp/seibi/admission/requirements/,星美A 11/1、星美B 11/20／インターA 11/2、B 11/20、C 2027/1/6,中,2026-12-07
@@ -1516,11 +1658,12 @@ B113320300036,station,2,三鷹駅（JR中央線）,1489,公的データ,国土�
 B113320300036,station,3,西武柳沢駅（西武鉄道 新宿線）,1728,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113320400017,aerial,0,/assets/aerial/b113320400017.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B113320400017,events,1,運動会,,official,公式サイト,https://www.myojogakuen.ed.jp/elementary_school/school_life/event/,行事名のみ（語彙照合）,中,2026-12-11
-B113320400017,events,2,遠足,,official,公式サイト,https://www.myojogakuen.ed.jp/elementary_school/school_life/event/,行事名のみ（語彙照合）,中,2026-12-11
-B113320400017,events,3,臨海学校,,official,公式サイト,https://www.myojogakuen.ed.jp/elementary_school/school_life/event/,行事名のみ（語彙照合）,中,2026-12-11
-B113320400017,events,4,修学旅行,,official,公式サイト,https://www.myojogakuen.ed.jp/elementary_school/school_life/event/,行事名のみ（語彙照合）,中,2026-12-11
-B113320400017,events,5,学習発表会,,official,公式サイト,https://www.myojogakuen.ed.jp/elementary_school/school_life/event/,行事名のみ（語彙照合）,中,2026-12-11
-B113320400017,events,6,社会科見学,,official,公式サイト,https://www.myojogakuen.ed.jp/elementary_school/school_life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B113320400017,events,2,臨海学校,,official,公式サイト,https://www.myojogakuen.ed.jp/elementary_school/school_life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B113320400017,events,3,修学旅行,,official,公式サイト,https://www.myojogakuen.ed.jp/elementary_school/school_life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B113320400017,events,4,学習発表会,,official,公式サイト,https://www.myojogakuen.ed.jp/elementary_school/school_life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B113320400017,events,5,社会科見学,,official,公式サイト,https://www.myojogakuen.ed.jp/elementary_school/school_life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B113320400017,events,6,秋の遠足,,official,公式サイト,https://www.myojogakuen.ed.jp/newstopic/elementary/elem_event/newstopic_26095/,行事名のみ（語彙照合）,中,2026-12-11
+B113320400017,events,7,芸術鑑賞会,,official,公式サイト,https://www.myojogakuen.ed.jp/newstopic/elementary/elem_event/newstopic_25865/,行事名のみ（語彙照合）,中,2026-12-11
 B113320400017,exam_age,,あり,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/myojogakuen/examination/,,中,2026-12-11
 B113320400017,exam_behavior,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/myojogakuen/examination/,集団でのゲーム,中,2026-12-11
 B113320400017,exam_date,1,2026-11-01,,公式,学校の公式資料（募集要項）,https://www.myojogakuen.ed.jp/elementary_school/admission_info/media/,A：2026-11-01／B：2026-11-08,中,2026-12-07
@@ -1530,6 +1673,7 @@ B113320400017,exam_individual,,有,,民間,お受験じょうほう（首都圏�
 B113320400017,exam_interview,,有,,公式,学校の公式資料・お受験じょうほう,https://www.myojogakuen.ed.jp/elementary_school/admission_info/media/,親子面接,高,2026-12-11
 B113320400017,exam_paper,,無,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/myojogakuen/examination/,行動観察 有 集団でのゲーム,中,2026-12-11
 B113320400017,location,0,"35.694643,139.576834",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 73m,高,2026-12-11
+B113320400017,photo,1,/assets/photos/b113320400017.webp,,commons,Wikimedia Commons,https://commons.wikimedia.org/wiki/File:Myojyogakuen_inokashira.jpg,"{""artist"": ""Guwashi"", ""license"": ""CC BY-SA 4.0"", ""license_url"": ""https://creativecommons.org/licenses/by-sa/4.0"", ""title"": ""Myojyogakuen inokashira.jpg"", ""how"": ""学校の近くで撮られた画像（位置情報と名前で照合）""}",中,2026-12-11
 B113320400017,station,1,井の頭公園駅（京王電鉄 井の頭線）,640,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113320400017,station,2,吉祥寺駅（JR中央線・京王電鉄 井の頭線）,906,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113320400017,station,3,三鷹台駅（京王電鉄 井の頭線）,1162,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
@@ -1572,6 +1716,7 @@ B113320600024,exam_individual,,無,,民間,お受験じょうほう（首都圏�
 B113320600024,exam_interview,,有,,公式,学校の公式資料・お受験じょうほう,https://musashino-gakuen.ed.jp/primary/admission/,保護者面接,高,2026-12-11
 B113320600024,exam_paper,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/musashinogakuen/examination/,数量、比較、図形,中,2026-12-11
 B113320600024,location,0,"35.679273,139.518980",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 33m,高,2026-12-11
+B113320600024,photo,1,/assets/photos/b113320600024.webp,,commons,Wikimedia Commons,https://commons.wikimedia.org/wiki/File:%E3%82%80%E3%81%95%E3%81%97%E3%81%AE%E5%AD%A6%E5%9C%92%E5%B0%8F%E5%AD%A6%E6%A0%A1.jpg,"{""artist"": ""Syced"", ""license"": ""CC0"", ""license_url"": ""http://creativecommons.org/publicdomain/zero/1.0/deed.en"", ""title"": ""むさしの学園小学校.jpg"", ""how"": ""学校の近くで撮られた画像（位置情報と名前で照合）""}",中,2026-12-11
 B113320600024,station,1,多磨駅（西武鉄道 多摩川線）,318,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113320600024,station,2,白糸台駅（西武鉄道 多摩川線）,1676,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113320600024,station,3,武蔵野台駅（京王電鉄 京王線）,1820,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
@@ -1664,6 +1809,17 @@ B113320900021,station,2,栗平駅（小田急電鉄 多摩線）,2344,公的デ�
 B113320900021,station,3,はるひ野駅（小田急電鉄 多摩線）,2437,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113321100018,aerial,0,/assets/aerial/b113321100018.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B113321100018,classes,1,1学年1クラス,1,official,公式サイト,,「各学年/1学年○クラス」の記述,中,2026-12-11
+B113321100018,events,1,体育祭,,official,公式サイト,https://www.salesio.ac.jp/introduction/event.html,行事名のみ（語彙照合）,中,2026-12-11
+B113321100018,events,2,遠足,,official,公式サイト,https://www.salesio.ac.jp/introduction/event.html,行事名のみ（語彙照合）,中,2026-12-11
+B113321100018,events,3,修学旅行,,official,公式サイト,https://www.salesio.ac.jp/introduction/event.html,行事名のみ（語彙照合）,中,2026-12-11
+B113321100018,events,4,音楽会,,official,公式サイト,https://www.salesio.ac.jp/introduction/event.html,行事名のみ（語彙照合）,中,2026-12-11
+B113321100018,events,5,文化祭,,official,公式サイト,https://www.salesio.ac.jp/introduction/event.html,行事名のみ（語彙照合）,中,2026-12-11
+B113321100018,events,6,水泳大会,,official,公式サイト,https://www.salesio.ac.jp/introduction/event.html,行事名のみ（語彙照合）,中,2026-12-11
+B113321100018,events,7,もちつき,,official,公式サイト,https://www.salesio.ac.jp/introduction/event.html,行事名のみ（語彙照合）,中,2026-12-11
+B113321100018,events,8,田植え,,official,公式サイト,https://www.salesio.ac.jp/introduction/event.html,行事名のみ（語彙照合）,中,2026-12-11
+B113321100018,events,9,稲刈り,,official,公式サイト,https://www.salesio.ac.jp/introduction/event.html,行事名のみ（語彙照合）,中,2026-12-11
+B113321100018,events,10,社会科見学,,official,公式サイト,https://www.salesio.ac.jp/introduction/event.html,行事名のみ（語彙照合）,中,2026-12-11
+B113321100018,events,11,6年生を送る会,,official,公式サイト,https://www.salesio.ac.jp/introduction/event.html,行事名のみ（語彙照合）,中,2026-12-11
 B113321100018,exam_behavior,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/salesio/examination/,遊びの様子,中,2026-12-11
 B113321100018,exam_exercise,,無,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/salesio/examination/,個別 無,中,2026-12-11
 B113321100018,exam_individual,,無,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/salesio/examination/,面接 有 児童・保護者一緒,中,2026-12-11
@@ -1801,6 +1957,15 @@ B113322200015,station,1,ひばりヶ丘駅（西武鉄道 池袋線）,715,公�
 B113322200015,station,2,東久留米駅（西武鉄道 池袋線）,863,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113322200015,station,3,清瀬駅（西武鉄道 池袋線）,2628,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113322400013,aerial,0,/assets/aerial/b113322400013.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,中,2026-12-11
+B113322400013,events,1,運動会,,official,公式サイト,https://teikyo-sho.ed.jp/schedule,行事名のみ（語彙照合）,中,2026-12-11
+B113322400013,events,2,遠足,,official,公式サイト,https://teikyo-sho.ed.jp/schedule,行事名のみ（語彙照合）,中,2026-12-11
+B113322400013,events,3,修学旅行,,official,公式サイト,https://teikyo-sho.ed.jp/schedule,行事名のみ（語彙照合）,中,2026-12-11
+B113322400013,events,4,学芸会,,official,公式サイト,https://teikyo-sho.ed.jp/schedule,行事名のみ（語彙照合）,中,2026-12-11
+B113322400013,events,5,展覧会,,official,公式サイト,https://teikyo-sho.ed.jp/schedule,行事名のみ（語彙照合）,中,2026-12-11
+B113322400013,events,6,もちつき,,official,公式サイト,https://teikyo-sho.ed.jp/schedule,行事名のみ（語彙照合）,中,2026-12-11
+B113322400013,events,7,七夕集会,,official,公式サイト,https://teikyo-sho.ed.jp/schedule,行事名のみ（語彙照合）,中,2026-12-11
+B113322400013,events,8,芸術鑑賞会,,official,公式サイト,https://teikyo-sho.ed.jp/schedule,行事名のみ（語彙照合）,中,2026-12-11
+B113322400013,events,9,節分,,official,公式サイト,https://teikyo-sho.ed.jp/schedule,行事名のみ（語彙照合）,中,2026-12-11
 B113322400013,exam_age,,あり,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/teikyodaigaku/examination/,,中,2026-12-11
 B113322400013,exam_behavior,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/teikyodaigaku/examination/,レゴを使った集団での行動観察,中,2026-12-11
 B113322400013,exam_date,1,2026-11-01,,公式,学校の公式資料（募集要項）,https://teikyo-sho.ed.jp/recruitments,2026-11-01／11-14／11-21／12-06（4回）,中,2026-12-07
@@ -1860,6 +2025,7 @@ B114110000024,exam_individual,,無,,民間,お受験じょうほう（首都圏�
 B114110000024,exam_interview,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/national-school/yokohamakokuritsudaigakukyoikugakubufuzokuyokohama/examination/,,中,2026-12-11
 B114110000024,exam_paper,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/national-school/yokohamakokuritsudaigakukyoikugakubufuzokuyokohama/examination/,行動観察 有,中,2026-12-11
 B114110000024,location,0,"35.427656,139.648258",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 33m,高,2026-12-11
+B114110000024,photo,1,/assets/photos/b114110000024.webp,,commons,Wikimedia Commons,https://commons.wikimedia.org/wiki/File:%E6%A8%AA%E6%B5%9C%E5%9B%BD%E7%AB%8B%E5%A4%A7%E5%AD%A6%E6%95%99%E8%82%B2%E5%AD%A6%E9%83%A8%E9%99%84%E5%B1%9E%E6%A8%AA%E6%B5%9C%E5%B0%8F%E5%AD%A6%E6%A0%A1.jpg,"{""artist"": ""Syced"", ""license"": ""CC0"", ""license_url"": ""http://creativecommons.org/publicdomain/zero/1.0/deed.en"", ""title"": ""横浜国立大学教育学部附属横浜小学校.jpg"", ""how"": ""学校の近くで撮られた画像（位置情報と名前で照合）""}",中,2026-12-11
 B114110000024,station,1,山手駅（JR根岸線）,188,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B114110000024,station,2,石川町駅（JR根岸線）,1341,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B114110000024,station,3,元町・中華街駅（横浜高速鉄道 みなとみらい21線）,1644,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
@@ -1924,13 +2090,28 @@ B114310000039,station,1,三ツ沢下町駅（横浜市 3号線）,747,公的デ�
 B114310000039,station,2,東白楽駅（東急電鉄 東横線）,881,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B114310000039,station,3,反町駅（東急電鉄 東横線）,992,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B114310000048,aerial,0,/assets/aerial/b114310000048.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B114310000048,events,1,運動会,,official,公式サイト,https://www.y-futaba-e.ed.jp/gyoujisyoukai,行事名のみ（語彙照合）,中,2026-12-11
+B114310000048,events,2,林間学校,,official,公式サイト,https://www.y-futaba-e.ed.jp/gyoujisyoukai,行事名のみ（語彙照合）,中,2026-12-11
+B114310000048,events,3,宿泊学習,,official,公式サイト,https://www.y-futaba-e.ed.jp/gyoujisyoukai,行事名のみ（語彙照合）,中,2026-12-11
+B114310000048,events,4,修学旅行,,official,公式サイト,https://www.y-futaba-e.ed.jp/gyoujisyoukai,行事名のみ（語彙照合）,中,2026-12-11
+B114310000048,events,5,音楽会,,official,公式サイト,https://www.y-futaba-e.ed.jp/gyoujisyoukai,行事名のみ（語彙照合）,中,2026-12-11
+B114310000048,events,6,学芸会,,official,公式サイト,https://www.y-futaba-e.ed.jp/gyoujisyoukai,行事名のみ（語彙照合）,中,2026-12-11
+B114310000048,events,7,展覧会,,official,公式サイト,https://www.y-futaba-e.ed.jp/gyoujisyoukai,行事名のみ（語彙照合）,中,2026-12-11
 B114310000048,exam_date,1,2026-10-20,,公式,学校の公式資料（募集要項）,https://www.y-futaba-e.ed.jp/nyugakushiken,2026/10/20,中,2026-12-07
 B114310000048,exam_interview,,有,,公式,学校の公式資料,https://www.y-futaba-e.ed.jp/nyugakushiken,本人の面接,中,2026-12-11
 B114310000048,location,0,"35.434656,139.651730",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 8m,高,2026-12-11
+B114310000048,photo,1,/assets/photos/b114310000048.webp,,commons,Wikimedia Commons,https://commons.wikimedia.org/wiki/File:YokohamaFutaba_elementaryschool.jpg,"{""artist"": ""IZUMI SAKAI"", ""license"": ""Copyrighted free use"", ""license_url"": """", ""title"": ""YokohamaFutaba elementaryschool.jpg"", ""how"": ""学校の近くで撮られた画像（位置情報と名前で照合）""}",中,2026-12-11
 B114310000048,station,1,元町・中華街駅（横浜高速鉄道 みなとみらい21線）,855,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B114310000048,station,2,石川町駅（JR根岸線）,928,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B114310000048,station,3,山手駅（JR根岸線）,995,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B114310000057,aerial,0,/assets/aerial/b114310000057.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B114310000057,events,1,春の遠足,,official,公式サイト,https://es.kanto-gakuin.ac.jp/school/schoolyear,行事名のみ（語彙照合）,中,2026-12-11
+B114310000057,events,2,音楽会,,official,公式サイト,https://es.kanto-gakuin.ac.jp/school/schoolyear,行事名のみ（語彙照合）,中,2026-12-11
+B114310000057,events,3,学習発表会,,official,公式サイト,https://es.kanto-gakuin.ac.jp/school/schoolyear,行事名のみ（語彙照合）,中,2026-12-11
+B114310000057,events,4,水泳指導,,official,公式サイト,https://es.kanto-gakuin.ac.jp/school/schoolyear,行事名のみ（語彙照合）,中,2026-12-11
+B114310000057,events,5,クリスマス礼拝,,official,公式サイト,https://es.kanto-gakuin.ac.jp/school/schoolyear,行事名のみ（語彙照合）,中,2026-12-11
+B114310000057,events,6,6年生を送る会,,official,公式サイト,https://es.kanto-gakuin.ac.jp/school/schoolyear,行事名のみ（語彙照合）,中,2026-12-11
+B114310000057,events,7,社会科見学,,official,公式サイト,https://es.kanto-gakuin.ac.jp/education/study,行事名のみ（語彙照合）,中,2026-12-11
 B114310000057,exam_behavior,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/kantogakuin/examination/,集団ゲーム,中,2026-12-11
 B114310000057,exam_date,1,2026-10-20,,公式,学校の公式資料（募集要項）,https://es.kanto-gakuin.ac.jp/admission/event/,A試験 2026-10-20（2部制）、面接 09-04〜10-02の1日／B試験 2026-11-14、面接 11-04〜11-11の1日,中,2026-12-07
 B114310000057,exam_date,2,2026-09-04,,公式,学校の公式資料（募集要項）,https://es.kanto-gakuin.ac.jp/admission/event/,A試験 2026-10-20（2部制）、面接 09-04〜10-02の1日／B試験 2026-11-14、面接 11-04〜11-11の1日,中,2026-12-07
@@ -2044,6 +2225,14 @@ B114310000119,station,1,江田駅（東急電鉄 田園都市線）,473,公的�
 B114310000119,station,2,あざみ野駅（東急電鉄 田園都市線・横浜市 3号線）,1023,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B114310000119,station,3,市が尾駅（東急電鉄 田園都市線）,1183,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B114313000015,aerial,0,/assets/aerial/b114313000015.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B114313000015,events,1,運動会,,official,公式サイト,https://www.onishi-elementarys.com/cont10/main.html,行事名のみ（語彙照合）,中,2026-12-11
+B114313000015,events,2,春の遠足,,official,公式サイト,https://www.onishi-elementarys.com/cont10/main.html,行事名のみ（語彙照合）,中,2026-12-11
+B114313000015,events,3,秋の遠足,,official,公式サイト,https://www.onishi-elementarys.com/cont10/main.html,行事名のみ（語彙照合）,中,2026-12-11
+B114313000015,events,4,学園祭,,official,公式サイト,https://www.onishi-elementarys.com/cont10/main.html,行事名のみ（語彙照合）,中,2026-12-11
+B114313000015,events,5,書き初め,,official,公式サイト,https://www.onishi-elementarys.com/cont10/main.html,行事名のみ（語彙照合）,中,2026-12-11
+B114313000015,events,6,クリスマス会,,official,公式サイト,https://www.onishi-elementarys.com/cont10/main.html,行事名のみ（語彙照合）,中,2026-12-11
+B114313000015,events,7,ハロウィン,,official,公式サイト,https://www.onishi-elementarys.com/cont10/main.html,行事名のみ（語彙照合）,中,2026-12-11
+B114313000015,events,8,6年生を送る会,,official,公式サイト,https://www.onishi-elementarys.com/cont10/main.html,行事名のみ（語彙照合）,中,2026-12-11
 B114313000015,exam_behavior,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/onishigakuen/examination/,集団ゲーム ※,中,2026-12-11
 B114313000015,exam_exercise,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/onishigakuen/examination/,ケンパー、片足立ち ※,中,2026-12-11
 B114313000015,exam_individual,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/onishigakuen/examination/,聞きとり ※,中,2026-12-11
@@ -2131,6 +2320,11 @@ B114315000010,station,1,藤野駅（JR中央線）,1681,公的データ,国土�
 B114315000010,station,2,上野原駅（JR中央線）,2315,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B114315000010,station,3,相模湖駅（JR中央線）,4838,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B114315000029,aerial,0,/assets/aerial/b114315000029.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B114315000029,events,1,宿泊学習,,official,公式サイト,https://elementary.lca.ed.jp/schoollife/,行事名のみ（語彙照合）,中,2026-12-11
+B114315000029,events,2,運動会,,official,公式サイト,https://elementary.lca.ed.jp/education/event/,行事名のみ（語彙照合）,中,2026-12-11
+B114315000029,events,3,校外学習,,official,公式サイト,https://elementary.lca.ed.jp/education/event/,行事名のみ（語彙照合）,中,2026-12-11
+B114315000029,events,4,スピーチコンテスト,,official,公式サイト,https://elementary.lca.ed.jp/education/event/,行事名のみ（語彙照合）,中,2026-12-11
+B114315000029,events,5,ハロウィン,,official,公式サイト,https://elementary.lca.ed.jp/education/event/,行事名のみ（語彙照合）,中,2026-12-11
 B114315000029,exam_age,,なし,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/lcakokusai/examination/,,中,2026-12-11
 B114315000029,exam_behavior,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/lcakokusai/examination/,約,中,2026-12-11
 B114315000029,exam_date,1,2026-07-26,,公式,学校の公式資料（募集要項）,https://elementary.lca.ed.jp/admission/,第1回 2026-07-26／第2回 10-18／第3回 2027-01-17（保護者面接は各回の前週）,中,2026-12-07
@@ -2144,7 +2338,6 @@ B114315000029,location,0,"35.586061,139.332469",,公的データ,国土数値情
 B114315000029,station,1,橋本駅（JR横浜線・JR相模線・京王電鉄 相模原線）,1427,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B114315000029,station,2,南橋本駅（JR相模線）,1911,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B114315000029,station,3,相原駅（JR横浜線）,2322,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
-B114315000029,students,1,650名,650,official,公式サイト,https://elementary.lca.ed.jp/about/history/,児童数650人,中,2026-12-11
 B114315000038,aerial,0,/assets/aerial/b114315000038.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B114315000038,events,1,校外学習,,official,公式サイト,https://www.sagami-wu.ac.jp/sho/schoollife/timetable/,行事名のみ（語彙照合）,中,2026-12-11
 B114315000038,events,2,運動会,,official,公式サイト,https://www.sagami-wu.ac.jp/sho/schoollife/schedule/,行事名のみ（語彙照合）,中,2026-12-11
@@ -2195,6 +2388,7 @@ B114320400016,events,4,学習発表会,,official,公式サイト,https://www.kam
 B114320400016,events,5,水泳指導,,official,公式サイト,https://www.kamakura-u.ac.jp/elementary/school_life/calendar/index.html,行事名のみ（語彙照合）,中,2026-12-11
 B114320400016,events,6,書き初め,,official,公式サイト,https://www.kamakura-u.ac.jp/elementary/school_life/calendar/index.html,行事名のみ（語彙照合）,中,2026-12-11
 B114320400016,events,7,音楽会,,official,公式サイト,https://www.kamakura-u.ac.jp/elementary/school_life/club/index.html,行事名のみ（語彙照合）,中,2026-12-11
+B114320400016,events,8,学園祭,,official,公式サイト,https://www.kamakura-u.ac.jp/elementary/admission_info/event/index.html,行事名のみ（語彙照合）,中,2026-12-11
 B114320400016,exam_age,,なし,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/kamakurajoshidaigaku/examination/,,中,2026-12-11
 B114320400016,exam_behavior,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/kamakurajoshidaigaku/examination/,集団５～8名。クイズゲーム、スキップ等 約,中,2026-12-11
 B114320400016,exam_date,1,2026-09-25,,公式,学校の公式資料（募集要項）,https://www.kamakura-u.ac.jp/elementary/admission_info/index.html,第I期 面接 2026-09-25または09-26／考査 10-20または10-21（午前）,中,2026-12-07
@@ -2232,6 +2426,13 @@ B114320400025,station,1,鎌倉駅（JR横須賀線・江ノ島電鉄 江ノ島�
 B114320400025,station,2,和田塚駅（江ノ島電鉄 江ノ島電鉄線）,1917,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B114320400025,station,3,北鎌倉駅（JR横須賀線）,2101,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B114320500015,aerial,0,/assets/aerial/b114320500015.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,中,2026-12-11
+B114320500015,classes,1,1学年3クラス,3,official,公式サイト,,「各学年/1学年○クラス」の記述,中,2026-12-11
+B114320500015,events,1,宿泊学習,,official,公式サイト,https://www.shogak.ac.jp/elementary/education/yaer,行事名のみ（語彙照合）,中,2026-12-11
+B114320500015,events,2,修学旅行,,official,公式サイト,https://www.shogak.ac.jp/elementary/education/yaer,行事名のみ（語彙照合）,中,2026-12-11
+B114320500015,events,3,雪の学校,,official,公式サイト,https://www.shogak.ac.jp/elementary/education/yaer,行事名のみ（語彙照合）,中,2026-12-11
+B114320500015,events,4,音楽会,,official,公式サイト,https://www.shogak.ac.jp/elementary/education/yaer,行事名のみ（語彙照合）,中,2026-12-11
+B114320500015,events,5,海の学校,,official,公式サイト,https://www.shogak.ac.jp/elementary/education/yaer,行事名のみ（語彙照合）,中,2026-12-11
+B114320500015,events,6,山の学校,,official,公式サイト,https://www.shogak.ac.jp/elementary/education/yaer,行事名のみ（語彙照合）,中,2026-12-11
 B114320500015,exam_age,,あり,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/shonangakuen/examination/,,中,2026-12-11
 B114320500015,exam_behavior,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/shonangakuen/examination/,集団遊びと自由遊び,中,2026-12-11
 B114320500015,exam_date,1,2026-10-20,,公式,学校の公式資料（募集要項）,https://www.shogak.ac.jp/elementary/admission_office/entrance_examination,A：2026-10-20／B：10-21／C：10-31,中,2026-12-07
@@ -2352,6 +2553,13 @@ B114321300015,station,1,南林間駅（小田急電鉄 江ノ島線）,621,公�
 B114321300015,station,2,中央林間駅（小田急電鉄 江ノ島線・東急電鉄 田園都市線）,900,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B114321300015,station,3,鶴間駅（小田急電鉄 江ノ島線）,1217,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B114334100010,aerial,0,/assets/aerial/b114334100010.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B114334100010,events,1,運動会,,official,公式サイト,https://stephen-oiso.ed.jp/schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B114334100010,events,2,春の遠足,,official,公式サイト,https://stephen-oiso.ed.jp/schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B114334100010,events,3,秋の遠足,,official,公式サイト,https://stephen-oiso.ed.jp/schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B114334100010,events,4,修学旅行,,official,公式サイト,https://stephen-oiso.ed.jp/schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B114334100010,events,5,音楽会,,official,公式サイト,https://stephen-oiso.ed.jp/schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B114334100010,events,6,マラソン大会,,official,公式サイト,https://stephen-oiso.ed.jp/schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B114334100010,events,7,クリスマス礼拝,,official,公式サイト,https://stephen-oiso.ed.jp/schedule/,行事名のみ（語彙照合）,中,2026-12-11
 B114334100010,exam_date,1,2027-01-15,,公式,学校の公式資料（募集要項）,https://stephen-oiso.ed.jp/admissions/,入学考査 2027/1/15,中,2026-12-10
 B114334100010,location,0,"35.309916,139.312647",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 95m,高,2026-12-11
 B114334100010,station,1,大磯駅（JR東海道線）,187,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
@@ -2529,6 +2737,10 @@ B120320100011,station,2,本郷駅（長野電鉄 長野線）,9004,公的デー�
 B120320100011,station,3,権堂駅（長野電鉄 長野線）,9047,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B120320100020,aerial,0,/assets/aerial/b120320100020.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,中,2026-12-11
 B120320100020,classes,1,1学年1クラス,1,official,公式サイト,,「各学年/1学年○クラス」の記述,中,2026-12-11
+B120320100020,events,1,春の遠足,,official,公式サイト,https://www.nagano-nichidai.ed.jp/naganosho/year/,行事名のみ（語彙照合）,中,2026-12-11
+B120320100020,events,2,秋の遠足,,official,公式サイト,https://www.nagano-nichidai.ed.jp/naganosho/year/,行事名のみ（語彙照合）,中,2026-12-11
+B120320100020,events,3,ハロウィン,,official,公式サイト,https://www.nagano-nichidai.ed.jp/naganosho/year/,行事名のみ（語彙照合）,中,2026-12-11
+B120320100020,events,4,6年生を送る会,,official,公式サイト,https://www.nagano-nichidai.ed.jp/naganosho/year/,行事名のみ（語彙照合）,中,2026-12-11
 B120320100020,exam_behavior,,有,,公式,学校の公式資料,https://www.nagano-nichidai.ed.jp/naganosho/admission-information/,,中,2026-12-11
 B120320100020,exam_date,1,2026-09-19,,公式,学校の公式資料（募集要項）,https://www.nagano-nichidai.ed.jp/naganosho/admission-information/,Ⅰ期:2026-09-19／Ⅱ期:2027-01-23,中,2026-12-07
 B120320100020,exam_date,2,2027-01-23,,公式,学校の公式資料（募集要項）,https://www.nagano-nichidai.ed.jp/naganosho/admission-information/,Ⅰ期:2026-09-19／Ⅱ期:2027-01-23,中,2026-12-07
@@ -2568,6 +2780,11 @@ B120320200010,station,3,南松本駅（JR篠ノ井線）,3156,公的データ,�
 B120320200029,exam_interview,,有,,公式,学校の公式資料,https://isnedu.org/en/admissions-2027/,,中,2026-12-11
 B120320200029,exam_paper,,有,,公式,学校の公式資料,https://isnedu.org/en/admissions-2027/,,中,2026-12-11
 B120321700013,aerial,0,/assets/aerial/b120321700013.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,中,2026-12-11
+B120321700013,events,1,体育祭,,official,公式サイト,https://sakuchosei.ed.jp/jh/jh-calendar/,行事名のみ（語彙照合）,中,2026-12-11
+B120321700013,events,2,文化祭,,official,公式サイト,https://sakuchosei.ed.jp/jh/jh-calendar/,行事名のみ（語彙照合）,中,2026-12-11
+B120321700013,events,3,収穫祭,,official,公式サイト,https://sakuchosei.ed.jp/jh/jh-calendar/,行事名のみ（語彙照合）,中,2026-12-11
+B120321700013,events,4,田植え,,official,公式サイト,https://sakuchosei.ed.jp/jh/jh-calendar/,行事名のみ（語彙照合）,中,2026-12-11
+B120321700013,events,5,稲刈り,,official,公式サイト,https://sakuchosei.ed.jp/jh/jh-calendar/,行事名のみ（語彙照合）,中,2026-12-11
 B120321700013,exam_behavior,,有,,公式,学校の公式資料,https://sakuchosei.ed.jp/exam/es-exam/,,中,2026-12-11
 B120321700013,exam_date,1,2026-10-17,,公式,学校の公式資料（募集要項）,https://sakuchosei.ed.jp/exam/es-exam/,2026-10-17（午前または午後）,中,2026-12-07
 B120321700013,exam_individual,,有,,公式,学校の公式資料,https://sakuchosei.ed.jp/exam/es-exam/,,中,2026-12-11
@@ -2631,6 +2848,15 @@ B121320100010,station,3,須賀駅（名古屋鉄道 竹鼻線）,3164,公的デ�
 B121320100010,students,1,360名,360,official,公式サイト,https://www.shotoku.ac.jp/el/outline/basic.html,児童数:約360名,中,2026-12-11
 B121321400015,aerial,0,/assets/aerial/b121321400015.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B121321400015,classes,1,1学年2クラス,2,official,公式サイト,,「各学年/1学年○クラス」の記述,中,2026-12-11
+B121321400015,events,1,校外学習,,official,公式サイト,https://www.teikyo-kani-s.ed.jp/life/flow/,行事名のみ（語彙照合）,中,2026-12-11
+B121321400015,events,2,遠足,,official,公式サイト,https://www.teikyo-kani-s.ed.jp/life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B121321400015,events,3,合唱祭,,official,公式サイト,https://www.teikyo-kani-s.ed.jp/life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B121321400015,events,4,文化祭,,official,公式サイト,https://www.teikyo-kani-s.ed.jp/life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B121321400015,events,5,作品展,,official,公式サイト,https://www.teikyo-kani-s.ed.jp/life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B121321400015,events,6,なわとび大会,,official,公式サイト,https://www.teikyo-kani-s.ed.jp/life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B121321400015,events,7,書き初め,,official,公式サイト,https://www.teikyo-kani-s.ed.jp/life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B121321400015,events,8,読書週間,,official,公式サイト,https://www.teikyo-kani-s.ed.jp/life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B121321400015,events,9,芸術鑑賞会,,official,公式サイト,https://www.teikyo-kani-s.ed.jp/life/event/,行事名のみ（語彙照合）,中,2026-12-11
 B121321400015,exam_behavior,,有,,公式,学校の公式資料,https://www.teikyo-kani-s.ed.jp/admissions/invitation/,,中,2026-12-11
 B121321400015,exam_date,1,2026-06-06,,公式,学校の公式資料（募集要項）,https://www.teikyo-kani-s.ed.jp/admissions/invitation/,AO第1回:2026-06-06／AO第2回:2026-09-05／一般:2027-01-16,中,2026-12-07
 B121321400015,exam_date,2,2026-09-05,,公式,学校の公式資料（募集要項）,https://www.teikyo-kani-s.ed.jp/admissions/invitation/,AO第1回:2026-06-06／AO第2回:2026-09-05／一般:2027-01-16,中,2026-12-07
@@ -2739,6 +2965,17 @@ B123110000023,station,2,ナゴヤドーム前矢田駅（名古屋ガイドウ�
 B123110000023,station,3,矢田駅（名古屋鉄道 瀬戸線）,708,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B123110000023,students,1,535名,535,official,公式サイト,https://www.np.aichi-edu.ac.jp/about/gaiyou,2026年4月現在 児童数	535名,中,2026-12-11
 B123310000001,aerial,0,/assets/aerial/b123310000001.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B123310000001,events,1,運動会,,official,公式サイト,https://www.sugiyama-u.ac.jp/primary/life/1year.html,行事名のみ（語彙照合）,中,2026-12-11
+B123310000001,events,2,春の遠足,,official,公式サイト,https://www.sugiyama-u.ac.jp/primary/life/1year.html,行事名のみ（語彙照合）,中,2026-12-11
+B123310000001,events,3,秋の遠足,,official,公式サイト,https://www.sugiyama-u.ac.jp/primary/life/1year.html,行事名のみ（語彙照合）,中,2026-12-11
+B123310000001,events,4,修学旅行,,official,公式サイト,https://www.sugiyama-u.ac.jp/primary/life/1year.html,行事名のみ（語彙照合）,中,2026-12-11
+B123310000001,events,5,学習発表会,,official,公式サイト,https://www.sugiyama-u.ac.jp/primary/life/1year.html,行事名のみ（語彙照合）,中,2026-12-11
+B123310000001,events,6,水泳大会,,official,公式サイト,https://www.sugiyama-u.ac.jp/primary/life/1year.html,行事名のみ（語彙照合）,中,2026-12-11
+B123310000001,events,7,なわとび大会,,official,公式サイト,https://www.sugiyama-u.ac.jp/primary/life/1year.html,行事名のみ（語彙照合）,中,2026-12-11
+B123310000001,events,8,書き初め,,official,公式サイト,https://www.sugiyama-u.ac.jp/primary/life/1year.html,行事名のみ（語彙照合）,中,2026-12-11
+B123310000001,events,9,かるた大会,,official,公式サイト,https://www.sugiyama-u.ac.jp/primary/life/1year.html,行事名のみ（語彙照合）,中,2026-12-11
+B123310000001,events,10,芸術鑑賞会,,official,公式サイト,https://www.sugiyama-u.ac.jp/primary/life/1year.html,行事名のみ（語彙照合）,中,2026-12-11
+B123310000001,events,11,お別れ会,,official,公式サイト,https://www.sugiyama-u.ac.jp/primary/life/1year.html,行事名のみ（語彙照合）,中,2026-12-11
 B123310000001,exam_date,1,2026-09-24,,公式,学校の公式資料（募集要項）,https://www.sugiyama-u.ac.jp/primary/admissions/info.html,AO:面接2026-09-24/25/28のいずれか／一般1次:適性検査10-17・面接10-18／一般2次:2026-12-15,中,2026-12-07
 B123310000001,exam_date,2,2026-10-17,,公式,学校の公式資料（募集要項）,https://www.sugiyama-u.ac.jp/primary/admissions/info.html,AO:面接2026-09-24/25/28のいずれか／一般1次:適性検査10-17・面接10-18／一般2次:2026-12-15,中,2026-12-07
 B123310000001,exam_date,3,2026-10-18,,公式,学校の公式資料（募集要項）,https://www.sugiyama-u.ac.jp/primary/admissions/info.html,AO:面接2026-09-24/25/28のいずれか／一般1次:適性検査10-17・面接10-18／一般2次:2026-12-15,中,2026-12-07
@@ -2783,6 +3020,14 @@ B123310000047,station,1,尾張瀬戸駅（名古屋鉄道 瀬戸線）,389,公�
 B123310000047,station,2,瀬戸市役所前駅（名古屋鉄道 瀬戸線）,813,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B123310000047,station,3,瀬戸市駅（愛知環状鉄道 愛知環状鉄道線）,1320,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B124110000013,aerial,0,/assets/aerial/b124110000013.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B124110000013,events,1,運動会,,official,公式サイト,https://www.fuzoku.edu.mie-u.ac.jp/sho/2020/06/post-375.html,行事名のみ（語彙照合）,中,2026-12-11
+B124110000013,events,2,春の遠足,,official,公式サイト,https://www.fuzoku.edu.mie-u.ac.jp/sho/2020/06/post-375.html,行事名のみ（語彙照合）,中,2026-12-11
+B124110000013,events,3,作品展,,official,公式サイト,https://www.fuzoku.edu.mie-u.ac.jp/sho/2020/06/post-375.html,行事名のみ（語彙照合）,中,2026-12-11
+B124110000013,events,4,芋掘り,,official,公式サイト,https://www.fuzoku.edu.mie-u.ac.jp/sho/2020/06/post-375.html,行事名のみ（語彙照合）,中,2026-12-11
+B124110000013,events,5,校外学習,,official,公式サイト,https://www.fuzoku.edu.mie-u.ac.jp/sho/2020/06/post-375.html,行事名のみ（語彙照合）,中,2026-12-11
+B124110000013,events,6,かるた大会,,official,公式サイト,https://www.fuzoku.edu.mie-u.ac.jp/sho/2020/06/post-375.html,行事名のみ（語彙照合）,中,2026-12-11
+B124110000013,events,7,修学旅行,,official,公式サイト,https://www.fuzoku.edu.mie-u.ac.jp/sho/2012/10/post-90.html,行事名のみ（語彙照合）,中,2026-12-11
+B124110000013,events,8,芸術鑑賞会,,official,公式サイト,https://www.fuzoku.edu.mie-u.ac.jp/sho/2012/10/post-90.html,行事名のみ（語彙照合）,中,2026-12-11
 B124110000013,exam_behavior,,有,,公式,学校の公式資料,https://www.fuzoku.edu.mie-u.ac.jp/sho/%E4%BB%A4%E5%92%8C9%E5%B9%B4%E5%BA%A6%E7%AC%AC1%E5%AD%A6%E5%B9%B4%E5%85%A5%E5%AD%A6%E8%80%85%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6.pdf,,中,2026-12-11
 B124110000013,exam_date,1,2026-10-03,,公式,学校の公式資料（募集要項）,https://www.fuzoku.edu.mie-u.ac.jp/sho/%E4%BB%A4%E5%92%8C9%E5%B9%B4%E5%BA%A6%E7%AC%AC1%E5%AD%A6%E5%B9%B4%E5%85%A5%E5%AD%A6%E8%80%85%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6.pdf,第一次:2026-10-03／第二次（抽選）:2026-10-16,中,2026-12-07
 B124110000013,exam_date,2,2026-10-16,,公式,学校の公式資料（募集要項）,https://www.fuzoku.edu.mie-u.ac.jp/sho/%E4%BB%A4%E5%92%8C9%E5%B9%B4%E5%BA%A6%E7%AC%AC1%E5%AD%A6%E5%B9%B4%E5%85%A5%E5%AD%A6%E8%80%85%E5%8B%9F%E9%9B%86%E8%A6%81%E9%A0%85%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6.pdf,第一次:2026-10-03／第二次（抽選）:2026-10-16,中,2026-12-07
@@ -2820,6 +3065,10 @@ B124320525014,station,1,七和駅（三岐鉄道 北勢線）,1624,公的デー�
 B124320525014,station,2,穴太駅（三岐鉄道 北勢線）,1998,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B124320525014,station,3,星川駅（三岐鉄道 北勢線）,2031,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B125110000012,aerial,0,/assets/aerial/b125110000012.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B125110000012,events,1,運動会,,official,公式サイト,https://www.edu.shiga-u.ac.jp/fs/life/events/,行事名のみ（語彙照合）,中,2026-12-11
+B125110000012,events,2,修学旅行,,official,公式サイト,https://www.edu.shiga-u.ac.jp/fs/life/events/,行事名のみ（語彙照合）,中,2026-12-11
+B125110000012,events,3,音楽会,,official,公式サイト,https://www.edu.shiga-u.ac.jp/fs/life/events/,行事名のみ（語彙照合）,中,2026-12-11
+B125110000012,events,4,書き初め,,official,公式サイト,https://www.edu.shiga-u.ac.jp/fs/life/events/,行事名のみ（語彙照合）,中,2026-12-11
 B125110000012,exam_date,1,2027-01-07,,公式,学校の公式資料（募集要項）,https://www.edu.shiga-u.ac.jp/fs/enrollment-guide/,2027-01-07,中,2026-12-07
 B125110000012,exam_interview,,有,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/national-school/shigadaigakufuzoku/examination/,親子,中,2026-12-11
 B125110000012,exam_paper,,有,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/national-school/shigadaigakufuzoku/examination/,行動観察,中,2026-12-11
@@ -2945,6 +3194,7 @@ B126310000071,events,5,作品展,,official,公式サイト,https://kyotobunkyo-s
 B126310000071,events,6,水泳指導,,official,公式サイト,https://kyotobunkyo-sho.ed.jp/event/,行事名のみ（語彙照合）,中,2026-12-11
 B126310000071,events,7,校外学習,,official,公式サイト,https://kyotobunkyo-sho.ed.jp/event/,行事名のみ（語彙照合）,中,2026-12-11
 B126310000071,events,8,芸術鑑賞会,,official,公式サイト,https://kyotobunkyo-sho.ed.jp/event/,行事名のみ（語彙照合）,中,2026-12-11
+B126310000071,events,9,ハロウィン,,official,公式サイト,https://kyotobunkyo-sho.ed.jp/eventlist/,行事名のみ（語彙照合）,中,2026-12-11
 B126310000071,exam_age,,あり,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/kyotobunkyotankidaigakufuzoku/examination/,,中,2026-12-11
 B126310000071,exam_behavior,,有,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/kyotobunkyotankidaigakufuzoku/examination/,運動 有,中,2026-12-11
 B126310000071,exam_date,1,2026-08-28,,公式,学校の公式資料（募集要項）,https://kyotobunkyo-sho.ed.jp/news/news-nyushi/,A日程 2026/8/28・8/29、B日程 9/19、B2日程 10/30、12月入試 12/23、C日程 2027/1/23,中,2026-12-07
@@ -3023,7 +3273,7 @@ B126310000115,exam_exercise,,無,,民間,お受験じょうほう（関西版）
 B126310000115,exam_individual,,有,,公式,学校の公式資料・お受験じょうほう,https://www.rakunan-h.ed.jp/to-candidate/admission/examinfo-elementary/,面接 有 親子,中,2026-12-11
 B126310000115,exam_interview,,有,,公式,学校の公式資料・お受験じょうほう,https://www.rakunan-h.ed.jp/to-candidate/admission/examinfo-elementary/,親子面接,高,2026-12-11
 B126310000115,exam_paper,,有,,公式,学校の公式資料・お受験じょうほう,https://www.rakunan-h.ed.jp/to-candidate/admission/examinfo-elementary/,行動観察 有,高,2026-12-11
-B126310000115,founded,1,2014年,2014,wikidata,Wikidata,https://www.wikidata.org/wiki/Q28683251,Q28683251 設立日(P571),中,2026-12-11
+B126310000115,founded,1,2014年,2014,official,公式サイト,https://www.rakunan-h.ed.jp/gakuen/history/,2014年(平成26年)4月、長岡京跡・北東部の地に附属小学校を開校 ／Wikidata Q28683251,高,2026-12-11
 B126310000115,location,0,"34.960901,135.709073",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 100m,高,2026-12-11
 B126310000115,station,1,桂川駅（JR東海道線）,448,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B126310000115,station,2,洛西口駅（阪急電鉄 京都線）,619,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
@@ -3076,6 +3326,13 @@ B127110000038,station,1,池田駅（阪急電鉄 宝塚線）,1259,公的デー�
 B127110000038,station,2,石橋阪大前駅（阪急電鉄 宝塚線・阪急電鉄 箕面線）,1458,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127110000038,station,3,桜井駅（阪急電鉄 箕面線）,2003,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000016,aerial,0,/assets/aerial/b127310000016.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B127310000016,events,1,遠足,,official,公式サイト,https://www.otemon-e.ed.jp/education/event/,行事名のみ（語彙照合）,中,2026-12-11
+B127310000016,events,2,修学旅行,,official,公式サイト,https://www.otemon-e.ed.jp/education/event/,行事名のみ（語彙照合）,中,2026-12-11
+B127310000016,events,3,文化祭,,official,公式サイト,https://www.otemon-e.ed.jp/education/event/,行事名のみ（語彙照合）,中,2026-12-11
+B127310000016,events,4,マラソン大会,,official,公式サイト,https://www.otemon-e.ed.jp/education/event/,行事名のみ（語彙照合）,中,2026-12-11
+B127310000016,events,5,校外学習,,official,公式サイト,https://www.otemon-e.ed.jp/education/event/,行事名のみ（語彙照合）,中,2026-12-11
+B127310000016,events,6,弁論大会,,official,公式サイト,https://www.otemon-e.ed.jp/education/event/,行事名のみ（語彙照合）,中,2026-12-11
+B127310000016,events,7,作品展,,official,公式サイト,https://www.otemon-e.ed.jp/info-5838/,行事名のみ（語彙照合）,中,2026-12-11
 B127310000016,exam_age,,あり,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/otemongakuin/examination/,,中,2026-12-11
 B127310000016,exam_behavior,,有,,公式,学校の公式資料・お受験じょうほう,https://www.otemon-e.ed.jp/entrance/,運動 有,高,2026-12-11
 B127310000016,exam_date,1,2026-09-02,,公式,学校の公式資料（募集要項）,https://www.otemon-e.ed.jp/entrance/,保護者面接 2026/9/2〜9/7／入学試験 9/13,中,2026-12-07
@@ -3222,6 +3479,16 @@ B127310000089,station,1,上野芝駅（JR阪和線）,960,公的データ,国土
 B127310000089,station,2,津久野駅（JR阪和線）,1078,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000089,station,3,石津駅（阪堺電気軌道 阪堺線）,1230,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000098,aerial,0,/assets/aerial/b127310000098.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B127310000098,events,1,運動会,,official,公式サイト,https://www.mino-jiyu.ed.jp/ps/experience.html,行事名のみ（語彙照合）,中,2026-12-11
+B127310000098,events,2,春の遠足,,official,公式サイト,https://www.mino-jiyu.ed.jp/ps/experience.html,行事名のみ（語彙照合）,中,2026-12-11
+B127310000098,events,3,林間学校,,official,公式サイト,https://www.mino-jiyu.ed.jp/ps/experience.html,行事名のみ（語彙照合）,中,2026-12-11
+B127310000098,events,4,臨海学校,,official,公式サイト,https://www.mino-jiyu.ed.jp/ps/experience.html,行事名のみ（語彙照合）,中,2026-12-11
+B127310000098,events,5,修学旅行,,official,公式サイト,https://www.mino-jiyu.ed.jp/ps/experience.html,行事名のみ（語彙照合）,中,2026-12-11
+B127310000098,events,6,スキー学校,,official,公式サイト,https://www.mino-jiyu.ed.jp/ps/experience.html,行事名のみ（語彙照合）,中,2026-12-11
+B127310000098,events,7,学習発表会,,official,公式サイト,https://www.mino-jiyu.ed.jp/ps/experience.html,行事名のみ（語彙照合）,中,2026-12-11
+B127310000098,events,8,マラソン大会,,official,公式サイト,https://www.mino-jiyu.ed.jp/ps/experience.html,行事名のみ（語彙照合）,中,2026-12-11
+B127310000098,events,9,田植え,,official,公式サイト,https://www.mino-jiyu.ed.jp/ps/experience.html,行事名のみ（語彙照合）,中,2026-12-11
+B127310000098,events,10,稲刈り,,official,公式サイト,https://www.mino-jiyu.ed.jp/ps/experience.html,行事名のみ（語彙照合）,中,2026-12-11
 B127310000098,exam_behavior,,有,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/minojiyugakuen/examination/,約,中,2026-12-11
 B127310000098,exam_exercise,,有,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/minojiyugakuen/examination/,約,中,2026-12-11
 B127310000098,exam_individual,,無,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/minojiyugakuen/examination/,面接 有 親子,中,2026-12-11
@@ -3261,6 +3528,16 @@ B127310000114,station,1,香里園駅（京阪電気鉄道 京阪本線）,629,�
 B127310000114,station,2,光善寺駅（京阪電気鉄道 京阪本線）,1950,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000114,station,3,寝屋川市駅（京阪電気鉄道 京阪本線）,2354,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000123,aerial,0,/assets/aerial/b127310000123.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B127310000123,events,1,臨海学校,,official,公式サイト,https://www.ps.shijonawate-gakuen.ac.jp/event/index.html,行事名のみ（語彙照合）,中,2026-12-11
+B127310000123,events,2,修学旅行,,official,公式サイト,https://www.ps.shijonawate-gakuen.ac.jp/event/index.html,行事名のみ（語彙照合）,中,2026-12-11
+B127310000123,events,3,田植え,,official,公式サイト,https://www.ps.shijonawate-gakuen.ac.jp/event/index.html,行事名のみ（語彙照合）,中,2026-12-11
+B127310000123,events,4,春の遠足,,official,公式サイト,https://www.ps.shijonawate-gakuen.ac.jp/event/1gakki.html,行事名のみ（語彙照合）,中,2026-12-11
+B127310000123,events,5,林間学校,,official,公式サイト,https://www.ps.shijonawate-gakuen.ac.jp/event/1gakki.html,行事名のみ（語彙照合）,中,2026-12-11
+B127310000123,events,6,秋の遠足,,official,公式サイト,https://www.ps.shijonawate-gakuen.ac.jp/event/2gakki.html,行事名のみ（語彙照合）,中,2026-12-11
+B127310000123,events,7,音楽会,,official,公式サイト,https://www.ps.shijonawate-gakuen.ac.jp/event/2gakki.html,行事名のみ（語彙照合）,中,2026-12-11
+B127310000123,events,8,稲刈り,,official,公式サイト,https://www.ps.shijonawate-gakuen.ac.jp/event/2gakki.html,行事名のみ（語彙照合）,中,2026-12-11
+B127310000123,events,9,スキー教室,,official,公式サイト,https://www.ps.shijonawate-gakuen.ac.jp/event/3gakki.html,行事名のみ（語彙照合）,中,2026-12-11
+B127310000123,events,10,球技大会,,official,公式サイト,https://www.ps.shijonawate-gakuen.ac.jp/event/3gakki.html,行事名のみ（語彙照合）,中,2026-12-11
 B127310000123,exam_age,,なし,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/shijonawategakuen/examination/,,中,2026-12-11
 B127310000123,exam_behavior,,有,,公式,学校の公式資料・お受験じょうほう,https://www.ps.shijonawate-gakuen.ac.jp/boshuu/index.html,集団テスト,高,2026-12-11
 B127310000123,exam_date,1,2026-06-20,,公式,学校の公式資料（募集要項）,https://www.ps.shijonawate-gakuen.ac.jp/boshuu/index.html,内部 2026/6/20／外部A 9/12／B 10/25／C 2027/1/30,中,2026-12-07
@@ -3283,6 +3560,7 @@ B127310000132,events,4,水泳大会,,official,公式サイト,https://www.assump
 B127310000132,events,5,書き初め,,official,公式サイト,https://www.assumption.ed.jp/primary/schoollife/schedule/,行事名のみ（語彙照合）,中,2026-12-11
 B127310000132,events,6,クリスマス礼拝,,official,公式サイト,https://www.assumption.ed.jp/primary/schoollife/schedule/,行事名のみ（語彙照合）,中,2026-12-11
 B127310000132,events,7,校外学習,,official,公式サイト,https://www.assumption.ed.jp/primary/schoollife/schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B127310000132,events,8,ハロウィン,,official,公式サイト,https://www.assumption.ed.jp/primary/admission/event/,行事名のみ（語彙照合）,中,2026-12-11
 B127310000132,exam_date,1,2027-01-30,,公式,学校の公式資料（募集要項）,https://www.assumption.ed.jp/primary/admission/guideline,最終日程 2027/1/30,中,2026-12-07
 B127310000132,exam_interview,,有,,公式,学校の公式資料・お受験じょうほう,https://www.assumption.ed.jp/primary/admission/guideline,保護者同伴,高,2026-12-11
 B127310000132,exam_paper,,有,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/assumptionkokusai/examination/,行動観察,中,2026-12-11
@@ -3470,6 +3748,17 @@ B128310000051,station,1,園田駅（阪急電鉄 神戸線）,899,公的デー�
 B128310000051,station,2,塚口駅（JR福知山線）,1395,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B128310000051,station,3,尼崎駅（JRJR東西線・JR東海道線・JR福知山線）,1886,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B128310000060,aerial,0,/assets/aerial/b128310000060.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B128310000060,events,1,運動会,,official,公式サイト,https://www.koshiengakuin-e.ed.jp/schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B128310000060,events,2,遠足,,official,公式サイト,https://www.koshiengakuin-e.ed.jp/schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B128310000060,events,3,林間学校,,official,公式サイト,https://www.koshiengakuin-e.ed.jp/schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B128310000060,events,4,修学旅行,,official,公式サイト,https://www.koshiengakuin-e.ed.jp/schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B128310000060,events,5,学習発表会,,official,公式サイト,https://www.koshiengakuin-e.ed.jp/schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B128310000060,events,6,作品展,,official,公式サイト,https://www.koshiengakuin-e.ed.jp/schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B128310000060,events,7,マラソン大会,,official,公式サイト,https://www.koshiengakuin-e.ed.jp/schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B128310000060,events,8,七夕,,official,公式サイト,https://www.koshiengakuin-e.ed.jp/schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B128310000060,events,9,球技大会,,official,公式サイト,https://www.koshiengakuin-e.ed.jp/schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B128310000060,events,10,6年生を送る会,,official,公式サイト,https://www.koshiengakuin-e.ed.jp/schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B128310000060,events,11,校外学習,,official,公式サイト,https://www.koshiengakuin-e.ed.jp/news/%e3%82%a6%e3%82%a4%e3%83%b3%e3%82%bf%e3%83%bc%e4%bd%93%e9%a8%93%e5%ad%a6%e7%bf%92/,行事名のみ（語彙照合）,中,2026-12-11
 B128310000060,exam_age,,なし,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/koshiengakuin/examination/,,中,2026-12-11
 B128310000060,exam_behavior,,有,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/koshiengakuin/examination/,運動 有 体育実技,中,2026-12-11
 B128310000060,exam_date,1,2026-08-24,,公式,学校の公式資料（募集要項）,https://www.koshiengakuin-e.ed.jp/admission/guide/,1次 親子面接 2026/8/24〜8/27・入学選考 9/5／2次（最終）は個別に日程を相談,中,2026-12-07
@@ -3553,7 +3842,6 @@ B128310000097,location,0,"34.825737,135.400694",,公的データ,国土数値情
 B128310000097,station,1,雲雀丘花屋敷駅（阪急電鉄 宝塚線）,260,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B128310000097,station,2,川西池田駅（JR福知山線）,837,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B128310000097,station,3,川西能勢口駅（能勢電鉄 妙見線・阪急電鉄 宝塚線）,1165,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
-B128310000097,students,1,171名,171,official,公式サイト,https://hibari-els.ed.jp/about/history/,児童数171名,中,2026-12-11
 B128310000104,aerial,0,/assets/aerial/b128310000104.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,中,2026-12-11
 B128310000104,classes,1,1学年3クラス,3,official,公式サイト,,「各学年/1学年○クラス」の記述,中,2026-12-11
 B128310000104,events,1,体育祭,,official,公式サイト,https://es.kwansei.ac.jp/schoollife/event.html,行事名のみ（語彙照合）,中,2026-12-11
@@ -3670,6 +3958,9 @@ B129310000023,station,1,学園前駅（近畿日本鉄道 奈良線）,153,公�
 B129310000023,station,2,菖蒲池駅（近畿日本鉄道 奈良線）,1033,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B129310000023,station,3,富雄駅（近畿日本鉄道 奈良線）,1433,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B129310000032,aerial,0,/assets/aerial/b129310000032.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B129310000032,events,1,運動会,,official,公式サイト,https://www.tenri-e.ed.jp/seikatsu/ichinichi/,行事名のみ（語彙照合）,中,2026-12-11
+B129310000032,events,2,修学旅行,,official,公式サイト,https://www.tenri-e.ed.jp/seikatsu/ichinichi/,行事名のみ（語彙照合）,中,2026-12-11
+B129310000032,events,3,持久走大会,,official,公式サイト,https://www.tenri-e.ed.jp/seikatsu/ichinichi/,行事名のみ（語彙照合）,中,2026-12-11
 B129310000032,exam_date,1,2026-11-21,,公式,学校の公式資料（募集要項）,https://www.tenri-e.ed.jp/nyugaku/,2026-11-21（午前）,中,2026-12-07
 B129310000032,exam_interview,,有,,公式,学校の公式資料・お受験じょうほう,https://www.tenri-e.ed.jp/nyugaku/,保護者面接,高,2026-12-11
 B129310000032,founded,1,1925年,1925,wikidata,Wikidata,https://www.wikidata.org/wiki/Q11443053,Q11443053 設立日(P571),中,2026-12-11
@@ -3774,6 +4065,18 @@ B130310000011,station,1,紀伊清水駅（南海電気鉄道 高野線）,4544,�
 B130310000011,station,2,下兵庫駅（JR和歌山線）,4565,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B130310000011,station,3,橋本駅（JR和歌山線・南海電気鉄道 高野線）,4798,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B130310000020,aerial,0,/assets/aerial/b130310000020.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B130310000020,events,1,運動会,,official,公式サイト,https://www.chiben.ac.jp/wakayama-el/category/event/,行事名のみ（語彙照合）,中,2026-12-11
+B130310000020,events,2,林間学校,,official,公式サイト,https://www.chiben.ac.jp/wakayama-el/category/event/,行事名のみ（語彙照合）,中,2026-12-11
+B130310000020,events,3,臨海学校,,official,公式サイト,https://www.chiben.ac.jp/wakayama-el/category/event/,行事名のみ（語彙照合）,中,2026-12-11
+B130310000020,events,4,文化祭,,official,公式サイト,https://www.chiben.ac.jp/wakayama-el/category/event/,行事名のみ（語彙照合）,中,2026-12-11
+B130310000020,events,5,作品展,,official,公式サイト,https://www.chiben.ac.jp/wakayama-el/category/event/,行事名のみ（語彙照合）,中,2026-12-11
+B130310000020,events,6,感謝祭,,official,公式サイト,https://www.chiben.ac.jp/wakayama-el/category/event/,行事名のみ（語彙照合）,中,2026-12-11
+B130310000020,events,7,春の遠足,,official,公式サイト,https://www.chiben.ac.jp/wakayama-el/category/event/page/2/,行事名のみ（語彙照合）,中,2026-12-11
+B130310000020,events,8,田植え,,official,公式サイト,https://www.chiben.ac.jp/wakayama-el/category/event/page/2/,行事名のみ（語彙照合）,中,2026-12-11
+B130310000020,events,9,校外学習,,official,公式サイト,https://www.chiben.ac.jp/wakayama-el/category/event/page/2/,行事名のみ（語彙照合）,中,2026-12-11
+B130310000020,events,10,七夕集会,,official,公式サイト,https://www.chiben.ac.jp/wakayama-el/category/event/page/2/,行事名のみ（語彙照合）,中,2026-12-11
+B130310000020,events,11,縦割り遠足,,official,公式サイト,https://www.chiben.ac.jp/wakayama-el/category/event/page/2/,行事名のみ（語彙照合）,中,2026-12-11
+B130310000020,events,12,修学旅行,,official,公式サイト,https://www.chiben.ac.jp/wakayama-el/category/event/page/3/,行事名のみ（語彙照合）,中,2026-12-11
 B130310000020,exam_behavior,,有,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/chibengakuen-wakayama/examination/,運動 無,中,2026-12-11
 B130310000020,exam_date,1,2026-08-22,,公式,学校の公式資料（募集要項）,https://www.chiben.ac.jp/wakayama-el/application/,A:面接2026-08-22/23/26/27から選択・試験09-20／B:2026-11-28（試験後面接）／C:2027-01-23（試験後面接）,中,2026-12-07
 B130310000020,exam_date,2,2026-09-20,,公式,学校の公式資料（募集要項）,https://www.chiben.ac.jp/wakayama-el/application/,A:面接2026-08-22/23/26/27から選択・試験09-20／B:2026-11-28（試験後面接）／C:2027-01-23（試験後面接）,中,2026-12-07
@@ -3792,6 +4095,9 @@ B130310000039,events,1,運動会,,official,公式サイト,https://utsuho.ac.jp/
 B130310000039,events,2,田植え,,official,公式サイト,https://utsuho.ac.jp/life/timeline/,行事名のみ（語彙照合）,中,2026-12-11
 B130310000039,events,3,稲刈り,,official,公式サイト,https://utsuho.ac.jp/life/timeline/,行事名のみ（語彙照合）,中,2026-12-11
 B130310000039,events,4,芸術鑑賞会,,official,公式サイト,https://utsuho.ac.jp/life/timeline/,行事名のみ（語彙照合）,中,2026-12-11
+B130310000039,events,5,学習発表会,,official,公式サイト,https://utsuho.ac.jp/events/,行事名のみ（語彙照合）,中,2026-12-11
+B130310000039,events,6,文化祭,,official,公式サイト,https://utsuho.ac.jp/events/,行事名のみ（語彙照合）,中,2026-12-11
+B130310000039,events,7,収穫祭,,official,公式サイト,https://utsuho.ac.jp/events/,行事名のみ（語彙照合）,中,2026-12-11
 B130310000039,exam_behavior,,有,,公式,学校の公式資料・お受験じょうほう,https://utsuho.ac.jp/guide/school-entry/,運動 無,高,2026-12-11
 B130310000039,exam_date,1,2026-10-10,,公式,学校の公式資料（募集要項）,https://utsuho.ac.jp/guide/school-entry/,第1回:現地選考2026-10-10/10-11/10-25／第2回:2027-01-30/01-31/02-14,中,2026-12-07
 B130310000039,exam_date,2,2026-10-11,,公式,学校の公式資料（募集要項）,https://utsuho.ac.jp/guide/school-entry/,第1回:現地選考2026-10-10/10-11/10-25／第2回:2027-01-30/01-31/02-14,中,2026-12-07
@@ -3899,6 +4205,14 @@ B134110000039,station,1,三原駅（JR呉線・JR山陽新幹線・JR山陽線�
 B134110000039,station,2,糸崎駅（JR山陽線）,2254,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B134110000039,station,3,須波駅（JR呉線）,3604,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B134310000017,aerial,0,/assets/aerial/b134310000017.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B134310000017,events,1,運動会,,official,公式サイト,https://www.yasuda-u.ac.jp/es/schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B134310000017,events,2,遠足,,official,公式サイト,https://www.yasuda-u.ac.jp/es/schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B134310000017,events,3,音楽会,,official,公式サイト,https://www.yasuda-u.ac.jp/es/schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B134310000017,events,4,マラソン大会,,official,公式サイト,https://www.yasuda-u.ac.jp/es/schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B134310000017,events,5,校外学習,,official,公式サイト,https://www.yasuda-u.ac.jp/es/schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B134310000017,events,6,七夕,,official,公式サイト,https://www.yasuda-u.ac.jp/es/schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B134310000017,events,7,ハロウィン,,official,公式サイト,https://www.yasuda-u.ac.jp/es/schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B134310000017,events,8,6年生を送る会,,official,公式サイト,https://www.yasuda-u.ac.jp/es/schedule/,行事名のみ（語彙照合）,中,2026-12-11
 B134310000017,exam_date,1,2026-11-05,,公式,学校の公式資料（募集要項）,https://www.yasuda-u.ac.jp/es/entry-guide/,女児 2026/11/5、男児 11/6,中,2026-12-07
 B134310000017,exam_date,2,2026-11-06,,公式,学校の公式資料（募集要項）,https://www.yasuda-u.ac.jp/es/entry-guide/,女児 2026/11/5、男児 11/6,中,2026-12-07
 B134310000017,exam_paper,,有,,公式,学校の公式資料,https://www.yasuda-u.ac.jp/es/entry-guide/,,中,2026-12-11
@@ -3929,6 +4243,16 @@ B134310000044,station,1,日赤病院前駅（広島電鉄 宇品線）,515,公�
 B134310000044,station,2,鷹野橋駅（広島電鉄 宇品線）,589,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B134310000044,station,3,市役所前駅（広島電鉄 宇品線）,606,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B134310000053,aerial,0,/assets/aerial/b134310000053.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B134310000053,events,1,体育祭,,official,公式サイト,https://www.akenohoshi-sho.ed.jp/schoollife/events/,行事名のみ（語彙照合）,中,2026-12-11
+B134310000053,events,2,春の遠足,,official,公式サイト,https://www.akenohoshi-sho.ed.jp/schoollife/events/,行事名のみ（語彙照合）,中,2026-12-11
+B134310000053,events,3,林間学校,,official,公式サイト,https://www.akenohoshi-sho.ed.jp/schoollife/events/,行事名のみ（語彙照合）,中,2026-12-11
+B134310000053,events,4,学習発表会,,official,公式サイト,https://www.akenohoshi-sho.ed.jp/schoollife/events/,行事名のみ（語彙照合）,中,2026-12-11
+B134310000053,events,5,作品展,,official,公式サイト,https://www.akenohoshi-sho.ed.jp/schoollife/events/,行事名のみ（語彙照合）,中,2026-12-11
+B134310000053,events,6,書き初め,,official,公式サイト,https://www.akenohoshi-sho.ed.jp/schoollife/events/,行事名のみ（語彙照合）,中,2026-12-11
+B134310000053,events,7,球技大会,,official,公式サイト,https://www.akenohoshi-sho.ed.jp/schoollife/events/,行事名のみ（語彙照合）,中,2026-12-11
+B134310000053,events,8,節分,,official,公式サイト,https://www.akenohoshi-sho.ed.jp/schoollife/events/,行事名のみ（語彙照合）,中,2026-12-11
+B134310000053,events,9,宿泊学習,,official,公式サイト,https://www.akenohoshi-sho.ed.jp/category/events/,行事名のみ（語彙照合）,中,2026-12-11
+B134310000053,events,10,七夕,,official,公式サイト,https://www.akenohoshi-sho.ed.jp/category/events/,行事名のみ（語彙照合）,中,2026-12-11
 B134310000053,location,0,"34.496356,133.382919",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 98m,高,2026-12-11
 B134310000053,station,1,福山駅（JR山陽新幹線・JR山陽線・JR福塩線）,2133,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B134310000053,station,2,東福山駅（JR山陽線）,2169,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
@@ -4001,8 +4325,27 @@ B136110000019,station,2,阿波富田駅（JR牟岐線）,1575,公的データ,�
 B136110000019,station,3,佐古駅（JR徳島線・JR高徳線）,1579,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B136320100013,aerial,0,/assets/aerial/b136320100013.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B136320100013,classes,1,1学年1クラス,1,official,公式サイト,,「各学年/1学年○クラス」の記述,中,2026-12-11
+B136320100013,events,1,校外学習,,official,公式サイト,https://www.seikogakuen.ac.jp/primary_home/primary_education/primary_time_schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B136320100013,events,2,運動会,,official,公式サイト,https://www.seikogakuen.ac.jp/primary_home/primary_education/primary_year-round_schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B136320100013,events,3,春の遠足,,official,公式サイト,https://www.seikogakuen.ac.jp/primary_home/primary_education/primary_year-round_schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B136320100013,events,4,秋の遠足,,official,公式サイト,https://www.seikogakuen.ac.jp/primary_home/primary_education/primary_year-round_schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B136320100013,events,5,修学旅行,,official,公式サイト,https://www.seikogakuen.ac.jp/primary_home/primary_education/primary_year-round_schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B136320100013,events,6,学習発表会,,official,公式サイト,https://www.seikogakuen.ac.jp/primary_home/primary_education/primary_year-round_schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B136320100013,events,7,マラソン大会,,official,公式サイト,https://www.seikogakuen.ac.jp/primary_home/primary_education/primary_year-round_schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B136320100013,events,8,6年生を送る会,,official,公式サイト,https://www.seikogakuen.ac.jp/primary_home/primary_education/primary_year-round_schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B136320100013,events,9,作品展,,official,公式サイト,https://www.seikogakuen.ac.jp/kindergarten_home/kindergarten_education/kindergarten_year-round_schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B136320100013,events,10,もちつき,,official,公式サイト,https://www.seikogakuen.ac.jp/kindergarten_home/kindergarten_education/kindergarten_year-round_schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B136320100013,events,11,クリスマス会,,official,公式サイト,https://www.seikogakuen.ac.jp/kindergarten_home/kindergarten_education/kindergarten_year-round_schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B136320100013,events,12,ハロウィン,,official,公式サイト,https://www.seikogakuen.ac.jp/kindergarten_home/kindergarten_education/kindergarten_year-round_schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B136320100013,events,13,節分,,official,公式サイト,https://www.seikogakuen.ac.jp/kindergarten_home/kindergarten_education/kindergarten_year-round_schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B136320100013,events,14,スピーチコンテスト,,official,公式サイト,https://www.seikogakuen.ac.jp/junior_home/junior_education/junior_year-round_schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B136320100013,events,15,体育祭,,official,公式サイト,https://www.seikogakuen.ac.jp/senior_home/education/senior_year-round_schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B136320100013,events,16,スポーツフェスティバル,,official,公式サイト,https://www.seikogakuen.ac.jp/senior_home/education/senior_year-round_schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B136320100013,events,17,文化祭,,official,公式サイト,https://www.seikogakuen.ac.jp/senior_home/education/senior_year-round_schedule/,行事名のみ（語彙照合）,中,2026-12-11
+B136320100013,events,18,球技大会,,official,公式サイト,https://www.seikogakuen.ac.jp/senior_home/education/senior_year-round_schedule/,行事名のみ（語彙照合）,中,2026-12-11
 B136320100013,exam_date,1,2026-11-15,,公式,学校の公式資料（募集要項）,https://www.seikogakuen.ac.jp/primary_home/primary_examination_guide/primary_examination_literature/,2026/11/15,中,2026-12-07
 B136320100013,exam_interview,,有,,公式,学校の公式資料,https://www.seikogakuen.ac.jp/primary_home/primary_examination_guide/primary_examination_literature/,親子面接,中,2026-12-11
+B136320100013,founded,1,1966年,1966,official,公式サイト,https://www.seikogakuen.ac.jp/home/guide/history/,昭和41年(1966年)4月	生光小学校 開校,中,2026-12-11
 B136320100013,location,0,"34.109294,134.534296",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 75m,高,2026-12-11
 B136320100013,station,1,吉成駅（JR高徳線）,1076,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B136320100013,station,2,勝瑞駅（JR高徳線）,2161,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
@@ -4071,8 +4414,12 @@ B139310000021,station,1,小村神社前駅（JR土讃線）,5798,公的データ
 B139310000021,station,2,日下駅（JR土讃線）,5912,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B139310000021,station,3,岡花駅（JR土讃線）,6378,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B140110000013,aerial,0,/assets/aerial/b140110000013.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B140110000013,events,1,運動会,,official,公式サイト,https://fukuokaes.fukuoka-edu.ac.jp/school/schedule.html,行事名のみ（語彙照合）,中,2026-12-11
+B140110000013,events,2,学芸会,,official,公式サイト,https://fukuokaes.fukuoka-edu.ac.jp/school/schedule.html,行事名のみ（語彙照合）,中,2026-12-11
+B140110000013,events,3,作品展,,official,公式サイト,https://fukuokaes.fukuoka-edu.ac.jp/school/schedule.html,行事名のみ（語彙照合）,中,2026-12-11
 B140110000013,exam_date,1,2027-01-08,,公式,学校の公式資料（募集要項）,https://fukuokaes.fukuoka-edu.ac.jp/admission/,第一次 2027/1/8 9時〜／第二次（抽選） 1/14 13時〜,中,2026-12-07
 B140110000013,exam_date,2,2027-01-14,,公式,学校の公式資料（募集要項）,https://fukuokaes.fukuoka-edu.ac.jp/admission/,第一次 2027/1/8 9時〜／第二次（抽選） 1/14 13時〜,中,2026-12-07
+B140110000013,founded,1,1875年,1875,official,公式サイト,https://fukuokaes.fukuoka-edu.ac.jp/news/j7icgd0000001lre.html,本校が開設されたのは明治8年,中,2026-12-11
 B140110000013,location,0,"33.596012,130.373006",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 90m,高,2026-12-11
 B140110000013,station,1,唐人町駅（福岡市 (空港線)）,717,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B140110000013,station,2,大濠公園駅（福岡市 (空港線)）,910,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
@@ -4084,6 +4431,7 @@ B140110000022,events,3,芸術鑑賞会,,official,公式サイト,https://kokurae
 B140110000022,events,4,6年生を送る会,,official,公式サイト,https://kokuraes.fukuoka-edu.ac.jp/schoollife/,行事名のみ（語彙照合）,中,2026-12-11
 B140110000022,exam_date,1,2027-01-08,,公式,学校の公式資料（募集要項）,https://kokuraes.fukuoka-edu.ac.jp/admission/v21chq000000009i.html,第一次 2027/1/8 9時〜／第二次（抽選） 1/14 13時〜,中,2026-12-07
 B140110000022,exam_date,2,2027-01-14,,公式,学校の公式資料（募集要項）,https://kokuraes.fukuoka-edu.ac.jp/admission/v21chq000000009i.html,第一次 2027/1/8 9時〜／第二次（抽選） 1/14 13時〜,中,2026-12-07
+B140110000022,founded,1,1911年,1911,official,公式サイト,https://kokuraes.fukuoka-edu.ac.jp/school/about.html,明治44年4月	福岡県小倉師範学校附属小学校として小倉北区砂津の地に開校,中,2026-12-11
 B140110000022,location,0,"33.880268,130.899622",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 129m,高,2026-12-11
 B140110000022,station,1,小倉駅（JR山陽新幹線・JR日豊線・JR鹿児島線・北九州高速鉄道 小倉線）,1682,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B140110000022,station,2,平和通駅（北九州高速鉄道 小倉線）,1727,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
@@ -4111,6 +4459,15 @@ B140310000019,station,1,門司駅（JR山陽線・JR鹿児島線）,1433,公的�
 B140310000019,station,2,小森江駅（JR鹿児島線）,2884,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B140310000019,station,3,小倉駅（JR山陽新幹線・JR日豊線・JR鹿児島線・北九州高速鉄道 小倉線）,3719,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B140310000028,aerial,0,/assets/aerial/b140310000028.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B140310000028,events,1,運動会,,official,公式サイト,https://meijigakuen.ed.jp/elementary/school-life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B140310000028,events,2,修学旅行,,official,公式サイト,https://meijigakuen.ed.jp/elementary/school-life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B140310000028,events,3,学習発表会,,official,公式サイト,https://meijigakuen.ed.jp/elementary/school-life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B140310000028,events,4,文化祭,,official,公式サイト,https://meijigakuen.ed.jp/elementary/school-life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B140310000028,events,5,持久走大会,,official,公式サイト,https://meijigakuen.ed.jp/elementary/school-life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B140310000028,events,6,芸術鑑賞会,,official,公式サイト,https://meijigakuen.ed.jp/elementary/school-life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B140310000028,events,7,6年生を送る会,,official,公式サイト,https://meijigakuen.ed.jp/elementary/school-life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B140310000028,events,8,英語劇,,official,公式サイト,https://meijigakuen.ed.jp/elementary/admission/briefing/,行事名のみ（語彙照合）,中,2026-12-11
+B140310000028,events,9,作品展,,official,公式サイト,https://meijigakuen.ed.jp/elementary/event/,行事名のみ（語彙照合）,中,2026-12-11
 B140310000028,exam_behavior,,有,,公式,学校の公式資料,https://meijigakuen.ed.jp/elementary/admission/requirements/,,中,2026-12-11
 B140310000028,exam_date,1,2026-10-28,,公式,学校の公式資料（募集要項）,https://meijigakuen.ed.jp/elementary/admission/requirements/,面接: 前期 10/28〜11/8、後期 1/17〜1/21／試験: 前期 2026/11/15、後期 2027/1/23,中,2026-12-07
 B140310000028,exam_date,2,2026-11-08,,公式,学校の公式資料（募集要項）,https://meijigakuen.ed.jp/elementary/admission/requirements/,面接: 前期 10/28〜11/8、後期 1/17〜1/21／試験: 前期 2026/11/15、後期 2027/1/23,中,2026-12-07
@@ -4247,6 +4604,9 @@ B141110000012,station,1,佐賀駅（JR長崎線）,2178,公的データ,国土�
 B141110000012,station,2,鍋島駅（JR長崎線）,3878,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B141110000012,station,3,伊賀屋駅（JR長崎線）,5850,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B142110000011,aerial,0,/assets/aerial/b142110000011.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B142110000011,events,1,運動会,,official,公式サイト,https://www.ele.edu.nagasaki-u.ac.jp/event/,行事名のみ（語彙照合）,中,2026-12-11
+B142110000011,events,2,遠足,,official,公式サイト,https://www.ele.edu.nagasaki-u.ac.jp/event/,行事名のみ（語彙照合）,中,2026-12-11
+B142110000011,events,3,合唱コンクール,,official,公式サイト,https://www.ele.edu.nagasaki-u.ac.jp/event/4389/,行事名のみ（語彙照合）,中,2026-12-11
 B142110000011,exam_date,1,2027-01-07,,公式,学校の公式資料（募集要項）,https://www.ele.edu.nagasaki-u.ac.jp/enter/,2027/1/7,中,2026-12-07
 B142110000011,exam_interview,,有,,公式,学校の公式資料,https://www.ele.edu.nagasaki-u.ac.jp/enter/,保護者の簡単な面談,中,2026-12-11
 B142110000011,location,0,"32.788470,129.869263",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 184m,高,2026-12-11
@@ -4313,6 +4673,11 @@ B142310000053,station,1,彼杵駅（JR大村線）,2783,公的データ,国土�
 B142310000053,station,2,川棚駅（JR大村線）,3059,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B142310000053,station,3,小串郷駅（JR大村線）,5646,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B142310000062,aerial,0,/assets/aerial/b142310000062.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B142310000062,events,1,運動会,,official,公式サイト,https://kyubun-ejhs.ed.jp/school-life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B142310000062,events,2,スポーツフェスティバル,,official,公式サイト,https://kyubun-ejhs.ed.jp/school-life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B142310000062,events,3,春の遠足,,official,公式サイト,https://kyubun-ejhs.ed.jp/school-life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B142310000062,events,4,学習発表会,,official,公式サイト,https://kyubun-ejhs.ed.jp/school-life/event/,行事名のみ（語彙照合）,中,2026-12-11
+B142310000062,events,5,ハロウィン,,official,公式サイト,https://kyubun-ejhs.ed.jp/school-life/event/,行事名のみ（語彙照合）,中,2026-12-11
 B142310000062,exam_behavior,,有,,公式,学校の公式資料,https://kyubun-ejhs.ed.jp/admission/admission-guide/,,中,2026-12-11
 B142310000062,exam_date,1,2026-11-07,,公式,学校の公式資料（募集要項）,https://kyubun-ejhs.ed.jp/admission/admission-guide/,第1回 2026/11/7、第2回 2027/1/16,中,2026-12-07
 B142310000062,exam_date,2,2027-01-16,,公式,学校の公式資料（募集要項）,https://kyubun-ejhs.ed.jp/admission/admission-guide/,第1回 2026/11/7、第2回 2027/1/16,中,2026-12-07
@@ -4333,6 +4698,7 @@ B143110000010,station,3,韓々坂駅（熊本電気鉄道 菊池線）,726,公�
 B144110000019,aerial,0,/assets/aerial/b144110000019.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B144110000019,exam_date,1,2026-12-22,,公式,学校の公式資料（募集要項）,https://kitchom.ed.oita-u.ac.jp/fusyo/nyugaku.html,1次 2026/12/22（男女別・前後半で受付時刻指定）、2次 12/25,中,2026-12-07
 B144110000019,exam_date,2,2026-12-25,,公式,学校の公式資料（募集要項）,https://kitchom.ed.oita-u.ac.jp/fusyo/nyugaku.html,1次 2026/12/22（男女別・前後半で受付時刻指定）、2次 12/25,中,2026-12-07
+B144110000019,founded,1,1883年,1883,official,公式サイト,https://kitchom.ed.oita-u.ac.jp/fusyo/enkaku.html,明治16年4月 大分県師範学校内に附属小学校を創立,中,2026-12-11
 B144110000019,location,0,"33.235738,131.591440",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 177m,高,2026-12-11
 B144110000019,station,1,西大分駅（JR日豊線）,1256,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B144110000019,station,2,大分駅（JR久大線・JR日豊線・JR豊肥線）,1461,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
@@ -4487,6 +4853,9 @@ C218110000018,station,1,八ツ島駅（えちぜん鉄道 三国芦原線）,502
 C218110000018,station,2,新田塚駅（えちぜん鉄道 三国芦原線）,769,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 C218110000018,station,3,日華化学前駅（えちぜん鉄道 三国芦原線）,867,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 C220332100013,aerial,0,/assets/aerial/c220332100013.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,中,2026-12-11
+C220332100013,events,1,作品展,,official,公式サイト,https://kazakoshi.ed.jp/news/event/38849/,行事名のみ（語彙照合）,中,2026-12-11
+C220332100013,events,2,音楽会,,official,公式サイト,https://kazakoshi.ed.jp/news/event/38629/,行事名のみ（語彙照合）,中,2026-12-11
+C220332100013,events,3,芸術鑑賞会,,official,公式サイト,https://kazakoshi.ed.jp/news/event/37122/,行事名のみ（語彙照合）,中,2026-12-11
 C220332100013,exam_date,1,2026-11-07,,公式,学校の公式資料（募集要項）,https://kazakoshi.ed.jp/campus/guide2027/,子ども選考2026-11-07／保護者面接（オンライン）11-10〜11-13のいずれか,中,2026-12-07
 C220332100013,exam_date,2,2026-11-10,,公式,学校の公式資料（募集要項）,https://kazakoshi.ed.jp/campus/guide2027/,子ども選考2026-11-07／保護者面接（オンライン）11-10〜11-13のいずれか,中,2026-12-07
 C220332100013,exam_date,3,2026-11-13,,公式,学校の公式資料（募集要項）,https://kazakoshi.ed.jp/campus/guide2027/,子ども選考2026-11-07／保護者面接（オンライン）11-10〜11-13のいずれか,中,2026-12-07

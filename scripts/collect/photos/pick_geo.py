@@ -18,6 +18,9 @@ for c, pages in json.load(open('geo_cand.json')).items():
         if not OK.match(nz(md.get('LicenseShortName', {}).get('value', ''))): continue
         txt = nz(p['title'] + ' ' + md.get('ImageDescription', {}).get('value', '') + ' ' +
                  md.get('ObjectName', {}).get('value', '') + ' ' + ' '.join(x['title'] for x in p.get('categories', [])))
+        # 近くの市立・町立校など別の学校の写真を拾わない（学校名に無い「○○市立」等が説明にあれば落とす）
+        if re.search(r'(市|町|村|区|都|道|府|県)立', txt) and not re.search(r'(市|町|村|区|都|道|府|県)立', nz(m.get(c, ''))):
+            continue
         if toks and any(t in txt for t in toks) and re.search('小学|初等|Elementary|Primary', txt, re.I):
             best = best or (p['title'], ii)
     if best: out[c] = best
