@@ -2342,7 +2342,6 @@ B114315000010,exam_individual,,無,,民間,お受験じょうほう（首都圏�
 B114315000010,exam_interview,,有,,公式,学校の公式資料・お受験じょうほう,https://www.steiner.ed.jp/term_a,保護者面談,高,2026-12-11
 B114315000010,exam_paper,,無,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/steiner/examination/,行動観察 有,中,2026-12-11
 B114315000010,location,0,"35.606763,139.136602",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 319m,中,2026-12-11
-B114315000010,photo,1,/assets/photos/b114315000010.webp,,commons,Wikimedia Commons,https://commons.wikimedia.org/wiki/File:HighSchoolSignBoard.JPG,"{""artist"": ""Titania-oberon"", ""license"": ""CC BY-SA 3.0"", ""license_url"": ""https://creativecommons.org/licenses/by-sa/3.0"", ""title"": ""HighSchoolSignBoard.JPG"", ""how"": ""Wikidata の画像（P18）""}",高,2026-12-11
 B114315000010,station,1,藤野駅（JR中央線）,1681,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B114315000010,station,2,上野原駅（JR中央線）,2315,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B114315000010,station,3,相模湖駅（JR中央線）,4838,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
@@ -4015,6 +4014,7 @@ B129310000032,exam_date,1,2026-11-21,,公式,学校の公式資料（募集要�
 B129310000032,exam_interview,,有,,公式,学校の公式資料・お受験じょうほう,https://www.tenri-e.ed.jp/nyugaku/,保護者面接,高,2026-12-11
 B129310000032,founded,1,1925年,1925,wikidata,Wikidata,https://www.wikidata.org/wiki/Q11443053,Q11443053 設立日(P571),中,2026-12-11
 B129310000032,location,0,"34.597399,135.844513",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 76m,高,2026-12-11
+B129310000032,photo,1,/assets/photos/b129310000032.webp,,commons,Wikimedia Commons,https://commons.wikimedia.org/wiki/File:Tenri_elementary_school_02.jpg,"{""artist"": ""Masao"", ""license"": ""CC BY-SA 4.0"", ""license_url"": ""https://creativecommons.org/licenses/by-sa/4.0"", ""title"": ""Tenri elementary school 02.jpg"", ""how"": ""学校の近くで撮られた画像（位置情報と名前で照合）""}",中,2026-12-11
 B129310000032,station,1,天理駅（JR桜井線・近畿日本鉄道 天理線）,1457,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B129310000032,station,2,前栽駅（近畿日本鉄道 天理線）,2635,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B129310000032,station,3,長柄駅（JR桜井線）,2729,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11

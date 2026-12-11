@@ -19,8 +19,12 @@ for c, (fn, lab, ok) in d['use'].items():
 if os.path.exists('geo_ok.json'):
     for c, (t, x) in json.load(open('geo_ok.json')).items():
         items.setdefault(c, (t, x, '学校の近くで撮られた画像（位置情報と名前で照合）'))
+# 目視で別の建物と分かった画像（学校コード: ファイル名）。この組み合わせは使わない
+NG = {'B114315000010': 'File:HighSchoolSignBoard.JPG'}   # シュタイナー学園「高等部」の看板・校舎（初等部は別の校地）
+items = {c: v for c, v in items.items() if NG.get(c) != v[0]}
 rows = []
 keep = {r['school_code']: r for r in facts.read() if r['field'] == 'photo'}   # 前回までに採用した写真は残す
+keep = {c: r for c, r in keep.items() if 'File:' + r['source_url'].rsplit('File:', 1)[-1].replace('_', ' ') != NG.get(c, '').replace('_', ' ')}
 for c, (title, x, how) in sorted(items.items()):
     keep.pop(c, None)
     md = x['extmetadata']
