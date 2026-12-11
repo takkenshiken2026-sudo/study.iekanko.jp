@@ -5,7 +5,7 @@ SETS: [(slug, 名前, 説明, problems())]。乱数の種を固定。
 import random
 from draw import svg, area, scatter, answer_boxes, choices, icon_in, unique_problems, W, double
 from icons import use, COUNTABLE, YOMI
-from common import uniq_problems, shape, silhouette, SIL, dot_box
+from common import uniq_problems, shape, silhouette, SIL, dot_box, half_pic
 
 POS = ["いちばん左", "左から2番目", "左から3番目", "いちばん右"]
 
@@ -142,6 +142,48 @@ def _odd(rng):
                 svg=svg(body, 150), answer=f"{POS[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
 
 
+def _ato5(rng):
+    """5このマスを見て、あといくつで5"""
+    name = rng.choice(COUNTABLE)
+    n = rng.randint(1, 4)
+    c, x0 = 80, (W - 400) / 2
+    body = area(x0 - 15, 8, 430, 110)
+    for i in range(5):
+        body += f'<rect x="{x0 + i * c}" y="22" width="{c}" height="{c}" fill="#fff" stroke="#9a9488" stroke-width="2"/>'
+        if i < n:
+            body += use(name, x0 + i * c + 10, 32, c - 20)
+    body += answer_boxes(140, n=5, size=60)
+    return dict(type="あといくつ", read=f"5このマスに、{name}が入っています。あといくつ入れると、マスがぜんぶうまりますか。その数だけ、下の四角に○をつけましょう。",
+                svg=svg(body, 210), answer=f"{5 - n}こ（いま{n}こ）", kind="count", key=5 - n)
+
+
+def _half(rng):
+    """半分だけ見える絵は、どの絵かな"""
+    t = rng.choice(KAGE)
+    opts = [t] + rng.sample([x for x in KAGE if x != t], 3)
+    rng.shuffle(opts)
+    uid = f"hf{rng.randrange(10 ** 8)}"
+    body = area(225, 10, 150, 150) + half_pic(use(t, 245, 25, 110), 245, 25, 110, uid) + choices(185, opts, size=115, draw=icon_in)
+    return dict(type="はんぶんの絵", read="上の絵は、半分しか見えません。何の絵かな。下からさがして○をつけましょう。",
+                svg=svg(body, 315), answer=f"{POS[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
+
+
+def _tail(rng):
+    words = [w for w in EASY if w not in ("はな", "かき", "ほん", "もみじ")]
+    for _ in range(200):
+        t = rng.choice(words)
+        same = [w for w in words if w != t and EASY[w][-1] == EASY[t][-1]]
+        if same:
+            break
+    ans = rng.choice(same)
+    others = rng.sample([w for w in words if EASY[w][-1] != EASY[t][-1]], 3)
+    opts = [ans] + others
+    rng.shuffle(opts)
+    body = area(225, 10, 150, 150) + use(t, 245, 25, 110) + choices(185, opts, size=115, draw=icon_in)
+    return dict(type="おわりのおと", read=f"上の絵は「{EASY[t]}」です。「{EASY[t]}」と同じ音でおわるものを、下からさがして○をつけましょう。",
+                svg=svg(body, 315), answer=f"{ans}（「{EASY[t]}」も「{EASY[ans]}」も「{EASY[t][-1]}」でおわる）", kind="choice", key=opts.index(ans))
+
+
 CHISHIKI = [
     ("あさ、空にのぼって、まわりを明るくするものはどれですか。", ["ほし", "たいよう", "あめ", "はな"], 1),
     ("雪がふる寒い日に、外でつくって遊ぶものはどれですか。", ["すいか", "ふね", "はな", "ゆきだるま"], 3),
@@ -176,14 +218,14 @@ def _chishiki():
 
 def _sets():
     def make(seed, plan):
-        return lambda: uniq_problems(random.Random(seed), double(plan))
+        return lambda: uniq_problems(random.Random(seed), plan)
     return [
-        ("kazu", "かず", "8までかぞえる・おおい すくない・ひとつずつ組にする・おなじかず",
-         make("nenchu-kazu", [_count] * 3 + [_more] * 2 + [_pair] * 3 + [_same_num] * 2)),
-        ("katachi", "かたち・ながさ", "かげえ・かたちをかぞえる・ながい みじかい",
-         make("nenchu-katachi", [_kage] * 4 + [_count_shape] * 3 + [_long] * 3)),
-        ("kotoba", "ことば", "はじめのおと・おとのかず・なかまはずれ",
-         make("nenchu-kotoba", [_head] * 4 + [_sounds] * 3 + [_odd] * 3)),
+        ("kazu", "かず", "8までかぞえる・おおい すくない・ひとつずつ組にする・おなじかず・あといくつ",
+         make("nenchu-kazu", [_count] * 4 + [_more] * 4 + [_pair] * 4 + [_same_num] * 4 + [_ato5] * 4)),
+        ("katachi", "かたち・ながさ", "かげえ・半分の絵・かたちをかぞえる・ながい みじかい",
+         make("nenchu-katachi", [_kage] * 5 + [_half] * 5 + [_count_shape] * 5 + [_long] * 5)),
+        ("kotoba", "ことば", "はじめのおと・おわりのおと・おとのかず・なかまはずれ",
+         make("nenchu-kotoba", [_head] * 5 + [_tail] * 5 + [_sounds] * 5 + [_odd] * 5)),
         ("chishiki", "ちしき", "生き物・道具・季節・身のまわりのもの", _chishiki),
     ]
 

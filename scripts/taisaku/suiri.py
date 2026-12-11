@@ -120,12 +120,68 @@ def _blackbox(rng, two=False):
     return dict(type="かわる箱", read=read, svg=svg(body, h), answer=a_txt, kind="count", key=ans)
 
 
+def _wheel(rng, k=1):
+    """まるい台に4つの絵。矢印の向きにk回まわすと、いちばん上に来るもの"""
+    items = rng.sample(ITEMS, 4)  # 0=上 1=右 2=下 3=左（時計まわりの順）
+    cx, cy, r = 300, 140, 92
+    pos = [(cx, cy - r), (cx + r, cy), (cx, cy + r), (cx - r, cy)]
+    body = area(20, 10, W - 40, 265) + f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#c1c8cd" stroke-width="8"/>'
+    body += "".join(f'<path d="M{cx} {cy} L{x} {y}" stroke="#c1c8cd" stroke-width="4"/>' for x, y in pos)
+    body += "".join(f'<circle cx="{x}" cy="{y}" r="38" fill="#fff" stroke="#9a9488" stroke-width="2"/>' + use(it, x - 30, y - 30, 60) for it, (x, y) in zip(items, pos))
+    body += (f'<path d="M{cx + 70} {cy - 120} A140 140 0 0 1 {cx + 135} {cy - 50}" fill="none" stroke="#e5484d" stroke-width="5"/>'
+             f'<path d="M{cx + 124} {cy - 58} L{cx + 140} {cy - 40} L{cx + 146} {cy - 64} Z" fill="#e5484d"/>')
+    ans = items[(-k) % 4]
+    opts = items[:]
+    rng.shuffle(opts)
+    body += choices(290, opts, size=105, draw=icon_in)
+    n = "1つ" if k == 1 else f"{k}つ"
+    return dict(type="まわるじゅんばん", read=f"まるい台が、赤い矢印の向きに、絵{n}分だけまわります。まわったあと、いちばん上に来るのはどれですか。下から1つえらんで○をつけましょう。",
+                svg=svg(body, 410), answer=f"{POS[opts.index(ans)]}（{ans}）", kind="choice", key=opts.index(ans))
+
+
+def _dotrow(x, y, n, w=96):
+    """●を5こずつ2だんにならべた箱（10まで）"""
+    out = f'<rect x="{x}" y="{y}" width="{w}" height="80" rx="8" fill="#fff" stroke="#9a9488" stroke-width="2"/>'
+    rows = [min(5, n - i) for i in range(0, n, 5)]
+    for ri, m in enumerate(rows):
+        yy = y + (40 if len(rows) == 1 else 26 + ri * 28)
+        out += "".join(f'<circle cx="{x + w / 2 + (i - (m - 1) / 2) * 17:.1f}" cy="{yy}" r="6.5" fill="#333"/>' for i in range(m))
+    return out
+
+
+def _numseq(rng, hard=False):
+    """●の数のならびのきまり（1つずつふえる など）"""
+    while True:
+        step = rng.choice([2, -1, -2, 3]) if hard else rng.choice([1, 1, -1])
+        a0 = rng.randint(1, 10)
+        seq = [a0 + step * i for i in range(5)]
+        if all(1 <= v <= 10 for v in seq):
+            break
+    hole = rng.randrange(2, 5)
+    w, gap = 96, 10
+    x0 = (W - (5 * w + 4 * gap)) / 2
+    body = area(20, 10, W - 40, 110)
+    for i, v in enumerate(seq):
+        x = x0 + i * (w + gap)
+        body += (f'<rect x="{x}" y="25" width="{w}" height="80" rx="8" fill="#fff" stroke="#9a9488" stroke-width="2" stroke-dasharray="6 5"/>'
+                 f'<text x="{x + w / 2}" y="78" font-size="34" text-anchor="middle" fill="#9a9488">？</text>' if i == hole else _dotrow(x, 25, v, w))
+    body += answer_boxes(140)
+    how = {1: "1つずつふえる", -1: "1つずつへる", 2: "2つずつふえる", -2: "2つずつへる", 3: "3つずつふえる"}[step]
+    return dict(type="かずのならび", read="●の数は、あるきまりでならんでいます。？のところには●がいくつ入りますか。その数だけ、下の四角に○をかきましょう。",
+                svg=svg(body, 198), answer=f"{seq[hole]}こ（{how}：{'・'.join(map(str, seq))}）", kind="count", key=seq[hole])
+
+
 PLAN = {
-    1: [lambda r: _series(r, "AB")] * 3 + [lambda r: _series(r, "ABC")] * 3 + [lambda r: _weigh(r, 2)] * 4,
-    2: [lambda r: _series(r, r.choice(["AAB", "ABB"]))] * 3 + [lambda r: _weigh(r, 3)] * 4 + [_blackbox] * 3,
-    3: [lambda r: _series(r, r.choice(["ABBC", "AABB", "ABCC"]))] * 3 + [lambda r: _weigh(r, 4)] * 3 + [lambda r: _blackbox(r, True)] * 4,
+    1: [lambda r: _series(r, "AB")] * 4 + [lambda r: _series(r, "ABC")] * 4 + [lambda r: _weigh(r, 2)] * 6 + [_numseq] * 6,
+    2: [lambda r: _series(r, r.choice(["AAB", "ABB"]))] * 4 + [lambda r: _weigh(r, 3)] * 5 + [_blackbox] * 5 + [_wheel] * 6,
+    3: [lambda r: _series(r, r.choice(["ABBC", "AABB", "ABCC"]))] * 4 + [lambda r: _weigh(r, 4)] * 4 + [lambda r: _blackbox(r, True)] * 6
+       + [lambda r: _wheel(r, rng_k(r))] * 3 + [lambda r: _numseq(r, True)] * 3,
 }
 
 
+def rng_k(r):
+    return r.choice([2, 3])
+
+
 def problems(level):
-    return unique_problems(random.Random(f"suiri-{level}"), double(PLAN[level]))
+    return unique_problems(random.Random(f"suiri-{level}"), PLAN[level])

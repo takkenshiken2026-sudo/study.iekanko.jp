@@ -125,12 +125,56 @@ def _change(rng):
                 svg=svg(body, 302), answer=f"{a - b + c}わ（{a}−{b}＋{c}）", kind="count", key=a - b + c)
 
 
+def _most(rng):
+    """4つの箱のうち、いちばん多い（少ない）箱"""
+    name = rng.choice(COUNTABLE)
+    ns = rng.sample(range(2, 10), 4)
+    most = rng.random() < .6
+    t = ns.index(max(ns) if most else min(ns))
+    body = choices(15, ns, size=125, draw=lambda v, x, y, s: "".join(use(name, px, py, 28) for px, py in scatter(rng, v, x + 6, y + 6, s - 12, s - 12, 28)))
+    w = "多い" if most else "少ない"
+    return dict(type="いちばんおおい", read=f"{name}がいちばん{w}四角はどれですか。○をつけましょう。",
+                svg=svg(body, 155), answer=f"{POS[t]}（{ns[t]}こ。左から{'・'.join(map(str, ns))}こ）", kind="choice", key=t)
+
+
+def _ten(rng):
+    """10のわく（2だん×5マス）を見て、あといくつで10か"""
+    name = rng.choice(COUNTABLE)
+    n = rng.randint(3, 9)
+    c, x0, y0 = 70, (W - 350) / 2, 20
+    body = area(x0 - 15, 8, 380, 164)
+    for i in range(10):
+        x, y = x0 + (i % 5) * c, y0 + (i // 5) * c
+        body += f'<rect x="{x}" y="{y}" width="{c}" height="{c}" fill="#fff" stroke="#9a9488" stroke-width="2"/>'
+        if i < n:
+            body += use(name, x + 9, y + 9, c - 18)
+    body += answer_boxes(196)
+    return dict(type="あといくつ", read=f"10このマスに、{name}が入っています。あといくつ入れると、マスがぜんぶうまって10こになりますか。その数だけ、下の四角に○をかきましょう。",
+                svg=svg(body, 254), answer=f"{10 - n}こ（いま{n}こ）", kind="count", key=10 - n)
+
+
+def _each(rng):
+    """1人にいくつずつ配ると、ぜんぶでいくついるか"""
+    name = rng.choice(COUNTABLE)
+    k, m = rng.choice([(2, 2), (2, 3), (2, 4), (3, 2), (3, 3), (4, 2), (2, 5), (5, 2)])
+    animal = rng.choice(["うさぎ", "くま", "ねこ", "いぬ"])
+    gap = (W - 40) / k
+    body = area(20, 10, W - 40, 200)
+    for i in range(k):
+        cx = 20 + gap * i + gap / 2
+        body += use(animal, cx - 40, 20, 80) + _plate(cx, 160, 44)
+    body += use(name, 30, 225, 36) + f'<text x="74" y="252" font-size="20" fill="#555">を1ぴきに{m}こずつ</text>'
+    body += answer_boxes(272)
+    return dict(type="いくつずつ", read=f"{animal}が{k}ひきいます。1ぴきに{m}こずつ{name}をあげます。{name}はぜんぶでいくついりますか。その数だけ、下の四角に○をかきましょう。",
+                svg=svg(body, 330), answer=f"{k * m}こ（{m}こずつ{k}ひき分）", kind="count", key=k * m)
+
+
 PLAN = {
-    1: [_count] * 4 + [_compare] * 3 + [_same] * 3,
-    2: [_mixed] * 3 + [_diff] * 3 + [_add] * 4,
-    3: [_share] * 4 + [_remain] * 3 + [_change] * 3,
+    1: [_count] * 5 + [_compare] * 5 + [_same] * 5 + [_most] * 5,
+    2: [_mixed] * 5 + [_diff] * 5 + [_add] * 5 + [_ten] * 5,
+    3: [_share] * 5 + [_remain] * 5 + [_change] * 5 + [_each] * 5,
 }
 
 
 def problems(level):
-    return unique_problems(random.Random(f"kazu-{level}"), double(PLAN[level]))
+    return unique_problems(random.Random(f"kazu-{level}"), PLAN[level])

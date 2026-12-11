@@ -5,7 +5,7 @@ SETS: [(slug, 名前, 説明, problems())]。problems() は20問のリスト。�
 import random
 from draw import svg, area, scatter, answer_boxes, choices, icon_in, color_in, unique_problems, W, double
 from icons import use, COUNTABLE, COLORS
-from common import uniq_problems, shape, SHAPES, SHAPE_YOMI, dot_box
+from common import uniq_problems, shape, SHAPES, SHAPE_YOMI, dot_box, dot_rows, COLOR_OF
 
 POS = ["いちばん左", "左から2番目", "左から3番目", "いちばん右"]
 BIG = ["りんご", "みかん", "いちご", "ボール", "ほし", "さかな", "はな", "ふうせん", "とり", "くつ"]
@@ -117,16 +117,55 @@ def _group(rng):
                 svg=svg(body, 150), answer=f"{POS[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
 
 
+def _ikutsu(rng):
+    """かずのことば → その数の●"""
+    k = rng.randint(1, 5)
+    opts = [k] + rng.sample([v for v in range(1, 6) if v != k], 2)
+    rng.shuffle(opts)
+    yomi = ["", "ひとつ", "ふたつ", "みっつ", "よっつ", "いつつ"][k]
+    body = choices(15, opts, size=140, draw=lambda v, x, y, s: dot_rows(v, x, y, s))
+    return dict(type="いくつかな", read=f"●が{yomi}入っている四角はどれかな。○をつけましょう。",
+                svg=svg(body, 170), answer=f"{['いちばん左', 'まんなか', 'いちばん右'][opts.index(k)]}（●{k}こ）", kind="choice", key=opts.index(k))
+
+
+def _nagai(rng):
+    """2本のひもの、ながい・みじかい"""
+    a, b = rng.sample([200, 300, 420, 500], 2)
+    long_ = rng.random() < .5
+    t = (0 if a > b else 1) if long_ else (0 if a < b else 1)
+    cols = rng.sample(["#e5484d", "#0090ff", "#46a758", "#f76b15"], 2)
+    body = area(20, 10, W - 40, 180)
+    for i, L in enumerate((a, b)):
+        y = 60 + i * 80
+        body += f'<g class="opt" data-i="{i}"><rect x="30" y="{y - 32}" width="540" height="64" rx="8" fill="transparent"/>'
+        body += f'<path d="M60 {y} L{60 + L} {y}" stroke="{cols[i]}" stroke-width="14" stroke-linecap="round"/></g>'
+    w = "ながい" if long_ else "みじかい"
+    return dict(type="ながい・みじかい", read=f"{w}ひもはどっちかな。{w}ひもに○をつけましょう。",
+                svg=svg(body, 200), answer=f"{'うえ' if t == 0 else 'した'}のひも", kind="choice", key=t)
+
+
+def _naniiro(rng):
+    """その色のものをさがす"""
+    c = rng.choice(list(COLOR_OF))
+    t = rng.choice(COLOR_OF[c])
+    others = rng.sample([x for k, v in COLOR_OF.items() if k != c for x in v], 3)
+    opts = [t] + others
+    rng.shuffle(opts)
+    body = choices(15, opts, size=120, draw=icon_in)
+    return dict(type="なにいろ", read=f"{ {'あか': 'あかい', 'きいろ': 'きいろい', 'あお': 'あおい'}.get(c, c + 'いろの') } ものは どれかな。○をつけましょう。",
+                svg=svg(body, 150), answer=f"{POS[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
+
+
 def _sets():
     def make(seed, plan):
-        return lambda: uniq_problems(random.Random(seed), double(plan))
+        return lambda: uniq_problems(random.Random(seed), plan)
     return [
-        ("kazu", "かず", "1〜5をかぞえる・どっちがおおい・おなじかず",
-         make("nensho-kazu", [_count] * 4 + [_more] * 3 + [_same_num] * 3)),
-        ("katachi", "かたち・いろ・おおきさ", "おなじ絵・まる さんかく しかく・いろ・おおきい ちいさい",
-         make("nensho-katachi", [_same_pic] * 3 + [_shape] * 3 + [_color] * 2 + [_size] * 2)),
-        ("kotoba", "ことば・なかま", "ものの名前・たべもの のりもの どうぶつ",
-         make("nensho-kotoba", [_name] * 5 + [_group] * 5)),
+        ("kazu", "かず", "1〜5をかぞえる・どっちがおおい・おなじかず・いくつかな",
+         make("nensho-kazu", [_count] * 6 + [_more] * 5 + [_same_num] * 4 + [_ikutsu] * 5)),
+        ("katachi", "かたち・いろ・おおきさ", "おなじ絵・まる さんかく しかく・いろ・おおきい ちいさい・ながい みじかい",
+         make("nensho-katachi", [_same_pic] * 5 + [_shape] * 4 + [_color] * 3 + [_size] * 4 + [_nagai] * 4)),
+        ("kotoba", "ことば・なかま", "ものの名前・たべもの のりもの どうぶつ・なにいろ",
+         make("nensho-kotoba", [_name] * 7 + [_group] * 7 + [_naniiro] * 6)),
     ]
 
 

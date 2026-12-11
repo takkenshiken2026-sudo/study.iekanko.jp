@@ -73,3 +73,21 @@ def uniq_problems(rng, plan):
         seen_svg.add(p["read"] + p["svg"])
         out.append(p)
     return out
+
+
+# 絵の色（はっきり1色に見えるものだけ）
+COLOR_OF = {
+    "あか": ["りんご", "いちご", "トマト", "くつ", "ふうせん", "てぶくろ"],
+    "きいろ": ["バナナ", "ぼうし", "ほし", "ちょうちょ"],
+    "あお": ["かさ", "くるま"],
+    "むらさき": ["ぶどう", "なす"],
+    "オレンジ": ["みかん", "にんじん"],
+}
+
+
+def half_pic(icon_svg, x, y, size, uid):
+    """絵の左半分だけを見せる（右半分は点線の四角）"""
+    cp = f'<clipPath id="{uid}"><rect x="{x:.1f}" y="{y:.1f}" width="{size / 2:.1f}" height="{size:.1f}"/></clipPath>'
+    return (f'<defs>{cp}</defs><g clip-path="url(#{uid})">{icon_svg}</g>'
+            f'<rect x="{x + size / 2:.1f}" y="{y:.1f}" width="{size / 2:.1f}" height="{size:.1f}" fill="#fff" stroke="#9a9488" stroke-width="2" stroke-dasharray="6 5"/>'
+            f'<text x="{x + size * .75:.1f}" y="{y + size * .62:.1f}" font-size="{size * .35:.1f}" text-anchor="middle" fill="#9a9488">？</text>')

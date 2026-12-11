@@ -114,10 +114,44 @@ def _longest(rng):
                 svg=svg(body, 140), answer=f"{opts[a]}（{'・'.join(y(w) + str(len(y(w))) for w in opts)}）", kind="choice", key=a)
 
 
+def _find(rng):
+    """名前のどこかに、ある音が入っているもの"""
+    while True:
+        c = rng.choice(WORDS)
+        snd = rng.choice(y(c))
+        if snd == "ん" and rng.random() < .7:
+            continue
+        pool = [w for w in WORDS if snd not in y(w)]
+        if len(pool) >= 3:
+            break
+    opts = [c] + rng.sample(pool, 3)
+    rng.shuffle(opts)
+    body = choices(10, opts, size=120, draw=icon_in)
+    return dict(type="音さがし", read=f"4つの絵の名前を言ってみましょう。名前のどこかに「{snd}」の音が入っているものに○をつけましょう。",
+                svg=svg(body, 140), answer=f"{POS[opts.index(c)]}（{y(c)}）", kind="choice", key=opts.index(c))
+
+
+def _same_len(rng):
+    """上の絵と、音の数が同じもの"""
+    while True:
+        t = rng.choice(WORDS)
+        n = len(y(t))
+        cands = [w for w in WORDS if w != t and len(y(w)) == n]
+        pool = [w for w in WORDS if len(y(w)) != n]
+        if cands and len(pool) >= 3:
+            break
+    c = rng.choice(cands)
+    opts = [c] + rng.sample(pool, 3)
+    rng.shuffle(opts)
+    body = _show(t) + choices(190, opts, size=110, draw=icon_in)
+    return dict(type="おなじ音のかず", read="上の絵の名前と、音の数が同じものを下からさがして、○をつけましょう。手をたたきながら言ってみるとわかりやすいですよ。",
+                svg=svg(body, 310), answer=f"{POS[opts.index(c)]}（{y(t)}・{y(c)}、どちらも{n}つ）", kind="choice", key=opts.index(c))
+
+
 PLAN = {
-    1: [lambda r: _count(r, 2, 3)] * 5 + [_head] * 5,
-    2: [_shiritori] * 4 + [_tail] * 3 + [lambda r: _count(r, 3, 5)] * 3,
-    3: [_between] * 4 + [_longest] * 3 + [_shiritori] * 3,
+    1: [lambda r: _count(r, 2, 3)] * 7 + [_head] * 7 + [_find] * 6,
+    2: [_shiritori] * 5 + [_tail] * 5 + [lambda r: _count(r, 3, 5)] * 5 + [_same_len] * 5,
+    3: [_between] * 6 + [_longest] * 5 + [_shiritori] * 4 + [_same_len] * 5,
 }
 
 
@@ -125,7 +159,7 @@ def problems(level):
     """同じ組み合わせの問題が1つの段階でくり返し出ないようにする"""
     rng = random.Random(f"gengo-{level}")
     out, seen = [], set()
-    for f in double(PLAN[level]):
+    for f in PLAN[level]:
         for _ in range(200):
             p = _try(f, rng)
             sig = p["type"] + "".join(sorted(p["answer"].split("（")[-1].rstrip("）").replace("→", "・").split("・")))

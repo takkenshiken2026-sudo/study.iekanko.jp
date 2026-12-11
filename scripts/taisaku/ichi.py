@@ -76,12 +76,60 @@ def _coord(rng):
                 svg=svg(body, size + 40), answer=_place(r, c), kind="cells", key=[[r, c]])
 
 
+def _heya(rng):
+    """3×3のおへや。「上から○番目・左から○番目」にいるもの"""
+    n = 3
+    names = rng.sample(POOL, n * n)
+    r, c = rng.randrange(n), rng.randrange(n)
+    ans = names[r * n + c]
+    opts = [ans] + rng.sample([x for x in names if x != ans], 3)
+    rng.shuffle(opts)
+    body = area(150, 5, 300, 300) + icon_grid(names, 165, 20, 270, n) + choices(325, opts, size=105, draw=icon_in)
+    return dict(type="どこにいる", read=f"上から{r + 1}番目、左から{c + 1}番目のおへやにいるものはどれですか。下からえらんで○をつけましょう。",
+                svg=svg(body, 445), answer=f"{POS[opts.index(ans)]}（{ans}）", kind="choice", key=opts.index(ans))
+
+
+def _nanbanme(rng):
+    """横1列にならんだ絵の、右（左）から○番目"""
+    names = rng.sample(POOL, 6)
+    side = rng.choice(["左", "右"])
+    k = rng.randint(2, 5)
+    t = k - 1 if side == "左" else 6 - k
+    body = choices(20, names, size=78, draw=icon_in)
+    body += f'<text x="40" y="125" font-size="18" fill="#555">ひだり</text><text x="560" y="125" font-size="18" fill="#555" text-anchor="end">みぎ</text>'
+    return dict(type="なんばんめ", read=f"{side}から{k}番目にあるものに○をつけましょう。",
+                svg=svg(body, 135), answer=f"{names[t]}（{side}から{k}番目）", kind="choice", key=t)
+
+
+def _rot_pos(rng, times=1):
+    """●のあるマスを右に回したとき、●はどこへ行くか"""
+    n = 3
+    k = 1 if times == 1 else 2
+    cells = rng.sample([(r, c) for r in range(n) for c in range(n) if (r, c) != (1, 1)], k)
+    out = cells
+    for _ in range(times):
+        out = [(c, n - 1 - r) for r, c in out]
+    size = 210
+    rx = W - 45 - size
+    arrow = (f'<path d="M265 70 A40 40 0 1 1 305 150" fill="none" stroke="#e5484d" stroke-width="5"/>'
+             f'<path d="M305 132 L322 150 L305 168 Z" fill="#e5484d"/>')
+    body = area(20, 5, W - 40, size + 30) + grid(set(cells), 45, 20, size, n, "dot") + arrow
+    if times == 2:
+        body += '<text x="300" y="205" font-size="20" text-anchor="middle" fill="#e5484d">2かい</text>'
+    body += grid(set(), rx, 20, size, n) + tap_cells(rx, 20, size, n)
+    key = sorted([list(x) for x in out])
+    t = "1回" if times == 1 else "2回"
+    read = (f"左の紙を、赤い矢印の向きに{t}まわします（右に{t}たおします）。●はどこへ行きますか。右のマスの、●が来るところに○をかきましょう。")
+    return dict(type="まわした場所", read=read, svg=svg(body, size + 40),
+                answer="、".join(_place(r, c) for r, c in key), kind="cells", key=key)
+
+
 PLAN = {
-    1: [_direction] * 5 + [lambda r: _diff(r, 3, 1)] * 5,
-    2: [lambda r: _copy(r, 4, 4)] * 4 + [_coord] * 3 + [lambda r: _diff(r, 4, 1)] * 3,
-    3: [lambda r: _copy(r, 5, 6)] * 4 + [lambda r: _direction(r, True)] * 3 + [lambda r: _diff(r, 4, 2)] * 3,
+    1: [_direction] * 5 + [lambda r: _diff(r, 3, 1)] * 5 + [_nanbanme] * 5 + [_heya] * 5,
+    2: [lambda r: _copy(r, 4, 4)] * 5 + [_coord] * 5 + [lambda r: _diff(r, 4, 1)] * 5 + [_rot_pos] * 5,
+    3: [lambda r: _copy(r, 5, 6)] * 5 + [lambda r: _direction(r, True)] * 5 + [lambda r: _diff(r, 4, 2)] * 5 + [lambda r: _rot_pos(r, 2)] * 5,
 }
 
 
 def problems(level):
-    return unique_problems(random.Random(f"ichi-{level}"), double(PLAN[level]))
+    return unique_problems(random.Random(f"ichi-{level}"), PLAN[level])

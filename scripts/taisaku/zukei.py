@@ -193,12 +193,99 @@ def _dot_copy(rng, n=4, k=5):
                 kind="dots", key=[[list(a), list(b)] for a, b in segs])
 
 
+COLS = [("あか", "#e5484d"), ("あお", "#0090ff"), ("きいろ", "#ffd60a"), ("みどり", "#46a758")]
+
+
+def _solid(kind, x, y, s, fill):
+    st = f'fill="{fill}" stroke="#333" stroke-width="4" stroke-linejoin="round"'
+    if kind == "まる":
+        return f'<circle cx="{x + s / 2:.1f}" cy="{y + s / 2:.1f}" r="{s * .46:.1f}" {st}/>'
+    if kind == "さんかく":
+        return f'<path d="M{x + s / 2:.1f} {y + s * .04:.1f} L{x + s * .97:.1f} {y + s * .94:.1f} L{x + s * .03:.1f} {y + s * .94:.1f} Z" {st}/>'
+    return f'<rect x="{x + s * .06:.1f}" y="{y + s * .06:.1f}" width="{s * .88:.1f}" height="{s * .88:.1f}" {st}/>'
+
+
+def _layer(rng):
+    """3つの形が重なっている。いちばん下（上）にある形"""
+    kinds = ["まる", "さんかく", "しかく"]
+    rng.shuffle(kinds)
+    cols = rng.sample(COLS, 3)
+    slots = [(170, 22), (240, 62), (310, 22)]
+    rng.shuffle(slots)
+    body = area(20, 10, W - 40, 210)
+    for k, (cn, cv), (x, y) in zip(kinds, cols, slots):  # kinds[0] がいちばん下
+        body += _solid(k, x, y, 120, cv)
+    bottom = rng.random() < .6
+    t = 0 if bottom else 2
+    opts = list(range(3))
+    rng.shuffle(opts)
+    body += choices(235, opts, size=110, draw=lambda i, x, y, s: _solid(kinds[i], x + 15, y + 15, s - 30, cols[i][1]))
+    w = "いちばん下" if bottom else "いちばん上"
+    ans = f"{cols[t][0]}の{kinds[t]}"
+    return dict(type="かさなり", read=f"上の絵では、3つの形が重なっています。{w}にある形はどれですか。下から1つえらんで○をつけましょう。",
+                svg=svg(body, 360), answer=f"{['いちばん左', 'まんなか', 'いちばん右'][opts.index(t)]}（{ans}）", kind="choice", key=opts.index(t))
+
+
+def _piece(rng):
+    """左右が鏡のように同じ4×4のもよう。かけている2×2の部分を、反対がわから考える"""
+    n = 4
+    while True:
+        half = frozenset(rng.sample([(r, c) for r in range(n) for c in range(2)], rng.randint(3, 5)))
+        cells = half | frozenset((r, n - 1 - c) for r, c in half)
+        r0, c0 = rng.randrange(3), rng.choice([0, 2])
+        block = [(r0 + i, c0 + j) for i in range(2) for j in range(2)]
+        ans = frozenset((r - r0, c - c0) for r, c in cells if (r, c) in block)
+        flip = frozenset((r, 1 - c) for r, c in ans)  # 鏡にしないで、そのままうつしたまちがい
+        if 1 <= len(ans) <= 3 and flip != ans:
+            break
+    sub = [frozenset((i // 2, i % 2) for i in range(4) if m >> i & 1) for m in range(1, 15)]
+    near = [x for x in sub if x not in (ans, flip) and len(x ^ ans) == 1]
+    others = [flip] + rng.sample(near, min(2, len(near)))
+    others += rng.sample([x for x in sub if x != ans and x not in others], 3 - len(others))
+    opts = [ans] + others
+    rng.shuffle(opts)
+    size, x0 = 160, (W - 160) / 2
+    c = size / n
+    body = area(x0 - 20, 8, size + 40, size + 24) + grid(cells, x0, 20, size, n)
+    body += f'<path d="M{x0 + 2 * c:.1f} 14 V{26 + size:.1f}" stroke="#0090ff" stroke-width="3" stroke-dasharray="4 4"/>'
+    body += (f'<rect x="{x0 + c0 * c:.1f}" y="{20 + r0 * c:.1f}" width="{2 * c:.1f}" height="{2 * c:.1f}" fill="#fff" stroke="#e5484d" stroke-width="3" stroke-dasharray="6 4"/>'
+             f'<text x="{x0 + (c0 + 1) * c:.1f}" y="{20 + (r0 + 1) * c + 12:.1f}" font-size="34" text-anchor="middle" fill="#e5484d">？</text>')
+    body += choices(210, opts, size=100, draw=lambda o, x, y, s: grid(o, x + 15, y + 15, s - 30, 2))
+    return dict(type="パズル", read="上のもようは、青い点線をはさんで、左と右が鏡にうつしたように同じになっています。赤い点線の四角のところがかけています。ぴったり入るものはどれですか。下から1つえらんで○をつけましょう。",
+                svg=svg(body, 322), answer=POS[opts.index(ans)], kind="choice", key=opts.index(ans))
+
+
+def _fold(rng):
+    """まん中でおった紙（左半分）をひらいたときのもよう"""
+    n = 4
+    while True:
+        half = frozenset(rng.sample([(r, c) for r in range(n) for c in range(2)], rng.randint(3, 4)))
+        ans = half | frozenset((r, n - 1 - c) for r, c in half)
+        copy = half | frozenset((r, c + 2) for r, c in half)
+        updown = half | frozenset((n - 1 - r, n - 1 - c) for r, c in half)
+        drop = ans - {rng.choice(sorted(ans))}
+        opts = [ans, copy, updown, drop]
+        if len(set(opts)) == 4:
+            break
+    rng.shuffle(opts)
+    c, x0, y0 = 36, 250, 22
+    body = area(150, 8, 300, 172)
+    body += "".join(f'<rect x="{x0 + k * c}" y="{y0 + r * c}" width="{c}" height="{c}" fill="#555"/>' for r, k in half)
+    body += "".join(f'<path d="M{x0 + i * c} {y0} V{y0 + n * c}" stroke="#9a9488" stroke-width="2"/>' for i in range(2))
+    body += "".join(f'<path d="M{x0} {y0 + i * c} H{x0 + 2 * c}" stroke="#9a9488" stroke-width="2"/>' for i in range(n + 1))
+    body += f'<path d="M{x0 + 2 * c} {y0 - 6} V{y0 + n * c + 6}" stroke="#e5484d" stroke-width="3" stroke-dasharray="6 4"/>'
+    body += f'<text x="{x0 + 2 * c + 10}" y="{y0 + n * c / 2 + 6}" font-size="18" fill="#e5484d">おりめ</text>'
+    body += choices(200, opts, size=110, draw=lambda o, x, y, s: grid(o, x + 10, y + 10, s - 20, n))
+    return dict(type="おりがみ", read="上の紙は、まん中で半分におった紙です。ぬってあるところは、うらまでうつっています。赤い点線のおりめでひらくと、どうなりますか。下から1つえらんで○をつけましょう。",
+                svg=svg(body, 320), answer=POS[opts.index(ans)], kind="choice", key=opts.index(ans))
+
+
 PLAN = {
-    1: [_same] * 5 + [_count_shapes] * 5,
-    2: [_rotate] * 4 + [_mirror] * 3 + [_dot_copy] * 3,
-    3: [_overlay] * 4 + [lambda r: _rotate(r, 2)] * 3 + [lambda r: _dot_copy(r, 5, 7)] * 3,
+    1: [_same] * 7 + [_count_shapes] * 7 + [_layer] * 6,
+    2: [_rotate] * 5 + [_mirror] * 5 + [_dot_copy] * 5 + [_piece] * 5,
+    3: [_overlay] * 5 + [lambda r: _rotate(r, 2)] * 5 + [lambda r: _dot_copy(r, 5, 7)] * 5 + [_fold] * 5,
 }
 
 
 def problems(level):
-    return unique_problems(random.Random(f"zukei-{level}"), double(PLAN[level]))
+    return unique_problems(random.Random(f"zukei-{level}"), PLAN[level])

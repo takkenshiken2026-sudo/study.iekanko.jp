@@ -54,14 +54,87 @@ def _dots_to_num(rng):
                 svg=svg(body, 350), answer=f"{POS[opts.index(n)]}（{n}）", kind="choice", key=opts.index(n))
 
 
+def _missing(rng):
+    """名前のなかの、ぬけている字"""
+    while True:
+        t = rng.choice([w for w in EASY if len(EASY[w]) >= 3])
+        word = EASY[t]
+        i = rng.randrange(1, len(word))
+        ch = word[i]
+        others = rng.sample(sorted({c for v in EASY.values() for c in v} - set(word)), 3)
+        if others:
+            break
+    opts = [ch] + others
+    rng.shuffle(opts)
+    shown = word[:i] + "□" + word[i + 1:]
+    body = area(90, 10, 420, 150) + use(t, 110, 25, 120)
+    body += f'<text x="{370:.1f}" y="102" font-size="40" text-anchor="middle" fill="#333" font-weight="700">{shown}</text>'
+    body += choices(185, opts, size=110, draw=text_in)
+    return dict(type="ぬけている字", read=f"上の絵の名前の、□のところに入る字はどれですか。○をつけましょう。",
+                svg=svg(body, 310), answer=f"{POS[opts.index(ch)]}（{word}の「{ch}」）", kind="choice", key=opts.index(ch))
+
+
+def _tail_char(rng):
+    t = rng.choice(list(EASY))
+    ch = EASY[t][-1]
+    others = rng.sample(sorted(({v[-1] for v in EASY.values()} | {v[0] for v in EASY.values()}) - {ch}), 3)
+    opts = [ch] + others
+    rng.shuffle(opts)
+    body = area(225, 10, 150, 150) + use(t, 245, 25, 110) + choices(185, opts, size=110, draw=text_in)
+    return dict(type="おわりのもじ", read=f"上の絵は「{EASY[t]}」です。さいごの字はどれですか。○をつけましょう。",
+                svg=svg(body, 310), answer=f"{POS[opts.index(ch)]}（{ch}）", kind="choice", key=opts.index(ch))
+
+
+def _num_seq(rng):
+    """すうじのならび（1つずつふえる・へる）"""
+    step = rng.choice([1, 1, -1])
+    a0 = rng.randint(1, 6) if step > 0 else rng.randint(5, 10)
+    seq = [a0 + step * i for i in range(5)]
+    hole = rng.randrange(1, 5)
+    ans = seq[hole]
+    opts = [ans] + rng.sample([v for v in range(1, 11) if v != ans and abs(v - ans) <= 3], 3)
+    rng.shuffle(opts)
+    c, gap = 90, 14
+    x0 = (W - (5 * c + 4 * gap)) / 2
+    body = area(20, 10, W - 40, 120)
+    for i, v in enumerate(seq):
+        x = x0 + i * (c + gap)
+        if i == hole:
+            body += f'<rect x="{x}" y="25" width="{c}" height="{c}" rx="8" fill="#fff" stroke="#9a9488" stroke-width="2" stroke-dasharray="6 5"/><text x="{x + c / 2}" y="86" font-size="40" text-anchor="middle" fill="#9a9488">？</text>'
+        else:
+            body += f'<rect x="{x}" y="25" width="{c}" height="{c}" rx="8" fill="#fff" stroke="#9a9488" stroke-width="2"/>' + numeral_in(v, x, 25, c)
+    body += choices(150, opts, size=100, draw=numeral_in)
+    how = "1つずつふえる" if step > 0 else "1つずつへる"
+    return dict(type="すうじのならび", read="すうじが、じゅんばんにならんでいます。？のところに入るすうじはどれですか。○をつけましょう。",
+                svg=svg(body, 265), answer=f"{POS[opts.index(ans)]}（{ans}。{how}）", kind="choice", key=opts.index(ans))
+
+
+def _ato10(rng):
+    """10のわくを見て、あといくつで10（すうじでこたえる）"""
+    n = rng.randint(4, 9)
+    c, x0 = 64, (W - 320) / 2
+    body = area(x0 - 15, 8, 350, 150)
+    for i in range(10):
+        x, y = x0 + (i % 5) * c, 20 + (i // 5) * c
+        body += f'<rect x="{x}" y="{y}" width="{c}" height="{c}" fill="#fff" stroke="#9a9488" stroke-width="2"/>'
+        if i < n:
+            body += f'<circle cx="{x + c / 2}" cy="{y + c / 2}" r="{c * .32:.1f}" fill="#333"/>'
+    ans = 10 - n
+    opts = [ans] + rng.sample([v for v in range(1, 8) if v != ans], 3)
+    rng.shuffle(opts)
+    body += choices(180, opts, size=100, draw=numeral_in)
+    return dict(type="あといくつ", read="10このマスに●が入っています。あといくつで、マスがぜんぶうまって10になりますか。すうじに○をつけましょう。",
+                svg=svg(body, 295), answer=f"{POS[opts.index(ans)]}（{ans}。いま●{n}こ）", kind="choice", key=opts.index(ans))
+
+
 def _sets():
     def make(seed, plan):
-        return lambda: uniq_problems(random.Random(seed), double(plan))
+        return lambda: uniq_problems(random.Random(seed), plan)
     return [
-        ("hiragana", "ひらがな", "絵の名前を読む・はじめの字",
-         make("nencho-hiragana", [_read] * 6 + [_head_char] * 4)),
-        ("suuji", "すうじ", "すうじと同じ数・かぞえてすうじをえらぶ（10まで）",
-         make("nencho-suuji", [_num_to_dots] * 5 + [_dots_to_num] * 5)),
+        ("hiragana", "ひらがな", "絵の名前を読む・はじめの字・ぬけている字・おわりの字",
+         make("nencho-hiragana", [_read] * 6 + [_head_char] * 5 + [_missing] * 5 + [_tail_char] * 4)),
+        ("suuji", "すうじ", "すうじと同じ数・かぞえてすうじをえらぶ・すうじのならび・あといくつで10",
+         make("nencho-suuji", [_num_to_dots] * 5 + [_dots_to_num] * 5 + [_num_seq] * 5 + [_ato10] * 5)),
     ]
 
 
