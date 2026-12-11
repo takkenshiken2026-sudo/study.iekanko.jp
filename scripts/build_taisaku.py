@@ -235,10 +235,10 @@ def ohanashi_pages(crumbs):
     return '<ul class="renshu">' + "".join(links) + "</ul>"
 
 
-def checklist():
-    d = json.load(open(os.path.join(DATA, "seikatsu.json"), encoding="utf-8"))
+def checklist(name="seikatsu"):
+    d = json.load(open(os.path.join(DATA, f"{name}.json"), encoding="utf-8"))
     src = d["sources"]
-    h = ['<div class="checklist" data-store="taisaku-seikatsu">']
+    h = [f'<div class="checklist" data-store="taisaku-{name}">']
     for g in d["groups"]:
         h.append(f'<h3>{esc(g["name"])}</h3><div class="table-scroll"><table class="list check"><thead><tr><th>項目とこつ</th>'
                  '<th class="wk">1週</th><th class="wk">2週</th><th class="wk">3週</th><th class="wk">4週</th></tr></thead><tbody>')
@@ -249,9 +249,57 @@ def checklist():
             h.append(f'<tr><td><strong>{esc(it["item"])}</strong><span class="src">出典：{s}</span><br><span class="small">{esc(it["kotsu"])}</span></td>{boxes}</tr>')
         h.append("</tbody></table></div>")
     names = "、".join(f'{k}＝<a href="{v[1]}" rel="noopener" target="_blank">{esc(v[0])}</a>' for k, v in src.items())
-    h.append(f'<p class="small">出典の略記：{names}</p><p class="noprint small"><button type="button" class="print">チェック表を印刷する</button>　'
+    h.append(f'<p class="small">出典の略記：{names}</p><p class="noprint small"><button type="button" class="print">表を印刷する</button>　'
              '<button type="button" class="reset">印をすべて消す</button></p></div>')
     return "".join(h)
+
+
+# ---------- 学校データからの集計 ----------
+def facts(fields):
+    out = []
+    for r in csv.DictReader(open(os.path.join(ROOT, "data", "school_facts.csv"), encoding="utf-8")):
+        if r["field"] in fields and r["value"] == "有":
+            out.append(r)
+    return out
+
+
+def kw_table(fields, kws, head):
+    """試験の中身の記載（evidence）に、その言葉が出てくる学校の数を数える"""
+    rows = facts(fields)
+    total = len({r["school_code"] for r in rows if r["evidence"].strip()})
+    cnt = []
+    for label, words in kws:
+        n = len({r["school_code"] for r in rows if any(w in r["evidence"].replace(" ", "") for w in words)})
+        if n >= 2:
+            cnt.append((n, label))
+    cnt.sort(key=lambda x: -x[0])
+    body = "".join(f"<tr><td>{esc(l)}</td><td>{n}校</td></tr>" for n, l in cnt)
+    return ('<div class="table-scroll"><table class="list guide"><thead><tr>'
+            f'<th>{esc(head)}</th><th>記載のある学校</th></tr></thead><tbody>{body}</tbody></table></div>'
+            f'<p class="small">試験の中身が書かれている{total}校の記載（学校の公式資料と民間サイト）から、その言葉が出てくる学校を数えました。'
+            '書かれていない学校で行っていないとは限りません。年度によって内容は変わります。</p>')
+
+
+def mensetsu_kei():
+    rows = [r for r in facts(("exam_interview",))]
+
+    def cls(e):
+        if not e:
+            return 4
+        oya = any(k in e for k in ("保護者", "親", "両親"))
+        ko = any(k in e for k in ("児童", "本人", "志願者", "子ども", "子供", "幼児", "受験者"))
+        if any(k in e for k in ("親子", "一緒", "同伴")):
+            return 0
+        return 3 if oya and ko else 1 if oya else 2 if ko else 4
+    c = [0] * 5
+    for r in rows:
+        c[cls(r["evidence"])] += 1
+    lab = ["親子面接（子どもと保護者が一緒に受ける）", "保護者のみの面接", "子どもだけの面接",
+           "子どもと保護者の両方（一緒か別々かは記載から分からない）", "形式が分からない"]
+    body = "".join(f"<tr><td>{l}</td><td>{n}校</td></tr>" for l, n in zip(lab, c))
+    return ('<div class="table-scroll"><table class="list guide"><thead><tr><th>面接の形</th><th>学校の数</th></tr></thead>'
+            f'<tbody>{body}</tbody></table></div><p class="small">面接があると分かった{len(rows)}校の内訳（当サイトの学校データ。学校の公式資料と民間サイトの記載から分類）。'
+            '形は年度や入試の回によって変わることがあります。</p>')
 
 
 # ---------- 出力 ----------
@@ -280,6 +328,32 @@ def guide(name, path, crumbs, hooks):
     write(path, page(m["title"] + "｜まなびナビ", m["description"], path, body, crumbs))
 
 
+EX = ("exam_exercise",)
+BH = ("exam_behavior",)
+IND = ("exam_individual",)
+ALL = ("exam_exercise", "exam_behavior", "exam_individual", "exam_paper")
+NONPAPER = (
+    ("koudou", "行動観察", {"kw": lambda: kw_table(BH, [
+        ("自由遊び", ["自由遊び"]), ("集団ゲーム・ゲーム", ["ゲーム"]), ("指示行動（指示どおりに動く）", ["指示"]),
+        ("共同制作・共同作業", ["共同"]), ("グループ活動・集団行動", ["グループ", "集団"]), ("模擬授業", ["模擬授業"]),
+        ("積み木", ["積み木"]), ("片付け", ["片付", "片づけ"]), ("話し合い", ["話し合"])], "記載されている活動")}),
+    ("undou", "運動", {"kw": lambda: kw_table(EX, [
+        ("平均台", ["平均台"]), ("ケンパ・ケンケン", ["ケンパ", "ケンケン", "けんぱ"]), ("スキップ", ["スキップ"]),
+        ("模倣体操", ["模倣"]), ("リズム運動", ["リズム"]), ("かけっこ・走る", ["かけっこ", "走"]),
+        ("ジャンプ・跳ぶ", ["ジャンプ", "跳ぶ", "とび", "跳躍"]), ("跳び箱", ["跳び箱"]), ("マット", ["マット"]),
+        ("ボール", ["ボール"]), ("クマ歩き", ["クマ歩き", "くま歩き"]), ("片足立ち", ["片足"]), ("バランス", ["バランス"])],
+        "記載されている動き"), "checklist": lambda: checklist("undou")}),
+    ("seisaku", "絵画・制作", {"kw": lambda: kw_table(ALL, [
+        ("制作・工作", ["制作", "工作"]), ("絵画", ["絵画", "絵を描", "お絵描き"]), ("巧緻性", ["巧緻"]),
+        ("ひも結び", ["ひも", "紐"]), ("ちぎる・折る・切る", ["ちぎ", "折り紙", "はさみ"])], "記載されている内容")}),
+    ("kobetsu", "個別テスト・口頭試問", {"kw": lambda: kw_table(IND, [
+        ("口頭試問", ["口頭試問"]), ("制作・工作", ["制作", "工作"]), ("巧緻性", ["巧緻"]), ("生活技能・生活習慣", ["生活"]),
+        ("絵画", ["絵画"]), ("お話づくり", ["お話作り", "お話づくり"]), ("パズル", ["パズル"]),
+        ("言語", ["言語"]), ("常識", ["常識"]), ("推理・思考", ["推理", "思考"])], "記載されている内容")}),
+    ("mensetsu", "面接", {"kei": mensetsu_kei}),
+)
+
+
 def build():
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
@@ -295,6 +369,8 @@ def build():
     links = ohanashi_pages(cr)
     guide("ohanashi", "/shogaku/taisaku/ohanashi/", cr, {"renshu": lambda: links})
     guide("seikatsu", "/shogaku/taisaku/seikatsu/", top + [("生活習慣のチェック表", "/shogaku/taisaku/seikatsu/")], {"checklist": checklist})
+    for name, label, hooks in NONPAPER:
+        guide(name, f"/shogaku/taisaku/{name}/", top + [(label, f"/shogaku/taisaku/{name}/")], hooks)
     print(f"対策ガイド {len(WRITTEN)}ページ（{ROBOTS}）")
     return WRITTEN
 
