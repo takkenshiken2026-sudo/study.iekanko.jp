@@ -52,10 +52,10 @@ for c, v in cand.items():
         add(c, 'founded', 1, f'{wdy[0]}年', wdy[0], 'wikidata', WD, wdurl, f'{q} 設立日(P571)', '中')
     # 沿革ページの児童数は過去の値なので使わない。「令和3年」等の古い時点も使わない（2年以内のみ）
     st = [s for s in v['students'] if s[0] >= 60 and not re.search(r'男子|女子|最大|を\d|定員|多くなった|開校', nz(s[2]))
-          and not re.search(r'history|enkaku|ayumi|沿革|歴史|あゆみ', s[3], re.I) and not stale(s[1])]
+          and not re.search(r'history|enkaku|ayumi|time_?line|chronolog|nenpyo|沿革|歴史|あゆみ|年表', s[3], re.I) and not stale(s[1])]
     if len({s[0] for s in st}) == 1:
         n, asof, ev, url = st[0]
-        add(c, 'students', 1, f'{n}名', n, 'official', '公式サイト', url, (asof + '現在 ' if asof else '') + ev, '中')
+        add(c, 'students', 1, ('約' if re.search(r'約\s*' + str(n), nz(ev)) else '') + f'{n}名', n, 'official', '公式サイト', url, (asof + '現在 ' if asof else '') + ev, '中')
     if len(v['classes']) == 1:
         k = int(next(iter(v['classes'])))
         add(c, 'classes', 1, f'1学年{k}クラス', k, 'official', '公式サイト', '', '「各学年/1学年○クラス」の記述', '中')
