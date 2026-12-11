@@ -885,7 +885,6 @@ B113110000025,station,1,茗荷谷駅（東京メトロ丸ノ内線）,712,公的
 B113110000025,station,2,春日駅（都営三田線・都営大江戸線）,967,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113110000025,station,3,後楽園駅（東京メトロ丸ノ内線・東京メトロ南北線）,1006,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113110000034,aerial,0,/assets/aerial/b113110000034.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,中,2026-12-11
-B113110000034,classes,1,1学年2クラス,2,official,公式サイト,,「各学年/1学年○クラス」の記述,中,2026-12-11
 B113110000034,events,1,運動会,,official,公式サイト,https://www2.u-gakugei.ac.jp/~kanesyo/schedule,行事名のみ（語彙照合）,中,2026-12-11
 B113110000034,events,2,遠足,,official,公式サイト,https://www2.u-gakugei.ac.jp/~kanesyo/schedule,行事名のみ（語彙照合）,中,2026-12-11
 B113110000034,events,3,音楽会,,official,公式サイト,https://www2.u-gakugei.ac.jp/~kanesyo/schedule,行事名のみ（語彙照合）,中,2026-12-11
@@ -1065,7 +1064,6 @@ B113310400018,station,1,四ツ谷駅（JR中央線・東京メトロ丸ノ内線
 B113310400018,station,2,信濃町駅（JR中央線）,588,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113310400018,station,3,四谷三丁目駅（東京メトロ丸ノ内線）,913,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113310500017,aerial,0,/assets/aerial/b113310500017.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
-B113310500017,classes,1,1学年2クラス,2,official,公式サイト,,「各学年/1学年○クラス」の記述,中,2026-12-11
 B113310500017,events,1,校外学習,,official,公式サイト,https://www.jwu.ac.jp/elm/school-life/curriculum/index.html,行事名のみ（語彙照合）,中,2026-12-11
 B113310500017,events,2,運動会,,official,公式サイト,https://www.jwu.ac.jp/elm/prospectus/schoollife.html,行事名のみ（語彙照合）,中,2026-12-11
 B113310500017,events,3,作品展,,official,公式サイト,https://www.jwu.ac.jp/elm/exam/consulting/index.html,行事名のみ（語彙照合）,中,2026-12-11
@@ -2734,7 +2732,6 @@ B119310000043,station,1,河口湖駅（富士山麓電気鉄道 河口湖線）,
 B119310000043,station,2,富士急ハイランド駅（富士山麓電気鉄道 河口湖線）,3229,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B119310000043,station,3,富士山駅（富士山麓電気鉄道 大月線・富士山麓電気鉄道 河口湖線）,4197,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B120110000017,aerial,0,/assets/aerial/b120110000017.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
-B120110000017,classes,1,1学年1クラス,1,official,公式サイト,,「各学年/1学年○クラス」の記述,中,2026-12-11
 B120110000017,events,1,運動会,,official,公式サイト,https://www.shinshu-u.ac.jp/faculty/education/naga-sho/information/eventschedule.html,行事名のみ（語彙照合）,中,2026-12-11
 B120110000017,events,2,スキー教室,,official,公式サイト,https://www.shinshu-u.ac.jp/faculty/education/naga-sho/information/eventschedule.html,行事名のみ（語彙照合）,中,2026-12-11
 B120110000017,events,3,音楽会,,official,公式サイト,https://www.shinshu-u.ac.jp/faculty/education/naga-sho/information/eventschedule.html,行事名のみ（語彙照合）,中,2026-12-11
@@ -3143,7 +3140,6 @@ B126310000035,station,1,四宮駅（京阪電気鉄道 京津線）,607,公的�
 B126310000035,station,2,追分駅（京阪電気鉄道 京津線）,937,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B126310000035,station,3,山科駅（JR東海道線・JR湖西線・京都市 東西線）,1143,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B126310000044,aerial,0,/assets/aerial/b126310000044.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
-B126310000044,classes,1,1学年1クラス,1,official,公式サイト,,「各学年/1学年○クラス」の記述,中,2026-12-11
 B126310000044,events,1,運動会,,official,公式サイト,https://kyojo-fusho.ed.jp/event,行事名のみ（語彙照合）,中,2026-12-11
 B126310000044,events,2,遠足,,official,公式サイト,https://kyojo-fusho.ed.jp/event,行事名のみ（語彙照合）,中,2026-12-11
 B126310000044,events,3,林間学校,,official,公式サイト,https://kyojo-fusho.ed.jp/event,行事名のみ（語彙照合）,中,2026-12-11
@@ -3432,7 +3428,6 @@ B127310000034,station,1,新森古市駅（Osaka Metro(今里筋線)）,415,公�
 B127310000034,station,2,関目駅（京阪電気鉄道 京阪本線）,980,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000034,station,3,森小路駅（京阪電気鉄道 京阪本線）,1033,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B127310000043,aerial,0,/assets/aerial/b127310000043.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
-B127310000043,classes,1,1学年1クラス,1,official,公式サイト,,「各学年/1学年○クラス」の記述,中,2026-12-11
 B127310000043,events,1,秋の遠足,,official,公式サイト,https://www.tezukayama.ac.jp/grade_school/schoollife/schedule/,行事名のみ（語彙照合）,中,2026-12-11
 B127310000043,events,2,修学旅行,,official,公式サイト,https://www.tezukayama.ac.jp/grade_school/schoollife/schedule/,行事名のみ（語彙照合）,中,2026-12-11
 B127310000043,events,3,音楽会,,official,公式サイト,https://www.tezukayama.ac.jp/grade_school/schoollife/schedule/,行事名のみ（語彙照合）,中,2026-12-11

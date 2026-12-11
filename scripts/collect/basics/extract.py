@@ -29,7 +29,7 @@ PAT_CL = re.compile(r'(?:各学年|1学年|一学年|1学年あたり)\s*([1-9])
 # 1学年のクラス数の言い回しを広く拾う（同じ行に習熟度別・中学・沿革などの語があれば使わない）
 PAT_CL2 = re.compile(r'(?:各学年|1学年|一学年|第1学年|全学年|学年)[^。\n]{0,20}?(?<![0-9])([1-6])\s*(?:クラス|学級)'
                      r'|(?:×|x)\s*([1-6])\s*クラス|(?<![0-9.])([1-6])\s*(?:クラス|学級)\s*(?:編成|制|体制)')
-CL_NG = re.compile(r'習熟|レベル|分け|分かれ|英語|算数|数学|中学|高等|発足|となる|となり|昭和|平成|明治|大正|幼稚|園|複式|コース|新設|定員減|最大|上限|通常の|開校|スタート|戻る|改修|改称|移転|(?:19|20)\d\d年(?!度)|令和\s*\d+年(?!度)')
+CL_NG = re.compile(r'習熟|インターナショナル|レベル|分け|分かれ|英語|算数|数学|中学|高等|発足|となる|となり|昭和|平成|明治|大正|幼稚部|園|複式|コース|新設|定員減|最大|上限|通常の|開校|スタート|戻る|改修|改称|移転|(?:19|20)\d\d年(?!度)|令和\s*\d+年(?!度)')
 PAT_CS = re.compile(r'(?:1クラス|1学級|一クラス|一学級)(?:あたり)?\s*(?:約)?\s*([1-4][0-9])\s*(?:名|人)')
 EVENTS = ['入学式','始業式','運動会','体育祭','スポーツフェスティバル','遠足','春の遠足','秋の遠足','林間学校','臨海学校','移動教室','宿泊学習',
   '修学旅行','スキー教室','スキー学校','雪の学校','音楽会','合唱祭','合唱コンクール','学芸会','学習発表会','文化祭','学園祭','展覧会','作品展',
@@ -74,13 +74,15 @@ for c, d in sorted(merged.items()):
                     ctx = t[max(0, m.start()-60):m.end()+40]
                     a = PAT_ASOF.search(ctx)
                     st.append((n, a.group(1) if a else '', m.group(0)[:60], p['url']))
-        for m in PAT_CL.finditer(t): cl[int(m.group(1))] += 1
         if not re.search(r'history|enkaku|ayumi|time_?line|沿革|歴史|あゆみ|年表', p['url'], re.I):
-            for m in PAT_CL2.finditer(t):
+            # PAT_CL・PAT_CL2 とも、同じ行に習熟度別・中学・沿革・一部のクラスだけの話などの語があれば使わない
+            hit = {}
+            for m in list(PAT_CL.finditer(t)) + list(PAT_CL2.finditer(t)):
                 ls = t.rfind('\n', 0, m.start()) + 1; le = t.find('\n', m.end()); le = len(t) if le < 0 else le
                 if CL_NG.search(t[max(ls, m.start() - 40):min(le, m.end() + 30)]): continue
-                if re.match(r'\s*(?:編成|制)?\s*[0-9]{2}\s*(?:名|人)|の人数', t[m.end():]): continue   # 「1学級36名」は1クラスの人数
-                cl[int(next(g for g in m.groups() if g))] += 1
+                if m.re is PAT_CL2 and re.match(r'\s*(?:編成|制)?\s*[0-9]{2}\s*(?:名|人)|の人数', t[m.end():]): continue   # 「1学級36名」は1クラスの人数
+                hit.setdefault(m.start(), int(next(g for g in m.groups() if g)))
+            for v in hit.values(): cl[v] += 1
         for m in PAT_CS.finditer(t): cs[int(m.group(1))] += 1
         if EV_PAGE.search(p['url'] + ' ' + p.get('title', '')):
             for e in EVENTS:
