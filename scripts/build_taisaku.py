@@ -26,7 +26,7 @@ import kazu, zukei, joshiki, gengo, suiri, ichi, draw  # noqa: E402
 SITE = "https://study.iekanko.jp"
 OUT = os.path.join(ROOT, "shogaku", "taisaku")
 DATA = os.path.join(ROOT, "data", "taisaku")
-ROBOTS = "noindex,follow"  # 未公開（ユーザーの確認後に index にする）
+ROBOTS = "index,follow"  # 2026-12-11 公開（ユーザーの指示）
 LEVELS = {1: "はじめ", 2: "ふつう", 3: "ちょうせん"}
 NG_WORDS = ["合格できる", "必ず合格", "必勝", "絶対に受か", "合格保証", "確実に合格"]
 QUOTE_MAX = 120  # 引用1つあたりの上限（文字）。引用は短く、出典を付ける

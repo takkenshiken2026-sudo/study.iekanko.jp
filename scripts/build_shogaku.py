@@ -255,7 +255,7 @@ def exam_html(code):
 
 
 # 受験対策ガイド（/shogaku/taisaku/）への案内。ガイドを公開（index）にするときに True にする
-TAISAKU_PUBLIC = False
+TAISAKU_PUBLIC = True
 TAISAKU_LINKS = {"ペーパー": ("ペーパーテスト", "/shogaku/taisaku/"), "行動観察": ("行動観察", "/shogaku/taisaku/koudou/"),
                  "運動": ("運動", "/shogaku/taisaku/undou/"), "個別テスト": ("個別テスト・口頭試問", "/shogaku/taisaku/kobetsu/"),
                  "面接": ("面接", "/shogaku/taisaku/mensetsu/")}

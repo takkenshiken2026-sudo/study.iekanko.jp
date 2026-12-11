@@ -70,9 +70,9 @@ python3 scripts/check_update.py       # 公開前チェック（PASS/HOLD/FAIL�
 - 公式の募集要項（`schools_exam.csv`）の年度の更新は自動では行わない（人が読む作業）。月次タスクでは、入学年度が古い学校を最大30校まで公式サイトで確認して更新する。
 - 詳しくは `scripts/collect/README.md` の「月1回の自動更新」。
 
-## 受験対策ガイド（/shogaku/taisaku/、2026-12-11 作成・noindex で確認待ち）
+## 受験対策ガイド（/shogaku/taisaku/、2026-12-11 作成・同日公開）
 - 生成：`build_shogaku.py` の最後に `scripts/build_taisaku.py` が呼ばれる（単独でも実行可）。`noindex` のページは sitemap に入れない。
-  公開するときは `build_taisaku.py` の `ROBOTS` を `index,follow` にする（ユーザーの指示があってから）。
+  2026-12-11 にユーザーの指示で公開（`ROBOTS = index,follow`、sitemap に入る）。
 - 文章：`data/taisaku/*.md`（冒頭に title/description/heading、`---` の後が本文、末尾に `sources:`）。
   お話：`data/taisaku/ohanashi.json`、チェック表：`data/taisaku/seikatsu.json`（生活）・`undou.json`（運動）。
   本文中の `{{名前}}` は build が差し込む表・一覧（試験の柱、面接の形、分野の中身の集計、試験の月の表、試験の形ごとの学校一覧など）。
@@ -91,8 +91,7 @@ python3 scripts/check_update.py       # 公開前チェック（PASS/HOLD/FAIL�
   - ペーパー7分野：数量・図形・常識・言語・推理・位置（各30問、3段階）、お話の記憶（8話）
   - ペーパー以外：行動観察・運動（練習表つき）・絵画制作・個別テスト/口頭試問・面接、生活習慣チェック表
   - 時期・しくみ：時期別カレンダー、準備の考え方、早生まれ・月齢、幼児教室、国立附属のしくみ、出願の流れ、試験の形から学校を見る
-- 学校ページの「この学校の試験に向けた準備」欄と、小学校受験トップの案内は、`build_shogaku.py` の `TAISAKU_PUBLIC = True` で出る
-  （今は False。ガイドを index にするときに一緒に True にする）。
+- 学校ページの「この学校の試験に向けた準備」欄と、小学校受験トップの案内は、`build_shogaku.py` の `TAISAKU_PUBLIC = True` で出る（公開済み）。
 - 入試FAQの追加巡回はしていない（既にある公式文と学校データだけで作った）。学校別の入試ガイドが必要になったら巡回から。
 
 ## 進み具合（2026-12-11 時点）
