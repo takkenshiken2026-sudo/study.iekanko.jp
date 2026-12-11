@@ -172,7 +172,7 @@ def answers_html(items):
             '<section class="answers"><h2>こたえ</h2><ol>' + "".join(f"<li>{esc(a)}</li>" for a in items) + "</ol></section>")
 
 
-PRINT_NOTE = ('<p class="noprint small">画面で解くときは、絵や四角をタップして○をつけ、「こたえあわせ」をおします。'
+PRINT_NOTE = ('<p class="noprint small pnote">画面で解くときは、絵や四角をタップして○をつけ、「こたえあわせ」をおします。'
               '「よみあげ」をおすと、問題文を音声で読み上げます（端末の読み上げ機能を使います）。<br>'
               '<button type="button" class="print">このページを印刷する</button>　印刷するとA4の紙に分かれ、答えは別の紙になります。</p>')
 
@@ -192,7 +192,7 @@ def renshu_pages(area, label, mod, crumbs):
         types = "・".join(dict.fromkeys(p["type"] for p in ps))
         body = (f'<h1>{label}の練習問題（{LEVELS[lv]}）</h1>'
                 f'<p class="lead">{esc(types)}　全{len(ps)}問。問題文は保護者の方が読み上げてください。</p>' + PRINT_NOTE +
-                "".join(problem_html(i + 1, p) for i, p in enumerate(ps)) + answers_html([p["answer"] for p in ps]) +
+                '<div class="drill" data-age="taisaku">' + "".join(problem_html(i + 1, p) for i, p in enumerate(ps)) + "</div>" + answers_html([p["answer"] for p in ps]) +
                 f'<p class="noprint"><a href="/shogaku/taisaku/{area}/">{label}のガイドにもどる</a></p>')
         write(path, page(f"{label}の練習問題（{LEVELS[lv]}）｜小学校受験の対策｜まなびナビ",
                          f"小学校受験の{label}の練習問題（{LEVELS[lv]}・{types}）。自作の問題{len(ps)}問、印刷用・答えつき。",
@@ -226,7 +226,7 @@ def ohanashi_pages(crumbs):
                 f'<p class="story-text">{esc(s["text"])}</p>'
                 '<p class="noprint"><button type="button" class="speak-story">お話をよみあげる</button>'
                 '<button type="button" class="hide-story">お話をかくして、しつもんへ</button></p></section>'
-                f'<div class="sheet"><h2>しつもん</h2>{"".join(qs)}</div>' + answers_html(ans) +
+                f'<div class="sheet drill" data-age="hanashi"><h2>しつもん</h2>{"".join(qs)}</div>' + answers_html(ans) +
                 '<p class="noprint"><a href="/shogaku/taisaku/ohanashi/">お話の記憶のガイドにもどる</a></p>')
         write(path, page(f"お話の記憶「{s['title']}」（{LEVELS[s['level']]}）｜小学校受験の対策｜まなびナビ",
                          f"小学校受験のお話の記憶の練習。自作のお話「{s['title']}」と質問{len(s['questions'])}問（印刷用・答えつき）。",

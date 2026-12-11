@@ -40,7 +40,7 @@ def practice_pages(age, label, mod, crumbs):
                 assert p["kind"] == "choice" and p["svg"].count('class="opt"') > p["key"] >= 0, p
         path = f"/youji/{age}/{slug}.html"
         body = (f'<h1>{label}の「{esc(name)}」</h1><p class="lead">{esc(desc)}　全{len(ps)}問。問題文は保護者の方が読み上げてください。</p>'
-                + bt.PRINT_NOTE + "".join(bt.problem_html(i + 1, p) for i, p in enumerate(ps)) + bt.answers_html([p["answer"] for p in ps])
+                + bt.PRINT_NOTE + f'<div class="drill" data-age="{age}">' + "".join(bt.problem_html(i + 1, p) for i, p in enumerate(ps)) + "</div>" + bt.answers_html([p["answer"] for p in ps])
                 + f'<p class="noprint"><a href="/youji/{age}/">{label}のページにもどる</a></p>')
         write(path, bt.page(f"{label}の「{name}」（{desc}）｜まなびナビ", f"{label}（{AGE_RANGE[age]}）向けの「{name}」の練習。{desc}。画面で解けて、印刷もできます（答えつき）。",
                             path, body, crumbs + [(name, path)], robots=ROBOTS))
