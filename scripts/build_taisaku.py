@@ -34,7 +34,7 @@ QUOTE_MAX = 120  # 引用1つあたりの上限（文字）。引用は短く、
 esc = html.escape
 
 
-def page(title, desc, path, body, crumbs):
+def page(title, desc, path, body, crumbs, robots=None):
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(crumbs)]}
     nav = " ／ ".join(f'<a href="{u}">{esc(n)}</a>' if i < len(crumbs) - 1 else esc(n) for i, (n, u) in enumerate(crumbs))
@@ -45,7 +45,7 @@ def page(title, desc, path, body, crumbs):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<meta name="robots" content="{ROBOTS}">
+<meta name="robots" content="{robots or ROBOTS}">
 <link rel="canonical" href="{SITE}{path}">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/taisaku.css">
@@ -76,8 +76,8 @@ def inline(t):
     return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, t)
 
 
-def read_md(name):
-    raw = open(os.path.join(DATA, name + ".md"), encoding="utf-8").read()
+def read_md(name, data=None):
+    raw = open(os.path.join(data or DATA, name + ".md"), encoding="utf-8").read()
     head, body = raw.split("\n---\n", 1)
     meta = dict(l.split(": ", 1) for l in head.strip().splitlines())
     body, _, src = body.partition("\nsources:\n")

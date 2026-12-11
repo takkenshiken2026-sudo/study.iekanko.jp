@@ -891,10 +891,12 @@ def main():
     # 対策ガイド（/shogaku/taisaku/）も作る（上で shogaku/ を作り直したため）
     import build_taisaku
     build_taisaku.build()
-    # サイトマップ（トップ＋shogaku 以下の全ページ。noindex のページは入れない）
+    import build_youji
+    build_youji.build()
+    # サイトマップ（トップ＋shogaku・youji 以下の全ページ。noindex のページは入れない）
     locs = ["/"] + sorted(
         "/" + os.path.relpath(os.path.join(d, f), ROOT).replace(os.sep, "/").replace("index.html", "")
-        for d, _, fs in os.walk(OUT) for f in fs if f.endswith(".html")
+        for top in (OUT, os.path.join(ROOT, "youji")) for d, _, fs in os.walk(top) for f in fs if f.endswith(".html")
         and 'content="noindex' not in open(os.path.join(d, f), encoding="utf-8").read(2000))
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as fp:
         fp.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')

@@ -1,0 +1,82 @@
+"""年齢別の学習ページ（/youji/）を作る。年少・年中・年長。
+
+- 文章：data/youji/*.md（書き方は受験対策ガイドと同じ。{{renshu}} などは build が差し込む）
+- 練習問題：scripts/youji/nensho.py・nenchu.py・nencho.py（自作・乱数の種を固定）
+- 画面で解ける・印刷できるしくみは受験対策ガイド（assets/taisaku.js・taisaku.css）と共通
+"""
+import os, shutil, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+sys.path.insert(0, os.path.join(ROOT, "scripts", "youji"))
+import build_taisaku as bt  # noqa: E402
+import nensho, nenchu, nencho  # noqa: E402
+
+ROBOTS = "noindex,follow"  # 未公開（ユーザーの指示で index にする）
+OUT = os.path.join(ROOT, "youji")
+DATA = os.path.join(ROOT, "data", "youji")
+esc = bt.esc
+AGES = [("nensho", "年少", "3〜4歳ごろ", nensho), ("nenchu", "年中", "4〜5歳ごろ", nenchu), ("nencho", "年長", "5〜6歳ごろ", nencho)]
+AGE_RANGE = {a: r for a, _, r, _ in AGES}
+WRITTEN = []
+NOTE = ('<p class="small">練習問題は、まなびナビが独自に作成したものです。年齢はあくまで目安で、'
+        '子どもによって合うページは違います。やさしいと感じたら上の年齢へ、むずかしいと感じたら下の年齢へ、自由に行き来してください。</p>')
+
+
+def write(path, html):
+    bt.write(path, html)
+    WRITTEN.append(path)
+
+
+def practice_pages(age, label, mod, crumbs):
+    links = []
+    for slug, name, desc, make in mod.SETS:
+        ps = make()
+        assert len(ps) == 10
+        for p in ps:
+            if p["kind"] == "count":
+                assert isinstance(p["key"], int) and 1 <= p["key"] <= 10, p
+            else:
+                assert p["kind"] == "choice" and p["svg"].count('class="opt"') > p["key"] >= 0, p
+        path = f"/youji/{age}/{slug}.html"
+        body = (f'<h1>{label}の「{esc(name)}」</h1><p class="lead">{esc(desc)}　全{len(ps)}問。問題文は保護者の方が読み上げてください。</p>'
+                + bt.PRINT_NOTE + "".join(bt.problem_html(i + 1, p) for i, p in enumerate(ps)) + bt.answers_html([p["answer"] for p in ps])
+                + f'<p class="noprint"><a href="/youji/{age}/">{label}のページにもどる</a></p>')
+        write(path, bt.page(f"{label}の「{name}」（{desc}）｜まなびナビ", f"{label}（{AGE_RANGE[age]}）向けの「{name}」の練習。{desc}。画面で解けて、印刷もできます（答えつき）。",
+                            path, body, crumbs + [(name, path)], robots=ROBOTS))
+        links.append(f'<li><a href="{path}">{esc(name)}</a>：{esc(desc)}（10問）</li>')
+    return '<ul class="renshu">' + "".join(links) + "</ul>"
+
+
+def taisaku_links():
+    areas = [("kazu", "数量"), ("zukei", "図形"), ("joshiki", "常識"), ("gengo", "言語"), ("suiri", "推理"), ("ichi", "位置・観察")]
+    rows = "".join(f'<tr><td><a href="/shogaku/taisaku/{a}/">{n}</a></td>' + "".join(
+        f'<td><a href="/shogaku/taisaku/{a}/renshu-{lv}.html">{bt.LEVELS[lv]}</a></td>' for lv in (1, 2, 3)) + "</tr>" for a, n in areas)
+    return ('<div class="table-scroll"><table class="list guide"><thead><tr><th>分野</th><th>はじめ</th><th>ふつう</th><th>ちょうせん</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div><p class="small">お話を聞いて答える練習は<a href="/shogaku/taisaku/ohanashi/">お話の記憶</a>（8話）にあります。</p>')
+
+
+def guide(name, path, crumbs, hooks):
+    m = bt.read_md(name, DATA)
+    if not m["sources"]:
+        raise SystemExit(f"{name}.md に出典がありません")
+    body = f'<h1>{esc(m["heading"])}</h1>' + bt.md(m["body"], hooks) + bt.sources_html(m["sources"]) + NOTE
+    write(path, bt.page(m["title"] + "｜まなびナビ", m["description"], path, body, crumbs, robots=ROBOTS))
+
+
+def build():
+    if os.path.exists(OUT):
+        shutil.rmtree(OUT)
+    WRITTEN.clear()
+    top = [("ホーム", "/"), ("年齢別の学習", "/youji/")]
+    guide("index", "/youji/", top, {})
+    for age, label, rng, mod in AGES:
+        cr = top + [(label, f"/youji/{age}/")]
+        links = practice_pages(age, label, mod, cr)
+        guide(age, f"/youji/{age}/", cr, {"renshu": lambda links=links: links, "taisaku": taisaku_links})
+    print(f"年齢別の学習 {len(WRITTEN)}ページ（{ROBOTS}）")
+    return WRITTEN
+
+
+if __name__ == "__main__":
+    build()
