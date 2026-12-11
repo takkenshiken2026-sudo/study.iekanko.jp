@@ -262,7 +262,7 @@ def ohanashi_pages(crumbs):
                 ans.append(q["choices"][q["answer"]])
                 kind, key = "choice", q["answer"]
             qs.append(f'<section class="q"{q_attrs(kind, key)}><h3>しつもん {j + 1}</h3><p class="yomiage"><span>読み上げ</span>{esc(q["read"])}</p>{fig}{CTRL}</section>')
-        body = (f'<h1>お話の記憶 {s["id"]}「{esc(s["title"])}」（{LEVELS[s["level"]]}）</h1>' + PRINT_NOTE +
+        body = (f'<h1>お話の記憶「{esc(s["title"])}」（{LEVELS[s["level"]]}）</h1>' + PRINT_NOTE +
                 f'<section class="story"><h2>お話（保護者の方が読みます）</h2><p class="small">子どもには見せずに、1回だけゆっくり読み上げてください。読み終わったら、次の質問のページを渡します。</p>'
                 f'<p class="story-text">{esc(s["text"])}</p>'
                 '<p class="noprint"><button type="button" class="speak-story">お話をよみあげる</button>'
@@ -271,9 +271,11 @@ def ohanashi_pages(crumbs):
                 '<p class="noprint"><a href="/shogaku/taisaku/ohanashi/">お話の記憶のガイドにもどる</a></p>')
         write(path, page(f"お話の記憶「{s['title']}」（{LEVELS[s['level']]}）｜小学校受験の対策｜まなびナビ",
                          f"小学校受験のお話の記憶の練習。自作のお話「{s['title']}」と質問{len(s['questions'])}問（印刷用・答えつき）。",
-                         path, body, crumbs + [(f"お話{s['id']}", path)]))
-        links.append(f'<li><a href="{path}">お話{s["id"]}「{esc(s["title"])}」</a><span class="small">（{LEVELS[s["level"]]}・質問{len(s["questions"])}問）</span></li>')
-    return '<ul class="renshu">' + "".join(links) + "</ul>"
+                         path, body, crumbs + [(s["title"], path)]))
+        links.append((s["level"], f'<li><a href="{path}">「{esc(s["title"])}」</a><span class="small">（質問{len(s["questions"])}問）</span></li>'))
+    # 段階ごとにまとめて並べる（URLの番号は、前からあるお話のURLを変えないために、作った順のまま）
+    return "".join(f'<h3>{LEVELS[lv]}（{sum(1 for l, _ in links if l == lv)}話）</h3><ul class="renshu">' + "".join(h for l, h in links if l == lv) + "</ul>"
+                   for lv in (1, 2, 3))
 
 
 def checklist(name="seikatsu"):

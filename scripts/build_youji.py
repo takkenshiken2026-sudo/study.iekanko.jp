@@ -61,7 +61,7 @@ def taisaku_links():
     rows = "".join(f'<tr><td><a href="/shogaku/taisaku/{a}/">{n}</a></td>' + "".join(
         f'<td><a href="/shogaku/taisaku/{a}/renshu-{lv}.html">{bt.LEVELS[lv]}</a></td>' for lv in (1, 2, 3)) + "</tr>" for a, n in areas)
     return ('<div class="table-scroll"><table class="list guide"><thead><tr><th>分野</th><th>はじめ</th><th>ふつう</th><th>ちょうせん</th></tr></thead>'
-            f'<tbody>{rows}</tbody></table></div><p class="small">お話を聞いて答える練習は<a href="/shogaku/taisaku/ohanashi/">お話の記憶</a>（8話）にあります。</p>')
+            f'<tbody>{rows}</tbody></table></div><p class="small">お話を聞いて答える練習は<a href="/shogaku/taisaku/ohanashi/">お話の記憶</a>（18話）にあります。</p>')
 
 
 def guide(name, path, crumbs, hooks):

@@ -33,7 +33,7 @@ heading: 小学校受験の対策ガイド
 ## 分野別のガイド
 
 ### ペーパーテスト
-- [お話の記憶](/shogaku/taisaku/ohanashi/)：お話を聞いて、出てきたものや順番を思い出す（自作のお話8話）
+- [お話の記憶](/shogaku/taisaku/ohanashi/)：お話を聞いて、出てきたものや順番を思い出す（自作のお話18話）
 - [数量](/shogaku/taisaku/kazu/)：数える・くらべる・分ける（練習問題30問）
 - [図形](/shogaku/taisaku/zukei/)：同じ形・回す・鏡・重ねる・点つなぎ（練習問題30問）
 - [常識](/shogaku/taisaku/joshiki/)：季節・なかまわけ・道具の使い道・生き物（練習問題30問）
