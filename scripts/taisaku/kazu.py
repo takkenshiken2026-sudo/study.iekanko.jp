@@ -15,9 +15,9 @@ def _count(rng):
     name = rng.choice(COUNTABLE)
     n = rng.randint(3, 8)
     body = area(20, 10, W - 40, 230) + "".join(use(name, x, y, 60) for x, y in scatter(rng, n, 30, 20, W - 60, 210, 60))
-    body += answer_boxes(262)
+    body += answer_boxes(258)
     return dict(type="かぞえる", read=f"{name}はいくつありますか。その数だけ、下の四角に○をかきましょう。",
-                svg=svg(body, 312), answer=f"{n}こ")
+                svg=svg(body, 316), answer=f"{n}こ", kind="count", key=n)
 
 
 def _compare(rng):
@@ -29,7 +29,7 @@ def _compare(rng):
     body += choices(250, [a, b], size=90, draw=icon_in)
     more = a if na > nb else b
     return dict(type="くらべる", read=f"{a}と{b}では、どちらが多いですか。多いほうの絵に、下の四角で○をつけましょう。",
-                svg=svg(body, 350), answer=f"{more}（{a}{na}こ、{b}{nb}こ）")
+                svg=svg(body, 350), answer=f"{more}（{a}{na}こ、{b}{nb}こ）", kind="choice", key=0 if more == a else 1)
 
 
 def _same(rng):
@@ -43,7 +43,7 @@ def _same(rng):
         return "".join(f'<circle cx="{px + 11:.1f}" cy="{py + 11:.1f}" r="7.5" fill="#333"/>' for px, py in scatter(rng, v, x + 6, y + 6, s - 12, s - 12, 22))
     body += choices(180, opts, size=110, draw=dot_box)
     return dict(type="おなじかず", read=f"上の{name}と同じ数の●が入っている四角に、○をつけましょう。",
-                svg=svg(body, 300), answer=f"{POS[opts.index(k)]}（●{k}こ）")
+                svg=svg(body, 300), answer=f"{POS[opts.index(k)]}（●{k}こ）", kind="choice", key=opts.index(k))
 
 
 def _mixed(rng):
@@ -55,7 +55,7 @@ def _mixed(rng):
     body = area(20, 10, W - 40, 240) + "".join(use(s, x, y, 46) for s, (x, y) in zip(seq, pts))
     body += answer_boxes(272)
     return dict(type="まぜてかぞえる", read=f"この中に、{kinds[0]}はいくつありますか。その数だけ、下の四角に○をかきましょう。",
-                svg=svg(body, 322), answer=f"{ns[0]}こ")
+                svg=svg(body, 322), answer=f"{ns[0]}こ", kind="count", key=ns[0])
 
 
 def _diff(rng):
@@ -67,7 +67,7 @@ def _diff(rng):
     body += "".join(use(b, x, y, 44) for x, y in scatter(rng, nb, 318, 18, 254, 204, 44))
     body += answer_boxes(252)
     return dict(type="いくつちがう", read=f"{a}と{b}は、いくつちがいますか。ちがう数だけ、下の四角に○をかきましょう。",
-                svg=svg(body, 302), answer=f"{abs(na - nb)}こ（{a}{na}こ、{b}{nb}こ）")
+                svg=svg(body, 302), answer=f"{abs(na - nb)}こ（{a}{na}こ、{b}{nb}こ）", kind="count", key=abs(na - nb))
 
 
 def _plate(cx, cy, r):
@@ -83,7 +83,7 @@ def _add(rng):
     body += "".join(use(name, x, y, 42) for x, y in scatter(rng, q, 345, 55, 180, 130, 42))
     body += answer_boxes(252)
     return dict(type="あわせる", read=f"2つのおさらの{name}をあわせると、いくつになりますか。その数だけ、下の四角に○をかきましょう。",
-                svg=svg(body, 302), answer=f"{p + q}こ（{p}こと{q}こ）")
+                svg=svg(body, 302), answer=f"{p + q}こ（{p}こと{q}こ）", kind="count", key=p + q)
 
 
 def _share(rng):
@@ -96,7 +96,7 @@ def _share(rng):
     body += "".join(use(animal, 20 + gap * i + (gap - 70) / 2, 200, 70) for i in range(m))
     body += answer_boxes(290)
     return dict(type="わける", read=f"{name}を、{m}ひきの{animal}で同じ数ずつ分けます。1ぴきいくつもらえますか。その数だけ、下の四角に○をかきましょう。",
-                svg=svg(body, 340), answer=f"{k}こ（{m * k}こを{m}ひきで分ける）")
+                svg=svg(body, 340), answer=f"{k}こ（{m * k}こを{m}ひきで分ける）", kind="count", key=k)
 
 
 def _remain(rng):
@@ -111,7 +111,7 @@ def _remain(rng):
     body += "".join(use(animal, 20 + gap * i + (gap - 70) / 2, 200, 70) for i in range(m))
     body += answer_boxes(290)
     return dict(type="あまり", read=f"{name}を、{animal}に{k}こずつくばります。くばると、{name}はいくつあまりますか。その数だけ、下の四角に○をかきましょう。",
-                svg=svg(body, 340), answer=f"{r}こ（{n}こから{k}こずつ{m}ひきにくばる）")
+                svg=svg(body, 340), answer=f"{r}こ（{n}こから{k}こずつ{m}ひきにくばる）", kind="count", key=r)
 
 
 def _change(rng):
@@ -122,7 +122,7 @@ def _change(rng):
     body += "".join(use("とり", x, y, 40) for x, y in scatter(rng, a, 40, 30, 160, 180, 40))
     body += answer_boxes(252)
     return dict(type="ふえたりへったり", read=f"とりが{a}わいます。そこから{b}わとんでいき、そのあと{c}わとんできました。とりは何わになりましたか。その数だけ、下の四角に○をかきましょう。",
-                svg=svg(body, 302), answer=f"{a - b + c}わ（{a}−{b}＋{c}）")
+                svg=svg(body, 302), answer=f"{a - b + c}わ（{a}−{b}＋{c}）", kind="count", key=a - b + c)
 
 
 PLAN = {

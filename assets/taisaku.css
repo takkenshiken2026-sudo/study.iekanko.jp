@@ -42,3 +42,18 @@ table.list.check .src a{color:inherit}
  a{color:inherit;text-decoration:none}
  table.list.check tbody tr:nth-child(odd){background:#f3f3f3}
 }
+/* 画面で解く（タップで○・こたえあわせ） */
+svg.fig g.opt,svg.fig rect.box,svg.fig circle.hit{cursor:pointer}
+svg.fig circle.hit{fill:transparent}
+svg.fig circle.dot.on{fill:#e5484d}
+svg.fig .mark{fill:none;stroke:#e5484d;stroke-width:5;pointer-events:none}
+svg.fig g.drawn line{stroke:#e5484d;stroke-width:5;stroke-linecap:round;pointer-events:none}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0;justify-content:center}
+.ctrl button,button.show-ans,button.speak-story,button.hide-story{font:inherit;font-size:.9rem;padding:.4em 1.1em;border:0;border-radius:999px;background:#ece8dd;color:var(--ink);cursor:pointer}
+.ctrl button.check{background:var(--main);color:#fff;font-weight:700}
+.fb{font-weight:700;min-width:8em}
+.fb.ok{color:var(--main)}.fb.ng{color:#c2410c}
+.answers{display:none}.answers.open{display:block}
+.story-text.closed{display:none}
+.story .noprint button{margin-right:8px}
+@media print{.answers{display:block!important}.story-text.closed{display:block!important}svg.fig .mark,svg.fig g.drawn line{display:none}svg.fig circle.dot.on{fill:#333}}

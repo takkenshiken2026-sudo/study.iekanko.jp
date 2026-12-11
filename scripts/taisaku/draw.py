@@ -13,11 +13,11 @@ def label(x, y, t, size=18, anchor="middle"):
     return f'<text x="{x}" y="{y}" font-size="{size}" text-anchor="{anchor}" fill="#555">{t}</text>'
 
 
-def answer_boxes(y, n=10, size=40):
-    """○をかく四角を横に n 個（数の答えを書く欄）"""
-    gap = 8
+def answer_boxes(y, n=10, size=48):
+    """○をかく四角を横に n 個（数の答えを書く欄）。画面ではタップで○をつけられる（class="box"）"""
+    gap = 6
     x0 = (W - (n * size + (n - 1) * gap)) / 2
-    return "".join(f'<rect x="{x0 + i * (size + gap):.1f}" y="{y}" width="{size}" height="{size}" rx="4" {BOX}/>' for i in range(n))
+    return "".join(f'<rect class="box" x="{x0 + i * (size + gap):.1f}" y="{y}" width="{size}" height="{size}" rx="4" {BOX}/>' for i in range(n))
 
 
 def scatter(rng, n, x, y, w, h, size):
@@ -47,8 +47,8 @@ def choices(y, items, size=110, draw=None):
     out = []
     for i, it in enumerate(items):
         x = x0 + i * (size + gap)
-        out.append(f'<rect x="{x:.1f}" y="{y}" width="{size}" height="{size}" rx="8" {BOX}/>')
-        out.append(draw(it, x, y, size))
+        out.append(f'<g class="opt" data-i="{i}"><rect x="{x:.1f}" y="{y}" width="{size}" height="{size}" rx="8" {BOX}/>')
+        out.append(draw(it, x, y, size) + "</g>")
     return "".join(out)
 
 
@@ -74,9 +74,13 @@ def grid(cells, x, y, size, n=3, mark="fill"):
     return "".join(out)
 
 
-def dots(segs, x, y, size, n=4):
-    """n×n の点。segs は ((r1,c1),(r2,c2)) の線のリスト"""
+def dots(segs, x, y, size, n=4, target=False):
+    """n×n の点。segs は ((r1,c1),(r2,c2)) の線のリスト。target=True は答えをかく側（画面では点をタップして線を引ける）"""
     c = size / (n - 1)
     out = [f'<path d="M{x + a[1] * c:.1f} {y + a[0] * c:.1f} L{x + b[1] * c:.1f} {y + b[0] * c:.1f}" stroke="#333" stroke-width="4" stroke-linecap="round"/>' for a, b in segs]
-    out += [f'<circle cx="{x + j * c:.1f}" cy="{y + i * c:.1f}" r="5" fill="#333"/>' for i in range(n) for j in range(n)]
+    if target:
+        out.append('<g class="drawn"></g>')
+        out += [f'<circle class="dot" data-r="{i}" data-c="{j}" cx="{x + j * c:.1f}" cy="{y + i * c:.1f}" r="5" fill="#333"/>' for i in range(n) for j in range(n)]
+    else:
+        out += [f'<circle cx="{x + j * c:.1f}" cy="{y + i * c:.1f}" r="5" fill="#333"/>' for i in range(n) for j in range(n)]
     return "".join(out)

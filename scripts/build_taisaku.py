@@ -153,23 +153,41 @@ def hashira():
 
 
 # ---------- 練習問題のページ ----------
+CTRL = ('<p class="ctrl noprint"><button type="button" class="speak">よみあげ</button>'
+        '<button type="button" class="check">こたえあわせ</button><button type="button" class="clear">けす</button>'
+        '<span class="fb" aria-live="polite"></span></p>')
+
+
+def q_attrs(kind, key):
+    return f' data-kind="{kind}" data-key="{esc(json.dumps(key), quote=True)}"'
+
+
 def problem_html(no, p):
-    return (f'<section class="q"><h3>もんだい {no}<span class="qtype">{esc(p["type"])}</span></h3>'
-            f'<p class="yomiage"><span>読み上げ</span>{esc(p["read"])}</p>{p["svg"]}</section>')
+    return (f'<section class="q"{q_attrs(p["kind"], p["key"])}><h3>もんだい {no}<span class="qtype">{esc(p["type"])}</span></h3>'
+            f'<p class="yomiage"><span>読み上げ</span>{esc(p["read"])}</p>{p["svg"]}{CTRL}</section>')
 
 
 def answers_html(items):
-    return '<section class="answers"><h2>こたえ</h2><ol>' + "".join(f"<li>{esc(a)}</li>" for a in items) + "</ol></section>"
+    return ('<p class="noprint"><button type="button" class="show-ans">こたえを ぜんぶ見る（保護者の方へ）</button></p>'
+            '<section class="answers"><h2>こたえ</h2><ol>' + "".join(f"<li>{esc(a)}</li>" for a in items) + "</ol></section>")
 
 
-PRINT_NOTE = ('<p class="noprint small"><button type="button" class="print">このページを印刷する</button>　'
-              '印刷するとA4の紙に分かれ、答えは別の紙になります。</p>')
+PRINT_NOTE = ('<p class="noprint small">画面で解くときは、絵や四角をタップして○をつけ、「こたえあわせ」をおします。'
+              '「よみあげ」をおすと、問題文を音声で読み上げます（端末の読み上げ機能を使います）。<br>'
+              '<button type="button" class="print">このページを印刷する</button>　印刷するとA4の紙に分かれ、答えは別の紙になります。</p>')
 
 
 def renshu_pages(area, label, mod, crumbs):
     links = []
     for lv in (1, 2, 3):
         ps = mod.problems(lv)
+        for p in ps:  # 画面のこたえあわせ用の答えが正しい形か確かめる
+            if p["kind"] == "count":
+                assert isinstance(p["key"], int) and 1 <= p["key"] <= 10, p
+            elif p["kind"] == "choice":
+                assert p["svg"].count('class="opt"') > p["key"] >= 0, p
+            else:
+                assert p["kind"] == "dots" and p["key"], p
         path = f"/shogaku/taisaku/{area}/renshu-{lv}.html"
         types = "・".join(dict.fromkeys(p["type"] for p in ps))
         body = (f'<h1>{label}の練習問題（{LEVELS[lv]}）</h1>'
@@ -191,18 +209,23 @@ def ohanashi_pages(crumbs):
         qs, ans = [], []
         for j, q in enumerate(s["questions"]):
             if "count" in q:
-                fig = draw.svg(draw.answer_boxes(10), 60)
+                fig = draw.svg(draw.answer_boxes(5), 60)
                 ans.append(f"○を{q['count']}こ")
+                kind, key = "count", q["count"]
             elif "colors" in q:
                 fig = draw.svg(draw.choices(5, q["colors"], size=100, draw=draw.color_in), 110)
                 ans.append(q["colors"][q["answer"]] + "（" + ["いちばん左", "左から2番目", "左から3番目", "いちばん右"][q["answer"]] + "）")
+                kind, key = "choice", q["answer"]
             else:
                 fig = draw.svg(draw.choices(5, q["choices"], size=110, draw=draw.icon_in), 120)
                 ans.append(q["choices"][q["answer"]])
-            qs.append(f'<section class="q"><h3>しつもん {j + 1}</h3><p class="yomiage"><span>読み上げ</span>{esc(q["read"])}</p>{fig}</section>')
+                kind, key = "choice", q["answer"]
+            qs.append(f'<section class="q"{q_attrs(kind, key)}><h3>しつもん {j + 1}</h3><p class="yomiage"><span>読み上げ</span>{esc(q["read"])}</p>{fig}{CTRL}</section>')
         body = (f'<h1>お話の記憶 {s["id"]}「{esc(s["title"])}」（{LEVELS[s["level"]]}）</h1>' + PRINT_NOTE +
                 f'<section class="story"><h2>お話（保護者の方が読みます）</h2><p class="small">子どもには見せずに、1回だけゆっくり読み上げてください。読み終わったら、次の質問のページを渡します。</p>'
-                f'<p class="story-text">{esc(s["text"])}</p></section>'
+                f'<p class="story-text">{esc(s["text"])}</p>'
+                '<p class="noprint"><button type="button" class="speak-story">お話をよみあげる</button>'
+                '<button type="button" class="hide-story">お話をかくして、しつもんへ</button></p></section>'
                 f'<div class="sheet"><h2>しつもん</h2>{"".join(qs)}</div>' + answers_html(ans) +
                 '<p class="noprint"><a href="/shogaku/taisaku/ohanashi/">お話の記憶のガイドにもどる</a></p>')
         write(path, page(f"お話の記憶「{s['title']}」（{LEVELS[s['level']]}）｜小学校受験の対策｜まなびナビ",

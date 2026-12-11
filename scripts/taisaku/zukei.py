@@ -79,7 +79,7 @@ def _same(rng):
     rng.shuffle(opts)
     body = area(20, 10, W - 40, 170) + grid(t, 235, 25, 130, n) + _grid_choice(opts, t)
     return dict(type="おなじかたち", read="上の形と同じものを、下から1つさがして○をつけましょう。",
-                svg=svg(body, 320), answer=POS[opts.index(t)])
+                svg=svg(body, 320), answer=POS[opts.index(t)], kind="choice", key=opts.index(t))
 
 
 SHAPES = {
@@ -98,9 +98,9 @@ def _count_shapes(rng):
     rng.shuffle(seq)
     pts = scatter(rng, len(seq), 30, 20, W - 60, 210, 48)
     body = area(20, 10, W - 40, 230) + "".join(SHAPES[s](x, y, 48) for s, (x, y) in zip(seq, pts))
-    body += answer_boxes(262)
+    body += answer_boxes(258)
     return dict(type="かたちをかぞえる", read=f"この中に、{target}はいくつありますか。その数だけ、下の四角に○をかきましょう。",
-                svg=svg(body, 312), answer=f"{k}こ")
+                svg=svg(body, 316), answer=f"{k}こ", kind="count", key=k)
 
 
 def _asym(rng, n, k):
@@ -129,7 +129,7 @@ def _rotate(rng, times=1):
     body += _grid_choice(opts, ans)
     read = ("上の形を、矢印の向きに1回まわすと（右に1回たおすと）、どうなりますか。下から1つえらんで○をつけましょう。" if times == 1 else
             "上の形を、矢印の向きに2回まわすと（右に2回たおすと）、どうなりますか。下から1つえらんで○をつけましょう。")
-    return dict(type="まわす" if times == 1 else "2回まわす", read=read, svg=svg(body, 320), answer=POS[opts.index(ans)])
+    return dict(type="まわす" if times == 1 else "2回まわす", read=read, svg=svg(body, 320), answer=POS[opts.index(ans)], kind="choice", key=opts.index(ans))
 
 
 def _mirror(rng):
@@ -143,7 +143,7 @@ def _mirror(rng):
     body += '<rect x="330" y="20" width="14" height="150" rx="4" fill="#7cc4fa" stroke="#333" stroke-width="2"/>'
     body += _grid_choice(opts, ans)
     return dict(type="かがみ", read="上の形の右がわに、たてに鏡をおきました。鏡にうつった形はどれですか。下から1つえらんで○をつけましょう。",
-                svg=svg(body, 320), answer=POS[opts.index(ans)])
+                svg=svg(body, 320), answer=POS[opts.index(ans)], kind="choice", key=opts.index(ans))
 
 
 def _overlay(rng):
@@ -165,7 +165,7 @@ def _overlay(rng):
     body += '<text x="300" y="100" font-size="36" text-anchor="middle" fill="#555">＋</text>'
     body += _grid_choice(opts, u, "dot")
     return dict(type="かさねる", read="上の2まいは、すきとおった紙にかいてあります。そのまま重ねると、どうなりますか。下から1つえらんで○をつけましょう。",
-                svg=svg(body, 320), answer=POS[opts.index(u)])
+                svg=svg(body, 320), answer=POS[opts.index(u)], kind="choice", key=opts.index(u))
 
 
 def _dot_copy(rng, n=4, k=5):
@@ -187,9 +187,10 @@ def _dot_copy(rng, n=4, k=5):
         if len(segs) == k:
             break
     size = 200 if n == 4 else 220
-    body = area(20, 10, W - 40, size + 40) + dots(segs, 60, 30, size, n) + dots([], W - 60 - size, 30, size, n)
+    body = area(20, 10, W - 40, size + 40) + dots(segs, 60, 30, size, n) + dots([], W - 60 - size, 30, size, n, target=True)
     return dict(type="てんつなぎ", read="左の点と線を見て、右の点に同じように線をかきましょう。",
-                svg=svg(body, size + 60), answer="左と同じ形にかけていれば正解（線の数・向き・点の位置を見くらべる）")
+                svg=svg(body, size + 60), answer="左と同じ形にかけていれば正解（線の数・向き・点の位置を見くらべる）",
+                kind="dots", key=[[list(a), list(b)] for a, b in segs])
 
 
 PLAN = {
