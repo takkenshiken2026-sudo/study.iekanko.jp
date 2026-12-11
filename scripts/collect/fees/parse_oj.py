@@ -16,9 +16,33 @@ for f in sorted(glob.glob('oj/*.html')):
     for blk in re.finditer(r'実施年月 \[(\d{4})年度\] (.*?) 男女 男子 女子 合計 (.*?)(?=実施年月|選抜方式|●備考|$)',t):
         yr,when,body=blk.groups()
         row={'year':int(yr),'when':when}
-        for k in ['志願者数','受験者数','合格者数','倍率','補欠者数']:
-            mm=re.search(k+r' (\S+) (\S+) (\S+)',body)
-            if mm: row[k]=mm.groups()
+        KS=['志願者数','受験者数','合格者数','倍率','補欠者数']
+        for k in KS:
+            i=body.find(k+' ')
+            if i<0: continue
+            seg=body[i+len(k):]
+            nxt=[seg.find(' '+x+' ') for x in KS if seg.find(' '+x+' ')>=0]
+            seg=seg[:min(nxt)] if nxt else seg
+            # 回ごと（[第1回]…）・コースごと（学び：…）に分かれた表は、男子・女子・合計それぞれを合計する
+            if re.search(r'\d次|最終',seg): continue          # 1次・2次は段階（足すと二重計上）なので読まない
+            seg=re.sub(r'\([^)]*\)',' ',seg)                    # （　）内は内訳（内部進学者・専願/併願など）なので除く
+            toks=[x.replace(',','') for x in re.sub(r'\[[^\]]+\]|\S+?[：:](?=[\d.-])',' ',seg).split()]
+            if all(x=='-' for x in toks): continue
+            if len(toks)>3 and toks[0]=='-' and toks[1]!='-' and (len(toks)-1)%2==0:
+                # 男子なし（女子校）で、女子・合計が回ごとに分かれている表
+                n=(len(toks)-1)//2; a,b=toks[1:1+n],toks[1+n:]
+                if k=='倍率': row[k]=('-','-','-')
+                elif all(re.fullmatch(r'\d+',x) for x in a+b): row[k]=('-',str(sum(map(int,a))),str(sum(map(int,b))))
+            elif len(toks)>3 and toks[0]=='-' and toks[1]=='-':
+                # 男子・女子は非公表で、合計だけが回ごとに分かれている表
+                rest=toks[2:]
+                if k=='倍率': row[k]=('-','-','-')
+                elif all(re.fullmatch(r'\d+',x) for x in rest): row[k]=('-','-',str(sum(int(x) for x in rest)))
+            elif len(toks)>=3 and len(toks)%3==0:
+                n=len(toks)//3
+                if n==1: row[k]=tuple(toks)
+                elif k!='倍率' and all(re.fullmatch(r'\d+',x) for x in toks):
+                    row[k]=tuple(str(sum(int(x) for x in toks[j*n:(j+1)*n])) for j in range(3))
         res.append(row)
     note=re.search(r'●備考／(.*?)(?= 選抜方式)',t)
     fee={}

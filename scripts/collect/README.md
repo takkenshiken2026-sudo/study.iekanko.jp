@@ -57,3 +57,43 @@ python3 -m http.server 8765 &                                   # リポジト�
 OUT=/tmp/work/img node scripts/collect/tools/shot3.js /shogaku/gakuhi/ /shogaku/tokyo/   # PC・スマホの全体
 node scripts/collect/tools/secshot.js /shogaku/tokyo/b113311300026.html 学費 /tmp/work/s.png 390   # 見出し以降を切り出し
 ```
+
+## 位置・最寄り駅・航空写真（`geo/`）→ `school_facts.csv`
+作業dirに国土数値情報を置いて実行（学校 P29-21 の各県 zip を `p29/<県>/` に、鉄道 N02-23 を `n02/` に展開）。
+```bash
+python3 scripts/collect/geo/geocode.py    # P29＋国土地理院の住所検索 → pos.json（信頼度つき）
+python3 scripts/collect/geo/stations.py   # N02 の駅 → near.json（近い3駅）
+python3 scripts/collect/geo/aerial.py     # 地理院タイルで航空写真 → assets/aerial/*.webp（約7秒/校、途中再開可）
+python3 scripts/collect/geo/to_facts.py   # → school_facts.csv（location / station / aerial）
+```
+学校の位置はめったに変わらないので、**月次更新では実行しない**（学校が増えたときだけ）。
+
+## 入試の中身（`exam/`）
+`cd 作業dir && python3 scripts/collect/exam/exam_facts.py`（`oj/`・`oj_match.json` が必要＝学費の手順のあと）。
+
+## 創立年・児童数・行事（`basics/`）
+```bash
+python3 scripts/collect/basics/wikidata.py scripts/collect/basics/wd_urls.json      # → wd.json
+python3 scripts/collect/basics/extract.py txt wd.json scripts/collect/basics/wd_urls.json   # 巡回テキスト txt/ → cand.json
+WD_URLS=scripts/collect/basics/wd_urls.json python3 scripts/collect/basics/to_facts.py
+```
+`wd_urls.json` は学校コード→Wikidata QID の対応表（名前で対応づけたもの。別の学校の項目もあるので、to_facts 側で学校名が完全一致するものだけ使う）。
+
+## 自由利用の写真（`photos/`）
+```bash
+python3 scripts/collect/photos/p18.py scripts/collect/basics/wd_urls.json   # Wikidata の画像 → ii.json
+python3 scripts/collect/photos/geosearch.py --limit 40                      # 学校の近く250mの画像 → geo_cand.json（続きから）
+python3 scripts/collect/photos/pick_geo.py                                  # 学校名が合うものを選ぶ → geo_ok.json
+python3 scripts/collect/photos/to_facts.py                                  # 縮小して assets/photos/ へ・school_facts.csv へ
+```
+- Commons は共有IPだと 429（回数制限）になりやすい。`commons.py` は Retry-After を守って待つ。元画像サーバ（upload）は止まりやすいので、縮小版（thumb）だけ使う。
+- 使ってよいライセンス：CC0・パブリックドメイン・CC BY・CC BY-SA・Copyrighted free use。**作者・ライセンス・元ファイルへのリンクを必ず表示**（build 側で表示）。
+
+## 月1回の自動更新
+```bash
+WORK=/tmp/work bash scripts/monthly_update.sh    # 上の手順をまとめて実行 → 生成 → 公開前チェック
+```
+`scripts/check_update.py`（公開前チェック）の結果：
+- **PASS**：そのまま commit・push してよい。
+- **HOLD**：既存データの2割超が変わったなど、大きな変化。差分を抜き取りで確かめ、正しければ公開。迷ったら公開せず報告。
+- **FAIL**：行数が5%以上減った・値が範囲外（学費・偏差値・倍率・創立年・位置・試験日）・画像がない・写真の帰属表示が欠けている・リンク切れ・ページ数が名簿と合わない。**公開しない**。

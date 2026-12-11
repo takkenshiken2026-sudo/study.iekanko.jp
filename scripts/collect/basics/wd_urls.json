@@ -1,0 +1,1751 @@
+{
+"B101110000010": {
+"name": "北海道教育大学附属札幌小学校",
+"qid": "Q11402765",
+"url": "http://fuzoku-sho.sap.hokkyodai.ac.jp/"
+},
+"B101110000029": {
+"name": "北海道教育大学附属函館小学校",
+"qid": "Q11402757",
+"url": "http://www.hak.hokkyodai.ac.jp/~f-shog-m/"
+},
+"B101110000038": {
+"name": "北海道教育大学附属旭川小学校",
+"qid": "",
+"url": ""
+},
+"C201110000017": {
+"name": "北海道教育大学附属釧路義務教育学校",
+"qid": "",
+"url": ""
+},
+"B101310200014": {
+"name": "札幌三育小学校",
+"qid": "Q11521137",
+"url": "http://sapporo.saniku.ed.jp/"
+},
+"B101310500011": {
+"name": "田中学園立命館慶祥小学校",
+"qid": "",
+"url": ""
+},
+"B101320200503": {
+"name": "函館三育小学校",
+"qid": "Q11395945",
+"url": "http://saniku.sakura.ne.jp/"
+},
+"B101342800011": {
+"name": "まおい学びのさと小学校",
+"qid": "",
+"url": ""
+},
+"B101357100105": {
+"name": "北海道シュタイナー学園いずみの学校初等部",
+"qid": "",
+"url": ""
+},
+"B102110000019": {
+"name": "弘前大学教育学部附属小学校",
+"qid": "",
+"url": "https://home.hirosaki-u.ac.jp/fushou/",
+"src": "search"
+},
+"B103110000018": {
+"name": "岩手大学教育学部附属小学校",
+"qid": "",
+"url": "http://www.edu.iwate-u.ac.jp/fusho/",
+"src": "jawiki"
+},
+"B104110000017": {
+"name": "宮城教育大学附属小学校",
+"qid": "",
+"url": "",
+"src": "rejected"
+},
+"B104391010011": {
+"name": "聖ドミニコ学院小学校",
+"qid": "Q11610886",
+"url": "http://www.dominic.ac.jp/elem/"
+},
+"B104391030017": {
+"name": "聖ウルスラ学院英智小学校",
+"qid": "Q11610870",
+"url": "http://www.st-ursula.ac.jp/junior/"
+},
+"B104391040015": {
+"name": "ろりぽっぷ小学校",
+"qid": "",
+"url": ""
+},
+"B104391050012": {
+"name": "仙台白百合学園小学校",
+"qid": "Q17222400",
+"url": "http://sses-sub.net/web/"
+},
+"B104391050021": {
+"name": "ホライゾン学園仙台小学校",
+"qid": "Q22120306",
+"url": "http://www.horizon.ac.jp/sendai/"
+},
+"B104393410013": {
+"name": "啓明宮城小学校",
+"qid": "",
+"url": "",
+"src": "rejected"
+},
+"B105110000016": {
+"name": "秋田大学教育文化学部附属小学校",
+"qid": "Q11595289",
+"url": "http://www.aes.akita-u.ac.jp/"
+},
+"B106110000015": {
+"name": "山形大学附属小学校",
+"qid": "Q11468390",
+"url": "http://www.yamagata-u.ac.jp/sho/"
+},
+"B107110000014": {
+"name": "福島大学附属小学校",
+"qid": "Q11593062",
+"url": "http://www.aes.fukushima-u.ac.jp/"
+},
+"B107320131011": {
+"name": "桜の聖母学院小学校",
+"qid": "Q17225351",
+"url": "http://www.ssg.ac.jp/e-school/"
+},
+"B107320231010": {
+"name": "会津若松ザベリオ学園小学校",
+"qid": "Q11381264",
+"url": "http://www.aizu-xaverio.ed.jp/"
+},
+"B107320331019": {
+"name": "郡山ザベリオ学園小学校",
+"qid": "",
+"url": "http://www.xaverio.ed.jp/",
+"src": "jawiki"
+},
+"B107320431018": {
+"name": "いわき秀英小学校",
+"qid": "Q11260181",
+"url": "https://www.iwaki-shuei.ac.jp/"
+},
+"B108110000013": {
+"name": "茨城大学教育学部附属小学校",
+"qid": "",
+"url": "",
+"src": "rejected"
+},
+"B108320100017": {
+"name": "リリーベール小学校",
+"qid": "Q11348579",
+"url": "http://www.lilyvale.ed.jp/"
+},
+"B108320100026": {
+"name": "水戸英宏小学校",
+"qid": "",
+"url": "http://www.mito-eiko-es.ed.jp/contents/",
+"src": "jawiki"
+},
+"B108320200016": {
+"name": "久慈川三育小学校",
+"qid": "Q17228327",
+"url": "http://kujikawa319.sakura.ne.jp/"
+},
+"B108321700019": {
+"name": "江戸川学園取手小学校",
+"qid": "",
+"url": "https://www.edotori.ed.jp/",
+"src": "jawiki"
+},
+"B108322400010": {
+"name": "つくば国際大学東風小学校",
+"qid": "",
+"url": "",
+"src": "rejected"
+},
+"B108323000012": {
+"name": "青葉台初等学部",
+"qid": "",
+"url": ""
+},
+"B108323500017": {
+"name": "開智望小学校",
+"qid": "",
+"url": "https://nozomi.kaichigakuen.ed.jp/",
+"src": "guess-verified"
+},
+"B109110000012": {
+"name": "宇都宮大学共同教育学部附属小学校",
+"qid": "",
+"url": ""
+},
+"B109310000018": {
+"name": "作新学院小学部",
+"qid": "Q11385371",
+"url": "http://www.sakushin.ac.jp/elementaryschool/"
+},
+"B110110000019": {
+"name": "群馬大学共同教育学部附属小学校",
+"qid": "Q11609555",
+"url": "http://es.edu.gunma-u.ac.jp/"
+},
+"B110310000015": {
+"name": "ぐんま国際アカデミー初等部",
+"qid": "Q115156806",
+"url": "https://www.gka.ed.jp/elementary/"
+},
+"B110310000024": {
+"name": "フェリーチェ玉村国際小学校",
+"qid": "",
+"url": ""
+},
+"B110310000033": {
+"name": "共愛学園小学校",
+"qid": "Q24864087",
+"url": "https://es.kyoai.ac.jp/"
+},
+"B110310000042": {
+"name": "ＬＣＡきたかる森のインター小学校",
+"qid": "",
+"url": ""
+},
+"B111110000018": {
+"name": "埼玉大学教育学部附属小学校",
+"qid": "Q11426507",
+"url": "https://www.fusho.saitama-u.ac.jp/"
+},
+"B111310200012": {
+"name": "さとえ学園小学校",
+"qid": "Q11268120",
+"url": "http://www.satoe.ed.jp/"
+},
+"B111310900015": {
+"name": "青山学院大学系属浦和ルーテル学院小学校",
+"qid": "",
+"url": "https://www.uls.ed.jp/",
+"src": "guess-verified"
+},
+"B111311000012": {
+"name": "開智小学校",
+"qid": "",
+"url": ""
+},
+"B111320100012": {
+"name": "星野学園小学校",
+"qid": "Q11513114",
+"url": "http://www.hoshinogakuen.ed.jp/hes/"
+},
+"B111320800015": {
+"name": "開智所沢小学校",
+"qid": "",
+"url": ""
+},
+"B111321500016": {
+"name": "西武学園文理小学校",
+"qid": "Q17221106",
+"url": "http://www.seibubunri-es.ed.jp/"
+},
+"B112110000017": {
+"name": "千葉大学教育学部附属小学校",
+"qid": "",
+"url": "https://www.el.chiba-u.jp/",
+"src": "search"
+},
+"B112310000013": {
+"name": "日出学園小学校",
+"qid": "",
+"url": "https://elementary.hinode.ed.jp/",
+"src": "jawiki"
+},
+"B112310000022": {
+"name": "昭和学院小学校",
+"qid": "Q17216113",
+"url": "http://www.showagakuin.jp/"
+},
+"B112310000031": {
+"name": "三育学院大学付属光風台三育小学校",
+"qid": "",
+"url": ""
+},
+"B112310000040": {
+"name": "国府台女子学院小学部",
+"qid": "",
+"url": "https://www.konodai-gs.ac.jp/",
+"src": "jawiki"
+},
+"B112310000059": {
+"name": "成田高等学校付属小学校",
+"qid": "Q11495758",
+"url": "http://www.narita.ac.jp/el/"
+},
+"B112310000068": {
+"name": "千葉日本大学第一小学校",
+"qid": "Q11406081",
+"url": "http://www.nichidai-sho.ed.jp/"
+},
+"B112310000077": {
+"name": "聖徳大学附属小学校",
+"qid": "Q11610992",
+"url": "http://www.seitoku.jp/shogaku/"
+},
+"B112310000086": {
+"name": "暁星国際小学校",
+"qid": "Q5625247",
+"url": "http://www.gis.ac.jp/"
+},
+"B112310000095": {
+"name": "幕張インターナショナルスクール小学校",
+"qid": "Q81152001",
+"url": "http://www.mis.ed.jp/jpn/"
+},
+"B112310000102": {
+"name": "暁星国際流山小学校",
+"qid": "Q81152005",
+"url": "http://www.gisn.jp/"
+},
+"B113110000016": {
+"name": "東京学芸大学附属世田谷小学校",
+"qid": "Q11524757",
+"url": "http://www.setagaya-es.u-gakugei.ac.jp/"
+},
+"B113110000025": {
+"name": "東京学芸大学附属竹早小学校",
+"qid": "Q11524766",
+"url": "https://www2.u-gakugei.ac.jp/~takesyo/",
+"src": "verified"
+},
+"B113110000034": {
+"name": "東京学芸大学附属小金井小学校",
+"qid": "Q11524762",
+"url": "https://www2.u-gakugei.ac.jp/~kanesyo/",
+"src": "verified"
+},
+"B113110000043": {
+"name": "東京学芸大学附属大泉小学校",
+"qid": "Q11524761",
+"url": "https://www.es.oizumi.u-gakugei.ac.jp/"
+},
+"B113110000052": {
+"name": "筑波大学附属小学校",
+"qid": "",
+"url": "https://www.elementary-s.tsukuba.ac.jp/",
+"src": "verified"
+},
+"B113110000061": {
+"name": "お茶の水女子大学附属小学校",
+"qid": "Q11263399",
+"url": "http://www.fz.ocha.ac.jp/fs/"
+},
+"B113299900018": {
+"name": "都立立川国際中等教育学校附属小学校",
+"qid": "",
+"url": ""
+},
+"B113310100011": {
+"name": "暁星小学校",
+"qid": "",
+"url": "https://www.gyosei-e.ed.jp/",
+"src": "fix2"
+},
+"B113310100020": {
+"name": "白百合学園小学校",
+"qid": "Q11580105",
+"url": "https://www.shirayuri-e.ed.jp/",
+"src": "verified"
+},
+"B113310100039": {
+"name": "雙葉小学校",
+"qid": "Q11659444",
+"url": "https://www.futabagakuen-jh.ed.jp/primary/",
+"src": "verified"
+},
+"B113310300019": {
+"name": "聖心女子学院初等科",
+"qid": "",
+"url": "http://www.tky-sacred-heart.ed.jp/",
+"src": "jawiki"
+},
+"B113310300028": {
+"name": "東洋英和女学院小学部",
+"qid": "",
+"url": "https://ps.toyoeiwa.ac.jp/",
+"src": "verified"
+},
+"B113310400018": {
+"name": "学習院初等科",
+"qid": "",
+"url": "https://www.gakushuin.ac.jp/prim/",
+"src": "verified"
+},
+"B113310500017": {
+"name": "日本女子大学附属豊明小学校",
+"qid": "",
+"url": "https://www.jwu.ac.jp/elm/",
+"src": "verified"
+},
+"B113310900013": {
+"name": "品川翔英小学校",
+"qid": "",
+"url": "https://www.shinagawa-shouei.ac.jp/primaryschool/",
+"src": "jawiki"
+},
+"B113311000010": {
+"name": "トキワ松学園小学校",
+"qid": "",
+"url": "http://www.tokiwamatsu.ed.jp/",
+"src": "jawiki"
+},
+"B113311000029": {
+"name": "サレジアン国際学園目黒星美小学校",
+"qid": "",
+"url": "https://www.meguroseibisho.ed.jp/",
+"src": "jawiki"
+},
+"B113311100019": {
+"name": "清明学園初等学校",
+"qid": "Q11560654",
+"url": "https://www.seimei-gakuen.ed.jp/"
+},
+"B113311100028": {
+"name": "文教大学付属小学校",
+"qid": "Q11499976",
+"url": "https://www.bunkyo.ac.jp/ps/"
+},
+"B113311200018": {
+"name": "国本小学校",
+"qid": "Q17214780",
+"url": "https://www.kunimoto.ed.jp/",
+"src": "fix2"
+},
+"B113311200027": {
+"name": "昭和女子大学附属昭和小学校",
+"qid": "Q17216118",
+"url": "http://es.swu.ac.jp/"
+},
+"B113311200036": {
+"name": "成城学園初等学校",
+"qid": "",
+"url": "https://www.seijogakuen.ed.jp/shoto/",
+"src": "jawiki"
+},
+"B113311200045": {
+"name": "聖ドミニコ学園小学校",
+"qid": "Q17228911",
+"url": "http://www.dominic.ed.jp/elementary/"
+},
+"B113311200054": {
+"name": "東京都市大学付属小学校",
+"qid": "Q11525299",
+"url": "http://www.tcu-elementary.ed.jp/"
+},
+"B113311200063": {
+"name": "田園調布雙葉小学校",
+"qid": "Q11576440",
+"url": "https://www.denenchofufutaba.ed.jp/elementary/"
+},
+"B113311200072": {
+"name": "和光小学校",
+"qid": "Q11448391",
+"url": "https://www.wako.ed.jp/e1/",
+"src": "fix2"
+},
+"B113311200081": {
+"name": "東京農業大学稲花小学校",
+"qid": "",
+"url": "https://www.nodaitoka.ed.jp/",
+"src": "jawiki"
+},
+"B113311300017": {
+"name": "青山学院初等部",
+"qid": "",
+"url": "http://www.aoyamagakuin.jp/introduction/",
+"src": "jawiki"
+},
+"B113311300026": {
+"name": "慶應義塾幼稚舎",
+"qid": "",
+"url": "https://www.yochisha.keio.ac.jp/",
+"src": "verified"
+},
+"B113311300035": {
+"name": "東京女学館小学校",
+"qid": "",
+"url": "https://tjk.ed.jp/",
+"src": "guess-verified"
+},
+"B113311400016": {
+"name": "新渡戸文化小学校",
+"qid": "",
+"url": "https://www.el.nitobebunka.ac.jp/",
+"src": "fix2"
+},
+"B113311400025": {
+"name": "宝仙学園小学校",
+"qid": "",
+"url": "https://www.hosen.ac.jp/es/",
+"src": "fix2"
+},
+"B113311500015": {
+"name": "光塩女子学院初等科",
+"qid": "Q17218272",
+"url": "https://www.koen-ejh.ed.jp/",
+"src": "fix2"
+},
+"B113311500024": {
+"name": "立教女学院小学校",
+"qid": "",
+"url": "https://es.rikkyojogakuin.ac.jp/",
+"src": "jawiki"
+},
+"B113311600014": {
+"name": "川村小学校",
+"qid": "Q17209137",
+"url": "http://www.kawamura.ac.jp/syougaku/"
+},
+"B113311600023": {
+"name": "立教小学校",
+"qid": "Q11597988",
+"url": "https://prim.rikkyo.ac.jp/"
+},
+"B113311700013": {
+"name": "聖学院小学校",
+"qid": "Q11610971",
+"url": "http://www.seig.ac.jp/prim/"
+},
+"B113311700022": {
+"name": "サレジアン国際学園小学校",
+"qid": "",
+"url": ""
+},
+"B113311900011": {
+"name": "淑徳小学校",
+"qid": "Q11559752",
+"url": "https://www.es.shukutoku.ac.jp/",
+"src": "fix2"
+},
+"B113312000018": {
+"name": "東京三育小学校",
+"qid": "Q17229278",
+"url": "https://www.tokyosaniku.ed.jp/"
+},
+"B113312300015": {
+"name": "東京シューレ江戸川小学校",
+"qid": "",
+"url": ""
+},
+"B113320300018": {
+"name": "聖徳学園小学校",
+"qid": "Q17228802",
+"url": "https://www.shotoku.ed.jp/",
+"src": "fix2"
+},
+"B113320300027": {
+"name": "成蹊小学校",
+"qid": "Q11495790",
+"url": "http://www.seikei.ac.jp/elementary/"
+},
+"B113320300036": {
+"name": "吉祥寺学園初等部",
+"qid": "",
+"url": ""
+},
+"B113320400017": {
+"name": "明星学園小学校",
+"qid": "Q11448539",
+"url": "https://www.myojogakuen.ed.jp/"
+},
+"B113320600015": {
+"name": "明星小学校",
+"qid": "",
+"url": "https://www.meisei.ac.jp/es/",
+"src": "guess-verified"
+},
+"B113320600024": {
+"name": "むさしの学園小学校",
+"qid": "",
+"url": ""
+},
+"B113320700014": {
+"name": "啓明学園初等学校",
+"qid": "Q17217067",
+"url": "http://www.keimei.ac.jp/primary/"
+},
+"B113320800013": {
+"name": "晃華学園小学校",
+"qid": "Q17218342",
+"url": "https://www.kokagakuen.ac.jp/",
+"src": "fix2"
+},
+"B113320800022": {
+"name": "桐朋小学校",
+"qid": "",
+"url": ""
+},
+"B113320900012": {
+"name": "玉川学園小学部",
+"qid": "Q7680536",
+"url": "http://www.tamagawa.jp/academy/lower_upper_d/"
+},
+"B113320900021": {
+"name": "和光鶴川小学校",
+"qid": "",
+"url": "https://www.wako.ed.jp/e2/",
+"src": "guess-verified"
+},
+"B113321100018": {
+"name": "サレジオ小学校",
+"qid": "",
+"url": ""
+},
+"B113321100027": {
+"name": "東京創価小学校",
+"qid": "",
+"url": "",
+"src": "rejected"
+},
+"B113321400015": {
+"name": "早稲田大学系属早稲田実業学校初等部",
+"qid": "",
+"url": "https://www.wasedajg.ed.jp/",
+"src": "guess-verified"
+},
+"B113321500014": {
+"name": "国立音楽大学附属小学校",
+"qid": "Q17214713",
+"url": "https://www.onsho.ed.jp/exam/",
+"src": "fix2"
+},
+"B113321500023": {
+"name": "国立学園小学校",
+"qid": "Q11421256",
+"url": "https://www.kunigaku.ac.jp/",
+"src": "fix2"
+},
+"B113321500032": {
+"name": "桐朋学園小学校",
+"qid": "Q11537236",
+"url": "http://www.tohogakuen-e.ed.jp/"
+},
+"B113322100016": {
+"name": "東星学園小学校",
+"qid": "Q17220492",
+"url": "https://www.tosei.ed.jp/",
+"src": "fix2"
+},
+"B113322200015": {
+"name": "自由学園初等部",
+"qid": "",
+"url": "https://www.jiyu.ac.jp/",
+"src": "fix2"
+},
+"B113322400013": {
+"name": "帝京大学小学校",
+"qid": "Q11480981",
+"url": "https://www.teikyo-sho.ed.jp/"
+},
+"B113322800019": {
+"name": "菅生学園初等学校",
+"qid": "Q132773665",
+"url": "https://www.sugao.ed.jp/",
+"src": "fix2"
+},
+"B114110000015": {
+"name": "横浜国立大学附属鎌倉小学校",
+"qid": "",
+"url": "https://fuzokukamakura.ynu.ac.jp/",
+"src": "jawiki"
+},
+"B114110000024": {
+"name": "横浜国立大学附属横浜小学校",
+"qid": "",
+"url": "https://yokosyo.ynu.ac.jp/",
+"src": "jawiki"
+},
+"B114310000011": {
+"name": "聖ヨゼフ学園小学校",
+"qid": "Q17221185",
+"url": "https://www.st-joseph.ac.jp/primary/"
+},
+"B114310000020": {
+"name": "精華小学校",
+"qid": "Q11430869",
+"url": "http://school.city.tajimi.lg.jp/seika/"
+},
+"B114310000039": {
+"name": "捜真小学校",
+"qid": "Q11498132",
+"url": "http://www.soshin.ac.jp/jyogakko/"
+},
+"B114310000048": {
+"name": "横浜雙葉小学校",
+"qid": "",
+"url": "https://www.yokohamafutaba.ed.jp/",
+"src": "guess-verified"
+},
+"B114310000057": {
+"name": "関東学院小学校",
+"qid": "",
+"url": "https://es.kanto-gakuin.ac.jp/",
+"src": "jawiki"
+},
+"B114310000066": {
+"name": "青山学院横浜英和小学校",
+"qid": "",
+"url": "https://www.yokohama-eiwa.ac.jp/shougakkou/",
+"src": "jawiki"
+},
+"B114310000075": {
+"name": "関東学院六浦小学校",
+"qid": "",
+"url": "https://www.kgm-es.jp/",
+"src": "jawiki"
+},
+"B114310000084": {
+"name": "横浜三育小学校",
+"qid": "",
+"url": "http://yokohama-san-iku.ed.jp/",
+"src": "jawiki"
+},
+"B114310000093": {
+"name": "森村学園初等部",
+"qid": "",
+"url": "http://www.morimura.ac.jp/",
+"src": "jawiki"
+},
+"B114310000100": {
+"name": "桐蔭学園小学校",
+"qid": "Q17215218",
+"url": "https://toin.ac.jp/ele/"
+},
+"B114310000119": {
+"name": "慶應義塾横浜初等部",
+"qid": "Q11495154",
+"url": "http://www.yokohama-e.keio.ac.jp/"
+},
+"B114313000015": {
+"name": "大西学園小学校",
+"qid": "",
+"url": ""
+},
+"B114313000024": {
+"name": "洗足学園小学校",
+"qid": "Q17222339",
+"url": "https://www.senzoku.ed.jp/"
+},
+"B114313000033": {
+"name": "カリタス小学校",
+"qid": "Q17226408",
+"url": "https://www.caritas.or.jp/es/"
+},
+"B114313000042": {
+"name": "桐光学園小学校",
+"qid": "Q17229290",
+"url": "http://www.tokoes.com/"
+},
+"B114315000010": {
+"name": "シュタイナー学園初等部",
+"qid": "Q11307990",
+"url": "http://www.steiner.ed.jp/"
+},
+"B114315000029": {
+"name": "ＬＣＡ国際小学校",
+"qid": "Q116804896",
+"url": "https://elementary.lca.ed.jp/"
+},
+"B114315000038": {
+"name": "相模女子大学小学部",
+"qid": "Q17224846",
+"url": "http://www.sagami-wu.ac.jp/sho/"
+},
+"B114320100019": {
+"name": "横須賀学院小学校",
+"qid": "Q11543520",
+"url": "http://www.yokosukagakuin.ac.jp/"
+},
+"B114320400016": {
+"name": "鎌倉女子大学初等部",
+"qid": "",
+"url": "https://www.kamakura-u.ac.jp/elementary/",
+"src": "jawiki"
+},
+"B114320400025": {
+"name": "清泉小学校",
+"qid": "",
+"url": "http://www.seisen-e.ac.jp/",
+"src": "jawiki"
+},
+"B114320500015": {
+"name": "湘南学園小学校",
+"qid": "",
+"url": "http://www.shogak.ac.jp/elementary/",
+"src": "jawiki"
+},
+"B114320500024": {
+"name": "湘南白百合学園小学校",
+"qid": "",
+"url": "http://www.shonan-shirayuri.ac.jp/syougakkou/",
+"src": "jawiki"
+},
+"B114320500033": {
+"name": "日本大学藤沢小学校",
+"qid": "",
+"url": "http://fujisawa.es.nihon-u.ac.jp/",
+"src": "jawiki"
+},
+"B114320600014": {
+"name": "湘南ライナス学園小学部",
+"qid": "",
+"url": ""
+},
+"B114320700013": {
+"name": "平和学園小学校",
+"qid": "",
+"url": "http://www.aletheia.ac.jp/",
+"src": "jawiki"
+},
+"B114320800012": {
+"name": "聖マリア小学校",
+"qid": "",
+"url": ""
+},
+"B114321200016": {
+"name": "七沢希望の丘初等学校",
+"qid": "Q11353592",
+"url": "http://www.nanasawa-kibou.jp/"
+},
+"B114321300015": {
+"name": "聖セシリア小学校",
+"qid": "Q17220951",
+"url": "http://www.cecilia.ac.jp/"
+},
+"B114334100010": {
+"name": "聖ステパノ学園小学校",
+"qid": "Q11290921",
+"url": "https://www.elizabeth-sh.jp/"
+},
+"B114338200010": {
+"name": "函嶺白百合学園小学校",
+"qid": "Q17240027",
+"url": "http://www.kanrei-shirayuri.ed.jp/p/"
+},
+"B114338200029": {
+"name": "恵明学園小学校",
+"qid": "",
+"url": ""
+},
+"C214310000018": {
+"name": "横浜きりん学園",
+"qid": "",
+"url": ""
+},
+"B115110000014": {
+"name": "新潟大学附属新潟小学校",
+"qid": "Q11502865",
+"url": "http://www.fuzoku-niigata.jp/contents_new/"
+},
+"B115110000023": {
+"name": "新潟大学附属長岡小学校",
+"qid": "Q11502866",
+"url": "https://www.nagaoka.ed.niigata-u.ac.jp/syo/"
+},
+"B115110000032": {
+"name": "上越教育大学附属小学校",
+"qid": "Q11360172",
+"url": "https://element.juen.ac.jp/"
+},
+"B116110000013": {
+"name": "富山大学教育学部附属小学校",
+"qid": "Q11456370",
+"url": "http://fes.u-toyama.ac.jp/"
+},
+"B116321106019": {
+"name": "片山学園初等科",
+"qid": "",
+"url": "https://katayamagakuen.com/",
+"src": "jawiki"
+},
+"B117110000012": {
+"name": "金沢大学人間社会学域学校教育学類附属小学校",
+"qid": "",
+"url": ""
+},
+"B117320100016": {
+"name": "北陸学院小学校",
+"qid": "Q11404418",
+"url": "https://www.hokurikugakuin.ac.jp/primary/"
+},
+"C218110000018": {
+"name": "福井大学教育学部附属義務教育学校",
+"qid": "",
+"url": ""
+},
+"B118310000017": {
+"name": "かつやま子どもの村小学校",
+"qid": "",
+"url": ""
+},
+"B119110000010": {
+"name": "山梨大学教育学部附属小学校",
+"qid": "",
+"url": ""
+},
+"B119310000016": {
+"name": "駿台甲府小学校",
+"qid": "",
+"url": "",
+"src": "rejected"
+},
+"B119310000025": {
+"name": "山梨学院小学校",
+"qid": "",
+"url": "",
+"src": "rejected"
+},
+"B119310000034": {
+"name": "南アルプス子どもの村小学校",
+"qid": "",
+"url": "http://www.kinokuni.ac.jp/",
+"src": "jawiki"
+},
+"B119310000043": {
+"name": "素和美小学校",
+"qid": "",
+"url": ""
+},
+"B120110000017": {
+"name": "信州大学教育学部附属長野小学校",
+"qid": "Q11386103",
+"url": "http://www.shinshu-u.ac.jp/faculty/fuzoku/nagano-sho/"
+},
+"B120110000026": {
+"name": "信州大学教育学部附属松本小学校",
+"qid": "Q11386100",
+"url": "http://shinshu-u-fuzoku.jp/msho/"
+},
+"B120320100011": {
+"name": "グリーン・ヒルズ小学校",
+"qid": "Q97999796",
+"url": "http://iizuna-gakuen.ed.jp/"
+},
+"B120320100020": {
+"name": "長野日本大学小学校",
+"qid": "Q21653910",
+"url": "http://www.nagano-nichidai.ed.jp/"
+},
+"B120320100039": {
+"name": "サミットアカデミー長聖小学校",
+"qid": "",
+"url": "https://www.naganochosei.ed.jp/elementary/",
+"src": "jawiki"
+},
+"B120320200010": {
+"name": "才教学園小学校",
+"qid": "Q97999798",
+"url": "http://www.saikyo-gakuen.ac.jp/"
+},
+"B120320200029": {
+"name": "インターナショナルスクールオブ長野小学部",
+"qid": "",
+"url": ""
+},
+"B120321700013": {
+"name": "サミットアカデミーエレメンタリースクール佐久",
+"qid": "",
+"url": "https://sakuchosei.ed.jp/es/es-manabi/",
+"src": "jawiki"
+},
+"B120321700022": {
+"name": "さやか星小学校",
+"qid": "",
+"url": "",
+"src": "rejected"
+},
+"B120330900012": {
+"name": "大日向小学校",
+"qid": "",
+"url": "https://www.jenaplanschool.ac.jp/news/news/20230403/",
+"src": "jawiki"
+},
+"B120341300015": {
+"name": "どんぐり向方小学校",
+"qid": "Q97999797",
+"url": "http://www.donguri-gakuen.jp/"
+},
+"C220332100013": {
+"name": "軽井沢風越学園",
+"qid": "",
+"url": "https://kazakoshi.ed.jp/aboutus/",
+"src": "jawiki"
+},
+"C221110000013": {
+"name": "岐阜大学教育学部附属小中学校",
+"qid": "",
+"url": "",
+"src": "rejected"
+},
+"B121320100010": {
+"name": "岐阜聖徳学園大学附属小学校",
+"qid": "",
+"url": "http://el.ha.shotoku.ac.jp/",
+"src": "jawiki"
+},
+"B121321400015": {
+"name": "帝京大学可児小学校",
+"qid": "",
+"url": "https://www.teikyo-kani-s.ed.jp/",
+"src": "jawiki"
+},
+"B122110000015": {
+"name": "静岡大学教育学部附属静岡小学校",
+"qid": "",
+"url": "http://fzk.ed.shizuoka.ac.jp/shizusho/",
+"src": "jawiki"
+},
+"B122110000024": {
+"name": "静岡大学教育学部附属浜松小学校",
+"qid": "",
+"url": "http://fzk.ed.shizuoka.ac.jp/hamasho/",
+"src": "jawiki"
+},
+"B122310000011": {
+"name": "静岡サレジオ小学校",
+"qid": "",
+"url": "",
+"src": "rejected"
+},
+"B122310000020": {
+"name": "東海大学付属静岡翔洋小学校",
+"qid": "Q17219536",
+"url": "http://www.fuzoku-syo.tokai.ed.jp/index.html/"
+},
+"B122310000039": {
+"name": "加藤学園暁秀初等学校",
+"qid": "Q11399137",
+"url": "http://www.katoh-net.ac.jp/Elementary/"
+},
+"B122310000048": {
+"name": "常葉大学教育学部附属橘小学校",
+"qid": "Q17221727",
+"url": "http://www.tokoha.ac.jp/fuzoku/"
+},
+"B122310000057": {
+"name": "聖隷クリストファー小学校",
+"qid": "Q141101417",
+"url": "https://www.seirei.ac.jp/scgs/"
+},
+"B123110000014": {
+"name": "愛知教育大学附属岡崎小学校",
+"qid": "Q11494056",
+"url": "https://www.op.aichi-edu.ac.jp/"
+},
+"B123110000023": {
+"name": "愛知教育大学附属名古屋小学校",
+"qid": "Q11494054",
+"url": "http://www.np.aichi-edu.ac.jp/"
+},
+"B123310000001": {
+"name": "椙山女学園大学附属小学校",
+"qid": "Q11540879",
+"url": "http://www.sugiyama-u.ac.jp/shogaku/"
+},
+"B123310000010": {
+"name": "南山大学附属小学校",
+"qid": "Q11407759",
+"url": "http://www.nanzan-p.ed.jp/"
+},
+"B123310000029": {
+"name": "名進研小学校",
+"qid": "",
+"url": "https://www.meishinken.ed.jp/",
+"src": "guess-verified"
+},
+"B123310000047": {
+"name": "瀬戸ＳＯＬＡＮ学園初等部",
+"qid": "",
+"url": ""
+},
+"B124110000013": {
+"name": "三重大学教育学部附属小学校",
+"qid": "",
+"url": ""
+},
+"B124320225017": {
+"name": "暁小学校",
+"qid": "Q11514845",
+"url": "https://www.akatsuki.ed.jp/akatsuki-e/"
+},
+"B124320525014": {
+"name": "津田学園小学校",
+"qid": "",
+"url": "https://tsudagakuen.ac.jp/",
+"src": "guess-verified"
+},
+"B125110000012": {
+"name": "滋賀大学教育学部附属小学校",
+"qid": "",
+"url": ""
+},
+"B126110000011": {
+"name": "京都教育大学附属桃山小学校",
+"qid": "",
+"url": ""
+},
+"C226110000018": {
+"name": "京都教育大学附属京都小中学校",
+"qid": "",
+"url": ""
+},
+"B126310000026": {
+"name": "両洋小学校",
+"qid": "",
+"url": ""
+},
+"B126310000035": {
+"name": "一燈園小学校",
+"qid": "Q11352938",
+"url": "http://www.ittoen.ed.jp/"
+},
+"B126310000044": {
+"name": "京都女子大学附属小学校",
+"qid": "Q17228294",
+"url": "http://www.kyoto-wu.ac.jp/fusho/"
+},
+"B126310000053": {
+"name": "京都聖母学院小学校",
+"qid": "Q11375675",
+"url": "http://www.seibo.ed.jp/kyoto-es/"
+},
+"B126310000062": {
+"name": "光華小学校",
+"qid": "Q11388546",
+"url": "http://ps.koka.ac.jp/"
+},
+"B126310000071": {
+"name": "京都文教小学校",
+"qid": "",
+"url": ""
+},
+"B126310000080": {
+"name": "立命館小学校",
+"qid": "Q11597807",
+"url": "http://www.ritsumei.ac.jp/primary/"
+},
+"B126310000099": {
+"name": "同志社小学校",
+"qid": "Q11414639",
+"url": "http://www.doshisha-ele.ed.jp/"
+},
+"B126310000106": {
+"name": "同志社国際学院初等部",
+"qid": "Q11414625",
+"url": "http://www.dia.doshisha.ac.jp/"
+},
+"B126310000115": {
+"name": "洛南高等学校附属小学校",
+"qid": "Q28683251",
+"url": "http://www.rakunan-e.ed.jp/"
+},
+"B126310000124": {
+"name": "ノートルダム学院小学校",
+"qid": "",
+"url": "https://www.notredame-e.ed.jp/",
+"src": "guess-verified"
+},
+"B127110000010": {
+"name": "大阪教育大学附属天王寺小学校",
+"qid": "",
+"url": "http://www.tennoji-e.oku.ed.jp/",
+"src": "jawiki"
+},
+"B127110000029": {
+"name": "大阪教育大学附属平野小学校",
+"qid": "",
+"url": "",
+"src": "rejected"
+},
+"B127110000038": {
+"name": "大阪教育大学附属池田小学校",
+"qid": "",
+"url": "",
+"src": "rejected"
+},
+"B127310000016": {
+"name": "追手門学院小学校",
+"qid": "",
+"url": "http://www.otemon-e.ed.jp/",
+"src": "jawiki"
+},
+"B127310000025": {
+"name": "城星学園小学校",
+"qid": "",
+"url": "http://www.josei.ed.jp/html-p/",
+"src": "jawiki"
+},
+"B127310000034": {
+"name": "大阪信愛学院小学校",
+"qid": "",
+"url": "https://www.osaka-shinai.ac.jp/",
+"src": "jawiki"
+},
+"B127310000043": {
+"name": "帝塚山学院小学校",
+"qid": "Q11481056",
+"url": "http://www.tezukayama.ac.jp/grade_school/"
+},
+"B127310000052": {
+"name": "建国小学校",
+"qid": "Q11486632",
+"url": "http://www.keonguk.ac.jp/"
+},
+"B127310000061": {
+"name": "城南学園小学校",
+"qid": "Q17215730",
+"url": "http://www.jonan.jp/es/"
+},
+"B127310000070": {
+"name": "大阪金剛インターナショナル小学校",
+"qid": "Q11646517",
+"url": "https://www.kongogakuen.ed.jp/"
+},
+"B127310000089": {
+"name": "賢明学院小学校",
+"qid": "",
+"url": "",
+"src": "rejected"
+},
+"B127310000098": {
+"name": "箕面自由学園小学校",
+"qid": "Q11603216",
+"url": "https://www.mino-jiyu.ed.jp/ps/"
+},
+"B127310000105": {
+"name": "ピーエル学園小学校",
+"qid": "",
+"url": ""
+},
+"B127310000114": {
+"name": "香里ヌヴェール学院小学校",
+"qid": "Q11441596",
+"url": "https://www.seibo.ed.jp/nevers-es/"
+},
+"B127310000123": {
+"name": "四條畷学園小学校",
+"qid": "Q11420030",
+"url": "http://www.shijonawate-gakuen.ac.jp/"
+},
+"B127310000132": {
+"name": "アサンプション国際小学校",
+"qid": "Q11611082",
+"url": "http://www.assumption.ed.jp/"
+},
+"B127310000141": {
+"name": "関西創価小学校",
+"qid": "Q11656268",
+"url": "http://www.kansai.soka.ed.jp/"
+},
+"B127310000150": {
+"name": "利晶学園小学校",
+"qid": "Q11275614",
+"url": "http://www.hatsushiba.ed.jp/primary/"
+},
+"B127310000169": {
+"name": "四天王寺小学校",
+"qid": "",
+"url": "http://www.shitennoji.ac.jp/primary/",
+"src": "jawiki"
+},
+"B127310000178": {
+"name": "関西大学初等部",
+"qid": "",
+"url": "",
+"src": "rejected"
+},
+"B128110000019": {
+"name": "兵庫教育大学附属小学校",
+"qid": "",
+"url": "",
+"src": "rejected"
+},
+"B128110000028": {
+"name": "神戸大学附属小学校",
+"qid": "",
+"url": "",
+"src": "rejected"
+},
+"B128310000015": {
+"name": "甲南小学校",
+"qid": "",
+"url": "http://www.konan-es.ed.jp/system/",
+"src": "jawiki"
+},
+"B128310000024": {
+"name": "神戸海星女子学院小学校",
+"qid": "Q17219215",
+"url": "http://www.kobekaisei.ed.jp/"
+},
+"B128310000033": {
+"name": "須磨浦小学校",
+"qid": "Q22119121",
+"url": "http://sumaura.ed.jp/school/"
+},
+"B128310000042": {
+"name": "愛徳学園小学校",
+"qid": "Q17190706",
+"url": "http://www.aitokugakuen.ed.jp/el/"
+},
+"B128310000051": {
+"name": "百合学院小学校",
+"qid": "Q11580704",
+"url": "http://www.yuri-gakuin.ac.jp/elem/"
+},
+"B128310000060": {
+"name": "甲子園学院小学校",
+"qid": "Q11577712",
+"url": "http://www.koshiengakuin-e.ed.jp/"
+},
+"B128310000079": {
+"name": "仁川学院小学校",
+"qid": "Q11376357",
+"url": "https://www.nigawa.ac.jp/elementary/"
+},
+"B128310000088": {
+"name": "小林聖心女子学院小学校",
+"qid": "Q11461834",
+"url": "http://www.oby-sacred-heart.ed.jp/"
+},
+"B128310000097": {
+"name": "雲雀丘学園小学校",
+"qid": "Q11660103",
+"url": "https://www.hibari.jp/els/"
+},
+"B128310000104": {
+"name": "関西学院初等部",
+"qid": "Q11656320",
+"url": "http://www.kwansei.ac.jp/elementary/"
+},
+"B128310000113": {
+"name": "高羽六甲アイランド小学校",
+"qid": "",
+"url": "https://takaha-youchien.ed.jp/school/",
+"src": "jawiki"
+},
+"B128310000122": {
+"name": "六瀬ほしのさと小学校",
+"qid": "",
+"url": ""
+},
+"B129110000018": {
+"name": "奈良教育大学附属小学校",
+"qid": "Q11445111",
+"url": "http://www.nara-edu.ac.jp/ES/"
+},
+"B129110000027": {
+"name": "奈良女子大学附属小学校",
+"qid": "Q11445042",
+"url": "http://www.nara-wu.ac.jp/fusyo/"
+},
+"B129310000014": {
+"name": "奈良育英グローバル小学校",
+"qid": "",
+"url": ""
+},
+"B129310000023": {
+"name": "帝塚山小学校",
+"qid": "Q11481059",
+"url": "http://www.tezukayama-e.ed.jp//"
+},
+"B129310000032": {
+"name": "天理小学校",
+"qid": "Q11443053",
+"url": "https://www.tenri-e.ed.jp/"
+},
+"B129310000041": {
+"name": "智辯学園奈良カレッジ小学部",
+"qid": "",
+"url": "http://www.chiben.ac.jp/naracollege/",
+"src": "jawiki"
+},
+"B129310000050": {
+"name": "奈良学園小学校",
+"qid": "",
+"url": "http://www.naragakuen.jp/tomigaoka/",
+"src": "jawiki"
+},
+"B129310000069": {
+"name": "近畿大学附属小学校",
+"qid": "",
+"url": "http://www.fes-kinder.kindai.ac.jp/fes/",
+"src": "jawiki"
+},
+"B130110000015": {
+"name": "和歌山大学教育学部附属小学校",
+"qid": "",
+"url": ""
+},
+"B130310000011": {
+"name": "きのくに子どもの村小学校",
+"qid": "",
+"url": ""
+},
+"B130310000020": {
+"name": "智辯学園和歌山小学校",
+"qid": "",
+"url": ""
+},
+"B130310000039": {
+"name": "うつほの杜学園小学校",
+"qid": "",
+"url": ""
+},
+"B131110000014": {
+"name": "鳥取大学附属小学校",
+"qid": "Q11674427",
+"url": "http://www.fuzoku.tottori-u.ac.jp/~fusho/"
+},
+"C232110000010": {
+"name": "島根大学教育学部附属義務教育学校",
+"qid": "",
+"url": ""
+},
+"B133110000012": {
+"name": "岡山大学附属小学校",
+"qid": "Q11472107",
+"url": "https://www.okayama-u.ac.jp/user/fusho/"
+},
+"B133310000018": {
+"name": "ノートルダム清心女子大学附属小学校",
+"qid": "Q17229697",
+"url": "http://www.ndsu-e.ed.jp/"
+},
+"B133310000027": {
+"name": "吉備高原のびのび小学校",
+"qid": "",
+"url": ""
+},
+"B133310000036": {
+"name": "朝日塾小学校",
+"qid": "Q11517467",
+"url": "http://www.asahijuku.ac.jp/"
+},
+"B133310000045": {
+"name": "就実小学校",
+"qid": "",
+"url": "https://www.shujitsu-e.ed.jp/",
+"src": "jawiki"
+},
+"B134110000011": {
+"name": "広島大学附属小学校",
+"qid": "Q11484505",
+"url": "https://home.hiroshima-u.ac.jp/fushou/"
+},
+"B134110000020": {
+"name": "広島大学附属東雲小学校",
+"qid": "Q11484507",
+"url": "http://www.hiroshima-u.ac.jp/shino/introduction/primary/"
+},
+"B134110000039": {
+"name": "広島大学附属三原小学校",
+"qid": "Q97721767",
+"url": "http://www.hiroshima-u.ac.jp/fmihara"
+},
+"B134310000017": {
+"name": "安田小学校",
+"qid": "Q28687775",
+"url": "https://yasuda-es.shodoshima.ed.jp/"
+},
+"B134310000026": {
+"name": "広島城北小学校",
+"qid": "",
+"url": ""
+},
+"B134310000035": {
+"name": "なぎさ公園小学校",
+"qid": "",
+"url": "http://www.tsuru-gakuen.ac.jp/",
+"src": "jawiki"
+},
+"B134310000044": {
+"name": "広島三育学院小学校",
+"qid": "",
+"url": "http://www.hsaniku.com/",
+"src": "jawiki"
+},
+"B134310000053": {
+"name": "福山暁の星小学校",
+"qid": "",
+"url": "http://www.akenohoshi.jp/",
+"src": "jawiki"
+},
+"B134310000062": {
+"name": "英数学館小学校",
+"qid": "",
+"url": "http://www.eisu-ejs.ac.jp/",
+"src": "jawiki"
+},
+"B134310000071": {
+"name": "ぎんがの郷小学校",
+"qid": "",
+"url": "",
+"src": "rejected"
+},
+"B134310000080": {
+"name": "広島三育学院大和小学校",
+"qid": "",
+"url": "http://www.hiroshimasaniku.net/elementary/",
+"src": "jawiki"
+},
+"B134310000099": {
+"name": "神石インターナショナルスクール",
+"qid": "",
+"url": ""
+},
+"B134310000106": {
+"name": "川北こどもの夢小学校",
+"qid": "",
+"url": ""
+},
+"B135110000010": {
+"name": "山口大学教育学部附属山口小学校",
+"qid": "Q11466740",
+"url": "http://www.ymg-es.yamaguchi-u.ac.jp/"
+},
+"C235110000017": {
+"name": "山口大学教育学部附属光義務教育学校",
+"qid": "",
+"url": "http://hikari-gakuen.edu.yamaguchi-u.ac.jp/",
+"src": "jawiki"
+},
+"B135310000016": {
+"name": "萩光塩学院小学校",
+"qid": "Q17216959",
+"url": "http://www.hagikoen.jp/"
+},
+"B136110000019": {
+"name": "鳴門教育大学附属小学校",
+"qid": "Q11675455",
+"url": "http://www.elesch.naruto-u.ac.jp/"
+},
+"B136320100013": {
+"name": "学校法人生光学園生光学園小学校",
+"qid": "",
+"url": ""
+},
+"B136320100022": {
+"name": "徳島文理小学校",
+"qid": "Q11489834",
+"url": "http://bunri-e.ed.jp/"
+},
+"B137110000018": {
+"name": "香川大学教育学部附属高松小学校",
+"qid": "Q11667289",
+"url": "http://www.ed.kagawa-u.ac.jp/~takasyo/"
+},
+"B137110000027": {
+"name": "香川大学教育学部附属坂出小学校",
+"qid": "Q11667284",
+"url": "http://www.ed.kagawa-u.ac.jp/~sakasho/"
+},
+"B138110000017": {
+"name": "愛媛大学教育学部附属小学校",
+"qid": "Q11493532",
+"url": "http://fusyo.edc.ehime-u.ac.jp/"
+},
+"B139110000016": {
+"name": "高知大学教育学部附属小学校",
+"qid": "",
+"url": "https://www.kochi-u.ac.jp/fusho/",
+"src": "jawiki"
+},
+"B139310000012": {
+"name": "高知小学校",
+"qid": "",
+"url": ""
+},
+"B139310000021": {
+"name": "とさ自由学校",
+"qid": "",
+"url": ""
+},
+"B140110000013": {
+"name": "福岡教育大学附属福岡小学校",
+"qid": "",
+"url": "",
+"src": "rejected"
+},
+"B140110000022": {
+"name": "福岡教育大学附属小倉小学校",
+"qid": "",
+"url": "",
+"src": "rejected"
+},
+"B140110000031": {
+"name": "福岡教育大学附属久留米小学校",
+"qid": "",
+"url": "",
+"src": "rejected"
+},
+"B140310000019": {
+"name": "敬愛小学校",
+"qid": "",
+"url": ""
+},
+"B140310000028": {
+"name": "明治学園小学校",
+"qid": "",
+"url": "https://meijigakuen.ed.jp/",
+"src": "guess-verified"
+},
+"B140310000037": {
+"name": "北九州子どもの村小学校",
+"qid": "",
+"url": ""
+},
+"B140310000046": {
+"name": "志明館小学校",
+"qid": "",
+"url": ""
+},
+"B140313000013": {
+"name": "福岡雙葉小学校",
+"qid": "Q11592961",
+"url": "http://www.fukuokafutaba.ed.jp/elementary/"
+},
+"B140313000022": {
+"name": "福岡海星女子学院附属小学校",
+"qid": "Q11592431",
+"url": "http://www.f-kaisei.ed.jp/shogakko/"
+},
+"B140313000031": {
+"name": "西南学院小学校",
+"qid": "Q11627320",
+"url": "http://www.seinan.ed.jp/es/"
+},
+"B140320500013": {
+"name": "飯塚日新館小学校",
+"qid": "Q20043053",
+"url": "http://elem.i-nisshinkan.com/"
+},
+"B140321600010": {
+"name": "麻生学園小学校",
+"qid": "Q17220862",
+"url": "http://www.el.aso.ac.jp/"
+},
+"B140322100013": {
+"name": "リンデンホールスクール小学部",
+"qid": "Q11348661",
+"url": "http://e.lindenhall.ed.jp/"
+},
+"B141110000012": {
+"name": "佐賀大学教育学部附属小学校",
+"qid": "Q11384634",
+"url": "http://fusho.pd.saga-u.ac.jp/"
+},
+"B142110000011": {
+"name": "長崎大学教育学部附属小学校",
+"qid": "Q11652438",
+"url": "http://www.edu.nagasaki-u.ac.jp/school/ele/"
+},
+"B142310000017": {
+"name": "聖マリア学院小学校",
+"qid": "Q11610900",
+"url": "https://seimaria.net/"
+},
+"B142310000026": {
+"name": "長崎南山小学校",
+"qid": "Q17225684",
+"url": "https://www.nagasakinanzan2.ed.jp/es/"
+},
+"B142310000035": {
+"name": "長崎精道小学校",
+"qid": "Q11652875",
+"url": "http://www.nagasaki-seido.ed.jp/"
+},
+"B142310000044": {
+"name": "精道三川台小学校",
+"qid": "",
+"url": ""
+},
+"B142310000053": {
+"name": "ながさき東そのぎ子ども村小学校",
+"qid": "",
+"url": ""
+},
+"B142310000062": {
+"name": "九州文化学園小学校",
+"qid": "",
+"url": ""
+},
+"B143110000010": {
+"name": "熊本大学教育学部附属小学校",
+"qid": "",
+"url": ""
+},
+"B144110000019": {
+"name": "大分大学教育学部附属小学校",
+"qid": "",
+"url": "",
+"src": "rejected"
+},
+"B144310000015": {
+"name": "明星小学校",
+"qid": "",
+"url": ""
+},
+"B145110000018": {
+"name": "宮崎大学教育学部附属小学校",
+"qid": "",
+"url": "http://www.miyazaki-u.ac.jp/fes/",
+"src": "jawiki"
+},
+"B145320331013": {
+"name": "尚学館小学校",
+"qid": "Q11464790",
+"url": "http://elementary-s.shogakkan.jp/"
+},
+"B146110000017": {
+"name": "鹿児島大学教育学部附属小学校",
+"qid": "Q11676521",
+"url": "http://www.edu.kagoshima-u.ac.jp/eschool/"
+},
+"B146310000013": {
+"name": "鹿児島三育小学校",
+"qid": "Q11676487",
+"url": "http://www.synapse.ne.jp/~saniku/"
+},
+"B146310000022": {
+"name": "池田学園池田小学校",
+"qid": "Q11551798",
+"url": "http://ikeda-p.ed.jp/"
+},
+"B146310000031": {
+"name": "神村学園初等部",
+"qid": "Q11590348",
+"url": "http://news.kamimura.ac.jp/el/"
+},
+"B147110000016": {
+"name": "琉球大学教育学部附属小学校",
+"qid": "Q11573661",
+"url": "http://www.els.u-ryukyu.ac.jp/"
+},
+"B147320500016": {
+"name": "沖縄カトリック小学校",
+"qid": "Q11552601",
+"url": "https://oces.catholic-okinawa.ed.jp/"
+},
+"B147320700014": {
+"name": "海星小学校",
+"qid": "",
+"url": ""
+},
+"B147321300016": {
+"name": "沖縄アミークスインターナショナル小学校",
+"qid": "",
+"url": "http://www.amicus.ed.jp/",
+"src": "jawiki"
+},
+"B147332700019": {
+"name": "沖縄三育小学校",
+"qid": "Q11552643",
+"url": "http://www.saniku.ac.jp/okinawa/el/"
+}
+}

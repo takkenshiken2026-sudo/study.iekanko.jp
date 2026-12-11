@@ -1,0 +1,85 @@
+"""公開前チェック（安全ゲート）。data/*.csv を基準のコミット（既定 HEAD）と比べ、生成ページも確かめる。
+usage: python3 scripts/check_update.py [基準のgit ref]   （リポジトリのルートで、build_shogaku.py の後に実行）
+結果: PASS（そのまま公開してよい）／HOLD（大きな変化。人が確認するまで公開しない）／FAIL（異常。公開しない）
+終了コード: PASS=0, HOLD=2, FAIL=1"""
+import csv, io, os, re, sys, glob, json, subprocess, datetime
+REF = sys.argv[1] if len(sys.argv) > 1 else 'HEAD'
+YEAR = datetime.date.today().year
+fail, hold, info = [], [], []
+KEYS = {'schools_master.csv': ['school_code'], 'schools_exam.csv': ['school_code'], 'school_fees.csv': ['school_code', 'source'],
+        'school_results.csv': ['school_code', 'entry_year', 'source'], 'school_hensachi.csv': ['school_code', 'source'],
+        'school_profile.csv': ['school_code', 'field'], 'school_pastexam.csv': ['school_code'], 'school_images.csv': ['school_code'],
+        'school_facts.csv': ['school_code', 'field', 'seq']}
+def old_rows(name):
+    try:
+        t = subprocess.run(['git', 'show', f'{REF}:data/{name}'], capture_output=True, text=True, check=True).stdout
+    except subprocess.CalledProcessError:
+        return None
+    return list(csv.DictReader(io.StringIO(t)))
+def num(v):
+    try: return float(v)
+    except (TypeError, ValueError): return None
+for name, key in KEYS.items():
+    p = os.path.join('data', name)
+    if not os.path.exists(p): fail.append(f'{name} がありません'); continue
+    new = list(csv.DictReader(open(p, encoding='utf-8')))
+    old = old_rows(name)
+    if old is None: info.append(f'{name}: 新しいファイル（{len(new)}行）'); continue
+    if len(old) and len(new) < len(old) * 0.95:
+        fail.append(f'{name}: 行数が {len(old)}→{len(new)} に5%以上減った')
+    k = lambda r: tuple(r.get(x, '') for x in key)
+    om = {k(r): r for r in old}; nm = {k(r): r for r in new}
+    ign = {'checked_on', 'retrieved_on'}
+    changed = sum(1 for kk, r in nm.items() if kk in om and any(r.get(c) != om[kk].get(c) for c in r if c not in ign))
+    added = len(set(nm) - set(om)); removed = len(set(om) - set(nm))
+    info.append(f'{name}: {len(old)}→{len(new)}行（変更{changed}・追加{added}・削除{removed}）')
+    if old and (changed + removed) > max(20, len(old) * 0.2):
+        hold.append(f'{name}: 既存行の2割超が変わった（変更{changed}・削除{removed}）')
+# 値の範囲チェック
+for r in csv.DictReader(open('data/school_fees.csv', encoding='utf-8')):
+    t = num(r['tuition_year'])
+    if t is not None and not (100000 <= t <= 3000000): fail.append(f'学費が範囲外: {r["school_code"]} 授業料{r["tuition_year"]}')
+    e = num(r['entrance_fee'])
+    if e is not None and not (0 <= e <= 2000000): fail.append(f'学費が範囲外: {r["school_code"]} 入学金{r["entrance_fee"]}')
+for r in csv.DictReader(open('data/school_hensachi.csv', encoding='utf-8')):
+    v = num(r['value'])
+    if v is not None and not (25 <= v <= 80): fail.append(f'偏差値が範囲外: {r["school_code"]} {r["value"]}')
+for r in csv.DictReader(open('data/school_results.csv', encoding='utf-8')):
+    a, e, ps = num(r['applicants']), num(r['examinees']), num(r['passed'])
+    if ps is not None and ps <= 0: fail.append(f'合格者数が0以下: {r["school_code"]} {r["entry_year"]}')
+    base = e or a
+    if ps and base and base / ps > 60: fail.append(f'倍率が異常: {r["school_code"]} {r["entry_year"]} {base / ps:.1f}倍')
+    if ps and base and base < ps: hold.append(f'志願/受験者数が合格者数より少ない: {r["school_code"]} {r["entry_year"]}')
+RANGE = {'founded': (1860, YEAR), 'students': (20, 3000), 'classes': (1, 8), 'station': (0, 30000)}
+for r in csv.DictReader(open('data/school_facts.csv', encoding='utf-8')):
+    f = r['field']
+    if f in RANGE:
+        v = num(r['num'])
+        if v is None or not (RANGE[f][0] <= v <= RANGE[f][1]): fail.append(f'{f} が範囲外: {r["school_code"]} {r["num"]}')
+    if f == 'location':
+        la, lo = map(float, r['value'].split(','))
+        if not (24 <= la <= 46 and 122 <= lo <= 146): fail.append(f'位置が日本の外: {r["school_code"]} {r["value"]}')
+    if f == 'exam_date':
+        d = datetime.date.fromisoformat(r['value'])
+        if not (YEAR - 2 <= d.year <= YEAR + 2): fail.append(f'試験日が範囲外: {r["school_code"]} {r["value"]}')
+    if f in ('photo', 'aerial') and not os.path.exists(r['value'].lstrip('/')): fail.append(f'画像がない: {r["value"]}')
+    if f == 'photo':
+        ev = json.loads(r['evidence'])
+        if not ev.get('license') or not ev.get('artist') or not r['source_url']: fail.append(f'写真の帰属表示が欠けている: {r["school_code"]}')
+# 生成ページ
+n_school = sum(1 for p in glob.glob('shogaku/*/*.html') if not p.endswith('index.html'))
+n_master = sum(1 for _ in csv.DictReader(open('data/schools_master.csv', encoding='utf-8')))
+if n_school != n_master: fail.append(f'学校ページ数 {n_school} が名簿 {n_master} と合わない')
+for p in glob.glob('shogaku/**/*.html', recursive=True):
+    t = open(p, encoding='utf-8').read()
+    if '</html>' not in t or re.search(r'>[^<]*\bNone\b[^<]*<', re.sub(r'<script.*?</script>', '', t, flags=re.S)):
+        fail.append(f'ページが壊れている／None が出ている: {p}'); break
+r = subprocess.run([sys.executable, 'scripts/check_links.py'], capture_output=True, text=True)
+info.append('リンク確認: ' + r.stdout.strip().splitlines()[-1])
+if r.returncode: fail.append('サイト内のリンク切れ・画像切れがある')
+print('\n'.join('  ' + x for x in info))
+for lab, xs in (('FAIL', fail), ('HOLD', hold)):
+    for x in xs[:40]: print(f'[{lab}] {x}')
+res = 'FAIL' if fail else 'HOLD' if hold else 'PASS'
+print('RESULT', res)
+sys.exit({'PASS': 0, 'HOLD': 2, 'FAIL': 1}[res])
