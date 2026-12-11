@@ -554,6 +554,7 @@ B112110000017,aerial,0,/assets/aerial/b112110000017.webp,18,公的データ,国�
 B112110000017,exam_date,1,2026-12-03,,公式,学校の公式資料（募集要項）,https://www.el.chiba-u.jp/,2026/12/3,中,2026-12-07
 B112110000017,exam_interview,,有,,公式,学校の公式資料,https://www.el.chiba-u.jp/,保護者面接,中,2026-12-11
 B112110000017,location,0,"35.629054,140.100433",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 449m,中,2026-12-11
+B112110000017,photo,1,/assets/photos/b112110000017.webp,,commons,Wikimedia Commons,"https://commons.wikimedia.org/wiki/File:Chiba_University,_Faculty_of_Education,_affiliated_Elementary_school.jpg","{""artist"": ""掬茶"", ""license"": ""CC BY-SA 3.0"", ""license_url"": ""https://creativecommons.org/licenses/by-sa/3.0"", ""title"": ""Chiba University, Faculty of Education, affiliated Elementary school.jpg"", ""how"": ""学校の近くで撮られた画像（位置情報と名前で照合）""}",中,2026-12-11
 B112110000017,station,1,みどり台駅（京成電鉄 千葉線）,504,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B112110000017,station,2,西千葉駅（JR総武線）,761,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B112110000017,station,3,天台駅（千葉都市モノレール 2号線）,1153,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
@@ -931,6 +932,7 @@ B113310300028,exam_individual,,有,,民間,お受験じょうほう（首都圏�
 B113310300028,exam_interview,,有,,公式,学校の公式資料・お受験じょうほう,https://ps.toyoeiwa.ac.jp/exam/guideline/,児童・保護者一緒,高,2026-12-11
 B113310300028,exam_paper,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/toyoeiwajogakuin/examination/,数量、記憶、比較、常識、推理、図形、模写,中,2026-12-11
 B113310300028,location,0,"35.661044,139.733631",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 81m,高,2026-12-11
+B113310300028,photo,1,/assets/photos/b113310300028.webp,,commons,Wikimedia Commons,https://commons.wikimedia.org/wiki/File:Toyo_Eiwa_Jogakuin2.jpg,"{""artist"": ""江戸村のとくぞう (Edomura no Tokuzo)"", ""license"": ""CC BY-SA 4.0"", ""license_url"": ""https://creativecommons.org/licenses/by-sa/4.0"", ""title"": ""Toyo Eiwa Jogakuin2.jpg"", ""how"": ""学校の近くで撮られた画像（位置情報と名前で照合）""}",中,2026-12-11
 B113310300028,station,1,六本木駅（東京メトロ日比谷線・都営大江戸線）,297,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113310300028,station,2,六本木一丁目駅（東京メトロ南北線）,654,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B113310300028,station,3,麻布十番駅（東京メトロ南北線・都営大江戸線）,759,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11

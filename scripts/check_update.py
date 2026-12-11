@@ -35,6 +35,20 @@ for name, key in KEYS.items():
     info.append(f'{name}: {len(old)}→{len(new)}行（変更{changed}・追加{added}・削除{removed}）')
     if old and (changed + removed) > max(20, len(old) * 0.2):
         hold.append(f'{name}: 既存行の2割超が変わった（変更{changed}・削除{removed}）')
+# 項目ごとの学校数が1割以上減っていないか（巡回の取りこぼしなどで、一部の項目だけ大きく減ることがある）
+def per_field(rows, fcol):
+    d = {}
+    for r in rows: d.setdefault(r[fcol], set()).add(r['school_code'])
+    return d
+for name in ('school_facts.csv', 'school_profile.csv'):
+    old = old_rows(name)
+    if not old: continue
+    new = list(csv.DictReader(open(os.path.join('data', name), encoding='utf-8')))
+    o, n = per_field(old, 'field'), per_field(new, 'field')
+    for f, sc in o.items():
+        m = len(n.get(f, ()))
+        if len(sc) >= 10 and m < len(sc) * 0.9:
+            hold.append(f'{name} の {f}: 載っている学校が {len(sc)}→{m} に1割以上減った')
 # 値の範囲チェック
 for r in csv.DictReader(open('data/school_fees.csv', encoding='utf-8')):
     t = num(r['tuition_year'])
