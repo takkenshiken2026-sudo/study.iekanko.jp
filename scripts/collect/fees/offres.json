@@ -1,0 +1,38 @@
+[
+{
+"school_code": "B113299900018",
+"entry_year": 2027,
+"exam_month": "2026年11月",
+"applicants": "1173",
+"examinees": "",
+"passed": "58",
+"applicants_m": "564",
+"applicants_f": "609",
+"passed_m": "29",
+"passed_f": "29",
+"disclosed": "公表",
+"source": "東京都教育委員会（都立小学校 入学者決定 応募状況・合格発表）",
+"source_type": "公式",
+"source_url": "https://www.kyoiku.metro.tokyo.lg.jp/admission/primary_school/20261130_01",
+"note": "一般枠。第1次抽選で男女各200名に絞った後、第2次（適性検査）受検者359名",
+"retrieved_on": "2026-12-10"
+},
+{
+"school_code": "B113299900018",
+"entry_year": 2026,
+"exam_month": "2025年11月",
+"applicants": "1275",
+"examinees": "",
+"passed": "59",
+"applicants_m": "662",
+"applicants_f": "613",
+"passed_m": "30",
+"passed_f": "29",
+"disclosed": "公表",
+"source": "東京都教育委員会（都立小学校 入学者決定 応募状況・合格発表）",
+"source_type": "公式",
+"source_url": "https://www.kyoiku.metro.tokyo.lg.jp/admission/primary_school/20261130_01",
+"note": "一般枠。第2次（適性検査）受検者358名（前年度値として公表）",
+"retrieved_on": "2026-12-10"
+}
+]
