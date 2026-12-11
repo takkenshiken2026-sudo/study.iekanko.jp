@@ -36,6 +36,8 @@ def practice_pages(age, label, mod, crumbs):
         for p in ps:
             if p["kind"] == "count":
                 assert isinstance(p["key"], int) and 1 <= p["key"] <= 10, p
+            elif p["kind"] == "cells":
+                assert p["key"] and p["svg"].count('class="cell"'), p
             else:
                 assert p["kind"] == "choice" and p["svg"].count('class="opt"') > p["key"] >= 0, p
         path = f"/youji/{age}/{slug}.html"

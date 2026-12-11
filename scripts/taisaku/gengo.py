@@ -148,9 +148,25 @@ def _same_len(rng):
                 svg=svg(body, 310), answer=f"{POS[opts.index(c)]}（{y(t)}・{y(c)}、どちらも{n}つ）", kind="choice", key=opts.index(c))
 
 
+def _nth(rng):
+    """名前の2ばんめ（3ばんめ）の音"""
+    while True:
+        k = rng.choice([2, 2, 3])
+        c = rng.choice([w for w in WORDS if len(y(w)) >= k])
+        snd = y(c)[k - 1]
+        pool = [w for w in WORDS if len(y(w)) < k or y(w)[k - 1] != snd]
+        if len(pool) >= 3:
+            break
+    opts = [c] + rng.sample(pool, 3)
+    rng.shuffle(opts)
+    body = choices(10, opts, size=120, draw=icon_in)
+    return dict(type="なんばんめの音", read=f"4つの絵の名前を言ってみましょう。名前の{k}ばんめの音が「{snd}」のものに○をつけましょう。",
+                svg=svg(body, 140), answer=f"{POS[opts.index(c)]}（{y(c)}）", kind="choice", key=opts.index(c))
+
+
 PLAN = {
     1: [lambda r: _count(r, 2, 3)] * 7 + [_head] * 7 + [_find] * 6,
-    2: [_shiritori] * 5 + [_tail] * 5 + [lambda r: _count(r, 3, 5)] * 5 + [_same_len] * 5,
+    2: [_shiritori] * 4 + [_tail] * 4 + [lambda r: _count(r, 3, 5)] * 4 + [_same_len] * 4 + [_nth] * 4,
     3: [_between] * 6 + [_longest] * 5 + [_shiritori] * 4 + [_same_len] * 5,
 }
 

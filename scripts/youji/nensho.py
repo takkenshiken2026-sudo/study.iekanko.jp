@@ -3,7 +3,7 @@
 SETS: [(slug, 名前, 説明, problems())]。problems() は20問のリスト。乱数の種を固定。
 """
 import random
-from draw import svg, area, scatter, answer_boxes, choices, icon_in, color_in, unique_problems, W, double
+from draw import grid, tap_cells, svg, area, scatter, answer_boxes, choices, icon_in, color_in, unique_problems, W, double
 from icons import use, COUNTABLE, COLORS
 from common import uniq_problems, shape, SHAPES, SHAPE_YOMI, dot_box, dot_rows, COLOR_OF
 
@@ -156,6 +156,49 @@ def _naniiro(rng):
                 svg=svg(body, 150), answer=f"{POS[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
 
 
+def _ue(rng):
+    """たなの うえ・した"""
+    a, b = rng.sample(NAME_POOL, 2)
+    body = area(170, 10, 260, 250)
+    body += '<rect x="200" y="20" width="200" height="230" rx="6" fill="#fff" stroke="#a1662f" stroke-width="6"/><path d="M200 135 H400" stroke="#a1662f" stroke-width="6"/>'
+    body += use(a, 250, 35, 95) + use(b, 250, 148, 95)
+    up = rng.random() < .5
+    opts = [a, b]
+    rng.shuffle(opts)
+    t = a if up else b
+    body += choices(280, opts, size=120, draw=icon_in)
+    w = "うえ" if up else "した"
+    return dict(type="うえ・した", read=f"たなの {w}の だんに あるのは どっちかな。○をつけましょう。",
+                svg=svg(body, 410), answer=f"{['ひだり', 'みぎ'][opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
+
+
+def _naka(rng):
+    """はこの なか・そと"""
+    a, b = rng.sample(NAME_POOL, 2)
+    body = area(80, 10, 440, 220)
+    body += '<path d="M120 90 L120 215 L330 215 L330 90" fill="#f3e3c3" stroke="#a1662f" stroke-width="5" stroke-linejoin="round"/>'
+    body += use(a, 175, 105, 100) + use(b, 380, 115, 100)
+    inside = rng.random() < .5
+    opts = [a, b]
+    rng.shuffle(opts)
+    t = a if inside else b
+    body += choices(250, opts, size=120, draw=icon_in)
+    w = "なか" if inside else "そと"
+    return dict(type="なか・そと", read=f"はこの {w}に あるのは どっちかな。○をつけましょう。",
+                svg=svg(body, 380), answer=f"{['ひだり', 'みぎ'][opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
+
+
+def _onaji_basho(rng):
+    """2×2のマスの、おなじ ばしょに ○"""
+    cells = sorted(rng.sample([(0, 0), (0, 1), (1, 0), (1, 1)], rng.choice([1, 1, 2])))
+    size = 180
+    rx = W - 70 - size
+    body = area(20, 5, W - 40, size + 30) + grid(set(cells), 70, 20, size, 2, "dot") + grid(set(), rx, 20, size, 2) + tap_cells(rx, 20, size, 2)
+    name = [["ひだりうえ", "みぎうえ"], ["ひだりした", "みぎした"]]
+    return dict(type="おなじばしょ", read="ひだりの ●と おなじ ばしょに なるように、みぎの マスを タップして ○を かきましょう。",
+                svg=svg(body, size + 40), answer="・".join(name[r][c] for r, c in cells) + "のマス", kind="cells", key=[list(x) for x in cells])
+
+
 def _sets():
     def make(seed, plan):
         return lambda: uniq_problems(random.Random(seed), plan)
@@ -166,6 +209,8 @@ def _sets():
          make("nensho-katachi", [_same_pic] * 5 + [_shape] * 4 + [_color] * 3 + [_size] * 4 + [_nagai] * 4)),
         ("kotoba", "ことば・なかま", "ものの名前・たべもの のりもの どうぶつ・なにいろ",
          make("nensho-kotoba", [_name] * 7 + [_group] * 7 + [_naniiro] * 6)),
+        ("ichi", "いち", "うえ・した・なか・そと・おなじ ばしょ",
+         make("nensho-ichi", [_ue] * 7 + [_naka] * 7 + [_onaji_basho] * 6)),
     ]
 
 

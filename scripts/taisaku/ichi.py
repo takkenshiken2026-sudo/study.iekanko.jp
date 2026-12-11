@@ -124,9 +124,39 @@ def _rot_pos(rng, times=1):
                 answer="、".join(_place(r, c) for r, c in key), kind="cells", key=key)
 
 
+def _route(rng, steps=2):
+    """スタートから、右・上などに○つ進んだところにあるもの"""
+    n = 4
+    names = rng.sample(POOL, n * n)
+    while True:
+        r, c = rng.randrange(n), rng.randrange(n)
+        moves = []
+        rr, cc = r, c
+        for d in rng.sample(list(DIRS), steps):
+            k = rng.randint(1, 2)
+            nr, nc = rr + DIRS[d][0] * k, cc + DIRS[d][1] * k
+            moves.append((d, k)); rr, cc = nr, nc
+            ok_path = 0 <= rr < n and 0 <= cc < n
+            if not ok_path:
+                break
+        if ok_path and (rr, cc) != (r, c) and not ({"右", "左"} <= {d for d, _ in moves} or {"上", "下"} <= {d for d, _ in moves}):
+            break
+    ans = names[rr * n + cc]
+    opts = [ans] + rng.sample([x for x in names if x not in (ans, names[r * n + c])], 3)
+    rng.shuffle(opts)
+    size, x0 = 280, (W - 280) / 2
+    cell = size / n
+    body = area(x0 - 15, 5, size + 30, size + 30) + icon_grid(names, x0, 20, size, n)
+    body += f'<rect x="{x0 + c * cell + 3:.1f}" y="{20 + r * cell + 3:.1f}" width="{cell - 6:.1f}" height="{cell - 6:.1f}" rx="6" fill="none" stroke="#e5484d" stroke-width="5"/>'
+    body += choices(size + 55, opts, size=105, draw=icon_in)
+    way = "、それから".join(f"{d}に{k}つ" for d, k in moves)
+    return dict(type="みちじゅん", read=f"赤いわくの{names[r * n + c]}から、{way}すすみます。ついたところにあるものはどれですか。下からえらんで○をつけましょう。",
+                svg=svg(body, size + 175), answer=f"{POS[opts.index(ans)]}（{ans}）", kind="choice", key=opts.index(ans))
+
+
 PLAN = {
     1: [_direction] * 5 + [lambda r: _diff(r, 3, 1)] * 5 + [_nanbanme] * 5 + [_heya] * 5,
-    2: [lambda r: _copy(r, 4, 4)] * 5 + [_coord] * 5 + [lambda r: _diff(r, 4, 1)] * 5 + [_rot_pos] * 5,
+    2: [lambda r: _copy(r, 4, 4)] * 4 + [_coord] * 4 + [lambda r: _diff(r, 4, 1)] * 4 + [_rot_pos] * 4 + [_route] * 4,
     3: [lambda r: _copy(r, 5, 6)] * 5 + [lambda r: _direction(r, True)] * 5 + [lambda r: _diff(r, 4, 2)] * 5 + [lambda r: _rot_pos(r, 2)] * 5,
 }
 

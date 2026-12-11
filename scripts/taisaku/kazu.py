@@ -169,9 +169,30 @@ def _each(rng):
                 svg=svg(body, 330), answer=f"{k * m}こ（{m}こずつ{k}ひき分）", kind="count", key=k * m)
 
 
+def _dot10(v, x, y, s):
+    """●を5こずつの列に（10まで）"""
+    rows = [min(5, v - i) for i in range(0, v, 5)]
+    g = s / 6.2
+    y0 = y + s / 2 - (len(rows) - 1) * g * .6
+    return "".join(f'<circle cx="{x + s / 2 - (n - 1) * g / 2 + i * g:.1f}" cy="{y0 + ri * g * 1.2:.1f}" r="{g * .36:.1f}" fill="#333"/>'
+                   for ri, n in enumerate(rows) for i in range(n))
+
+
+def _make10(rng):
+    """左の●と合わせて10になる四角"""
+    a = rng.randint(2, 8)
+    t = 10 - a
+    opts = [t] + rng.sample([v for v in range(1, 10) if v != t and abs(v - t) <= 3], 3)
+    rng.shuffle(opts)
+    body = area(225, 8, 150, 150) + f'<rect x="240" y="20" width="120" height="120" rx="8" fill="#fff" stroke="#9a9488" stroke-width="2"/>' + _dot10(a, 240, 20, 120)
+    body += choices(180, opts, size=110, draw=lambda v, x, y, s: _dot10(v, x, y, s))
+    return dict(type="あわせて10", read="上の●と合わせると、ちょうど10こになる四角はどれですか。○をつけましょう。",
+                svg=svg(body, 300), answer=f"{POS[opts.index(t)]}（{a}こと{t}こで10こ）", kind="choice", key=opts.index(t))
+
+
 PLAN = {
     1: [_count] * 5 + [_compare] * 5 + [_same] * 5 + [_most] * 5,
-    2: [_mixed] * 5 + [_diff] * 5 + [_add] * 5 + [_ten] * 5,
+    2: [_mixed] * 4 + [_diff] * 4 + [_add] * 4 + [_ten] * 4 + [_make10] * 4,
     3: [_share] * 5 + [_remain] * 5 + [_change] * 5 + [_each] * 5,
 }
 

@@ -120,6 +120,23 @@ def _blackbox(rng, two=False):
     return dict(type="かわる箱", read=read, svg=svg(body, h), answer=a_txt, kind="count", key=ans)
 
 
+def _swap(rng):
+    """お約束でとりかえる（AがBいくつ分）"""
+    a, b = rng.sample(FRUITS, 2)
+    r = rng.choice([2, 3])
+    n = rng.choice([2, 3]) if r == 2 else 2
+    if n * r > 10:
+        n = 2
+    body = area(20, 10, W - 40, 110) + use(a, 60, 25, 80)
+    body += '<text x="175" y="80" font-size="40" text-anchor="middle" fill="#555">＝</text>'
+    body += "".join(use(b, 215 + i * 85, 25, 80) for i in range(r))
+    body += area(20, 130, W - 40, 110) + "".join(use(a, 60 + i * 85, 145, 80) for i in range(n))
+    body += f'<text x="{60 + n * 85 + 30}" y="200" font-size="40" fill="#555">＝ ？</text>'
+    body += answer_boxes(262)
+    return dict(type="とりかえっこ", read=f"{a}1こは、{b}{r}こととりかえられます（上のお約束）。{a}{n}こは、{b}いくつととりかえられますか。その数だけ、下の四角に○をかきましょう。",
+                svg=svg(body, 320), answer=f"{n * r}こ（{a}1こ＝{b}{r}こ。{n}こ分）", kind="count", key=n * r)
+
+
 def _wheel(rng, k=1):
     """まるい台に4つの絵。矢印の向きにk回まわすと、いちばん上に来るもの"""
     items = rng.sample(ITEMS, 4)  # 0=上 1=右 2=下 3=左（時計まわりの順）
@@ -174,8 +191,8 @@ def _numseq(rng, hard=False):
 PLAN = {
     1: [lambda r: _series(r, "AB")] * 4 + [lambda r: _series(r, "ABC")] * 4 + [lambda r: _weigh(r, 2)] * 6 + [_numseq] * 6,
     2: [lambda r: _series(r, r.choice(["AAB", "ABB"]))] * 4 + [lambda r: _weigh(r, 3)] * 5 + [_blackbox] * 5 + [_wheel] * 6,
-    3: [lambda r: _series(r, r.choice(["ABBC", "AABB", "ABCC"]))] * 4 + [lambda r: _weigh(r, 4)] * 4 + [lambda r: _blackbox(r, True)] * 6
-       + [lambda r: _wheel(r, rng_k(r))] * 3 + [lambda r: _numseq(r, True)] * 3,
+    3: [lambda r: _series(r, r.choice(["ABBC", "AABB", "ABCC"]))] * 3 + [lambda r: _weigh(r, 4)] * 3 + [lambda r: _blackbox(r, True)] * 4
+       + [lambda r: _wheel(r, rng_k(r))] * 3 + [lambda r: _numseq(r, True)] * 3 + [_swap] * 4,
 }
 
 

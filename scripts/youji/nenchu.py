@@ -5,6 +5,7 @@ SETS: [(slug, 名前, 説明, problems())]。乱数の種を固定。
 import random
 from draw import svg, area, scatter, answer_boxes, choices, icon_in, unique_problems, W, double
 from icons import use, COUNTABLE, YOMI
+from ichi import _direction, _copy  # 位置の問題（受験対策ガイドと共通の作り方）
 from common import uniq_problems, shape, silhouette, SIL, dot_box, half_pic
 
 POS = ["いちばん左", "左から2番目", "左から3番目", "いちばん右"]
@@ -222,6 +223,18 @@ def _chishiki():
     return out
 
 
+def _nanbanme5(rng):
+    """5つならんだ絵の、ひだり（みぎ）から なんばんめ"""
+    names = rng.sample(KAGE, 5)
+    side = rng.choice(["ひだり", "みぎ"])
+    k = rng.randint(1, 4)
+    t = k - 1 if side == "ひだり" else 5 - k
+    body = choices(20, names, size=96, draw=icon_in)
+    body += '<text x="40" y="142" font-size="18" fill="#555">ひだり</text><text x="560" y="142" font-size="18" fill="#555" text-anchor="end">みぎ</text>'
+    return dict(type="なんばんめ", read=f"{side}から {k}ばんめに あるものに ○を つけましょう。",
+                svg=svg(body, 152), answer=f"{names[t]}（{side}から{k}ばんめ）", kind="choice", key=t)
+
+
 def _sets():
     def make(seed, plan):
         return lambda: uniq_problems(random.Random(seed), plan)
@@ -232,6 +245,8 @@ def _sets():
          make("nenchu-katachi", [_kage] * 5 + [_half] * 5 + [_count_shape] * 5 + [_long] * 5)),
         ("kotoba", "ことば", "はじめのおと・おわりのおと・おとのかず・なかまはずれ",
          make("nenchu-kotoba", [_head] * 5 + [_tail] * 5 + [_sounds] * 5 + [_odd] * 5)),
+        ("ichi", "いち・じゅんばん", "なんばんめ・となりにあるもの・おなじ ばしょに しるし",
+         make("nenchu-ichi", [_nanbanme5] * 7 + [_direction] * 7 + [lambda r: _copy(r, 3, 2)] * 6)),
         ("chishiki", "ちしき", "動物・道具・たべもの・自然・くらべる（おもい・大きい・はやい・ながい）", _chishiki),
     ]
 

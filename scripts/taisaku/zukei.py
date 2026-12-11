@@ -280,10 +280,26 @@ def _fold(rng):
                 svg=svg(body, 320), answer=POS[opts.index(ans)], kind="choice", key=opts.index(ans))
 
 
+def _mirror_dots(rng, n=4, k=4):
+    """左の線を、まん中の鏡にうつしたように右へかく"""
+    while True:
+        p = _dot_copy(rng, n, k)
+        segs = [((a[0], a[1]), (b[0], b[1])) for a, b in p["key"]]
+        mir = [((a[0], n - 1 - a[1]), (b[0], n - 1 - b[1])) for a, b in segs]
+        if sorted(map(sorted, mir)) != sorted(map(sorted, segs)):  # 左右対称の形は「うつす」と同じになるので使わない
+            break
+    size = 200
+    body = area(20, 10, W - 40, size + 40) + dots(segs, 60, 30, size, n) + dots([], W - 60 - size, 30, size, n, target=True)
+    body += f'<rect x="{W / 2 - 6}" y="18" width="12" height="{size + 24}" rx="4" fill="#7cc4fa" stroke="#333" stroke-width="2"/>'
+    return dict(type="かがみうつし", read="まん中にたてに鏡があります。左の線が鏡にうつると、右がわにはどう見えますか。右の点に線をかきましょう。",
+                svg=svg(body, size + 60), answer="左の形を、左右を入れかえてかけていれば正解（鏡のがわから見て同じ形）",
+                kind="dots", key=[[list(a), list(b)] for a, b in mir])
+
+
 PLAN = {
     1: [_same] * 7 + [_count_shapes] * 7 + [_layer] * 6,
     2: [_rotate] * 5 + [_mirror] * 5 + [_dot_copy] * 5 + [_piece] * 5,
-    3: [_overlay] * 5 + [lambda r: _rotate(r, 2)] * 5 + [lambda r: _dot_copy(r, 5, 7)] * 5 + [_fold] * 5,
+    3: [_overlay] * 4 + [lambda r: _rotate(r, 2)] * 4 + [lambda r: _dot_copy(r, 5, 7)] * 4 + [_fold] * 4 + [_mirror_dots] * 4,
 }
 
 

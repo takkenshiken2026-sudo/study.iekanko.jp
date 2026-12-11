@@ -4,7 +4,7 @@
 import random
 from draw import svg, area, scatter, choices, icon_in, unique_problems, W, double
 from icons import use, COUNTABLE, YOMI
-from common import uniq_problems, text_in, numeral_in, dot_rows
+from common import uniq_problems, text_in, numeral_in, dot_rows, clock
 
 POS = ["いちばん左", "左から2番目", "左から3番目", "いちばん右"]
 EASY = {k: v for k, v in YOMI.items() if not any(c in v for c in "ゃゅょっー")}
@@ -127,12 +127,52 @@ def _ato10(rng):
                 svg=svg(body, 295), answer=f"{POS[opts.index(ans)]}（{ans}。いま●{n}こ）", kind="choice", key=opts.index(ans))
 
 
+def _nanji(rng):
+    """とけいを読む（ちょうど○じ）"""
+    h = rng.randint(1, 12)
+    opts = [h] + rng.sample([v for v in range(1, 13) if v != h], 3)
+    rng.shuffle(opts)
+    body = area(210, 8, 180, 180) + clock(h, 0, 220, 18, 160)
+    body += choices(205, opts, size=110, draw=lambda v, x, y, s: text_in(f"{v}じ", x, y, s))
+    return dict(type="なんじ", read="とけいは、なんじをさしていますか。○をつけましょう。（みじかいはりが「じ」をあらわします）",
+                svg=svg(body, 330), answer=f"{POS[opts.index(h)]}（{h}じ）", kind="choice", key=opts.index(h))
+
+
+def _dono(rng):
+    """○じの とけいは どれ（長い針と短い針の取りちがえも入れる）"""
+    h = rng.choice([v for v in range(1, 12)])
+    others = rng.sample([v for v in range(1, 13) if v != h], 2)
+    opts = [(h, 0), (12, h * 5)] + [(v, 0) for v in others]  # 2つめは針を取りちがえた時計
+    rng.shuffle(opts)
+    body = choices(15, opts, size=130, draw=lambda o, x, y, s: clock(o[0], o[1], x + 5, y + 5, s - 10))
+    return dict(type="どのとけい", read=f"{h}じのとけいは、どれですか。○をつけましょう。",
+                svg=svg(body, 160), answer=f"{POS[opts.index((h, 0))]}（みじかいはりが{h}、ながいはりが12）", kind="choice", key=opts.index((h, 0)))
+
+
+def _han(rng):
+    """○じはん"""
+    h = rng.randint(1, 11)
+    cand = [(h, "はん"), (h + 1, "はん"), (h, "")]
+    if h != 6:
+        cand.append((6, "はん") if h + 1 != 6 else (7, "はん"))
+    else:
+        cand.append((5, "はん"))
+    opts = cand[:4]
+    rng.shuffle(opts)
+    body = area(210, 8, 180, 180) + clock(h, 30, 220, 18, 160)
+    body += choices(205, opts, size=118, draw=lambda o, x, y, s: text_in(f"{o[0]}じ{o[1]}", x, y, s))
+    return dict(type="なんじはん", read="とけいは、なんじをさしていますか。○をつけましょう。",
+                svg=svg(body, 340), answer=f"{POS[opts.index((h, 'はん'))]}（{h}じはん。みじかいはりは{h}と{h + 1}のあいだ）", kind="choice", key=opts.index((h, "はん")))
+
+
 def _sets():
     def make(seed, plan):
         return lambda: uniq_problems(random.Random(seed), plan)
     return [
         ("hiragana", "ひらがな", "絵の名前を読む・はじめの字・ぬけている字・おわりの字",
          make("nencho-hiragana", [_read] * 6 + [_head_char] * 5 + [_missing] * 5 + [_tail_char] * 4)),
+        ("tokei", "とけい", "なんじ・なんじはん・○じのとけいをえらぶ",
+         make("nencho-tokei", [_nanji] * 8 + [_dono] * 6 + [_han] * 6)),
         ("suuji", "すうじ", "すうじと同じ数・かぞえてすうじをえらぶ・すうじのならび・あといくつで10",
          make("nencho-suuji", [_num_to_dots] * 5 + [_dots_to_num] * 5 + [_num_seq] * 5 + [_ato10] * 5)),
     ]

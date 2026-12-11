@@ -91,3 +91,23 @@ def half_pic(icon_svg, x, y, size, uid):
     return (f'<defs>{cp}</defs><g clip-path="url(#{uid})">{icon_svg}</g>'
             f'<rect x="{x + size / 2:.1f}" y="{y:.1f}" width="{size / 2:.1f}" height="{size:.1f}" fill="#fff" stroke="#9a9488" stroke-width="2" stroke-dasharray="6 5"/>'
             f'<text x="{x + size * .75:.1f}" y="{y + size * .62:.1f}" font-size="{size * .35:.1f}" text-anchor="middle" fill="#9a9488">？</text>')
+
+
+def clock(h, m, x, y, size):
+    """アナログ時計。短い針（時）と長い針（分）。左上 (x, y)・一辺 size"""
+    import math
+    cx, cy, r = x + size / 2, y + size / 2, size * .46
+    out = [f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="#fff" stroke="#333" stroke-width="4"/>']
+    for k in range(1, 13):
+        a = math.radians(k * 30 - 90)
+        out.append(f'<text x="{cx + r * .78 * math.cos(a):.1f}" y="{cy + r * .78 * math.sin(a) + r * .09:.1f}" font-size="{r * .24:.1f}" text-anchor="middle" fill="#333">{k}</text>')
+    for k in range(60):
+        if k % 5:
+            a = math.radians(k * 6 - 90)
+            out.append(f'<circle cx="{cx + r * .93 * math.cos(a):.1f}" cy="{cy + r * .93 * math.sin(a):.1f}" r="{r * .015:.1f}" fill="#9a9488"/>')
+    ha = math.radians(((h % 12) + m / 60) * 30 - 90)
+    ma = math.radians(m * 6 - 90)
+    out.append(f'<path d="M{cx:.1f} {cy:.1f} L{cx + r * .5 * math.cos(ha):.1f} {cy + r * .5 * math.sin(ha):.1f}" stroke="#333" stroke-width="{r * .09:.1f}" stroke-linecap="round"/>')
+    out.append(f'<path d="M{cx:.1f} {cy:.1f} L{cx + r * .8 * math.cos(ma):.1f} {cy + r * .8 * math.sin(ma):.1f}" stroke="#e5484d" stroke-width="{r * .05:.1f}" stroke-linecap="round"/>')
+    out.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r * .06:.1f}" fill="#333"/>')
+    return "".join(out)
