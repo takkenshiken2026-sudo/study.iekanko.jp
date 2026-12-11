@@ -722,8 +722,9 @@ B112310000040,events,7,芸術鑑賞会,,official,公式サイト,https://www.kon
 B112310000040,events,8,6年生を送る会,,official,公式サイト,https://www.konodai-gs.ac.jp/elementary/el_life/el_event/,行事名のみ（語彙照合）,中,2026-12-11
 B112310000040,exam_age,,なし,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/konodaijoshigakuin/examination/,,中,2026-12-11
 B112310000040,exam_behavior,,有,,公式,学校の公式資料・お受験じょうほう,https://www.konodai-gs.ac.jp/elementary/el_student/el_exam/,指示行動、体育着の片付け、集団ゲーム など 25～,高,2026-12-11
-B112310000040,exam_date,1,2026-10-24,,公式,学校の公式資料（募集要項）,https://www.konodai-gs.ac.jp/elementary/el_student/el_exam/,第1回 ペーパー・行動観察 2026/10/24（午前2回に分けて）・面接 10/25／第2回 日程は画像から判読できず,中,2026-12-07
-B112310000040,exam_date,2,2026-10-25,,公式,学校の公式資料（募集要項）,https://www.konodai-gs.ac.jp/elementary/el_student/el_exam/,第1回 ペーパー・行動観察 2026/10/24（午前2回に分けて）・面接 10/25／第2回 日程は画像から判読できず,中,2026-12-07
+B112310000040,exam_date,1,2026-10-24,,公式,学校の公式資料（募集要項）,https://www.konodai-gs.ac.jp/elementary/el_student/el_exam/,第1回 ペーパー・行動観察 2026-10-24（午前中に2回に分けて）・面接 10-25（9:00〜受験番号順）／第2回 ペーパー・行動観察・面接 2026-11-15（午前中）,中,2026-12-11
+B112310000040,exam_date,2,2026-10-25,,公式,学校の公式資料（募集要項）,https://www.konodai-gs.ac.jp/elementary/el_student/el_exam/,第1回 ペーパー・行動観察 2026-10-24（午前中に2回に分けて）・面接 10-25（9:00〜受験番号順）／第2回 ペーパー・行動観察・面接 2026-11-15（午前中）,中,2026-12-11
+B112310000040,exam_date,3,2026-11-15,,公式,学校の公式資料（募集要項）,https://www.konodai-gs.ac.jp/elementary/el_student/el_exam/,第1回 ペーパー・行動観察 2026-10-24（午前中に2回に分けて）・面接 10-25（9:00〜受験番号順）／第2回 ペーパー・行動観察・面接 2026-11-15（午前中）,中,2026-12-11
 B112310000040,exam_exercise,,無,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/konodaijoshigakuin/examination/,個別 無,中,2026-12-11
 B112310000040,exam_individual,,無,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/konodaijoshigakuin/examination/,面接 有 児童・保護者一緒,中,2026-12-11
 B112310000040,exam_interview,,有,,公式,学校の公式資料・お受験じょうほう,https://www.konodai-gs.ac.jp/elementary/el_student/el_exam/,児童・保護者一緒,高,2026-12-11
@@ -825,6 +826,10 @@ B112310000086,station,1,東清川駅（JR久留里線）,4289,公的データ,�
 B112310000086,station,2,上総清川駅（JR久留里線）,4813,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B112310000086,station,3,横田駅（JR久留里線）,4857,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B112310000095,aerial,0,/assets/aerial/b112310000095.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
+B112310000095,exam_date,1,2026-11-18,,公式,学校の公式資料（募集要項）,https://www.mis.ed.jp/jp/apply/admissionsprocess/,帰国生以外の日本人 2026-11-18・11-19のいずれか1日（学校指定）／外国籍・二重国籍・帰国生の1年生 2026-11-21,中,2026-12-11
+B112310000095,exam_date,2,2026-11-19,,公式,学校の公式資料（募集要項）,https://www.mis.ed.jp/jp/apply/admissionsprocess/,帰国生以外の日本人 2026-11-18・11-19のいずれか1日（学校指定）／外国籍・二重国籍・帰国生の1年生 2026-11-21,中,2026-12-11
+B112310000095,exam_date,3,2026-11-21,,公式,学校の公式資料（募集要項）,https://www.mis.ed.jp/jp/apply/admissionsprocess/,帰国生以外の日本人 2026-11-18・11-19のいずれか1日（学校指定）／外国籍・二重国籍・帰国生の1年生 2026-11-21,中,2026-12-11
+B112310000095,exam_interview,,有,,公式,学校の公式資料,https://www.mis.ed.jp/jp/apply/admissionsprocess/,保護者面接,中,2026-12-11
 B112310000095,location,0,"35.648223,140.049138",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 118m,高,2026-12-11
 B112310000095,station,1,海浜幕張駅（JR京葉線）,646,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B112310000095,station,2,幕張駅（JR総武線）,1481,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
@@ -1301,9 +1306,12 @@ B113311200063,events,2,遠足,,official,公式サイト,https://www.denenchofufu
 B113311200063,events,3,水泳指導,,official,公式サイト,https://www.denenchofufutaba.ed.jp/elementary/life/year.html,行事名のみ（語彙照合）,中,2026-12-11
 B113311200063,exam_age,,あり,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/denenchofufutaba/examination/,,中,2026-12-11
 B113311200063,exam_behavior,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/denenchofufutaba/examination/,運動 無,中,2026-12-11
+B113311200063,exam_date,1,2026-10-20,,公式,学校の公式資料（募集要項）,https://www.denenchofufutaba.ed.jp/elementary/admissions/setsumeikai.html,面接 2026-10-20〜10-24のうち1日（予備日あり）／考査 2026-11-01,中,2026-12-11
+B113311200063,exam_date,2,2026-10-24,,公式,学校の公式資料（募集要項）,https://www.denenchofufutaba.ed.jp/elementary/admissions/setsumeikai.html,面接 2026-10-20〜10-24のうち1日（予備日あり）／考査 2026-11-01,中,2026-12-11
+B113311200063,exam_date,3,2026-11-01,,公式,学校の公式資料（募集要項）,https://www.denenchofufutaba.ed.jp/elementary/admissions/setsumeikai.html,面接 2026-10-20〜10-24のうち1日（予備日あり）／考査 2026-11-01,中,2026-12-11
 B113311200063,exam_exercise,,無,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/denenchofufutaba/examination/,個別 有 口頭試問（言語、動作、社会性、常識）など。,中,2026-12-11
 B113311200063,exam_individual,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/denenchofufutaba/examination/,口頭試問（言語、動作、社会性、常識）など。,中,2026-12-11
-B113311200063,exam_interview,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/denenchofufutaba/examination/,子ども・保護者,中,2026-12-11
+B113311200063,exam_interview,,有,,公式,学校の公式資料・お受験じょうほう,https://www.denenchofufutaba.ed.jp/elementary/admissions/setsumeikai.html,子ども・保護者,高,2026-12-11
 B113311200063,exam_paper,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/denenchofufutaba/examination/,数量、比較、常識、推理、言語、図形、記憶など。,中,2026-12-11
 B113311200063,founded,1,1941年,1941,wikidata,Wikidata,https://www.wikidata.org/wiki/Q11576440,Q11576440 設立日(P571),中,2026-12-11
 B113311200063,location,0,"35.600327,139.658778",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 56m,高,2026-12-11
@@ -1399,6 +1407,9 @@ B113311300035,students,1,447名,447,official,公式サイト,https://ps.tjk.ed.j
 B113311400016,aerial,0,/assets/aerial/b113311400016.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
 B113311400016,exam_age,,あり,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/nitobebunka/examination/,,中,2026-12-11
 B113311400016,exam_behavior,,有,,公式,学校の公式資料・お受験じょうほう,https://www.el.nitobebunka.ac.jp/admission/applicant-guideline,自由遊び、制作 他,高,2026-12-11
+B113311400016,exam_date,1,2026-11-03,,公式,学校の公式資料（募集要項）,https://www.el.nitobebunka.ac.jp/admission/applicant-guideline,第1回 2026-11-03／第2回 2026-11-14／第3回 2026-12-12,中,2026-12-11
+B113311400016,exam_date,2,2026-11-14,,公式,学校の公式資料（募集要項）,https://www.el.nitobebunka.ac.jp/admission/applicant-guideline,第1回 2026-11-03／第2回 2026-11-14／第3回 2026-12-12,中,2026-12-11
+B113311400016,exam_date,3,2026-12-12,,公式,学校の公式資料（募集要項）,https://www.el.nitobebunka.ac.jp/admission/applicant-guideline,第1回 2026-11-03／第2回 2026-11-14／第3回 2026-12-12,中,2026-12-11
 B113311400016,exam_exercise,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/nitobebunka/examination/,体操、指示行動,中,2026-12-11
 B113311400016,exam_individual,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/nitobebunka/examination/,グループ面接,中,2026-12-11
 B113311400016,exam_interview,,有,,公式,学校の公式資料・お受験じょうほう,https://www.el.nitobebunka.ac.jp/admission/applicant-guideline,親子（三者）面接,高,2026-12-11
@@ -1976,10 +1987,10 @@ B113322400013,events,8,芸術鑑賞会,,official,公式サイト,https://teikyo-
 B113322400013,events,9,節分,,official,公式サイト,https://teikyo-sho.ed.jp/schedule,行事名のみ（語彙照合）,中,2026-12-11
 B113322400013,exam_age,,あり,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/teikyodaigaku/examination/,,中,2026-12-11
 B113322400013,exam_behavior,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/teikyodaigaku/examination/,レゴを使った集団での行動観察,中,2026-12-11
-B113322400013,exam_date,1,2026-11-01,,公式,学校の公式資料（募集要項）,https://teikyo-sho.ed.jp/recruitments,2026-11-01／11-14／11-21／12-06（4回）,中,2026-12-07
-B113322400013,exam_date,2,2026-11-14,,公式,学校の公式資料（募集要項）,https://teikyo-sho.ed.jp/recruitments,2026-11-01／11-14／11-21／12-06（4回）,中,2026-12-07
-B113322400013,exam_date,3,2026-11-21,,公式,学校の公式資料（募集要項）,https://teikyo-sho.ed.jp/recruitments,2026-11-01／11-14／11-21／12-06（4回）,中,2026-12-07
-B113322400013,exam_date,4,2026-12-06,,公式,学校の公式資料（募集要項）,https://teikyo-sho.ed.jp/recruitments,2026-11-01／11-14／11-21／12-06（4回）,中,2026-12-07
+B113322400013,exam_date,1,2026-11-01,,公式,学校の公式資料（募集要項）,https://teikyo-sho.ed.jp/recruitments,2026-11-01／11-14／11-21／12-06（4回）,中,2026-12-11
+B113322400013,exam_date,2,2026-11-14,,公式,学校の公式資料（募集要項）,https://teikyo-sho.ed.jp/recruitments,2026-11-01／11-14／11-21／12-06（4回）,中,2026-12-11
+B113322400013,exam_date,3,2026-11-21,,公式,学校の公式資料（募集要項）,https://teikyo-sho.ed.jp/recruitments,2026-11-01／11-14／11-21／12-06（4回）,中,2026-12-11
+B113322400013,exam_date,4,2026-12-06,,公式,学校の公式資料（募集要項）,https://teikyo-sho.ed.jp/recruitments,2026-11-01／11-14／11-21／12-06（4回）,中,2026-12-11
 B113322400013,exam_exercise,,無,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/teikyodaigaku/examination/,個別 無,中,2026-12-11
 B113322400013,exam_individual,,無,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/teikyodaigaku/examination/,面接 有 保護者同伴 （親子面接）,中,2026-12-11
 B113322400013,exam_interview,,有,,公式,学校の公式資料・お受験じょうほう,https://teikyo-sho.ed.jp/recruitments,保護者同伴 （親子面接）,高,2026-12-11
@@ -2192,8 +2203,11 @@ B114310000093,events,5,学芸会,,official,公式サイト,https://www.morimura.
 B114310000093,events,6,展覧会,,official,公式サイト,https://www.morimura.ed.jp/schoollife/index.html,行事名のみ（語彙照合）,中,2026-12-11
 B114310000093,exam_age,,あり,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/morimuragakuen/examination/,,中,2026-12-11
 B114310000093,exam_behavior,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/morimuragakuen/examination/,共同製作作業、グループ面接,中,2026-12-11
-B114310000093,exam_date,1,2026-10-24,,公式,学校の公式資料（募集要項）,https://www.morimura.ed.jp/examination/index.html,女子 2026/10/24・男子 2026/10/25,中,2026-12-07
-B114310000093,exam_date,2,2026-10-25,,公式,学校の公式資料（募集要項）,https://www.morimura.ed.jp/examination/index.html,女子 2026/10/24・男子 2026/10/25,中,2026-12-07
+B114310000093,exam_date,1,2026-10-03,,公式,学校の公式資料（募集要項）,https://www.morimura.ed.jp/examination/index.html,保護者面接 2026-10-03・10-10・10-11のいずれか1日／入学考査 女子2026-10-24・男子10-25,中,2026-12-11
+B114310000093,exam_date,2,2026-10-10,,公式,学校の公式資料（募集要項）,https://www.morimura.ed.jp/examination/index.html,保護者面接 2026-10-03・10-10・10-11のいずれか1日／入学考査 女子2026-10-24・男子10-25,中,2026-12-11
+B114310000093,exam_date,3,2026-10-11,,公式,学校の公式資料（募集要項）,https://www.morimura.ed.jp/examination/index.html,保護者面接 2026-10-03・10-10・10-11のいずれか1日／入学考査 女子2026-10-24・男子10-25,中,2026-12-11
+B114310000093,exam_date,4,2026-10-24,,公式,学校の公式資料（募集要項）,https://www.morimura.ed.jp/examination/index.html,保護者面接 2026-10-03・10-10・10-11のいずれか1日／入学考査 女子2026-10-24・男子10-25,中,2026-12-11
+B114310000093,exam_date,5,2026-10-25,,公式,学校の公式資料（募集要項）,https://www.morimura.ed.jp/examination/index.html,保護者面接 2026-10-03・10-10・10-11のいずれか1日／入学考査 女子2026-10-24・男子10-25,中,2026-12-11
 B114310000093,exam_exercise,,無,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/morimuragakuen/examination/,個別 有 個別製作,中,2026-12-11
 B114310000093,exam_individual,,有,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/morimuragakuen/examination/,個別製作,中,2026-12-11
 B114310000093,exam_interview,,有,,公式,学校の公式資料・お受験じょうほう,https://www.morimura.ed.jp/examination/index.html,保護者面接,高,2026-12-11
@@ -2208,6 +2222,11 @@ B114310000100,events,2,音楽会,,official,公式サイト,https://toin.ac.jp/el
 B114310000100,events,3,球技大会,,official,公式サイト,https://toin.ac.jp/ele/system/schoollife/view/,行事名のみ（語彙照合）,中,2026-12-11
 B114310000100,events,4,学園祭,,official,公式サイト,https://toin.ac.jp/ele/system/schoollife/activity/,行事名のみ（語彙照合）,中,2026-12-11
 B114310000100,exam_age,,なし,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/toingakuen/examination/,,中,2026-12-11
+B114310000100,exam_date,1,2026-10-09,,公式,学校の公式資料（募集要項）,https://toin.ac.jp/ele/guideline/,一般入試：事前親子面接 2026-10-09〜10-11のうち1日／入学試験 男子2026-10-21・女子10-22。アドベンチャー入試 2026-11-01（総合観察テスト・保護者面接）,中,2026-12-11
+B114310000100,exam_date,2,2026-10-11,,公式,学校の公式資料（募集要項）,https://toin.ac.jp/ele/guideline/,一般入試：事前親子面接 2026-10-09〜10-11のうち1日／入学試験 男子2026-10-21・女子10-22。アドベンチャー入試 2026-11-01（総合観察テスト・保護者面接）,中,2026-12-11
+B114310000100,exam_date,3,2026-10-21,,公式,学校の公式資料（募集要項）,https://toin.ac.jp/ele/guideline/,一般入試：事前親子面接 2026-10-09〜10-11のうち1日／入学試験 男子2026-10-21・女子10-22。アドベンチャー入試 2026-11-01（総合観察テスト・保護者面接）,中,2026-12-11
+B114310000100,exam_date,4,2026-10-22,,公式,学校の公式資料（募集要項）,https://toin.ac.jp/ele/guideline/,一般入試：事前親子面接 2026-10-09〜10-11のうち1日／入学試験 男子2026-10-21・女子10-22。アドベンチャー入試 2026-11-01（総合観察テスト・保護者面接）,中,2026-12-11
+B114310000100,exam_date,5,2026-11-01,,公式,学校の公式資料（募集要項）,https://toin.ac.jp/ele/guideline/,一般入試：事前親子面接 2026-10-09〜10-11のうち1日／入学試験 男子2026-10-21・女子10-22。アドベンチャー入試 2026-11-01（総合観察テスト・保護者面接）,中,2026-12-11
 B114310000100,exam_interview,,有,,公式,学校の公式資料,https://toin.ac.jp/ele/guideline/,親子面接,中,2026-12-11
 B114310000100,founded,1,1967年,1967,wikidata,Wikidata,https://www.wikidata.org/wiki/Q17215218,Q17215218 設立日(P571),中,2026-12-11
 B114310000100,location,0,"35.569054,139.523127",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 253m,高,2026-12-11
@@ -2481,6 +2500,10 @@ B114320500033,events,6,文化祭,,official,公式サイト,https://fujisawa.es.n
 B114320500033,events,7,芸術鑑賞会,,official,公式サイト,https://fujisawa.es.nihon-u.ac.jp/life/event,行事名のみ（語彙照合）,中,2026-12-11
 B114320500033,events,8,6年生を送る会,,official,公式サイト,https://fujisawa.es.nihon-u.ac.jp/life/event,行事名のみ（語彙照合）,中,2026-12-11
 B114320500033,exam_behavior,,有,,公式,学校の公式資料・お受験じょうほう,https://fujisawa.es.nihon-u.ac.jp/admission/guideline/,,高,2026-12-11
+B114320500033,exam_date,1,2026-10-15,,公式,学校の公式資料（募集要項）,https://fujisawa.es.nihon-u.ac.jp/admission/guideline/,面接 2026-10-15〜10-19（学校が指定）／筆記試験・行動観察 第1回 2026-10-20・第2回 2026-10-22,中,2026-12-11
+B114320500033,exam_date,2,2026-10-19,,公式,学校の公式資料（募集要項）,https://fujisawa.es.nihon-u.ac.jp/admission/guideline/,面接 2026-10-15〜10-19（学校が指定）／筆記試験・行動観察 第1回 2026-10-20・第2回 2026-10-22,中,2026-12-11
+B114320500033,exam_date,3,2026-10-20,,公式,学校の公式資料（募集要項）,https://fujisawa.es.nihon-u.ac.jp/admission/guideline/,面接 2026-10-15〜10-19（学校が指定）／筆記試験・行動観察 第1回 2026-10-20・第2回 2026-10-22,中,2026-12-11
+B114320500033,exam_date,4,2026-10-22,,公式,学校の公式資料（募集要項）,https://fujisawa.es.nihon-u.ac.jp/admission/guideline/,面接 2026-10-15〜10-19（学校が指定）／筆記試験・行動観察 第1回 2026-10-20・第2回 2026-10-22,中,2026-12-11
 B114320500033,exam_exercise,,無,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/nihondaigakufujisawa/examination/,個別 無,中,2026-12-11
 B114320500033,exam_individual,,無,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/nihondaigakufujisawa/examination/,面接 有 児童・保護者一緒 約,中,2026-12-11
 B114320500033,exam_interview,,有,,公式,学校の公式資料・お受験じょうほう,https://fujisawa.es.nihon-u.ac.jp/admission/guideline/,児童・保護者一緒 約,高,2026-12-11
@@ -3501,6 +3524,8 @@ B127310000098,events,8,マラソン大会,,official,公式サイト,https://www.
 B127310000098,events,9,田植え,,official,公式サイト,https://www.mino-jiyu.ed.jp/ps/experience.html,行事名のみ（語彙照合）,中,2026-12-11
 B127310000098,events,10,稲刈り,,official,公式サイト,https://www.mino-jiyu.ed.jp/ps/experience.html,行事名のみ（語彙照合）,中,2026-12-11
 B127310000098,exam_behavior,,有,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/minojiyugakuen/examination/,約,中,2026-12-11
+B127310000098,exam_date,1,2026-09-05,,公式,学校の公式資料（募集要項）,https://www.mino-jiyu.ed.jp/ps/entry/index.html,A日程 適性検査 2026-09-05・09-06（両日受験可、各日程で合否判定）。親子面接の日時は出願登録後にメールで連絡,中,2026-12-11
+B127310000098,exam_date,2,2026-09-06,,公式,学校の公式資料（募集要項）,https://www.mino-jiyu.ed.jp/ps/entry/index.html,A日程 適性検査 2026-09-05・09-06（両日受験可、各日程で合否判定）。親子面接の日時は出願登録後にメールで連絡,中,2026-12-11
 B127310000098,exam_exercise,,有,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/minojiyugakuen/examination/,約,中,2026-12-11
 B127310000098,exam_individual,,無,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/minojiyugakuen/examination/,面接 有 親子,中,2026-12-11
 B127310000098,exam_interview,,有,,公式,学校の公式資料・お受験じょうほう,https://www.mino-jiyu.ed.jp/ps/entry/index.html,親子面接,高,2026-12-11
@@ -3865,8 +3890,10 @@ B128310000104,events,5,校外学習,,official,公式サイト,https://es.kwansei
 B128310000104,events,6,6年生を送る会,,official,公式サイト,https://es.kwansei.ac.jp/schoollife/event.html,行事名のみ（語彙照合）,中,2026-12-11
 B128310000104,events,7,なかよし遠足,,official,公式サイト,https://es.kwansei.ac.jp/schoollife/event.html,行事名のみ（語彙照合）,中,2026-12-11
 B128310000104,exam_behavior,,有,,公式,学校の公式資料・お受験じょうほう,https://es.kwansei.ac.jp/admissions/guide.html,未定,高,2026-12-11
-B128310000104,exam_date,1,2026-09-07,,公式,学校の公式資料（募集要項）,https://es.kwansei.ac.jp/admissions/guide.html,A入試 2026/9/7／B入試 10/17,中,2026-12-07
-B128310000104,exam_date,2,2026-10-17,,公式,学校の公式資料（募集要項）,https://es.kwansei.ac.jp/admissions/guide.html,A入試 2026/9/7／B入試 10/17,中,2026-12-07
+B128310000104,exam_date,1,2026-08-24,,公式,学校の公式資料（募集要項）,https://es.kwansei.ac.jp/admissions/guide.html,A入試：親子面接 2026-08-24〜09-06のうち学校指定日・考査 2026-09-07／B入試：2026-10-17,中,2026-12-11
+B128310000104,exam_date,2,2026-09-06,,公式,学校の公式資料（募集要項）,https://es.kwansei.ac.jp/admissions/guide.html,A入試：親子面接 2026-08-24〜09-06のうち学校指定日・考査 2026-09-07／B入試：2026-10-17,中,2026-12-11
+B128310000104,exam_date,3,2026-09-07,,公式,学校の公式資料（募集要項）,https://es.kwansei.ac.jp/admissions/guide.html,A入試：親子面接 2026-08-24〜09-06のうち学校指定日・考査 2026-09-07／B入試：2026-10-17,中,2026-12-11
+B128310000104,exam_date,4,2026-10-17,,公式,学校の公式資料（募集要項）,https://es.kwansei.ac.jp/admissions/guide.html,A入試：親子面接 2026-08-24〜09-06のうち学校指定日・考査 2026-09-07／B入試：2026-10-17,中,2026-12-11
 B128310000104,exam_exercise,,無,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/kwanseigakuin/examination/,個別 無,中,2026-12-11
 B128310000104,exam_individual,,有,,公式,学校の公式資料・お受験じょうほう,https://es.kwansei.ac.jp/admissions/guide.html,面接 有,中,2026-12-11
 B128310000104,exam_interview,,有,,公式,学校の公式資料・お受験じょうほう,https://es.kwansei.ac.jp/admissions/guide.html,親子面接,高,2026-12-11
