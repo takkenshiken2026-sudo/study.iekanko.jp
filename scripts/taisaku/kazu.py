@@ -1,11 +1,11 @@
 """数量の練習問題を作る（自作。数・配置は乱数、答えはプログラムで計算）。
 
-problems(level) → [{"type", "read", "svg", "answer"}] を10問返す。
+problems(level) → [{"type", "read", "svg", "answer"}] を20問返す。
 乱数の種を固定しているので、何度作っても同じ問題になる。
 数は12までにとどめる（年長の日常生活で扱う範囲）。
 """
 import random
-from draw import svg, area, scatter, answer_boxes, choices, icon_in, label, W
+from draw import svg, area, scatter, answer_boxes, choices, icon_in, label, W, unique_problems, double
 from icons import use, COUNTABLE
 
 POS = ["いちばん左", "左から2番目", "左から3番目", "いちばん右"]
@@ -37,7 +37,7 @@ def _same(rng):
     k = rng.randint(3, 7)
     opts = [k] + rng.sample([v for v in range(2, 10) if v != k], 3)
     rng.shuffle(opts)
-    body = area(200, 10, 200, 150) + "".join(use(name, x, y, 40) for x, y in scatter(rng, k, 208, 18, 184, 134, 40))
+    body = area(200, 10, 200, 150) + "".join(use(name, x, y, 36) for x, y in scatter(rng, k, 208, 18, 184, 134, 36))
 
     def dot_box(v, x, y, s):
         return "".join(f'<circle cx="{px + 11:.1f}" cy="{py + 11:.1f}" r="7.5" fill="#333"/>' for px, py in scatter(rng, v, x + 6, y + 6, s - 12, s - 12, 22))
@@ -133,5 +133,4 @@ PLAN = {
 
 
 def problems(level):
-    rng = random.Random(f"kazu-{level}")
-    return [f(rng) for f in PLAN[level]]
+    return unique_problems(random.Random(f"kazu-{level}"), double(PLAN[level]))

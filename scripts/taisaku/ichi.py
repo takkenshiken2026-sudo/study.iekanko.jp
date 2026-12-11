@@ -5,7 +5,7 @@
 problems(level) → [{"type", "read", "svg", "answer", "kind", "key"}]
 """
 import random
-from draw import svg, choices, icon_in, icon_grid, tap_cells, grid, area, unique_problems, W
+from draw import svg, choices, icon_in, icon_grid, tap_cells, grid, area, unique_problems, W, double
 
 POS = ["いちばん左", "左から2番目", "左から3番目", "いちばん右"]
 POOL = ["りんご", "みかん", "ぶどう", "バナナ", "いちご", "ボール", "かさ", "ぼうし", "コップ", "くつ", "ほし",
@@ -84,4 +84,4 @@ PLAN = {
 
 
 def problems(level):
-    return unique_problems(random.Random(f"ichi-{level}"), PLAN[level])
+    return unique_problems(random.Random(f"ichi-{level}"), double(PLAN[level]))

@@ -2,7 +2,7 @@
 数量・図形などの練習は、受験対策ガイドの練習問題（/shogaku/taisaku/）を使う。
 """
 import random
-from draw import svg, area, scatter, choices, icon_in, unique_problems, W
+from draw import svg, area, scatter, choices, icon_in, unique_problems, W, double
 from icons import use, COUNTABLE, YOMI
 from common import uniq_problems, text_in, numeral_in, dot_rows
 
@@ -56,7 +56,7 @@ def _dots_to_num(rng):
 
 def _sets():
     def make(seed, plan):
-        return lambda: uniq_problems(random.Random(seed), plan)
+        return lambda: uniq_problems(random.Random(seed), double(plan))
     return [
         ("hiragana", "ひらがな", "絵の名前を読む・はじめの字",
          make("nencho-hiragana", [_read] * 6 + [_head_char] * 4)),

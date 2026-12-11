@@ -1,10 +1,10 @@
 """図形の練習問題を作る（自作。形は乱数、答えはプログラムで計算）。
 
-problems(level) → [{"type", "read", "svg", "answer"}] を10問返す。
+problems(level) → [{"type", "read", "svg", "answer"}] を20問返す。
 選択肢が「どれも正解に見える」ことがないよう、形の向き・ずれをプログラムで確かめてから使う。
 """
 import random
-from draw import svg, area, grid, dots, choices, answer_boxes, W
+from draw import svg, area, grid, dots, choices, answer_boxes, W, unique_problems, double
 
 POS = ["いちばん左", "左から2番目", "左から3番目", "いちばん右"]
 
@@ -201,5 +201,4 @@ PLAN = {
 
 
 def problems(level):
-    rng = random.Random(f"zukei-{level}")
-    return [f(rng) for f in PLAN[level]]
+    return unique_problems(random.Random(f"zukei-{level}"), double(PLAN[level]))

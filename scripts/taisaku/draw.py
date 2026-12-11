@@ -105,12 +105,27 @@ def tap_cells(x, y, size, n):
                    for r in range(n) for k in range(n))
 
 
+def _try(f, rng):
+    """絵がわくに入りきらない数が出たときは、作り直す"""
+    for _ in range(50):
+        try:
+            return f(rng)
+        except ValueError:
+            pass
+    raise SystemExit(f"{f} で問題を作れません")
+
+
+def double(plan):
+    """各セットを20問にする：問題の種類ごとの数を2倍にする（並び＝種類のかたまりは同じ）"""
+    return [f for f in plan for _ in (0, 1)]
+
+
 def unique_problems(rng, plan):
     """plan の関数で1問ずつ作る。同じ答えの文（＝同じ中身）の問題が1つの段階で重ならないよう、作り直す"""
     out, seen = [], set()
     for f in plan:
         for _ in range(100):
-            p = f(rng)
+            p = _try(f, rng)
             if p["type"] + p["answer"] not in seen:
                 break
         seen.add(p["type"] + p["answer"])

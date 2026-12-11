@@ -1,9 +1,9 @@
 """年少（3〜4歳ごろ）向けの練習（自作）。数は5まで、選ぶだけで答えられる問題にしている。
 
-SETS: [(slug, 名前, 説明, problems())]。problems() は10問のリスト。乱数の種を固定。
+SETS: [(slug, 名前, 説明, problems())]。problems() は20問のリスト。乱数の種を固定。
 """
 import random
-from draw import svg, area, scatter, answer_boxes, choices, icon_in, color_in, unique_problems, W
+from draw import svg, area, scatter, answer_boxes, choices, icon_in, color_in, unique_problems, W, double
 from icons import use, COUNTABLE, COLORS
 from common import uniq_problems, shape, SHAPES, SHAPE_YOMI, dot_box
 
@@ -119,7 +119,7 @@ def _group(rng):
 
 def _sets():
     def make(seed, plan):
-        return lambda: uniq_problems(random.Random(seed), plan)
+        return lambda: uniq_problems(random.Random(seed), double(plan))
     return [
         ("kazu", "かず", "1〜5をかぞえる・どっちがおおい・おなじかず",
          make("nensho-kazu", [_count] * 4 + [_more] * 3 + [_same_num] * 3)),

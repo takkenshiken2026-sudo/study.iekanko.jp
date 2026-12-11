@@ -95,11 +95,11 @@ for p in glob.glob('shogaku/**/*.html', recursive=True):
         fail.append(f'ページが壊れている／None が出ている: {p}'); break
 # 対策ガイド：ページがそろっているか・使わない表現がないか・出典があるか
 tp = glob.glob('shogaku/taisaku/**/*.html', recursive=True)
-info.append(f'対策ガイド {len(tp)}ページ')
-if len(tp) < 47: fail.append(f'対策ガイドのページが足りない（{len(tp)}）')
+info.append(f'対策ガイド {len(tp)}ページ（うち1問ずつのページ {sum(1 for p in tp if re.search(r"/\d+\.html$", p))}）')
+if len(tp) < 407: fail.append(f'対策ガイドのページが足りない（{len(tp)}）')
 yp = glob.glob('youji/**/*.html', recursive=True)
 info.append(f'年齢別の学習 {len(yp)}ページ')
-if len(yp) < 13: fail.append(f'年齢別の学習のページが足りない（{len(yp)}）')
+if len(yp) < 193: fail.append(f'年齢別の学習のページが足りない（{len(yp)}）')
 for p in tp + yp:
     t = open(p, encoding='utf-8').read()
     for w in ('合格できる', '必ず合格', '必勝', '絶対に受か', '合格保証', '確実に合格'):

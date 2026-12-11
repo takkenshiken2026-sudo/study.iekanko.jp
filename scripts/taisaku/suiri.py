@@ -5,7 +5,7 @@
 problems(level) → [{"type", "read", "svg", "answer", "kind", "key"}]
 """
 import random
-from draw import svg, choices, icon_in, area, answer_boxes, unique_problems, W
+from draw import svg, choices, icon_in, area, answer_boxes, unique_problems, W, double
 from icons import use
 
 POS = ["いちばん左", "左から2番目", "左から3番目", "いちばん右"]
@@ -128,4 +128,4 @@ PLAN = {
 
 
 def problems(level):
-    return unique_problems(random.Random(f"suiri-{level}"), PLAN[level])
+    return unique_problems(random.Random(f"suiri-{level}"), double(PLAN[level]))

@@ -21,7 +21,7 @@ import csv, html, json, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts", "taisaku"))
-import kazu, zukei, joshiki, gengo, suiri, ichi, draw  # noqa: E402
+import kazu, zukei, joshiki, gengo, suiri, ichi, draw, tips  # noqa: E402
 
 SITE = "https://study.iekanko.jp"
 OUT = os.path.join(ROOT, "shogaku", "taisaku")
@@ -177,6 +177,41 @@ PRINT_NOTE = ('<p class="noprint small pnote">画面で解くときは、絵や�
               '<button type="button" class="print">このページを印刷する</button>　印刷するとA4の紙に分かれ、答えは別の紙になります。</p>')
 
 
+def start_html(hub, n):
+    """一覧のページの上：「1もんずつ とく」と、問題をえらぶ番号"""
+    base = hub[:-5]
+    nums = "".join(f'<a href="{base}/{k}.html">{k}</a>' for k in range(1, n + 1))
+    return (f'<div class="startbox noprint"><a class="start" href="{base}/1.html">1もんずつ とく（1もんめから）</a>'
+            f'<p class="pick small">もんだいを えらぶ：{nums}</p></div>')
+
+
+def short(t, n=60):
+    return t if len(t) <= n else t[:n - 1] + "…"
+
+
+def problem_pages(hub, ps, age, crumbs, h1, title, desc, back, robots=None):
+    """1問ずつのページ（{一覧のURL から .html をとったもの}/{番号}.html）。こたえと考え方（保護者の方へ）つき"""
+    base, total = hub[:-5], len(ps)
+    for i, p in enumerate(ps):
+        n = i + 1
+        path = f"{base}/{n}.html"
+        prev = f'<a class="prev" data-pj href="{base}/{n - 1}.html">まえへ</a>' if n > 1 else '<span class="prev off">まえへ</span>'
+        nxt = f'<a class="next" data-pj href="{base}/{n + 1}.html">つぎへ</a>' if n < total else '<button type="button" class="next">おわる</button>'
+        dots = "".join(f'<a data-pj href="{base}/{k}.html"' + (' class="cur" aria-current="page"' if k == n else "") + f' aria-label="{k}もんめ"></a>'
+                       for k in range(1, total + 1))
+        body = (f'<h1 class="qh1">{esc(h1(n, p))}</h1>'
+                f'<div class="drill single" data-age="{age}" data-set="{hub}" data-n="{n}" data-total="{total}">'
+                f'<div class="qtop noprint"><a class="quit" href="{hub}">やめる</a><span class="count">{n} / {total}</span></div>'
+                + problem_html(n, p) +
+                f'<nav class="focusnav noprint" aria-label="もんだいの移動">{prev}<div class="dots">{dots}</div>{nxt}</nav>'
+                '<div class="donebox noprint" hidden></div></div>'
+                '<section class="kaisetsu"><h2>こたえと考え方（保護者の方へ）</h2>'
+                f'<details><summary>こたえを見る</summary><p>こたえ：{esc(p["answer"])}</p></details>'
+                f'<p>{esc(tips.tip(p["type"]))}</p></section>'
+                f'<p class="noprint"><a href="{hub}">{esc(back)}</a></p>')
+        write(path, page(title(n, p), desc(n, p), path, body, crumbs + [(f"もんだい{n}", path)], robots=robots))
+
+
 def renshu_pages(area, label, mod, crumbs):
     links = []
     for lv in (1, 2, 3):
@@ -191,12 +226,18 @@ def renshu_pages(area, label, mod, crumbs):
         path = f"/shogaku/taisaku/{area}/renshu-{lv}.html"
         types = "・".join(dict.fromkeys(p["type"] for p in ps))
         body = (f'<h1>{label}の練習問題（{LEVELS[lv]}）</h1>'
-                f'<p class="lead">{esc(types)}　全{len(ps)}問。問題文は保護者の方が読み上げてください。</p>' + PRINT_NOTE +
+                f'<p class="lead">{esc(types)}　全{len(ps)}問。問題文は保護者の方が読み上げてください。</p>' + start_html(path, len(ps)) + PRINT_NOTE +
                 '<div class="drill" data-age="taisaku">' + "".join(problem_html(i + 1, p) for i, p in enumerate(ps)) + "</div>" + answers_html([p["answer"] for p in ps]) +
                 f'<p class="noprint"><a href="/shogaku/taisaku/{area}/">{label}のガイドにもどる</a></p>')
         write(path, page(f"{label}の練習問題（{LEVELS[lv]}）｜小学校受験の対策｜まなびナビ",
                          f"小学校受験の{label}の練習問題（{LEVELS[lv]}・{types}）。自作の問題{len(ps)}問、印刷用・答えつき。",
                          path, body, crumbs + [(f"練習問題（{LEVELS[lv]}）", path)]))
+        hub_cr = crumbs + [(f"練習問題（{LEVELS[lv]}）", path)]
+        problem_pages(path, ps, "taisaku", hub_cr,
+                      h1=lambda n, p, lv=lv: f"{label}の練習問題（{LEVELS[lv]}）もんだい{n}「{p['type']}」",
+                      title=lambda n, p, lv=lv: f"{label}の練習問題（{LEVELS[lv]}）もんだい{n}「{p['type']}」｜小学校受験の対策｜まなびナビ",
+                      desc=lambda n, p, lv=lv: f"{short(p['read'])} 小学校受験の{label}の練習問題（{LEVELS[lv]}）の{n}問目。画面で解けて、こたえと考え方つき（自作問題）。",
+                      back=f"{label}の練習問題（{LEVELS[lv]}）全{len(ps)}問の一覧・印刷にもどる")
         links.append(f'<li><a href="{path}">練習問題（{LEVELS[lv]}）</a>：{esc(types)}　{len(ps)}問</li>')
     return '<ul class="renshu">' + "".join(links) + "</ul>"
 

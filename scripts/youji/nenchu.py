@@ -3,7 +3,7 @@
 SETS: [(slug, 名前, 説明, problems())]。乱数の種を固定。
 """
 import random
-from draw import svg, area, scatter, answer_boxes, choices, icon_in, unique_problems, W
+from draw import svg, area, scatter, answer_boxes, choices, icon_in, unique_problems, W, double
 from icons import use, COUNTABLE, YOMI
 from common import uniq_problems, shape, silhouette, SIL, dot_box
 
@@ -153,6 +153,16 @@ CHISHIKI = [
     ("空をとぶ生き物はどれですか。", ["さかな", "いぬ", "とり", "うさぎ"], 2),
     ("黄色くて細長い果物はどれですか。", ["りんご", "ぶどう", "いちご", "バナナ"], 3),
     ("ページをめくって読むものはどれですか。", ["ほん", "コップ", "ボール", "かさ"], 0),
+    ("夜の空に、きらきら光るものはどれですか。", ["たいよう", "ほし", "はな", "くつ"], 1),
+    ("雨の日にさすものはどれですか。", ["かさ", "ほん", "ボール", "コップ"], 0),
+    ("紙を切るときに使うものはどれですか。", ["くつ", "はさみ", "ぼうし", "ほん"], 1),
+    ("水の中をおよぐ生き物はどれですか。", ["さかな", "くま", "ねこ", "とり"], 0),
+    ("赤くて丸い果物はどれですか。", ["バナナ", "りんご", "ぶどう", "みかん"], 1),
+    ("線路の上を走る乗り物はどれですか。", ["くるま", "ふね", "でんしゃ", "ひこうき"], 2),
+    ("寒いときに、手にはめるものはどれですか。", ["てぶくろ", "ぼうし", "くつ", "かさ"], 0),
+    ("空をとぶ乗り物はどれですか。", ["ふね", "ひこうき", "でんしゃ", "くるま"], 1),
+    ("大きなからだで、森にすむ動物はどれですか。", ["くま", "うさぎ", "ねこ", "いぬ"], 0),
+    ("春にさいて、いいにおいがするものはどれですか。", ["はな", "ゆきだるま", "もみじ", "すいか"], 0),
 ]
 
 
@@ -166,7 +176,7 @@ def _chishiki():
 
 def _sets():
     def make(seed, plan):
-        return lambda: uniq_problems(random.Random(seed), plan)
+        return lambda: uniq_problems(random.Random(seed), double(plan))
     return [
         ("kazu", "かず", "8までかぞえる・おおい すくない・ひとつずつ組にする・おなじかず",
          make("nenchu-kazu", [_count] * 3 + [_more] * 2 + [_pair] * 3 + [_same_num] * 2)),

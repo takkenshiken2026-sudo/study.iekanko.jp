@@ -82,43 +82,39 @@ svg.fig .praise path{fill:#ffd60a;stroke:#c99a00;stroke-width:2;transform-box:fi
 svg.fig .mark.shake{transform-box:fill-box;transform-origin:center;animation:shake .45s}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 @media (prefers-reduced-motion:reduce){svg.fig .praise path,svg.fig .mark.shake{animation:none}}
-/* ---- 1もんずつ ---- */
-.modebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 4px}
-.modebar button{font:inherit;font-size:.95rem;padding:.45em 1.1em;border:0;border-radius:999px;background:#ece8dd;color:var(--ink);cursor:pointer}
-.modebar button.on{background:var(--main);color:#fff;font-weight:700}
-.modebar .autoread{font-size:.9rem;margin-left:4px}
-.focusnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 24px}
-.focusnav button,.donebox button{font:inherit;font-size:1.1rem;padding:.7em 1.5em;border:0;border-radius:999px;background:#ece8dd;color:var(--ink);cursor:pointer;min-width:6.5em}
-.focusnav button:disabled{opacity:.35;cursor:default}
-.focusnav button.go,.donebox button.go{background:var(--main);color:#fff;font-weight:700}
-.focusnav .dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.focusnav .dots span,.donebox .stars span{display:inline-block;width:14px;height:14px;border-radius:50%;background:#ddd8cb;cursor:pointer}
-.focusnav .dots span.ok,.donebox .stars span.ok{background:#ffd60a}
-.focusnav .dots span.cur{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--main)}
+/* ---- 1もんずつ：1問ごとに別のページ（/…/3.html） ---- */
+.q svg.fig,.focusnav a,.qtop a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.startbox{margin:18px 0 8px}
+a.start{display:inline-block;font-size:1.05rem;font-weight:700;padding:.7em 1.6em;border-radius:999px;background:var(--main);color:#fff;text-decoration:none}
+.startbox .pick{margin:10px 0 0;line-height:2.1}
+.startbox .pick a{display:inline-block;min-width:2.1em;text-align:center;margin-right:2px}
+h1.qh1{font-size:1.05rem;margin:6px 0 4px;color:#555}
+.qtop{display:flex;align-items:center;gap:12px;margin:4px 0 2px}
+.qtop .quit{font-size:.9rem;padding:.4em 1em;border-radius:999px;background:#ece8dd;color:var(--ink);text-decoration:none}
+.qtop .count{font-weight:700;font-size:1.05rem}
+.qtop .autoread{margin-left:auto;font-size:.9rem}
+.drill.single .q{margin:8px 0 12px}
+.drill.single .q h3{font-size:1.15rem}
+.drill.single .q.enter{animation:slidein .28s ease-out}
+@keyframes slidein{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.drill.single .q.enter{animation:none}}
+.focusnav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 24px}
+.focusnav .prev,.focusnav .next,.donebox .again{font:inherit;font-size:1.1rem;padding:.7em 1.5em;border:0;border-radius:999px;background:#ece8dd;color:var(--ink);cursor:pointer;text-decoration:none;white-space:nowrap}
+.focusnav .off{opacity:.35}
+.focusnav .next.go,.donebox .again{background:var(--main);color:#fff;font-weight:700}
+.focusnav .dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;flex:1 1 200px}
+.focusnav .dots a,.donebox .stars span{display:inline-block;width:14px;height:14px;border-radius:50%;background:#ddd8cb}
+.focusnav .dots a.ok,.donebox .stars span.ok{background:#ffd60a}
+.focusnav .dots a.cur{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--main)}
 .donebox{text-align:center;padding:28px 12px;background:#f6f4ee;border-radius:12px;margin:12px 0 28px}
 .donebox .msg{font-size:1.35rem;font-weight:700;margin:0 0 10px}
-.donebox .stars{margin:0 0 18px}.donebox .stars span{width:22px;height:22px;margin:0 3px;cursor:default}
+.donebox .stars{margin:0 0 18px}.donebox .stars span{width:22px;height:22px;margin:3px}
 .donebox .back{display:inline-block;margin-left:14px}
-body.focus .q{margin-top:12px}
-body.focus .show-ans,body.focus .answers{display:none!important}
+.kaisetsu{margin:28px 0 8px}
+.kaisetsu h2{font-size:1.05rem}
+.kaisetsu details{margin:0 0 8px}
+.kaisetsu summary{cursor:pointer;color:var(--main);font-weight:700}
 .prog{font-size:.85rem;color:#9a6b00;margin-left:.5em;font-weight:700}
-@media (max-width:600px){.focusnav button{min-width:5em;padding:.65em 1em}}
-@media print{.q[hidden]{display:block!important}.modebar,.focusnav,.donebox{display:none!important}}
-.focusnav button{white-space:nowrap}
-body.focus .pnote{display:none}
-@media (max-width:600px){.focusnav{gap:6px}.focusnav button{min-width:0;padding:.65em .9em;font-size:1rem}.focusnav .dots{gap:4px}.focusnav .dots span{width:11px;height:11px}}
-
-/* ---- 1もんずつ：問題だけを画面いっぱいに（1問ごとに画面が切りかわる） ---- */
-body.focus .crumbs,body.focus main>h1,body.focus main>.lead,body.focus .pnote,body.focus .modebar,body.focus footer,
-body.focus main>p.noprint,body.focus main>.answers{display:none!important}
-body.focus main{padding-top:4px}
-.focustop{display:flex;align-items:center;gap:12px;margin:6px 0 2px}
-.focustop .quit{font:inherit;font-size:.9rem;padding:.4em 1em;border:0;border-radius:999px;background:#ece8dd;color:var(--ink);cursor:pointer;touch-action:manipulation}
-.focustop .count{font-weight:700;font-size:1.05rem}
-.focustop .autoread{margin-left:auto;font-size:.9rem}
-body.focus .q{margin:8px 0 12px}
-body.focus .q h3{font-size:1.15rem}
-body.focus .q.enter{animation:slidein .28s ease-out}
-@keyframes slidein{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){body.focus .q.enter{animation:none}}
-@media print{.focustop{display:none!important}}
+@media (max-width:600px){.focusnav{gap:6px}.focusnav .prev,.focusnav .next{padding:.65em 1em;font-size:1rem}
+  .focusnav .dots{order:3;flex-basis:100%;gap:5px}.focusnav .dots a{width:12px;height:12px}}
+@media print{.startbox,.qtop,.focusnav,.donebox,.kaisetsu details{display:none!important}h1.qh1{color:#000}}

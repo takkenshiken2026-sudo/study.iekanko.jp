@@ -5,7 +5,7 @@
 problems(level) → [{"type", "read", "svg", "answer", "kind", "key"}]
 """
 import random
-from draw import svg, choices, icon_in, answer_boxes, area, W
+from draw import svg, choices, icon_in, answer_boxes, area, W, double, _try
 from icons import YOMI, use
 
 POS = ["いちばん左", "左から2番目", "左から3番目", "いちばん右"]
@@ -125,9 +125,9 @@ def problems(level):
     """同じ組み合わせの問題が1つの段階でくり返し出ないようにする"""
     rng = random.Random(f"gengo-{level}")
     out, seen = [], set()
-    for f in PLAN[level]:
+    for f in double(PLAN[level]):
         for _ in range(200):
-            p = f(rng)
+            p = _try(f, rng)
             sig = p["type"] + "".join(sorted(p["answer"].split("（")[-1].rstrip("）").replace("→", "・").split("・")))
             if sig not in seen:
                 break

@@ -1,5 +1,5 @@
 """年齢別の学習ページで使う、追加の絵の部品（形・かげえ・文字の選択肢）。"""
-from draw import W, BOX
+from draw import W, BOX, _try
 
 SHAPES = ["まる", "さんかく", "しかく", "ほし"]
 SHAPE_YOMI = {"まる": "まる", "さんかく": "さんかく", "しかく": "しかく", "ほし": "ほしのかたち"}
@@ -61,13 +61,15 @@ def dot_rows(v, x, y, s):
 
 def uniq_problems(rng, plan):
     """同じ段の中で、同じ答え（位置はちがっても同じもの）が重ならないように作る"""
-    out, seen = [], set()
+    # まず「同じもの」が重ならないように作る。種類が少なくて重なってしまうときは、せめて「同じ答え（位置も同じ）」をさける
+    out, seen, seen_full, seen_svg = [], set(), set(), set()
     for f in plan:
-        for _ in range(200):
-            p = f(rng)
-            k = p["type"] + p["answer"].split("（")[-1]
-            if k not in seen:
-                break
-        seen.add(k)
+        cands = [_try(f, rng) for _ in range(200)]
+        p = next((c for c in cands if c["type"] + c["answer"].split("（")[-1] not in seen), None) \
+            or next((c for c in cands if c["type"] + c["read"] + c["answer"] not in seen_full), None) \
+            or next(c for c in cands if c["read"] + c["svg"] not in seen_svg)
+        seen.add(p["type"] + p["answer"].split("（")[-1])
+        seen_full.add(p["type"] + p["read"] + p["answer"])
+        seen_svg.add(p["read"] + p["svg"])
         out.append(p)
     return out

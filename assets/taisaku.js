@@ -9,19 +9,21 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
   };
 
-  // ---- 年齢ごとの設定 ----
-  // auto：○をつけたらすぐ答え合わせ（年少）／fill：数の四角は左から順にうまる（年少・年中）
-  // focus：はじめから「1もんずつ」で表示（年少・年中）
-  const drill = document.querySelector('.drill');
-  const AGE = drill ? drill.dataset.age : '';
-  const CFG = {
-    nensho: { rate: .8, pitch: 1.1, auto: true, fill: true, focus: true, young: true },
-    nenchu: { rate: .85, pitch: 1.05, auto: false, fill: true, focus: true, young: true },
-    nencho: { rate: .9, pitch: 1, auto: false, fill: false, focus: false, young: false },
-  }[AGE] || { rate: .9, pitch: 1, auto: false, fill: false, focus: false, young: false };
-  const PRAISE = CFG.young ? ['やったね！ せいかい！', 'すごいね！ せいかい！', 'せいかい！ よくできたね'] : ['せいかい！', 'せいかい！ よくできました'];
-  const RETRY = CFG.young ? 'おしいね。もういちど やってみよう' : 'ちがうみたい。もういちど かんがえてみよう';
-  if (drill) document.body.classList.add('age-' + AGE);
+  // ---- 年齢ごとの設定（ページの .drill の data-age で決まる） ----
+  // auto：○をつけたらすぐ答え合わせ（年少）／fill：数の四角は左から順にうまる（年少・年中）／young：声でほめる・はげます
+  const CFGS = {
+    nensho: { rate: .8, pitch: 1.1, auto: true, fill: true, young: true },
+    nenchu: { rate: .85, pitch: 1.05, auto: false, fill: true, young: true },
+    nencho: { rate: .9, pitch: 1, auto: false, fill: false, young: false },
+  };
+  let AGE = '', CFG = {}, PRAISE = [], RETRY = '';
+  const setAge = drill => {
+    AGE = drill ? drill.dataset.age : '';
+    CFG = CFGS[AGE] || { rate: .9, pitch: 1, auto: false, fill: false, young: false };
+    PRAISE = CFG.young ? ['やったね！ せいかい！', 'すごいね！ せいかい！', 'せいかい！ よくできたね'] : ['せいかい！', 'せいかい！ よくできました'];
+    RETRY = CFG.young ? 'おしいね。もういちど やってみよう' : 'ちがうみたい。もういちど かんがえてみよう';
+    if (drill) document.body.classList.add('age-' + AGE);
+  };
 
   // ---- 読み上げ ----
   const canSpeak = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
@@ -58,20 +60,29 @@
   const toggleSpeak = (text, btn, rate) => (speakingBtn === btn ? stopSpeak() : speak(text, btn, rate));
   const readText = q => { const y = q.querySelector('.yomiage').cloneNode(true); const s = y.querySelector('span'); if (s) s.remove(); return y.textContent; };
 
-  document.querySelectorAll('button.print').forEach(b => b.addEventListener('click', () => window.print()));
-  if (!canSpeak) document.querySelectorAll('button.speak, button.speak-story').forEach(b => b.remove());
-
   // ---- 進み具合（せいかいした問題）をこの端末に記録 ----
-  const PROG = 'manabi-progress';
-  const path = location.pathname;
-  const markDone = i => {
-    const all = store.get(PROG, {});
-    const set = new Set(all[path] || []); set.add(i);
-    all[path] = [...set]; store.set(PROG, all);
+  // 1問ずつのページでは、記録はセット（一覧のページ）ごとにまとめる。run は「今回とおして解いた分」（タブを閉じると消える）
+  const PROG = 'manabi-progress', RUN = 'manabi-run';
+  const addTo = (st, k, set, i) => { const all = st.get(k, {}); const a = new Set(all[set] || []); a.add(i); all[set] = [...a]; st.set(k, all); };
+  const ss = {
+    get(k, d) { try { const v = JSON.parse(sessionStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
+    set(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
   };
+  const runOf = set => ss.get(RUN, {})[set] || [];
+  const runReset = set => { const all = ss.get(RUN, {}); delete all[set]; ss.set(RUN, all); };
+
+  // ---- ページの中身の準備（1問ずつのページでは、移るたびに呼ぶ） ----
+  const init = (root, viaNav) => {
+  const drill = root.querySelector('.drill');
+  setAge(drill);
+  root.querySelectorAll('button.print').forEach(b => b.addEventListener('click', () => window.print()));
+  if (!canSpeak) root.querySelectorAll('button.speak, button.speak-story').forEach(b => b.remove());
 
   // ---- 問題 ----
-  const qs = [...document.querySelectorAll('.q[data-kind]')];
+  const qs = [...root.querySelectorAll('.q[data-kind]')];
+  const SET = (drill && drill.dataset.set) || location.pathname;
+  const OFF = drill && drill.dataset.n ? +drill.dataset.n - 1 : 0;
+  const markDone = qi => { addTo(store, PROG, SET, OFF + qi); addTo(ss, RUN, SET, OFF + qi); };
   qs.forEach((q, qi) => {
     const kind = q.dataset.kind;
     const key = JSON.parse(q.dataset.key);
@@ -202,120 +213,106 @@
     q._read = () => { if (sp) speak(readText(q), sp); };
   });
 
-  // ---- 1もんずつ（1問ごとに画面が切りかわる。小さい子が、たくさんの問題を見て迷ったり、まちがえて先へ進んだりしないように） ----
-  // 問題だけを画面いっぱいに出し、「つぎへ」で次の問題に切りかわる。アドレスに #q3 のように問題の番号がつくので、
-  // ブラウザの「もどる」で前の問題にもどれ、ページを読みこみ直しても同じ問題から続けられる。
-  if (drill && qs.length > 1 && AGE !== 'hanashi') {
-    const N = qs.length;
-    const bar = h('div', 'modebar noprint');
-    const bOne = h('button', 'mode on', '1もんずつ とく'); bOne.type = 'button';
-    bar.append(bOne);
-    drill.before(bar);
 
-    const top = h('div', 'focustop noprint');
-    const quit = h('button', 'quit', 'やめる'); quit.type = 'button';
-    const count = h('span', 'count');
-    const autoLab = h('label', 'autoread');
-    const autoBox = document.createElement('input'); autoBox.type = 'checkbox'; autoBox.checked = CFG.young && canSpeak;
-    autoLab.append(autoBox, document.createTextNode(' じどうで よむ'));
-    top.append(quit, count); if (canSpeak) top.append(autoLab);
-    drill.prepend(top);
-
-    const nav = h('div', 'focusnav noprint');
-    const prev = h('button', 'prev', 'まえへ'), next = h('button', 'next', 'つぎへ'), dots = h('div', 'dots');
-    prev.type = next.type = 'button';
-    qs.forEach((_, j) => { const d = h('span'); d.title = `${j + 1}もんめ`; dots.appendChild(d); });
-    nav.append(prev, dots, next);
-    const done = h('div', 'donebox noprint'); done.hidden = true;
-    drill.append(nav, done);
-
-    let cur = 0, focus = false;
-    const backA = [...document.querySelectorAll('main p.noprint a')].pop();
-    const hashOf = i => (i >= N ? '#owari' : `#q${i + 1}`);
-    const fromHash = () => { const m = /^#q(\d+)$/.exec(location.hash); return m ? Math.min(N, Math.max(1, +m[1])) - 1 : location.hash === '#owari' ? N : null; };
-    const go = (i, read, push) => {
-      if (push && location.hash !== hashOf(i)) history.pushState({ q: i }, '', hashOf(i));
-      if (i >= N) return finish();
-      stopSpeak();
-      cur = Math.max(0, Math.min(N - 1, i));
-      qs.forEach((q, j) => { q.hidden = j !== cur; q.classList.remove('enter'); });
-      void qs[cur].offsetWidth; qs[cur].classList.add('enter');
-      done.hidden = true; nav.hidden = false;
-      count.textContent = `${cur + 1} / ${N}`;
-      paint();
-      window.scrollTo(0, 0);
-      if (read && autoBox.checked) setTimeout(() => qs[cur]._read(), 400);
-    };
+  // ---- 1もんずつ：1問ごとに別のページ。「つぎへ」などはページを読みこみ直さずに中身だけ入れかえる（読み上げを続けられるように） ----
+  const one = drill && drill.classList.contains('single');
+  if (one) {
+    const N = +drill.dataset.total, n = +drill.dataset.n;
+    const top = root.querySelector('.qtop'), nav = root.querySelector('.focusnav'), done = root.querySelector('.donebox');
+    const next = nav.querySelector('.next');
+    let autoBox = null;
+    if (canSpeak) {
+      const lab = h('label', 'autoread');
+      autoBox = document.createElement('input'); autoBox.type = 'checkbox';
+      autoBox.checked = store.get('manabi-autoread', CFG.young);
+      autoBox.addEventListener('change', () => store.set('manabi-autoread', autoBox.checked));
+      lab.append(autoBox, document.createTextNode(' じどうで よむ'));
+      top.append(lab);
+    }
     const paint = () => {
-      [...dots.children].forEach((d, j) => { d.className = (qs[j]._solved ? 'ok ' : '') + (j === cur ? 'cur' : ''); });
-      prev.disabled = cur === 0;
-      next.textContent = cur === N - 1 ? 'おわる' : 'つぎへ';
-      next.classList.toggle('go', !!qs[cur]._solved);
+      const run = runOf(SET);
+      [...nav.querySelectorAll('.dots a')].forEach((d, j) => d.classList.toggle('ok', run.includes(j)));
+      next.classList.toggle('go', !!qs[0]._solved);
     };
-    function finish() {
+    paint();
+    qs[0].addEventListener('solved', paint);
+    if (viaNav) { qs[0].classList.add('enter'); if (autoBox && autoBox.checked) setTimeout(() => qs[0]._read(), 350); }
+    if (next.tagName === 'BUTTON') next.addEventListener('click', () => {
       stopSpeak();
-      const n = qs.filter(q => q._solved).length;
-      qs.forEach(q => { q.hidden = true; }); nav.hidden = true; done.hidden = false;
-      count.textContent = 'おわり';
-      done.innerHTML = '';
-      const stars = h('p', 'stars'); qs.forEach(q => stars.appendChild(h('span', q._solved ? 'ok' : '')));
-      const msg = n === N ? 'ぜんぶ できたね！' : `${N}もんのうち、${n}もん できたね`;
-      const again = h('button', 'next go', 'もういちど さいしょから'); again.type = 'button';
-      again.addEventListener('click', () => { qs.forEach(q => { q.querySelector('button.clear').click(); q._solved = false; }); go(0, true, true); });
-      done.append(h('p', 'msg', msg), stars, again);
-      if (backA) { const back = document.createElement('a'); back.href = backA.href; back.textContent = 'もどる'; back.className = 'back'; done.append(back); }
+      const run = runOf(SET), k = run.length;
+      qs[0].hidden = true; nav.hidden = true; done.hidden = false;
+      top.querySelector('.count').textContent = 'おわり';
+      const stars = h('p', 'stars');
+      for (let j = 0; j < N; j++) stars.appendChild(h('span', run.includes(j) ? 'ok' : ''));
+      const msg = k >= N ? 'ぜんぶ できたね！' : `${N}もんのうち、${k}もん できたね`;
+      const again = h('a', 'again', 'もういちど さいしょから');
+      again.href = SET.replace(/\.html$/, '/1.html'); again.dataset.pj = ''; again.dataset.reset = '';
+      const back = h('a', 'back', 'いちらんに もどる'); back.href = SET;
+      done.replaceChildren(h('p', 'msg', msg), stars, again, back);
       window.scrollTo(0, 0);
       speak(msg, null, 1);
-    }
-    const setMode = (f, at) => {
-      focus = f; stopSpeak();
-      document.body.classList.toggle('focus', f);
-      top.hidden = !f;
-      if (f) go(at == null ? cur : at, false, false);
-      else {
-        qs.forEach(q => { q.hidden = false; q.classList.remove('enter'); }); nav.hidden = true; done.hidden = true;
-        if (location.hash) history.pushState(null, '', location.pathname);
-      }
-    };
-    bOne.addEventListener('click', () => { setMode(true, 0); history.pushState({ q: 0 }, '', hashOf(0)); if (autoBox.checked) qs[0]._read(); });
-    quit.addEventListener('click', () => setMode(false));
-    prev.addEventListener('click', () => go(cur - 1, true, true));
-    next.addEventListener('click', () => go(cur + 1, true, true));
-    dots.addEventListener('click', e => { const i = [...dots.children].indexOf(e.target); if (i >= 0) go(i, true, true); });
-    qs.forEach(q => q.addEventListener('solved', () => { if (focus) paint(); }));
-    window.addEventListener('popstate', () => {
-      const i = fromHash();
-      if (i == null) { if (focus) setMode(false); }
-      else if (!focus) setMode(true, i);
-      else go(i, false, false);
     });
-    const start = fromHash();
-    if (start != null) setMode(true, start);
-    else if (CFG.focus) { setMode(true, 0); history.replaceState({ q: 0 }, '', hashOf(0)); }
-    else setMode(false);
   }
-
   // ---- 練習の一覧に、せいかいした数を出す ----
   const prog = store.get(PROG, {});
-  document.querySelectorAll('ul.renshu a[href], table.guide a[href$=".html"]').forEach(a => {
+  root.querySelectorAll('ul.renshu a[href], table.guide a[href$=".html"]').forEach(a => {
     const p = new URL(a.href, location.href).pathname;
     const n = (prog[p] || []).length;
     if (n) a.after(h('span', 'prog', `★${n}もん せいかい`));
   });
 
   // ---- 答え・お話 ----
-  document.querySelectorAll('button.show-ans').forEach(b => b.addEventListener('click', () => {
+  root.querySelectorAll('button.show-ans').forEach(b => b.addEventListener('click', () => {
     const a = document.querySelector('.answers');
     a.classList.toggle('open');
     b.textContent = a.classList.contains('open') ? 'こたえを かくす' : 'こたえを ぜんぶ見る（保護者の方へ）';
   }));
-  document.querySelectorAll('button.speak-story').forEach(b => b.addEventListener('click', () => toggleSpeak(document.querySelector('.story-text').textContent, b, .85)));
-  document.querySelectorAll('button.hide-story').forEach(b => b.addEventListener('click', () => {
+  root.querySelectorAll('button.speak-story').forEach(b => b.addEventListener('click', () => toggleSpeak(document.querySelector('.story-text').textContent, b, .85)));
+  root.querySelectorAll('button.hide-story').forEach(b => b.addEventListener('click', () => {
     const t = document.querySelector('.story-text');
     const hidden = t.classList.toggle('closed');
     b.textContent = hidden ? 'お話をもういちど見る' : 'お話をかくして、しつもんへ';
     if (hidden) { stopSpeak(); document.querySelector('.sheet').scrollIntoView({ behavior: 'smooth' }); }
   }));
+  };
+
+  // ---- 1問ずつのページのあいだを移る ----
+  const go = async (url, push) => {
+    try {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error(r.status);
+      const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+      const m = doc.querySelector('main');
+      if (!m || !m.querySelector('.drill.single')) throw new Error('not single');
+      stopSpeak();
+      document.querySelector('main').replaceWith(document.adoptNode(m));
+      document.title = doc.title;
+      for (const sel of ['link[rel=canonical]', 'meta[name=description]']) {
+        const a = document.querySelector(sel), b = doc.querySelector(sel);
+        if (a && b) a.replaceWith(document.adoptNode(b));
+      }
+      if (push) history.pushState({ pj: 1 }, '', url);
+      window.scrollTo(0, 0);
+      init(m, true);
+    } catch (e) { location.href = url; }
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[data-pj]');
+    if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!document.querySelector('.drill.single') || !window.fetch || !window.DOMParser) return;
+    e.preventDefault();
+    if (a.hasAttribute('data-reset')) runReset(document.querySelector('.drill.single').dataset.set);
+    go(a.href, true);
+  });
+  // 一覧の「1もんずつ とく」から始めたときは、今回の記録を0にする
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a.start');
+    if (a) runReset(location.pathname);
+  });
+  window.addEventListener('popstate', e => { if (e.state && e.state.pj) go(location.href, false); });
+  if (document.querySelector('.drill.single')) history.replaceState({ pj: 1 }, '');
+
+  init(document, false);
   // ページを離れたら読み上げを止める（別のページで声が続かないように）
   window.addEventListener('pagehide', stopSpeak);
 

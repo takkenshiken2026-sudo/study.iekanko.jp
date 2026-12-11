@@ -32,7 +32,7 @@ def practice_pages(age, label, mod, crumbs):
     links = []
     for slug, name, desc, make in mod.SETS:
         ps = make()
-        assert len(ps) == 10
+        assert len(ps) == 20
         for p in ps:
             if p["kind"] == "count":
                 assert isinstance(p["key"], int) and 1 <= p["key"] <= 10, p
@@ -40,11 +40,19 @@ def practice_pages(age, label, mod, crumbs):
                 assert p["kind"] == "choice" and p["svg"].count('class="opt"') > p["key"] >= 0, p
         path = f"/youji/{age}/{slug}.html"
         body = (f'<h1>{label}の「{esc(name)}」</h1><p class="lead">{esc(desc)}　全{len(ps)}問。問題文は保護者の方が読み上げてください。</p>'
-                + bt.PRINT_NOTE + f'<div class="drill" data-age="{age}">' + "".join(bt.problem_html(i + 1, p) for i, p in enumerate(ps)) + "</div>" + bt.answers_html([p["answer"] for p in ps])
+                + bt.start_html(path, len(ps)) + bt.PRINT_NOTE + f'<div class="drill" data-age="{age}">' + "".join(bt.problem_html(i + 1, p) for i, p in enumerate(ps)) + "</div>" + bt.answers_html([p["answer"] for p in ps])
                 + f'<p class="noprint"><a href="/youji/{age}/">{label}のページにもどる</a></p>')
         write(path, bt.page(f"{label}の「{name}」（{desc}）｜まなびナビ", f"{label}（{AGE_RANGE[age]}）向けの「{name}」の練習。{desc}。画面で解けて、印刷もできます（答えつき）。",
                             path, body, crumbs + [(name, path)], robots=ROBOTS))
-        links.append(f'<li><a href="{path}">{esc(name)}</a>：{esc(desc)}（10問）</li>')
+        WRITTEN_BEFORE = len(bt.WRITTEN)
+        bt.problem_pages(path, ps, age, crumbs + [(name, path)],
+                         h1=lambda n, p, name=name: f"{label}の「{name}」もんだい{n}「{p['type']}」",
+                         title=lambda n, p, name=name: f"{label}の「{name}」もんだい{n}「{p['type']}」（{AGE_RANGE[age]}）｜まなびナビ",
+                         desc=lambda n, p, name=name: f"{bt.short(p['read'])} {label}（{AGE_RANGE[age]}）向け「{name}」の{n}問目。画面で解けて、こたえと考え方つき。",
+                         back=f"{name}（全{len(ps)}問の一覧・印刷）にもどる", robots=ROBOTS)
+        WRITTEN.extend(bt.WRITTEN[WRITTEN_BEFORE:])
+        del bt.WRITTEN[WRITTEN_BEFORE:]  # 対策ガイドの数に入れない
+        links.append(f'<li><a href="{path}">{esc(name)}</a>：{esc(desc)}（{len(ps)}問）</li>')
     return '<ul class="renshu">' + "".join(links) + "</ul>"
 
 
