@@ -1594,6 +1594,9 @@ B113312000018,events,10,芸術鑑賞会,,official,公式サイト,https://www.to
 B113312000018,events,11,卒業生を送る会,,official,公式サイト,https://www.tokyosaniku.ed.jp/events/,行事名のみ（語彙照合）,中,2026-12-11
 B113312000018,exam_age,,あり,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/tokyosaniku/examination/,,中,2026-12-11
 B113312000018,exam_behavior,,有,,公式,学校の公式資料・お受験じょうほう,https://www.tokyosaniku.ed.jp/admission,集団行動観察,高,2026-12-11
+B113312000018,exam_date,1,2026-11-03,,公式,学校の公式資料（募集要項）,https://www.tokyosaniku.ed.jp/admission,AO入試 2026-11-03／第一期 2026-11-15／第二期 2026-12-13,中,2026-12-11
+B113312000018,exam_date,2,2026-11-15,,公式,学校の公式資料（募集要項）,https://www.tokyosaniku.ed.jp/admission,AO入試 2026-11-03／第一期 2026-11-15／第二期 2026-12-13,中,2026-12-11
+B113312000018,exam_date,3,2026-12-13,,公式,学校の公式資料（募集要項）,https://www.tokyosaniku.ed.jp/admission,AO入試 2026-11-03／第一期 2026-11-15／第二期 2026-12-13,中,2026-12-11
 B113312000018,exam_exercise,,有,,公式,学校の公式資料・お受験じょうほう,https://www.tokyosaniku.ed.jp/admission,平均台、体操、スキップ、走行 等,高,2026-12-11
 B113312000018,exam_individual,,無,,民間,お受験じょうほう（首都圏版）,https://www.ojuken.jp/school/tokyosaniku/examination/,面接 有 児童・保護者一緒,中,2026-12-11
 B113312000018,exam_interview,,有,,公式,学校の公式資料・お受験じょうほう,https://www.tokyosaniku.ed.jp/admission,児童・保護者一緒,高,2026-12-11
@@ -3855,11 +3858,11 @@ B128310000088,events,7,球技大会,,official,公式サイト,https://www.oby-sa
 B128310000088,events,8,6年生を送る会,,official,公式サイト,https://www.oby-sacred-heart.ed.jp/nenkangyoji/,行事名のみ（語彙照合）,中,2026-12-11
 B128310000088,exam_age,,あり,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/obayashiseishinjoshigakuin/examination/,,中,2026-12-11
 B128310000088,exam_behavior,,有,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/obayashiseishinjoshigakuin/examination/,運動 無,中,2026-12-11
-B128310000088,exam_date,1,2026-08-29,,公式,学校の公式資料（募集要項）,https://www.oby-sacred-heart.ed.jp/nyushi/,1回目 面接 2026/8/29・考査 9/5／2回目 面接 9/19・考査 10/6／3回目 面接・考査 11/28,中,2026-12-07
-B128310000088,exam_date,2,2026-09-05,,公式,学校の公式資料（募集要項）,https://www.oby-sacred-heart.ed.jp/nyushi/,1回目 面接 2026/8/29・考査 9/5／2回目 面接 9/19・考査 10/6／3回目 面接・考査 11/28,中,2026-12-07
-B128310000088,exam_date,3,2026-09-19,,公式,学校の公式資料（募集要項）,https://www.oby-sacred-heart.ed.jp/nyushi/,1回目 面接 2026/8/29・考査 9/5／2回目 面接 9/19・考査 10/6／3回目 面接・考査 11/28,中,2026-12-07
-B128310000088,exam_date,4,2026-10-06,,公式,学校の公式資料（募集要項）,https://www.oby-sacred-heart.ed.jp/nyushi/,1回目 面接 2026/8/29・考査 9/5／2回目 面接 9/19・考査 10/6／3回目 面接・考査 11/28,中,2026-12-07
-B128310000088,exam_date,5,2026-11-28,,公式,学校の公式資料（募集要項）,https://www.oby-sacred-heart.ed.jp/nyushi/,1回目 面接 2026/8/29・考査 9/5／2回目 面接 9/19・考査 10/6／3回目 面接・考査 11/28,中,2026-12-07
+B128310000088,exam_date,1,2026-08-29,,公式,学校の公式資料（募集要項）,https://www.oby-sacred-heart.ed.jp/nyushi/,1回目 面接 2026/8/29・考査 9/5／2回目 面接 9/19・考査 10/6／3回目 面接・考査 11/28,中,2026-12-11
+B128310000088,exam_date,2,2026-09-05,,公式,学校の公式資料（募集要項）,https://www.oby-sacred-heart.ed.jp/nyushi/,1回目 面接 2026/8/29・考査 9/5／2回目 面接 9/19・考査 10/6／3回目 面接・考査 11/28,中,2026-12-11
+B128310000088,exam_date,3,2026-09-19,,公式,学校の公式資料（募集要項）,https://www.oby-sacred-heart.ed.jp/nyushi/,1回目 面接 2026/8/29・考査 9/5／2回目 面接 9/19・考査 10/6／3回目 面接・考査 11/28,中,2026-12-11
+B128310000088,exam_date,4,2026-10-06,,公式,学校の公式資料（募集要項）,https://www.oby-sacred-heart.ed.jp/nyushi/,1回目 面接 2026/8/29・考査 9/5／2回目 面接 9/19・考査 10/6／3回目 面接・考査 11/28,中,2026-12-11
+B128310000088,exam_date,5,2026-11-28,,公式,学校の公式資料（募集要項）,https://www.oby-sacred-heart.ed.jp/nyushi/,1回目 面接 2026/8/29・考査 9/5／2回目 面接 9/19・考査 10/6／3回目 面接・考査 11/28,中,2026-12-11
 B128310000088,exam_exercise,,無,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/obayashiseishinjoshigakuin/examination/,個別 無,中,2026-12-11
 B128310000088,exam_individual,,無,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/obayashiseishinjoshigakuin/examination/,面接 有 親子,中,2026-12-11
 B128310000088,exam_interview,,有,,公式,学校の公式資料・お受験じょうほう,https://www.oby-sacred-heart.ed.jp/nyushi/,親子,高,2026-12-11
@@ -4430,8 +4433,8 @@ B137110000018,station,1,栗林公園北口駅（JR高徳線）,528,公的デー�
 B137110000018,station,2,瓦町駅（高松琴平電気鉄道 志度線・高松琴平電気鉄道 琴平線・高松琴平電気鉄道 長尾線）,950,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B137110000018,station,3,昭和町駅（JR高徳線）,1066,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B137110000027,aerial,0,/assets/aerial/b137110000027.webp,18,公的データ,国土地理院（地理院タイル・全国最新写真（シームレス））,https://maps.gsi.go.jp/development/ichiran.html,,高,2026-12-11
-B137110000027,exam_date,1,2027-01-09,,公式,学校の公式資料（募集要項）,https://www.ed.kagawa-u.ac.jp/~sakasho/nyugaku-guide.html,第1次 2027/1/9、第2次（抽選） 1/10,中,2026-12-07
-B137110000027,exam_date,2,2027-01-10,,公式,学校の公式資料（募集要項）,https://www.ed.kagawa-u.ac.jp/~sakasho/nyugaku-guide.html,第1次 2027/1/9、第2次（抽選） 1/10,中,2026-12-07
+B137110000027,exam_date,1,2027-01-09,,公式,学校の公式資料（募集要項）,https://www.ed.kagawa-u.ac.jp/~sakasho/nyugaku-guide.html,第1次 2027/1/9、第2次（抽選） 1/10,中,2026-12-11
+B137110000027,exam_date,2,2027-01-10,,公式,学校の公式資料（募集要項）,https://www.ed.kagawa-u.ac.jp/~sakasho/nyugaku-guide.html,第1次 2027/1/9、第2次（抽選） 1/10,中,2026-12-11
 B137110000027,location,0,"34.310328,133.851602",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 58m,高,2026-12-11
 B137110000027,station,1,坂出駅（JR予讃線）,573,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B137110000027,station,2,八十場駅（JR予讃線）,3069,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
@@ -4744,6 +4747,7 @@ B143110000010,exam_date,1,2027-01-04,,公式,学校の公式資料（募集要�
 B143110000010,exam_date,2,2027-01-05,,公式,学校の公式資料（募集要項）,https://www.educ.kumamoto-u.ac.jp/elem/,一般 2027/1/4、国際クラス 1/4・1/5,中,2026-12-07
 B143110000010,exam_interview,,有,,公式,学校の公式資料,https://www.educ.kumamoto-u.ac.jp/elem/,保護者面接,中,2026-12-11
 B143110000010,location,0,"32.818010,130.704691",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 66m,高,2026-12-11
+B143110000010,photo,1,/assets/photos/b143110000010.webp,,commons,Wikimedia Commons,https://commons.wikimedia.org/wiki/File:Kumadai_Fuzoku_E_school.jpg,"{""artist"": ""Motoki-jj"", ""license"": ""CC BY-SA 3.0"", ""license_url"": ""https://creativecommons.org/licenses/by-sa/3.0"", ""title"": ""Kumadai Fuzoku E school.jpg"", ""how"": ""学校の近くで撮られた画像（位置情報と名前で照合）""}",中,2026-12-11
 B143110000010,station,1,上熊本駅（JR鹿児島線・熊本市 上熊本線・熊本電気鉄道 菊池線）,530,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B143110000010,station,2,県立体育館前駅（熊本市 上熊本線）,620,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
 B143110000010,station,3,韓々坂駅（熊本電気鉄道 菊池線）,726,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,高,2026-12-11
@@ -4839,6 +4843,7 @@ B147110000016,aerial,0,/assets/aerial/b147110000016.webp,18,公的データ,国�
 B147110000016,exam_date,1,2026-12-19,,公式,学校の公式資料（募集要項）,https://www.uryukyu.com/%E5%85%90%E7%AB%A5%E5%8B%9F%E9%9B%86,第一次 2026/12/19、第二次 2027/1/9,中,2026-12-07
 B147110000016,exam_date,2,2027-01-09,,公式,学校の公式資料（募集要項）,https://www.uryukyu.com/%E5%85%90%E7%AB%A5%E5%8B%9F%E9%9B%86,第一次 2026/12/19、第二次 2027/1/9,中,2026-12-07
 B147110000016,location,0,"26.243531,127.765356",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 735m,中,2026-12-11
+B147110000016,photo,1,/assets/photos/b147110000016.webp,,commons,Wikimedia Commons,https://commons.wikimedia.org/wiki/File:%E7%90%89%E7%90%83%E5%A4%A7%E5%AD%A6%E6%95%99%E8%82%B2%E5%AD%A6%E9%83%A8%E9%99%84%E5%B1%9E%E5%B0%8F%E5%AD%A6%E6%A0%A1.jpg,"{""artist"": ""Kiken68"", ""license"": ""CC0"", ""license_url"": ""http://creativecommons.org/publicdomain/zero/1.0/deed.en"", ""title"": ""琉球大学教育学部附属小学校.jpg"", ""how"": ""学校の近くで撮られた画像（位置情報と名前で照合）""}",中,2026-12-11
 B147110000016,station,1,てだこ浦西駅（沖縄都市モノレール 沖縄都市モノレール線）,2346,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B147110000016,station,2,浦添前田駅（沖縄都市モノレール 沖縄都市モノレール線）,3298,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
 B147110000016,station,3,経塚駅（沖縄都市モノレール 沖縄都市モノレール線）,3751,公的データ,国土数値情報（鉄道 2023年）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html,学校の位置からの直線距離,中,2026-12-11
