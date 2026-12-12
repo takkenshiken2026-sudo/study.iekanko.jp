@@ -325,6 +325,55 @@
         [...stars.children].forEach((st, j) => { st.className = cls(j); });
         msg = 'ちからだめし おしまい！ よく がんばったね';
         const res = h('div', 'kres');
+        // 段階（やさしめ・ちょうど・むずかしめ）ごとの「1回目でできた数」
+        const LV = JSON.parse(drill.dataset.levels || '[]').map(l => ({ ...l, f: l.qs.filter(j => fm[j] === 1).length, n: l.qs.length }));
+        if (LV.length) {
+          const good = l => l.f / l.n >= (l.name === 'ちょうど' ? .6 : .66);
+          const reach = LV.filter(good).map(l => l.name);
+          const by = name => LV.find(l => l.name === name);
+          const hard = by('むずかしめ'), mid = by('ちょうど'), easy = by('やさしめ');
+          let lvMsg, lvLink = null;
+          if (hard && good(hard) && good(mid)) { lvMsg = 'むずかしめの問題まで、よくできました！'; lvLink = [hard.url, hard.label + 'の練習も ためしてみる']; }
+          else if (good(mid)) { lvMsg = mid.label + 'の問題が、よくできています。'; lvLink = null; }
+          else if (easy && good(easy)) { lvMsg = 'やさしめの問題が、よくできています。'; lvLink = [easy.url, easy.label + 'の練習で、自信をつけてから進むのもおすすめ']; }
+          else { lvMsg = 'きょうは ここまで。すこしずつ慣れていきましょう。'; }
+          res.appendChild(h('h2', '', 'むずかしさの だんかい'));
+          // 棒グラフ（たて棒の高さ＝1回目でできた割合。上に「できた数／問題数」）
+          const W = 92 * LV.length + 20, H = 170, base = 128, top = 26;
+          const g = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'kchart', role: 'img', 'aria-label': LV.map(l => `${l.name} ${l.n}もんのうち${l.f}もん`).join('、') });
+          g.appendChild(el('line', { x1: 8, y1: base, x2: W - 8, y2: base, class: 'axis' }));
+          LV.forEach((l, i) => {
+            const x = 22 + i * 92, hh = (base - top) * l.f / l.n;
+            g.appendChild(el('rect', { x, y: top, width: 56, height: base - top, rx: 10, class: 'track' }));
+            const bar = el('rect', { x, y: base - hh, width: 56, height: Math.max(hh, 0), rx: 10, class: 'bar' + (good(l) ? ' good' : '') });
+            bar.style.animationDelay = (i * 150) + 'ms'; g.appendChild(bar);
+            const t1 = el('text', { x: x + 28, y: base - hh - 8, class: 'val' }); t1.textContent = `${l.f}/${l.n}`; g.appendChild(t1);
+            const t2 = el('text', { x: x + 28, y: base + 20, class: 'lab' }); t2.textContent = l.name; g.appendChild(t2);
+            const t3 = el('text', { x: x + 28, y: base + 36, class: 'sub' }); t3.textContent = l.label; g.appendChild(t3);
+          });
+          res.appendChild(g);
+          const lm = h('p', 'klv', lvMsg);
+          if (lvLink) { const a2 = h('a', '', lvLink[1]); a2.href = lvLink[0]; lm.append(h('br'), a2); }
+          res.appendChild(lm);
+          // この端末の記録（年齢ごとに、新しい8回分）。「ちょうど」の割合を前の回とくらべる
+          const LOG = 'manabi-chikara-log', log = store.get(LOG, {});
+          const mine = (log[AGE] || []).concat([{ t: Date.now(), p: drill.dataset.pat || '', r: LV.map(l => [l.name, l.f, l.n]) }]).slice(-8);
+          log[AGE] = mine; store.set(LOG, log);
+          if (mine.length > 1) {
+            res.appendChild(h('h2', '', 'これまでの きろく（この端末）'));
+            const hw = Math.max(260, mine.length * 46 + 20), hg = el('svg', { viewBox: `0 0 ${hw} 120`, class: 'khist', role: 'img', 'aria-label': 'これまでの ちょうどの問題のできた割合' });
+            hg.appendChild(el('line', { x1: 6, y1: 86, x2: hw - 6, y2: 86, class: 'axis' }));
+            mine.forEach((m, i) => {
+              const c = m.r.find(r => r[0] === 'ちょうど') || [0, 0, 1], hh = 66 * c[1] / c[2], x = (hw - mine.length * 46) / 2 + 9 + i * 46;
+              hg.appendChild(el('rect', { x, y: 86 - hh, width: 28, height: Math.max(hh, 2), rx: 6, class: 'bar' + (i === mine.length - 1 ? ' now' : '') }));
+              const d = new Date(m.t), t = el('text', { x: x + 14, y: 102, class: 'sub' }); t.textContent = `${d.getMonth() + 1}月${d.getDate()}日`; hg.appendChild(t);
+              const t2 = el('text', { x: x + 14, y: 116, class: 'sub' }); t2.textContent = m.p; hg.appendChild(t2);
+              const v = el('text', { x: x + 14, y: 80 - hh, class: 'val' }); v.textContent = `${c[1]}/${c[2]}`; hg.appendChild(v);
+            });
+            res.appendChild(hg);
+            res.appendChild(h('p', 'knote', '「ちょうど」の問題の、1回目でできた数です。いちばん右が きょう。'));
+          }
+        }
         res.appendChild(h('h2', '', 'ぶんやごとの ようす'));
         const ul = h('ul');
         JSON.parse(drill.dataset.areas).forEach(a => {
@@ -337,7 +386,7 @@
           ul.appendChild(li);
         });
         res.appendChild(ul);
-        const note = h('p', 'knote', 'おうちの方へ：きょうの ようすです。知能や発達を測るものではありません。「もう少し」「これから」の分野は、「れんしゅうする」から遊べます。');
+        const note = h('p', 'knote', 'おうちの方へ：きょうの ようすです。知能や発達を測るものではなく、偏差値・IQのような ほかの子とくらべる数字も出していません。「もう少し」「これから」の分野は、「れんしゅうする」から遊べます。');
         const link = h('a', '', '知能検査（IQテスト）とは'); link.href = '/chikara/chinou-kensa.html';
         note.append(' ', link);
         res.appendChild(note);

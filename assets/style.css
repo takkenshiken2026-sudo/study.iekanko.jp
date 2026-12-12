@@ -240,7 +240,17 @@ svg.kid{display:block;width:100%;height:100%}
 @media (hover:hover){.atab:hover .ac{transform:translateY(-2px)}.atab.on:hover .ac{transform:scale(1.1)}}
 @media (min-width:860px){.atab .al{font-size:.86rem}.atab .al b{font-size:1.2rem}}
 @media (min-width:860px){.atab .ac{width:76px;height:76px}}
-/* ちからだめし：年齢の一覧（行の頭は子どもの絵） */
+/* ちからだめし：年齢の一覧（行の頭は子どもの絵、右に A・B・C のパターンのボタン） */
+ul.ctests{list-style:none;margin:10px 0 30px;padding:0;display:grid;gap:4px}
+@media (min-width:860px){ul.ctests{grid-template-columns:1fr 1fr;gap:4px 28px}}
+ul.ctests li{display:flex;align-items:center;gap:12px;padding:8px 2px}
 ul.ctests .abadge{width:54px;height:54px}
-@media (max-width:600px){ul.ctests .abadge{width:46px;height:46px}}
+ul.ctests .st{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.4}
+ul.ctests .st b{font-size:1.05rem;word-break:keep-all;overflow-wrap:anywhere}
+ul.ctests .st b a{color:var(--ink);text-decoration:none}
+ul.ctests .st small{color:var(--muted);font-size:.78rem}
+ul.ctests .pbtns{flex:none;display:flex;gap:6px}
+ul.ctests a.pat{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--main);color:#fff;font-weight:800;font-size:1.05rem;text-decoration:none;touch-action:manipulation}
+ul.ctests a.pat:active{transform:scale(.94)}
+@media (max-width:420px){ul.ctests .abadge{width:44px;height:44px}ul.ctests a.pat{width:38px;height:38px}ul.ctests li{gap:9px}}
 .nw{white-space:nowrap}

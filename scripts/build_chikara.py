@@ -1,8 +1,12 @@
 """ちからだめし（/chikara/）を作る。年齢ごとに、いろいろな分野の問題を少しずつ集めた「力だめし」。
 
 - 問題は、年齢別の学習・小学生の学習・受験対策ガイドの自作の練習問題から、分野ごとに決まった数だけ取り出す（乱数は使わない）
-- 終わると、分野ごとに「1回目でできた問題」を星で出し、その分野の練習ページへ案内する（assets/taisaku.js の data-check）
-- 点数・偏差値・IQのような数字や、ほかの子どもとの比較は出さない（知能や発達を測るものではないため）
+- 年齢ごとに3パターン（A・B・C、問題が重ならない）。はじめに「やさしめ」（ひとつ下の年齢の練習から3問）、
+  つぎに この年齢の分野、おわりに「むずかしめ」（ひとつ上の年齢の練習から3問）
+- 終わると、段階ごとの「1回目でできた数」の棒グラフ・どの段階までよくできたか・この端末での前回までの記録、
+  分野ごとの星と練習ページを出す（assets/taisaku.js の data-check・data-levels）
+- 偏差値・IQのような、ほかの子どもとくらべる数字は出さない（くらべるための標準化のデータが無く、作ると根拠のない数字になるため）
+- 問題の一覧（データベース）は data/chikara/tests.csv に書き出す
 - 知能検査（IQテスト）の説明と相談先は /chikara/chinou-kensa.html（data/chikara/chinou-kensa.md・出典は法令）
 """
 import json
@@ -49,26 +53,51 @@ def write(path, html):
     WRITTEN.append(path)
 
 
-def spread(n, k):
-    """n問のうちから k問を、はじめ〜おわりまで同じ間かくで選ぶ（セットの後ろほどむずかしいため）"""
-    return [min(n - 1, int((j + .5) * n / k)) for j in range(k)]
+def picks(n, k, pat):
+    """n問のうちから k問を、同じ間かくで選ぶ。パターン（0・1・2）ごとに位置をずらすので、パターンどうしで同じ問題は出ない"""
+    return [min(n - 1, int((j + (pat + 1) / 4) * n / k)) for j in range(k)]
 
 
-def areas_of(age, base, uses, k):
-    """[(分野の名前, アイコンのHTML, 練習ページのURL, [問題])]"""
+PATS = ["A", "B", "C"]  # パターン。A は /chikara/{age}.html、B・C は /chikara/{age}-b.html など
+AGE_ORDER = [t[0] for t in TESTS]
+LABEL = {t[0]: t[1] for t in TESTS}
+MODS = {"1sai": sai1, "2sai": sai2, "nensho": nensho, "nenchu": nenchu, "nencho": nencho, "6sai": sai6, "1nen": nen1}
+AGE_PAGE = {a: (f"/shogakusei/{a}/" if a == "1nen" else f"/youji/{a}/") for a in AGE_ORDER}
+SIDE_N = 3  # 「やさしめ」「むずかしめ」の問題数（となりの年齢の練習から）
+LV_NAMES = ("やさしめ", "ちょうど", "むずかしめ")
+
+
+def hub_of(age, pat):
+    return f"/chikara/{age}.html" if pat == 0 else f"/chikara/{age}-{PATS[pat].lower()}.html"
+
+
+def areas_of(age, base, uses, k, pat):
+    """この年齢の分野：[(分野の名前, アイコンのHTML, 練習ページのURL, [問題])]"""
     out = []
     for use in uses:
         if use[0] == "set":
             _, mod, slug = use
-            name, _, make = next((nm, d, mk) for s, nm, d, mk in mod.SETS if s == slug)
+            name, make = next((nm, mk) for s, nm, d, mk in mod.SETS if s == slug)
             ps = make()
-            out.append((name, icons.set_icon(age, slug, "sm"), f"{base}/{age}/{slug}.html", [ps[i] for i in spread(len(ps), k)]))
+            out.append((name, icons.set_icon(age, slug, "sm"), f"{base}/{age}/{slug}.html", [ps[i] for i in picks(len(ps), k, pat)]))
         else:
             _, area, lv = use
             name, mod, ic, color = TAISAKU[area]
             ps = mod.problems(lv)
             out.append((f"{name}（{bt.LEVELS[lv]}）", f'<span class="sic sm c-{color}">{icons.icon(ic)}</span>',
-                        f"/shogaku/taisaku/{area}/renshu-{lv}.html", [ps[i] for i in spread(len(ps), k)]))
+                        f"/shogaku/taisaku/{area}/renshu-{lv}.html", [ps[i] for i in picks(len(ps), k, pat)]))
+    return out
+
+
+def side_of(age, pat):
+    """となりの年齢の練習から SIDE_N 問：[(セットの名前, 練習ページのURL, 問題)]。セットも問題もパターンごとにかえる"""
+    mod = MODS[age]
+    base = "/shogakusei" if age == "1nen" else "/youji"
+    out = []
+    for j in range(SIDE_N):
+        slug, name, _, make = mod.SETS[(pat * SIDE_N + j) % len(mod.SETS)]
+        ps = make()
+        out.append((name, f"{base}/{age}/{slug}.html", ps[min(len(ps) - 1, int((pat + .5 + j / SIDE_N) * len(ps) / 3))]))
     return out
 
 
@@ -82,59 +111,98 @@ def check_problem(p):
 
 
 PARENT = ("ちからだめしは、知能や発達を測るテストではありません。その日の調子や、問題の形に慣れているかどうかで、結果は大きく変わります。"
-          "点数・偏差値・IQのような数字や、ほかの子どもとのくらべっこは出しません。")
+          "偏差値・IQのような、ほかの子どもとくらべる数字は出しません（くらべるための、たくさんの子どものデータが無いため）。")
+DB_ROWS = []  # data/chikara/tests.csv（問題の一覧）に書く行
 
 
-def test_pages(age, label, rng, base, uses, k):
-    areas = areas_of(age, base, uses, k)
-    ps, meta = [], []
+def test_pages(age, label, rng, base, uses, k, pat):
+    i = AGE_ORDER.index(age)
+    prev = AGE_ORDER[i - 1] if i > 0 else None
+    nxt = AGE_ORDER[i + 1] if i + 1 < len(AGE_ORDER) else None
+    areas = areas_of(age, base, uses, k, pat)
+    ps, meta, levels, rows_db = [], [], [], []
+
+    def add(p, lv, area, url):
+        rows_db.append((lv, area, url, p))
+        ps.append(p)
+        return len(ps) - 1
+
+    # はじめに やさしめ（ひとつ下の年齢）→ この年齢の分野 → おわりに むずかしめ（ひとつ上の年齢）
+    if prev:
+        levels.append({"name": "やさしめ", "label": LABEL[prev], "url": AGE_PAGE[prev], "qs": [add(p, "やさしめ", nm, u) for nm, u, p in side_of(prev, pat)]})
+    mid = []
     for name, _, hub, qs in areas:
-        meta.append({"name": name, "hub": hub, "qs": list(range(len(ps), len(ps) + len(qs)))})
-        ps += qs
+        ids = [add(p, "ちょうど", name, hub) for p in qs]
+        meta.append({"name": name, "hub": hub, "qs": ids})
+        mid += ids
+    levels.append({"name": "ちょうど", "label": label, "url": AGE_PAGE[age], "qs": mid})
+    if nxt:
+        levels.append({"name": "むずかしめ", "label": LABEL[nxt], "url": AGE_PAGE[nxt], "qs": [add(p, "むずかしめ", nm, u) for nm, u, p in side_of(nxt, pat)]})
     for p in ps:
         check_problem(p)
-    path = f"/chikara/{age}.html"
-    attrs = f' data-check data-areas="{esc(json.dumps(meta, ensure_ascii=False), quote=True)}"'
-    crumbs = [("ホーム", "/"), ("ちからだめし", "/chikara/"), (label, path)]
+    for n, (lv, area, url, p) in enumerate(rows_db, 1):
+        DB_ROWS.append([age, label, PATS[pat], n, lv, area, url, p["type"], p["kind"], p["answer"], p["read"]])
+
+    path = hub_of(age, pat)
+    J = lambda v: esc(json.dumps(v, ensure_ascii=False), quote=True)  # noqa: E731
+    attrs = f' data-check data-pat="{PATS[pat]}" data-areas="{J(meta)}" data-levels="{J(levels)}"'
+    pl = f"パターン{PATS[pat]}"
+    crumbs = [("ホーム", "/"), ("ちからだめし", "/chikara/"), (f"{label}（{pl}）", path)]
     names = "、".join(a[0] for a in areas)
+    flow = "→".join(f'{lv["name"]}{len(lv["qs"])}問' for lv in levels)
+    pats = "".join(f'<a href="{hub_of(age, q)}"' + (' class="on" aria-current="page"' if q == pat else "") + f'>{PATS[q]}</a>' for q in range(len(PATS)))
     rows = "".join(f'<li>{ic}<span><a href="{hub}">{esc(name)}</a>（{len(qs)}問）</span></li>' for name, ic, hub, qs in areas)
-    body = (f'<h1 class="ageh1">{icons.age_badge(age)}<span>{esc(label)}の <span class="nw">ちからだめし</span></span></h1>'
-            f'<p class="lead">{esc(names)}の{len(areas)}つの分野から、{k}問ずつ、全{len(ps)}問。問題文は保護者の方が読み上げてください。'
-            'おわると、分野ごとに「1回目でできた問題」と、練習するページが出ます。</p>'
+    lvrows = "".join(f'<li><b>{lv["name"]}</b>：{esc(lv["label"])}向けの練習から{len(lv["qs"])}問'
+                     + ("（この年齢の分野）" if lv["name"] == "ちょうど" else "") + "</li>" for lv in levels)
+    body = (f'<h1 class="ageh1">{icons.age_badge(age)}<span>{esc(label)}の <span class="nw">ちからだめし</span> <small class="patl">{pl}</small></span></h1>'
+            f'<p class="lead">{esc(flow)}、全{len(ps)}問。問題文は保護者の方が読み上げてください。'
+            'おわると、むずかしさの段階ごとのグラフと、分野ごとの「できた問題」、練習するページが出ます。</p>'
+            f'<p class="pats noprint"><span>パターン</span>{pats}<small>問題がちがいます。くりかえし ためせます</small></p>'
             + bt.start_html(path, len(ps)) + bt.PRINT_NOTE
-            + f'<div class="drill" data-age="{age}"{attrs}>' + "".join(bt.problem_html(i + 1, p) for i, p in enumerate(ps)) + "</div>"
+            + f'<div class="drill" data-age="{age}"{attrs}>' + "".join(bt.problem_html(n + 1, p) for n, p in enumerate(ps)) + "</div>"
             + bt.answers_html([p["answer"] for p in ps])
             + '<section class="setnote noprint"><h2>おうちの方へ</h2>'
             f'<p>{esc(PARENT)}</p>'
-            '<p>まちがえたときは、もう一度えらび直せます。1回目でできた問題は黄色の星、えらび直してできた問題はうすい星で表示します。'
-            '「できた」は自信に、「まだ」は次に遊ぶ練習のヒントにしてください。結果はこの端末のブラウザの中だけで扱い、どこにも送りません。</p>'
-            f'<h3>この ちからだめしの分野と、練習するページ</h3><ul class="careas">{rows}</ul>'
+            f'<h3>むずかしさの段階</h3><ul>{lvrows}</ul>'
+            '<p>年齢はまなびナビの練習ページの目安です。おわりの画面では、段階ごとに「1回目でできた問題」の数をグラフにし、'
+            'どの段階までよくできたかを表示します（この端末に記録が残るので、前の回とくらべられます）。</p>'
+            f'<h3>この年齢の分野と、練習するページ</h3><ul class="careas">{rows}</ul>'
             '<p>本物の知能検査（IQテスト）について知りたいとき、発達のことで相談したいときは、'
             '<a href="/chikara/chinou-kensa.html">知能検査（IQテスト）とは</a>をごらんください。</p></section>'
             '<p class="noprint"><a href="/chikara/">ちからだめしの年齢をえらぶページにもどる</a></p>')
-    write(path, bt.page(f"{label}の ちからだめし（{names}）｜まなびナビ",
-                        f"{label}（{rng}）向けの ちからだめし。{names}の問題を{k}問ずつ、全{len(ps)}問。おわると分野ごとの「できた問題」と練習ページが出ます。点数やIQは出しません。",
+    write(path, bt.page(f"{label}の ちからだめし {pl}（{names}）｜まなびナビ",
+                        f"{label}（{rng}）向けの ちからだめし{pl}。{flow}、全{len(ps)}問。おわると、むずかしさの段階ごとのグラフと分野ごとの「できた問題」が出ます。",
                         path, body, crumbs, robots=ROBOTS))
     before = len(bt.WRITTEN)
     bt.problem_pages(path, ps, age, crumbs,
-                     h1=lambda n, p: f"{label}の ちからだめし もんだい{n}「{p['type']}」",
-                     title=lambda n, p: f"{label}の ちからだめし もんだい{n}「{p['type']}」（{rng}）｜まなびナビ",
-                     desc=lambda n, p: f"{bt.short(p['read'])} {label}（{rng}）向け ちからだめしの{n}問目。画面で解けて、こたえつき。",
-                     back=f"{label}の ちからだめし（全{len(ps)}問の一覧・印刷）にもどる", robots=ROBOTS, attrs=attrs)
+                     h1=lambda n, p: f"{label}の ちからだめし{PATS[pat]} もんだい{n}「{p['type']}」",
+                     title=lambda n, p: f"{label}の ちからだめし{pl} もんだい{n}「{p['type']}」（{rng}）｜まなびナビ",
+                     desc=lambda n, p: f"{bt.short(p['read'])} {label}（{rng}）向け ちからだめし{pl}の{n}問目。画面で解けて、こたえつき。",
+                     back=f"{label}の ちからだめし{pl}（全{len(ps)}問の一覧・印刷）にもどる", robots=ROBOTS, attrs=attrs)
     WRITTEN.extend(bt.WRITTEN[before:])
     del bt.WRITTEN[before:]  # 対策ガイドの数に入れない
-    return age, label, f"{len(areas)}つの分野から {k}もんずつ", len(ps), path
+    return len(ps), path
 
 
 def tests_html(items):
-    """年齢ごとの ちからだめし。行をタップすると1問目から始まる。右の小さなボタンは一覧・印刷"""
-    rows = "".join(
-        f'<li><a class="go" href="{hub[:-5]}/1.html" data-start data-hub="{hub}">{icons.age_badge(age)}'
-        f'<span class="st"><b>{esc(label)}</b><small>{esc(names)}</small></span>'
-        f'<span class="sn">{n}もん</span><span class="play">{icons.icon("play")}</span></a>'
-        f'<a class="lst" href="{hub}" title="全{n}問の一覧（印刷・答えつき）">{icons.icon("list")}<span>いちらん</span></a></li>'
-        for age, label, names, n, hub in items)
-    return f'<ul class="setpick ctests">{rows}</ul>'
+    """年齢ごとの ちからだめし。A・B・C のボタンで、そのパターンの1問目から始まる。年齢の名前は一覧・印刷のページへ"""
+    rows = []
+    for age, label, ns in items:
+        btns = "".join(f'<a class="pat" href="{hub[:-5]}/1.html" data-start data-hub="{hub}" aria-label="{esc(label)} パターン{PATS[q]}（{n}もん）をはじめる">{PATS[q]}</a>'
+                       for q, (n, hub) in enumerate(ns))
+        rows.append(f'<li>{icons.age_badge(age)}<span class="st"><b><a href="{ns[0][1]}">{esc(label)}</a></b><small>{ns[0][0]}もん・3パターン</small></span>'
+                    f'<span class="pbtns">{btns}</span></li>')
+    return (f'<ul class="ctests">{"".join(rows)}</ul>'
+            '<p class="small">A・B・C は問題のちがうパターンです。押すと1問目から始まります。年齢の名前からは、一覧（印刷・答えつき）のページへ。</p>')
+
+
+def write_db():
+    """問題の一覧（どの年齢・パターンの何問目に、どの段階・分野の問題が入っているか）を CSV に書く"""
+    import csv
+    with open(os.path.join(DATA, "tests.csv"), "w", encoding="utf-8", newline="") as fp:
+        w = csv.writer(fp)
+        w.writerow(["age", "label", "pattern", "no", "level", "area", "practice_url", "type", "kind", "answer", "read"])
+        w.writerows(DB_ROWS)
 
 
 def guide(name, path, crumbs, hooks):
@@ -149,7 +217,9 @@ def build():
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
     WRITTEN.clear()
-    items = [test_pages(*t) for t in TESTS]
+    DB_ROWS.clear()
+    items = [(t[0], t[1], [test_pages(*t, pat) for pat in range(len(PATS))]) for t in TESTS]
+    write_db()
     top = [("ホーム", "/"), ("ちからだめし", "/chikara/")]
     guide("index", "/chikara/", top, {"tests": lambda: tests_html(items)})
     guide("chinou-kensa", "/chikara/chinou-kensa.html", top + [("知能検査（IQテスト）とは", "/chikara/chinou-kensa.html")], {})
