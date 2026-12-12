@@ -44,7 +44,7 @@ TESTS = [
     ("6sai", "6歳（入学まえ）", "年長の後半〜小学校入学まで", "/youji",
      [("set", sai6, s) for s in ("keisan", "tokei", "kotoba")] + [("taisaku", a, 2) for a in ("suiri", "zukei", "kazu")], 2),
     ("1nen", "小学1年生", "小学1年生", "/shogakusei",
-     [("set", nen1, s) for s in ("keisan", "kuriagari", "kazu100", "tokei", "katakana", "kanji", "yomu")], 2),
+     [("set", nen1, s) for s in ("keisan", "kuriagari", "kazu100", "tokei", "katachi", "nagasa", "katakana", "kanji", "yomu")], 2),
 ]
 
 
@@ -65,6 +65,23 @@ MODS = {"1sai": sai1, "2sai": sai2, "nensho": nensho, "nenchu": nenchu, "nencho"
 AGE_PAGE = {a: (f"/shogakusei/{a}/" if a == "1nen" else f"/youji/{a}/") for a in AGE_ORDER}
 SIDE_N = 3  # 「やさしめ」「むずかしめ」の問題数（となりの年齢の練習から）
 LV_NAMES = ("やさしめ", "ちょうど", "むずかしめ")
+# 「ちから」（結果を分けて見るための、まなびナビの分け方）。練習のセット・分野の slug → ちから
+CATS = ("かず", "かたち・いち", "ことば・もじ", "ちしき", "みる・かんがえる")
+CAT = {
+    "kazu": "かず", "suuji": "かず", "keisan": "かず", "kuriagari": "かず", "kazu100": "かず", "tokei": "かず",
+    "katachi": "かたち・いち", "ichi": "かたち・いち", "kage": "かたち・いち", "ookisa": "かたち・いち", "nagasa": "かたち・いち", "zukei": "かたち・いち",
+    "namae": "ことば・もじ", "oto": "ことば・もじ", "kotoba": "ことば・もじ", "hiragana": "ことば・もじ", "katakana": "ことば・もじ",
+    "kanji": "ことば・もじ", "yomu": "ことば・もじ",
+    "taberu": "ちしき", "nakama": "ちしき", "chishiki": "ちしき", "iro": "ちしき",
+    "onaji": "みる・かんがえる", "suiri": "みる・かんがえる",
+}
+
+
+def cat_of(url):
+    """練習ページのURL（/youji/1sai/namae.html・/shogaku/taisaku/kazu/renshu-1.html）→ ちから"""
+    parts = url.strip("/").split("/")
+    slug = parts[2] if parts[0] == "shogaku" else parts[-1][:-5]
+    return CAT[slug]
 
 
 def hub_of(age, pat):
@@ -122,8 +139,11 @@ def test_pages(age, label, rng, base, uses, k, pat):
     areas = areas_of(age, base, uses, k, pat)
     ps, meta, levels, rows_db = [], [], [], []
 
+    qmeta = []
+
     def add(p, lv, area, url):
         rows_db.append((lv, area, url, p))
+        qmeta.append({"l": lv, "a": area, "c": cat_of(url), "t": p["type"]})
         ps.append(p)
         return len(ps) - 1
 
@@ -141,11 +161,11 @@ def test_pages(age, label, rng, base, uses, k, pat):
     for p in ps:
         check_problem(p)
     for n, (lv, area, url, p) in enumerate(rows_db, 1):
-        DB_ROWS.append([age, label, PATS[pat], n, lv, area, url, p["type"], p["kind"], p["answer"], p["read"]])
+        DB_ROWS.append([age, label, PATS[pat], n, lv, area, cat_of(url), url, p["type"], p["kind"], p["answer"], p["read"]])
 
     path = hub_of(age, pat)
     J = lambda v: esc(json.dumps(v, ensure_ascii=False), quote=True)  # noqa: E731
-    attrs = f' data-check data-pat="{PATS[pat]}" data-areas="{J(meta)}" data-levels="{J(levels)}"'
+    attrs = f' data-check data-pat="{PATS[pat]}" data-areas="{J(meta)}" data-levels="{J(levels)}" data-qs="{J(qmeta)}"'
     pl = f"パターン{PATS[pat]}"
     crumbs = [("ホーム", "/"), ("ちからだめし", "/chikara/"), (f"{label}（{pl}）", path)]
     names = "、".join(a[0] for a in areas)
@@ -156,7 +176,7 @@ def test_pages(age, label, rng, base, uses, k, pat):
                      + ("（この年齢の分野）" if lv["name"] == "ちょうど" else "") + "</li>" for lv in levels)
     body = (f'<h1 class="ageh1">{icons.age_badge(age)}<span>{esc(label)}の <span class="nw">ちからだめし</span> <small class="patl">{pl}</small></span></h1>'
             f'<p class="lead">{esc(flow)}、全{len(ps)}問。問題文は保護者の方が読み上げてください。'
-            'おわると、むずかしさの段階ごとのグラフと、分野ごとの「できた問題」、練習するページが出ます。</p>'
+            'おわると、6段階のステップ、むずかしさの段階・ちから（かず・かたち・ことば など）ごとのグラフ、分野ごとの「できた問題」と練習するページが出ます。</p>'
             f'<p class="pats noprint"><span>パターン</span>{pats}<small>問題がちがいます。くりかえし ためせます</small></p>'
             + bt.start_html(path, len(ps)) + bt.PRINT_NOTE
             + f'<div class="drill" data-age="{age}"{attrs}>' + "".join(bt.problem_html(n + 1, p) for n, p in enumerate(ps)) + "</div>"
@@ -164,14 +184,15 @@ def test_pages(age, label, rng, base, uses, k, pat):
             + '<section class="setnote noprint"><h2>おうちの方へ</h2>'
             f'<p>{esc(PARENT)}</p>'
             f'<h3>むずかしさの段階</h3><ul>{lvrows}</ul>'
-            '<p>年齢はまなびナビの練習ページの目安です。おわりの画面では、段階ごとに「1回目でできた問題」の数をグラフにし、'
-            'どの段階までよくできたかを表示します（この端末に記録が残るので、前の回とくらべられます）。</p>'
+            '<p>年齢はまなびナビの練習ページの目安です。おわりの画面では、「1回目でできた問題」の数をもとに、6段階のステップ、'
+            '段階ごと・ちから（かず・かたち・いち・ことば・もじ・ちしき・みる・かんがえる）ごとのグラフ、1問ずつの結果を表示します。'
+            'この端末に記録が残るので、前の回や、ほかのパターンとあわせた結果も見られます。</p>'
             f'<h3>この年齢の分野と、練習するページ</h3><ul class="careas">{rows}</ul>'
             '<p>本物の知能検査（IQテスト）について知りたいとき、発達のことで相談したいときは、'
             '<a href="/chikara/chinou-kensa.html">知能検査（IQテスト）とは</a>をごらんください。</p></section>'
             '<p class="noprint"><a href="/chikara/">ちからだめしの年齢をえらぶページにもどる</a></p>')
     write(path, bt.page(f"{label}の ちからだめし {pl}（{names}）｜まなびナビ",
-                        f"{label}（{rng}）向けの ちからだめし{pl}。{flow}、全{len(ps)}問。おわると、むずかしさの段階ごとのグラフと分野ごとの「できた問題」が出ます。",
+                        f"{label}（{rng}）向けの ちからだめし{pl}。{flow}、全{len(ps)}問。おわると、6段階のステップと、段階・ちから・分野ごとのグラフが出ます。",
                         path, body, crumbs, robots=ROBOTS))
     before = len(bt.WRITTEN)
     bt.problem_pages(path, ps, age, crumbs,
@@ -201,7 +222,7 @@ def write_db():
     import csv
     with open(os.path.join(DATA, "tests.csv"), "w", encoding="utf-8", newline="") as fp:
         w = csv.writer(fp)
-        w.writerow(["age", "label", "pattern", "no", "level", "area", "practice_url", "type", "kind", "answer", "read"])
+        w.writerow(["age", "label", "pattern", "no", "level", "area", "chikara", "practice_url", "type", "kind", "answer", "read"])
         w.writerows(DB_ROWS)
 
 

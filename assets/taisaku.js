@@ -109,6 +109,172 @@
   const firstOf = set => ss.get(FIRST, {})[set] || {};
   const runReset = set => { for (const k of [RUN, FIRST]) { const all = ss.get(k, {}); delete all[set]; ss.set(k, all); } };
 
+  // ---- ちからだめしの おわりの画面 ----
+  // 星：1回目でできた（黄色）・えらび直してできた（うすい黄色）。グラフは「1回目でできた数」で作る（ほかの子とくらべる数字は出さない）
+  const STEP_NAMES = ['', 'これから', 'すこし できた', 'はんぶん くらい', 'だいたい できた', 'よく できた', 'むずかしめも できた'];
+  const pct = (f, n) => (n ? f / n : 0);
+  const svgText = (g, x, y, cls, text, extra) => { const t = el('text', Object.assign({ x, y, class: cls }, extra || {})); t.textContent = text; g.appendChild(t); return t; };
+  const chikaraResult = (drill, SET, run, stars) => {
+    const fm = firstOf(SET), AGE_ = drill.dataset.age, PAT = drill.dataset.pat || '';
+    const cls = j => (fm[j] === 1 ? 'ok' : run.includes(j) ? 'late' : '');
+    [...stars.children].forEach((st, j) => { st.className = cls(j); });
+    const QS = JSON.parse(drill.dataset.qs || '[]');
+    const res = h('div', 'kres');
+    const sec = (title, sub) => { const s2 = h('section', 'ksec'); s2.appendChild(h('h2', '', title)); if (sub) s2.appendChild(h('p', 'ksub', sub)); res.appendChild(s2); return s2; };
+
+    // 1) むずかしさの段階（やさしめ・ちょうど・むずかしめ）と、6段階のステップ
+    const LV = JSON.parse(drill.dataset.levels || '[]').map(l => ({ ...l, f: l.qs.filter(j => fm[j] === 1).length, n: l.qs.length }));
+    const by = name => LV.find(l => l.name === name);
+    const easy = by('やさしめ'), mid = by('ちょうど'), hard = by('むずかしめ');
+    const m = mid ? pct(mid.f, mid.n) : 0;
+    let step = 1;
+    if (hard && pct(hard.f, hard.n) >= .66 && m >= .8) step = 6;
+    else if (m >= .8) step = 5;
+    else if (m >= .6) step = 4;
+    else if (m >= .4) step = 3;
+    else if (m >= .2 || (easy && pct(easy.f, easy.n) >= .66)) step = 2;
+    const maxStep = hard ? 6 : 5;
+    {
+      const s1 = sec('きょうの ステップ', `「ちょうど」の問題の できぐあいで、${maxStep}だんかいに分けています`);
+      const W = 300, H = 126, sw = (W - 20) / maxStep;
+      const g = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'kstep', role: 'img', 'aria-label': `ステップ${step}（${maxStep}だんかいのうち）：${STEP_NAMES[step]}` });
+      for (let i = 1; i <= maxStep; i++) {
+        const hh = 14 + i * 11, x = 10 + (i - 1) * sw;
+        g.appendChild(el('rect', { x: x + 2, y: 102 - hh, width: sw - 4, height: hh, rx: 7, class: 'st' + (i < step ? ' on' : i === step ? ' cur' : '') }));
+        svgText(g, x + sw / 2, 118, 'sub', String(i));
+        if (i === step) svgText(g, x + sw / 2, 102 - hh - 6, 'val', '★');
+      }
+      s1.appendChild(g);
+      s1.appendChild(h('p', 'klv', `ステップ${step}：${STEP_NAMES[step]}`));
+    }
+    if (LV.length) {
+      const good = l => pct(l.f, l.n) >= (l.name === 'ちょうど' ? .6 : .66);
+      let lvMsg, lvLink = null;
+      if (hard && good(hard) && good(mid)) { lvMsg = 'むずかしめの問題まで、よくできました！'; lvLink = [hard.url, hard.label + 'の練習も ためしてみる']; }
+      else if (good(mid)) lvMsg = mid.label + 'の問題が、よくできています。';
+      else if (easy && good(easy)) { lvMsg = 'やさしめの問題が、よくできています。'; lvLink = [easy.url, easy.label + 'の練習で、自信をつけてから進むのもおすすめ']; }
+      else lvMsg = 'きょうは ここまで。すこしずつ慣れていきましょう。';
+      const s2 = sec('むずかしさの だんかい', '1回目でできた数');
+      const W = 92 * LV.length + 20, base = 128, top = 26;
+      const g = el('svg', { viewBox: `0 0 ${W} 170`, class: 'kchart', role: 'img', 'aria-label': LV.map(l => `${l.name} ${l.n}もんのうち${l.f}もん`).join('、') });
+      g.appendChild(el('line', { x1: 8, y1: base, x2: W - 8, y2: base, class: 'axis' }));
+      LV.forEach((l, i) => {
+        const x = 22 + i * 92, hh = (base - top) * pct(l.f, l.n);
+        g.appendChild(el('rect', { x, y: top, width: 56, height: base - top, rx: 10, class: 'track' }));
+        const bar = el('rect', { x, y: base - hh, width: 56, height: hh, rx: 10, class: 'bar' + (good(l) ? ' good' : '') });
+        bar.style.animationDelay = (i * 150) + 'ms'; g.appendChild(bar);
+        svgText(g, x + 28, base - hh - 8, 'val', `${l.f}/${l.n}`);
+        svgText(g, x + 28, base + 20, 'lab', l.name);
+        svgText(g, x + 28, base + 36, 'sub', l.label);
+      });
+      s2.appendChild(g);
+      const lm = h('p', 'klv', lvMsg);
+      if (lvLink) { const a2 = h('a', '', lvLink[1]); a2.href = lvLink[0]; lm.append(h('br'), a2); }
+      s2.appendChild(lm);
+    }
+
+    // 2) ちから（かず・かたち・ことば・ちしき・みる/かんがえる）ごと。3つ以上あればレーダー（くもの巣）のグラフも
+    const CATS = ['かず', 'かたち・いち', 'ことば・もじ', 'ちしき', 'みる・かんがえる'];
+    const catCount = {};
+    QS.forEach((q, j) => { const c = catCount[q.c] = catCount[q.c] || [0, 0, 0]; c[1]++; if (fm[j] === 1) c[0]++; else if (run.includes(j)) c[2]++; });
+    const catsHere = CATS.filter(c => catCount[c]);
+    const catBlock = (box, counts, names) => {
+      if (names.length >= 3) {
+        const R = 70, cx = 170, cy = 106, N = names.length;
+        const pt = (i, r) => [cx + r * Math.sin(2 * Math.PI * i / N), cy - r * Math.cos(2 * Math.PI * i / N)];
+        const g = el('svg', { viewBox: '0 0 340 214', class: 'kradar', role: 'img', 'aria-label': names.map(c => `${c} ${counts[c][1]}もんのうち${counts[c][0]}もん`).join('、') });
+        [1 / 3, 2 / 3, 1].forEach(k => g.appendChild(el('polygon', { points: names.map((_, i) => pt(i, R * k).join(',')).join(' '), class: 'web' })));
+        names.forEach((c, i) => {
+          const [x, y] = pt(i, R); g.appendChild(el('line', { x1: cx, y1: cy, x2: x, y2: y, class: 'web' }));
+          const [lx, ly] = pt(i, R + 22); svgText(g, lx, ly + 4, 'lab', c, { 'font-size': '10.5' });
+        });
+        const vals = names.map((c, i) => pt(i, R * Math.max(pct(counts[c][0], counts[c][1]), .04)));
+        g.appendChild(el('polygon', { points: vals.map(v => v.join(',')).join(' '), class: 'val' }));
+        vals.forEach(v => g.appendChild(el('circle', { cx: v[0], cy: v[1], r: 3.5, class: 'dot' })));
+        box.appendChild(g);
+      }
+      const ul = h('ul', 'kcat');
+      names.forEach(c => {
+        const [f, n, late] = counts[c], li = h('li');
+        const bar = h('span', 'kbar'); bar.setAttribute('aria-hidden', 'true');
+        const a1 = h('i', 'ok'); a1.style.width = (100 * f / n) + '%';
+        const a2 = h('i', 'late'); a2.style.width = (100 * (late || 0) / n) + '%';
+        bar.append(a1, a2);
+        li.append(h('b', '', c), bar, h('span', 'kv', `${f}/${n}`));
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+    };
+    catBlock(sec('ちから ごとの ようす', '1回目でできた数（うすい色は、えらび直してできた数）'), catCount, catsHere);
+
+    // 3) 分野（練習のセット）ごと：星と「れんしゅうする」
+    {
+      const s3 = sec('ぶんやごとの ようす', 'その年齢の分野です。「れんしゅうする」で、その分野の練習の1問目から始まります');
+      const ul = h('ul', 'karea');
+      JSON.parse(drill.dataset.areas).forEach(a => {
+        const f = a.qs.filter(j => fm[j] === 1).length;
+        const li = h('li', f === a.qs.length ? 'good' : '');
+        const st = h('span', 'kst');
+        a.qs.forEach(j => st.appendChild(h('span', cls(j))));
+        const go = h('a', 'kgo', 'れんしゅうする'); go.href = a.hub.replace(/\.html$/, '/1.html'); go.dataset.start = ''; go.dataset.hub = a.hub;
+        li.append(h('b', 'kn', a.name), st, h('span', 'kc', f === a.qs.length ? 'よくできた！' : f ? 'もう少し' : 'これから'), go);
+        ul.appendChild(li);
+      });
+      s3.appendChild(ul);
+    }
+
+    // 4) 1問ずつの けっか（おうちの方へ。ひらくと出る）
+    {
+      const d = h('details', 'kq'), sm = h('summary', '', '1もんずつの けっかを見る（おうちの方へ）');
+      const ol = h('ol');
+      QS.forEach((q, j) => {
+        const r = fm[j] === 1 ? ['ok', '1回目で できた'] : run.includes(j) ? ['late', 'えらび直して できた'] : fm[j] === 0 ? ['ng', 'まだ'] : ['skip', 'とばした'];
+        const li = h('li', r[0]);
+        const a = h('a', '', `もんだい${j + 1}`); a.href = SET.replace(/\.html$/, `/${j + 1}.html`);
+        li.append(a, h('span', 'qi', `${q.l}・${q.c}・${q.a}` + (q.t !== q.a ? `「${q.t}」` : '')), h('span', 'qr', r[1]));
+        ol.appendChild(li);
+      });
+      d.append(sm, ol);
+      res.appendChild(d);
+    }
+
+    // 5) この端末の記録（年齢ごとに新しい8回）。ステップの変化と、A・B・C をあわせた ちから
+    const LOG = 'manabi-chikara-log', log = store.get(LOG, {});
+    const entry = { t: Date.now(), p: PAT, s: step, r: LV.map(l => [l.name, l.f, l.n]), c: catCount };
+    const mine = (log[AGE_] || []).concat([entry]).slice(-8);
+    log[AGE_] = mine; store.set(LOG, log);
+    if (mine.length > 1) {
+      const s5 = sec('これまでの きろく（この端末）', 'ステップの うつりかわり。いちばん右が きょう');
+      const hw = Math.max(260, mine.length * 46 + 20), H = 128, base = 92;
+      const g = el('svg', { viewBox: `0 0 ${hw} ${H}`, class: 'khist', role: 'img', 'aria-label': 'これまでのステップ ' + mine.map(x => x.s || '-').join('、') });
+      g.appendChild(el('line', { x1: 6, y1: base, x2: hw - 6, y2: base, class: 'axis' }));
+      const x0 = (hw - mine.length * 46) / 2 + 9;
+      mine.forEach((x, i) => {
+        const sv = x.s || 0, hh = 70 * sv / 6, xx = x0 + i * 46;
+        g.appendChild(el('rect', { x: xx, y: base - hh, width: 28, height: Math.max(hh, 2), rx: 6, class: 'bar' + (i === mine.length - 1 ? ' now' : '') }));
+        svgText(g, xx + 14, base - hh - 6, 'val', sv ? String(sv) : '-');
+        const d = new Date(x.t);
+        svgText(g, xx + 14, base + 15, 'sub', `${d.getMonth() + 1}月${d.getDate()}日`);
+        svgText(g, xx + 14, base + 29, 'sub', x.p || '');
+      });
+      s5.appendChild(g);
+      // パターンごとに いちばん新しい回をあわせる
+      const latest = {};
+      mine.forEach(x => { if (x.c && x.p) latest[x.p] = x; });
+      const pats = Object.keys(latest).sort();
+      if (pats.length > 1) {
+        const sum = {};
+        pats.forEach(pp => Object.entries(latest[pp].c).forEach(([c, v]) => { const t = sum[c] = sum[c] || [0, 0, 0]; t[0] += v[0]; t[1] += v[1]; t[2] += v[2] || 0; }));
+        catBlock(sec(`パターン ${pats.join('・')} を あわせた ちから`, '問題の数がふえるので、とくいなところ・のびしろが見えやすくなります'), sum, CATS.filter(c => sum[c]));
+      }
+    }
+    const note = h('p', 'knote', 'おうちの方へ：きょうの ようすです。ステップや ちからの分け方は、まなびナビの問題の中での目安で、知能や発達を測るものではありません。偏差値・IQのような ほかの子とくらべる数字も出していません。');
+    const link = h('a', '', '知能検査（IQテスト）とは'); link.href = '/chikara/chinou-kensa.html';
+    note.append(' ', link);
+    res.appendChild(note);
+    return res;
+  };
+
   // ---- ページの中身の準備（1問ずつのページでは、移るたびに呼ぶ） ----
   const init = (root, viaNav) => {
   const drill = root.querySelector('.drill');
@@ -319,79 +485,9 @@
       again.href = SET.replace(/\.html$/, '/1.html'); again.dataset.pj = ''; again.dataset.reset = '';
       const back = h('a', 'back', 'いちらんに もどる'); back.href = SET;
       if (CHECK) {
-        // ちからだめし：星は「1回目でできた」（黄色）・「えらび直してできた」（うすい黄色）。分野ごとに、練習するページへ案内する
-        const fm = firstOf(SET);
-        const cls = j => (fm[j] === 1 ? 'ok' : run.includes(j) ? 'late' : '');
-        [...stars.children].forEach((st, j) => { st.className = cls(j); });
         msg = 'ちからだめし おしまい！ よく がんばったね';
-        const res = h('div', 'kres');
-        // 段階（やさしめ・ちょうど・むずかしめ）ごとの「1回目でできた数」
-        const LV = JSON.parse(drill.dataset.levels || '[]').map(l => ({ ...l, f: l.qs.filter(j => fm[j] === 1).length, n: l.qs.length }));
-        if (LV.length) {
-          const good = l => l.f / l.n >= (l.name === 'ちょうど' ? .6 : .66);
-          const reach = LV.filter(good).map(l => l.name);
-          const by = name => LV.find(l => l.name === name);
-          const hard = by('むずかしめ'), mid = by('ちょうど'), easy = by('やさしめ');
-          let lvMsg, lvLink = null;
-          if (hard && good(hard) && good(mid)) { lvMsg = 'むずかしめの問題まで、よくできました！'; lvLink = [hard.url, hard.label + 'の練習も ためしてみる']; }
-          else if (good(mid)) { lvMsg = mid.label + 'の問題が、よくできています。'; lvLink = null; }
-          else if (easy && good(easy)) { lvMsg = 'やさしめの問題が、よくできています。'; lvLink = [easy.url, easy.label + 'の練習で、自信をつけてから進むのもおすすめ']; }
-          else { lvMsg = 'きょうは ここまで。すこしずつ慣れていきましょう。'; }
-          res.appendChild(h('h2', '', 'むずかしさの だんかい'));
-          // 棒グラフ（たて棒の高さ＝1回目でできた割合。上に「できた数／問題数」）
-          const W = 92 * LV.length + 20, H = 170, base = 128, top = 26;
-          const g = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'kchart', role: 'img', 'aria-label': LV.map(l => `${l.name} ${l.n}もんのうち${l.f}もん`).join('、') });
-          g.appendChild(el('line', { x1: 8, y1: base, x2: W - 8, y2: base, class: 'axis' }));
-          LV.forEach((l, i) => {
-            const x = 22 + i * 92, hh = (base - top) * l.f / l.n;
-            g.appendChild(el('rect', { x, y: top, width: 56, height: base - top, rx: 10, class: 'track' }));
-            const bar = el('rect', { x, y: base - hh, width: 56, height: Math.max(hh, 0), rx: 10, class: 'bar' + (good(l) ? ' good' : '') });
-            bar.style.animationDelay = (i * 150) + 'ms'; g.appendChild(bar);
-            const t1 = el('text', { x: x + 28, y: base - hh - 8, class: 'val' }); t1.textContent = `${l.f}/${l.n}`; g.appendChild(t1);
-            const t2 = el('text', { x: x + 28, y: base + 20, class: 'lab' }); t2.textContent = l.name; g.appendChild(t2);
-            const t3 = el('text', { x: x + 28, y: base + 36, class: 'sub' }); t3.textContent = l.label; g.appendChild(t3);
-          });
-          res.appendChild(g);
-          const lm = h('p', 'klv', lvMsg);
-          if (lvLink) { const a2 = h('a', '', lvLink[1]); a2.href = lvLink[0]; lm.append(h('br'), a2); }
-          res.appendChild(lm);
-          // この端末の記録（年齢ごとに、新しい8回分）。「ちょうど」の割合を前の回とくらべる
-          const LOG = 'manabi-chikara-log', log = store.get(LOG, {});
-          const mine = (log[AGE] || []).concat([{ t: Date.now(), p: drill.dataset.pat || '', r: LV.map(l => [l.name, l.f, l.n]) }]).slice(-8);
-          log[AGE] = mine; store.set(LOG, log);
-          if (mine.length > 1) {
-            res.appendChild(h('h2', '', 'これまでの きろく（この端末）'));
-            const hw = Math.max(260, mine.length * 46 + 20), hg = el('svg', { viewBox: `0 0 ${hw} 120`, class: 'khist', role: 'img', 'aria-label': 'これまでの ちょうどの問題のできた割合' });
-            hg.appendChild(el('line', { x1: 6, y1: 86, x2: hw - 6, y2: 86, class: 'axis' }));
-            mine.forEach((m, i) => {
-              const c = m.r.find(r => r[0] === 'ちょうど') || [0, 0, 1], hh = 66 * c[1] / c[2], x = (hw - mine.length * 46) / 2 + 9 + i * 46;
-              hg.appendChild(el('rect', { x, y: 86 - hh, width: 28, height: Math.max(hh, 2), rx: 6, class: 'bar' + (i === mine.length - 1 ? ' now' : '') }));
-              const d = new Date(m.t), t = el('text', { x: x + 14, y: 102, class: 'sub' }); t.textContent = `${d.getMonth() + 1}月${d.getDate()}日`; hg.appendChild(t);
-              const t2 = el('text', { x: x + 14, y: 116, class: 'sub' }); t2.textContent = m.p; hg.appendChild(t2);
-              const v = el('text', { x: x + 14, y: 80 - hh, class: 'val' }); v.textContent = `${c[1]}/${c[2]}`; hg.appendChild(v);
-            });
-            res.appendChild(hg);
-            res.appendChild(h('p', 'knote', '「ちょうど」の問題の、1回目でできた数です。いちばん右が きょう。'));
-          }
-        }
-        res.appendChild(h('h2', '', 'ぶんやごとの ようす'));
-        const ul = h('ul');
-        JSON.parse(drill.dataset.areas).forEach(a => {
-          const f = a.qs.filter(j => fm[j] === 1).length;
-          const li = h('li', f === a.qs.length ? 'good' : '');
-          const st = h('span', 'kst');
-          a.qs.forEach(j => st.appendChild(h('span', cls(j))));
-          const go = h('a', 'kgo', 'れんしゅうする'); go.href = a.hub.replace(/\.html$/, '/1.html'); go.dataset.start = ''; go.dataset.hub = a.hub;
-          li.append(h('b', 'kn', a.name), st, h('span', 'kc', f === a.qs.length ? 'よくできた！' : f ? 'もう少し' : 'これから'), go);
-          ul.appendChild(li);
-        });
-        res.appendChild(ul);
-        const note = h('p', 'knote', 'おうちの方へ：きょうの ようすです。知能や発達を測るものではなく、偏差値・IQのような ほかの子とくらべる数字も出していません。「もう少し」「これから」の分野は、「れんしゅうする」から遊べます。');
-        const link = h('a', '', '知能検査（IQテスト）とは'); link.href = '/chikara/chinou-kensa.html';
-        note.append(' ', link);
-        res.appendChild(note);
         back.textContent = 'ちからだめしの トップへ'; back.href = '/chikara/';
-        done.replaceChildren(h('p', 'msg', msg), stars, res, again, back);
+        done.replaceChildren(h('p', 'msg', msg), stars, chikaraResult(drill, SET, run, stars), again, back);
       } else done.replaceChildren(h('p', 'msg', msg), stars, again, back);
       window.scrollTo(0, 0);
       SFX.done();
