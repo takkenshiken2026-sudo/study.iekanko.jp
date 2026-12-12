@@ -12,6 +12,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 from draw import svg, area, choices, icon_in  # noqa: E402
 from common import uniq_problems, text_in, numeral_in, dot_rows, clock  # noqa: E402
 from sai6 import fun  # noqa: E402
+from nen1_more import (_katachi_namae, _utsushi, _tsukuru, _ichi, _nagai, _ikutsubun, _kasa, _hirosa,  # noqa: E402
+                       _kaki, _joshi, _bun, _kanji_bun, BUN_KANJI, YOMU)
 
 POS = ["いちばん左", "左から2番目", "左から3番目", "いちばん右"]
 POS2 = ["左", "右"]
@@ -140,10 +142,10 @@ def _kurisagari(rng):
     opts = num_opts(rng, ans, 1, 18)
     body = big_text(f"{a} − {b} ＝ ？", 50, 44)
     body += ten_frame(60, 80, 10) + ten_frame(370, 80, a - 10)
-    body += '<text x="300" y="125" font-size="20" text-anchor="middle" fill="#777">10と{}</text>'.format(a - 10)
-    body += choices(170, opts, size=105, draw=numeral_in)
+    body += f'<text x="300" y="176" font-size="21" text-anchor="middle" fill="#555">{a}は 10と{a - 10}</text>'
+    body += choices(192, opts, size=105, draw=numeral_in)
     return dict(type="くりさがり", read=f"{a}ひく{b}は、いくつですか。こたえに○をつけましょう。",
-                svg=svg(body, 290), answer=f"{POS[opts.index(ans)]}（{a}−{b}＝{ans}。10から{b}をひいて{10 - b}、{10 - b}と{a - 10}で{ans}）",
+                svg=svg(body, 312), answer=f"{POS[opts.index(ans)]}（{a}−{b}＝{ans}。10から{b}をひいて{10 - b}、{10 - b}と{a - 10}で{ans}）",
                 kind="choice", key=opts.index(ans))
 
 
@@ -154,12 +156,14 @@ def _taba(rng):
     o = rng.randint(0, 9)
     n = t * 10 + o
     out = [area(20, 10, 560, 130)]
-    for i in range(t):  # 10本のたば（えんぴつの代わりに、10このまるの はこ）
-        x = 34 + i * 40
-        out.append(f'<rect x="{x}" y="22" width="30" height="106" rx="4" fill="#ffe7a3" stroke="#333" stroke-width="2"/>')
-        out += [f'<circle cx="{x + 15}" cy="{31 + k * 10}" r="4" fill="#333"/>' for k in range(10)]
-    x0 = 34 + t * 40 + 14
-    out += [f'<circle cx="{x0 + (k % 3) * 22}" cy="{42 + (k // 3) * 24}" r="8" fill="#333"/>' for k in range(o)]
+    width = t * 40 + (16 + min(o, 5) * 24 if o else 0)
+    xs = 300 - width / 2
+    for i in range(t):  # 10この●が入った はこ
+        x = xs + i * 40
+        out.append(f'<rect x="{x:.1f}" y="22" width="30" height="106" rx="4" fill="#ffe7a3" stroke="#333" stroke-width="2"/>')
+        out += [f'<circle cx="{x + 15:.1f}" cy="{31 + k * 10}" r="4" fill="#333"/>' for k in range(10)]
+    x0 = xs + t * 40 + 16 + 10
+    out += [f'<circle cx="{x0 + (k % 5) * 24:.1f}" cy="{56 + (k // 5) * 26}" r="9" fill="#333"/>' for k in range(o)]
     opts = [n] + [v for v in rng.sample([o * 10 + t if o else n + 10, n + 10, n - 10 if n > 10 else n + 1, n + 1, n - 1], 5) if v != n and 0 < v < 100]
     opts = list(dict.fromkeys(opts))[:4]
     while len(opts) < 4:
@@ -251,7 +255,12 @@ KATA = {"パン": "ぱん", "バス": "ばす", "ピアノ": "ぴあの", "カ�
         "バナナ": "ばなな", "コップ": "こっぷ", "ロケット": "ろけっと", "ペンギン": "ぺんぎん", "クレヨン": "くれよん", "タオル": "たおる",
         "ドア": "どあ", "ライオン": "らいおん", "キリン": "きりん", "パンダ": "ぱんだ", "メロン": "めろん", "レモン": "れもん",
         "ラッパ": "らっぱ", "ピザ": "ぴざ", "ボタン": "ぼたん", "ハンカチ": "はんかち", "ランドセル": "らんどせる", "シャツ": "しゃつ",
-        "ソックス": "そっくす", "ワニ": "わに", "クマ": "くま"}
+        "ソックス": "そっくす", "ワニ": "わに", "クマ": "くま",
+        "トラック": "とらっく", "ロボット": "ろぼっと", "ポスト": "ぽすと", "サラダ": "さらだ", "ジャム": "じゃむ", "バケツ": "ばけつ",
+        "スコップ": "すこっぷ", "ベンチ": "べんち", "ブランコ": "ぶらんこ", "ヨット": "よっと", "ラジオ": "らじお", "マスク": "ますく",
+        "リボン": "りぼん", "トンネル": "とんねる", "タンバリン": "たんばりん", "カスタネット": "かすたねっと", "オルガン": "おるがん",
+        "ネクタイ": "ねくたい", "ポケット": "ぽけっと", "パジャマ": "ぱじゃま", "コアラ": "こあら", "カバ": "かば", "ラクダ": "らくだ",
+        "イルカ": "いるか", "トナカイ": "となかい"}
 NITA = {"シ": "ツ", "ツ": "シ", "ソ": "ン", "ン": "ソ", "ク": "ワ", "ワ": "ク", "ル": "レ", "レ": "ル", "ノ": "ソ", "ウ": "ワ",
         "ナ": "メ", "メ": "ナ", "ロ": "コ", "コ": "ロ", "ス": "ヌ", "チ": "テ", "テ": "チ", "タ": "ク", "ラ": "ヲ", "ヨ": "ユ",
         "ニ": "ユ", "キ": "モ", "モ": "キ", "ト": "ド", "ハ": "ル", "マ": "ア", "ア": "マ", "オ": "ホ", "ホ": "オ", "カ": "力", "パ": "バ", "バ": "パ",
@@ -362,7 +371,7 @@ def _kanji_e(rng):
                 svg=svg(body, 300), answer=f"{POS[opts.index(k)]}（{k}＝{YOMI[k]}）", kind="choice", key=opts.index(k))
 
 
-for _w in list(YOMI) + list(E_KANJI.values()) + list(NUM) + list("山川日月火水石草竹虫貝糸手目口耳足空森林"):
+for _w in [k for k, _, _ in BUN_KANJI] + list(YOMI) + list(E_KANJI.values()) + list(NUM) + list("山川日月火水石草竹虫貝糸手目口耳足空森林"):
     _check(_w)
 
 
@@ -378,10 +387,18 @@ def _sets():
          make("1nen-kazu100", [_taba] * 7 + [_narabi] * 7 + [_ookii] * 6)),
         ("tokei", "とけい（なんじなんぷん）", "1ぷんきざみの時刻を読む・○じ○ふんのとけいを選ぶ",
          make("1nen-tokei", [_yomu] * 12 + [_dono] * 8)),
+        ("katachi", "かたち", "はこ・つつ・ボールのかたち、かたちをうつす・つくる、ばしょをあらわすことば",
+         make("1nen-katachi", [_katachi_namae] * 6 + [_utsushi] * 5 + [_tsukuru] * 4 + [_ichi] * 5)),
+        ("nagasa", "ながさ・かさ・ひろさ", "ますのかずでくらべる・いくつぶんながい・コップなんばいぶん",
+         make("1nen-nagasa", [_nagai] * 6 + [_ikutsubun] * 5 + [_kasa] * 5 + [_hirosa] * 4)),
+        ("hiragana", "ひらがなのかきかた", "小さい「っ」「ゃ」・のばす音の書き方、「は・へ・を」のつかいかた",
+         make("1nen-hiragana", [_kaki] * 8 + [_joshi] * 12)),
         ("katakana", "かたかな", "かたかなで書く（シとツ・ソとンなど）・かたかなを読む・絵とかたかな",
          make("1nen-katakana", [_kaku] * 8 + [_yomi] * 8 + [_kata_e] * 4)),
-        ("kanji", "かんじ（1年生の80字）", "かんじを読む・かずのかんじ・絵とかんじ",
-         make("1nen-kanji", [_kanji_yomi] * 10 + [_kanji_kazu] * 5 + [_kanji_e] * 5)),
+        ("kanji", "かんじ（1年生の80字）", "かんじを読む・文の中のかんじ・かずのかんじ・絵とかんじ",
+         make("1nen-kanji", [_kanji_yomi] * 6 + [_kanji_bun] * 6 + [_kanji_kazu] * 4 + [_kanji_e] * 4)),
+        ("yomu", "ぶんをよむ", "みじかい文を読んで、だれが・なにを・どこで・いくつ を答える",
+         make("1nen-yomu", [_bun] * 20)),
     ]
 
 

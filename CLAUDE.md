@@ -120,7 +120,7 @@ python3 scripts/check_update.py       # 公開前チェック（PASS/HOLD/FAIL�
 
 ## 小学生の学習（/shogakusei/、2026-12-11 作成・noindex）
 - 生成：`build_shogaku.py` が `scripts/build_shogakusei.py` を呼ぶ。セットのページは `build_youji.practice_pages(base="/shogakusei")` を使い回す。
-- いまは1年生（`/shogakusei/1nen/`、`scripts/shogakusei/nen1.py`、6セット×20問）。内容は小学校学習指導要領（平成29年告示）の第1学年の範囲だけ。漢字は学年別漢字配当表の第1学年80字だけ（`KANJI1` で import 時に確かめる）。
+- いまは1年生（`/shogakusei/1nen/`、`scripts/shogakusei/nen1.py`・`nen1_more.py`、10セット×20問：計算・くりあがり・100までのかず・とけい・かたち・ながさ・ひらがなのかきかた・かたかな・かんじ・ぶんをよむ）。内容は小学校学習指導要領（平成29年告示）の第1学年の範囲だけ。漢字は学年別漢字配当表の第1学年80字だけ（`KANJI1` で import 時に確かめる）。
 - 出典の引用とページ番号は、文科省の全文PDF（https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_01.pdf）の印刷ページ番号（国語29・算数65〜66・漢字配当表42）。
 - 新しい場所なので `ROBOTS = "noindex,follow"`。ユーザーが公開を指示したら index,follow にする（sitemap は noindex を自動で外している）。
 - お話の記憶も1問ずつのページ（`hanashi-N/M.html`）。1問目にお話、2問目からは「お話をもういちど見る」にたたむ（`problem_pages(pre=...)`）。

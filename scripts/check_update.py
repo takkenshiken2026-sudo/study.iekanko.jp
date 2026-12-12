@@ -102,7 +102,7 @@ info.append(f'年齢別の学習 {len(yp)}ページ')
 if len(yp) < 443: fail.append(f'年齢別の学習のページが足りない（{len(yp)}）')
 sp = glob.glob('shogakusei/**/*.html', recursive=True)
 info.append(f'小学生の学習 {len(sp)}ページ')
-if len(sp) < 128: fail.append(f'小学生の学習のページが足りない（{len(sp)}）')
+if len(sp) < 212: fail.append(f'小学生の学習のページが足りない（{len(sp)}）')
 for p in tp + yp + sp:
     t = open(p, encoding='utf-8').read()
     for w in ('合格できる', '必ず合格', '必勝', '絶対に受か', '合格保証', '確実に合格'):
