@@ -282,3 +282,9 @@ p.pats small{color:#7a756b;font-size:.78rem}
 .kres details.kq .qi{flex:1 1 12em;min-width:0;color:#4a453c}
 .kres details.kq .qr{font-weight:800;white-space:nowrap;color:#7a756b}
 .kres details.kq li.ok .qr{color:#1a8a55}.kres details.kq li.late .qr{color:#b08400}
+/* ちからだめし：シェアのボタン */
+.kres .kshare{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:2px 0 4px}
+.kres .kshare a.xpost,.kres .kshare button.oshare{font:inherit;font-size:.88rem;font-weight:800;padding:.55em 1.2em;border-radius:999px;border:0;cursor:pointer;text-decoration:none}
+.kres .kshare a.xpost{background:#111;color:#fff}
+.kres .kshare button.oshare{background:#fff;color:#3a3326}
+.kres .kshare+.knote{text-align:center;margin-top:4px}

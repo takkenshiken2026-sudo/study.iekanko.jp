@@ -36,7 +36,7 @@ QUOTE_MAX = 120  # 引用1つあたりの上限（文字）。引用は短く、
 esc = html.escape
 
 
-def page(title, desc, path, body, crumbs, robots=None):
+def page(title, desc, path, body, crumbs, robots=None, og=None):
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(crumbs)]}
     nav = " ／ ".join(f'<a href="{u}">{esc(n)}</a>' if i < len(crumbs) - 1 else esc(n) for i, (n, u) in enumerate(crumbs))
@@ -49,7 +49,7 @@ def page(title, desc, path, body, crumbs, robots=None):
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="{robots or ROBOTS}">
 <link rel="canonical" href="{SITE}{path}">
-<link rel="stylesheet" href="/assets/style.css">
+{og_tags(title, desc, path, og)}<link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/taisaku.css">
 <script src="/assets/taisaku.js" defer></script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
@@ -64,6 +64,17 @@ def page(title, desc, path, body, crumbs, robots=None):
 </body>
 </html>
 """
+
+
+def og_tags(title, desc, path, image):
+    """SNS（X など）でリンクを貼ったときのカード。image（/assets/… の画像）を渡したページだけに付ける"""
+    if not image:
+        return ""
+    t, d = esc(title), esc(desc)
+    return (f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="まなびナビ">\n'
+            f'<meta property="og:title" content="{t}">\n<meta property="og:description" content="{d}">\n'
+            f'<meta property="og:url" content="{SITE}{path}">\n<meta property="og:image" content="{SITE}{image}">\n'
+            '<meta name="twitter:card" content="summary_large_image">\n')
 
 
 # ---------- 小さなマークダウン ----------

@@ -107,6 +107,46 @@
   // ちからだめし：問題ごとの「1回目のこたえ」（1＝できた・0＝まちがえた）。今回とおして解いた分だけ（タブを閉じると消える）
   const FIRST = 'manabi-first';
   const firstOf = set => ss.get(FIRST, {})[set] || {};
+  // ちからだめしのランダム出題：その年齢の候補（/chikara/{age}-pool.json）から、段階・分野ごとに決まった数をえらぶ。
+  // えらんだ問題のURLの並びは sessionStorage に入れ、1問ずつのページに ?r=1 をつけて開く（タブを閉じると消える）
+  const RKEY = 'manabi-rrun';
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const makeRun = pool => {
+    const R = { id: `/chikara/${pool.age}-r${Date.now()}`, age: pool.age, label: pool.label, list: [], qs: [], levels: [], areas: [] };
+    const add = (it, l, a) => { R.list.push(it.u); R.qs.push({ l, a, c: it.c, t: it.t }); return R.list.length - 1; };
+    pool.levels.forEach(lv => {
+      if (lv.name === 'ちょうど') {
+        const ids = [];
+        pool.areas.forEach(ar => {
+          const q = shuffle(ar.items).slice(0, ar.k).map(it => add(it, 'ちょうど', ar.name));
+          R.areas.push({ name: ar.name, hub: ar.hub, qs: q }); ids.push(...q);
+        });
+        R.levels.push({ name: lv.name, label: lv.label, url: lv.url, qs: ids });
+      } else R.levels.push({ name: lv.name, label: lv.label, url: lv.url, qs: shuffle(lv.items).slice(0, lv.k).map(it => add(it, lv.name, it.a)) });
+    });
+    return R;
+  };
+  // ランダム出題のときは、上のバー・まえへ／つぎへ・見出しの番号を、今回えらんだ問題の並びに合わせて書きかえる
+  const rewriteForRun = (root, drill, R, ri) => {
+    const N = R.list.length, u = k => R.list[k] + '?r=1';
+    const top = document.querySelector('.qtop');
+    top.querySelector('.bar').replaceChildren(...R.list.map((x, k) => {
+      const a = h('a', k === ri ? 'cur' : ''); a.href = u(k); a.dataset.pj = ''; a.setAttribute('aria-label', (k + 1) + 'もんめ');
+      if (k === ri) a.setAttribute('aria-current', 'page');
+      return a;
+    }));
+    top.querySelector('.count').innerHTML = `${ri + 1}<small> / ${N}</small>`;
+    top.querySelector('.quit').href = `/chikara/${R.age}.html`;
+    const h1 = root.querySelector('h1.qh1');
+    if (h1) h1.textContent = `${R.label}の ちからだめし（ランダム） もんだい${ri + 1}「${R.qs[ri].t}」`;
+    const h3 = root.querySelector('.q h3');
+    if (h3 && h3.firstChild) h3.firstChild.textContent = `もんだい ${ri + 1}`;
+    let prev, next;
+    if (ri > 0) { prev = h('a', 'prev', 'まえへ'); prev.href = u(ri - 1); prev.dataset.pj = ''; } else prev = h('span', 'prev off', 'まえへ');
+    if (ri < N - 1) { next = h('a', 'next', 'つぎへ'); next.href = u(ri + 1); next.dataset.pj = ''; } else { next = h('button', 'next', 'おしまい'); next.type = 'button'; }
+    root.querySelector('.focusnav').replaceChildren(prev, next);
+    drill.dataset.set = R.id;
+  };
   const runReset = set => { for (const k of [RUN, FIRST]) { const all = ss.get(k, {}); delete all[set]; ss.set(k, all); } };
 
   // ---- ちからだめしの おわりの画面 ----
@@ -114,16 +154,16 @@
   const STEP_NAMES = ['', 'これから', 'すこし できた', 'はんぶん くらい', 'だいたい できた', 'よく できた', 'むずかしめも できた'];
   const pct = (f, n) => (n ? f / n : 0);
   const svgText = (g, x, y, cls, text, extra) => { const t = el('text', Object.assign({ x, y, class: cls }, extra || {})); t.textContent = text; g.appendChild(t); return t; };
-  const chikaraResult = (drill, SET, run, stars) => {
-    const fm = firstOf(SET), AGE_ = drill.dataset.age, PAT = drill.dataset.pat || '';
+  const chikaraResult = (drill, SET, run, stars, R) => {
+    const fm = firstOf(SET), AGE_ = drill.dataset.age, PAT = R ? 'ランダム' : drill.dataset.pat || '';
     const cls = j => (fm[j] === 1 ? 'ok' : run.includes(j) ? 'late' : '');
     [...stars.children].forEach((st, j) => { st.className = cls(j); });
-    const QS = JSON.parse(drill.dataset.qs || '[]');
+    const QS = R ? R.qs : JSON.parse(drill.dataset.qs || '[]');
     const res = h('div', 'kres');
     const sec = (title, sub) => { const s2 = h('section', 'ksec'); s2.appendChild(h('h2', '', title)); if (sub) s2.appendChild(h('p', 'ksub', sub)); res.appendChild(s2); return s2; };
 
     // 1) むずかしさの段階（やさしめ・ちょうど・むずかしめ）と、6段階のステップ
-    const LV = JSON.parse(drill.dataset.levels || '[]').map(l => ({ ...l, f: l.qs.filter(j => fm[j] === 1).length, n: l.qs.length }));
+    const LV = (R ? R.levels : JSON.parse(drill.dataset.levels || '[]')).map(l => ({ ...l, f: l.qs.filter(j => fm[j] === 1).length, n: l.qs.length }));
     const by = name => LV.find(l => l.name === name);
     const easy = by('やさしめ'), mid = by('ちょうど'), hard = by('むずかしめ');
     const m = mid ? pct(mid.f, mid.n) : 0;
@@ -146,6 +186,20 @@
       }
       s1.appendChild(g);
       s1.appendChild(h('p', 'klv', `ステップ${step}：${STEP_NAMES[step]}`));
+      // X などにシェア（年齢とステップだけ。名前などは入れない）
+      const text = `まなびナビの「ちからだめし」（${mid ? mid.label : ''}）をやってみたよ！ きょうは ステップ${step}「${STEP_NAMES[step]}」でした。`;
+      const url = 'https://study.iekanko.jp/chikara/';
+      const row = h('p', 'kshare');
+      const xp = h('a', 'xpost', 'X（旧Twitter）に ポストする');
+      xp.href = 'https://x.com/intent/post?' + new URLSearchParams({ text, url, hashtags: 'ちからだめし,まなびナビ' }).toString();
+      xp.target = '_blank'; xp.rel = 'noopener';
+      row.appendChild(xp);
+      if (navigator.share) {
+        const b = h('button', 'oshare', 'ほかのアプリで シェア'); b.type = 'button';
+        b.addEventListener('click', () => navigator.share({ title: 'ちからだめし｜まなびナビ', text, url }).catch(() => {}));
+        row.appendChild(b);
+      }
+      s1.append(row, h('p', 'knote', 'シェアするときは、お子さんの名前や顔の写真が入らないように気をつけましょう。'));
     }
     if (LV.length) {
       const good = l => pct(l.f, l.n) >= (l.name === 'ちょうど' ? .6 : .66);
@@ -211,7 +265,7 @@
     {
       const s3 = sec('ぶんやごとの ようす', 'その年齢の分野です。「れんしゅうする」で、その分野の練習の1問目から始まります');
       const ul = h('ul', 'karea');
-      JSON.parse(drill.dataset.areas).forEach(a => {
+      (R ? R.areas : JSON.parse(drill.dataset.areas)).forEach(a => {
         const f = a.qs.filter(j => fm[j] === 1).length;
         const li = h('li', f === a.qs.length ? 'good' : '');
         const st = h('span', 'kst');
@@ -230,7 +284,7 @@
       QS.forEach((q, j) => {
         const r = fm[j] === 1 ? ['ok', '1回目で できた'] : run.includes(j) ? ['late', 'えらび直して できた'] : fm[j] === 0 ? ['ng', 'まだ'] : ['skip', 'とばした'];
         const li = h('li', r[0]);
-        const a = h('a', '', `もんだい${j + 1}`); a.href = SET.replace(/\.html$/, `/${j + 1}.html`);
+        const a = h('a', '', `もんだい${j + 1}`); a.href = R ? R.list[j] + '?r=1' : SET.replace(/\.html$/, `/${j + 1}.html`);
         li.append(a, h('span', 'qi', `${q.l}・${q.c}・${q.a}` + (q.t !== q.a ? `「${q.t}」` : '')), h('span', 'qr', r[1]));
         ol.appendChild(li);
       });
@@ -278,16 +332,22 @@
   // ---- ページの中身の準備（1問ずつのページでは、移るたびに呼ぶ） ----
   const init = (root, viaNav) => {
   const drill = root.querySelector('.drill');
+  // ランダム出題（ちからだめし）：URL に ?r がついていて、今回えらんだ問題の中にこのページがあるとき。
+  // 問題はもとの練習のページを使うので、年齢の設定（読み上げの速さなど）は ちからだめしの年齢にそろえる
+  const RR = drill && drill.classList.contains('single') && /[?&]r=/.test(location.search) ? ss.get(RKEY, null) : null;
+  const RI = RR && RR.list ? RR.list.indexOf(location.pathname) : -1;
+  const RMODE = RI >= 0;
+  if (RMODE) drill.dataset.age = RR.age;
   setAge(drill);
   root.querySelectorAll('button.print').forEach(b => b.addEventListener('click', () => window.print()));
   if (!canSpeak) root.querySelectorAll('button.speak, button.speak-story').forEach(b => b.remove());
 
   // ---- 問題 ----
   const qs = [...root.querySelectorAll('.q[data-kind]')];
-  const SET = (drill && drill.dataset.set) || location.pathname;
-  const OFF = drill && drill.dataset.n ? +drill.dataset.n - 1 : 0;
-  const markDone = qi => { addTo(store, PROG, SET, OFF + qi); addTo(ss, RUN, SET, OFF + qi); };
-  const CHECK = !!(drill && drill.hasAttribute('data-check'));
+  const SET = RMODE ? RR.id : (drill && drill.dataset.set) || location.pathname;
+  const OFF = RMODE ? RI : drill && drill.dataset.n ? +drill.dataset.n - 1 : 0;
+  const markDone = qi => { if (!RMODE) addTo(store, PROG, SET, OFF + qi); addTo(ss, RUN, SET, OFF + qi); };  // ランダムは練習の進み具合に入れない
+  const CHECK = RMODE || !!(drill && drill.hasAttribute('data-check'));
   const markFirst = (qi, ok) => {
     if (!CHECK) return;
     const all = ss.get(FIRST, {}), m = all[SET] || {};
@@ -449,7 +509,8 @@
 
   // ---- 1もんずつ：1問ごとに別のページ。「つぎへ」などはページを読みこみ直さずに中身だけ入れかえる（読み上げを続けられるように） ----
   if (one) {
-    const N = +drill.dataset.total, n = +drill.dataset.n;
+    if (RMODE) rewriteForRun(root, drill, RR, RI);
+    const N = RMODE ? RR.list.length : +drill.dataset.total, n = RMODE ? RI + 1 : +drill.dataset.n;
     const top = document.querySelector('.qtop'), nav = root.querySelector('.focusnav'), done = root.querySelector('.donebox');
     const next = nav.querySelector('.next');
     // おうちの方むけの切りかえ（効果音・ページを開いたら問題を読む）。この端末に覚えておく
@@ -487,7 +548,11 @@
       if (CHECK) {
         msg = 'ちからだめし おしまい！ よく がんばったね';
         back.textContent = 'ちからだめしの トップへ'; back.href = '/chikara/';
-        done.replaceChildren(h('p', 'msg', msg), stars, chikaraResult(drill, SET, run, stars), again, back);
+        if (RMODE) {
+          again.textContent = 'べつの問題で もういちど'; again.href = `/chikara/${RR.age}.html`;
+          delete again.dataset.pj; delete again.dataset.reset; again.dataset.random = `/chikara/${RR.age}-pool.json`;
+        }
+        done.replaceChildren(h('p', 'msg', msg), stars, chikaraResult(drill, SET, run, stars, RMODE ? RR : null), again, back);
       } else done.replaceChildren(h('p', 'msg', msg), stars, again, back);
       window.scrollTo(0, 0);
       SFX.done();
@@ -551,6 +616,21 @@
     e.preventDefault();
     if (a.hasAttribute('data-reset')) runReset(document.querySelector('.drill.single').dataset.set);
     go(a.href, true);
+  });
+  // ちからだめしの「ランダム」：候補を読みこんで問題をえらび、1問目を開く（読みこめないときは、ふつうのリンクのまま）
+  document.addEventListener('click', async e => {
+    const a = e.target.closest && e.target.closest('a[data-random]');
+    if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !window.fetch) return;
+    e.preventDefault();
+    try {
+      const r = await fetch(a.dataset.random);
+      if (!r.ok) throw new Error(r.status);
+      const R = makeRun(await r.json());
+      for (const k of [RUN, FIRST]) { const all = ss.get(k, {}); Object.keys(all).forEach(x => { if (/-r\d+$/.test(x)) delete all[x]; }); ss.set(k, all); }
+      ss.set(RKEY, R);
+      stopSpeak();
+      location.href = R.list[0] + '?r=1';
+    } catch (err) { location.href = a.href; }
   });
   // 一覧の「1もんずつ とく」から始めたときは、今回の記録を0にする
   document.addEventListener('click', e => {

@@ -250,7 +250,15 @@ ul.ctests .st b{font-size:1.05rem;word-break:keep-all;overflow-wrap:anywhere}
 ul.ctests .st b a{color:var(--ink);text-decoration:none}
 ul.ctests .st small{color:var(--muted);font-size:.78rem}
 ul.ctests .pbtns{flex:none;display:flex;gap:6px}
-ul.ctests a.pat{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--main);color:#fff;font-weight:800;font-size:1.05rem;text-decoration:none;touch-action:manipulation}
-ul.ctests a.pat:active{transform:scale(.94)}
-@media (max-width:420px){ul.ctests .abadge{width:44px;height:44px}ul.ctests a.pat{width:38px;height:38px}ul.ctests li{gap:9px}}
+ul.ctests .pbtns{flex-direction:column;align-items:flex-end;gap:6px}
+ul.ctests .abc{display:flex;gap:5px}
+ul.ctests a.pat{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#e6f4ec;color:#137046;font-weight:800;font-size:.85rem;text-decoration:none;touch-action:manipulation}
+ul.ctests a.pat:active,a.rnd:active{transform:scale(.95)}
+@media (max-width:420px){ul.ctests .abadge{width:44px;height:44px}ul.ctests li{gap:9px}}
+/* ランダムに出題して はじめる（ちからだめし） */
+a.rnd{display:inline-flex;align-items:center;gap:6px;padding:.5em 1.05em .5em .8em;border-radius:999px;background:var(--main);color:#fff;font-weight:800;text-decoration:none;white-space:nowrap;touch-action:manipulation;box-shadow:0 3px 0 #137046}
+a.rnd svg.ic{width:16px;height:16px}
+p.rndrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:14px 0}
+p.rndrow a.rnd{font-size:1.08rem;padding:.7em 1.4em .7em 1.1em}
+p.rndrow small{color:var(--muted);font-size:.8rem}
 .nw{white-space:nowrap}

@@ -178,6 +178,7 @@ def test_pages(age, label, rng, base, uses, k, pat):
             f'<p class="lead">{esc(flow)}、全{len(ps)}問。問題文は保護者の方が読み上げてください。'
             'おわると、6段階のステップ、むずかしさの段階・ちから（かず・かたち・ことば など）ごとのグラフ、分野ごとの「できた問題」と練習するページが出ます。</p>'
             f'<p class="pats noprint"><span>パターン</span>{pats}<small>問題がちがいます。くりかえし ためせます</small></p>'
+            + f'<p class="rndrow noprint">{random_btn(age, "ランダムに 出題して はじめる")}<small>押すたびに、問題がかわります（このパターンの問題は下の「1もんめから はじめる」から）</small></p>'
             + bt.start_html(path, len(ps)) + bt.PRINT_NOTE
             + f'<div class="drill" data-age="{age}"{attrs}>' + "".join(bt.problem_html(n + 1, p) for n, p in enumerate(ps)) + "</div>"
             + bt.answers_html([p["answer"] for p in ps])
@@ -193,7 +194,7 @@ def test_pages(age, label, rng, base, uses, k, pat):
             '<p class="noprint"><a href="/chikara/">ちからだめしの年齢をえらぶページにもどる</a></p>')
     write(path, bt.page(f"{label}の ちからだめし {pl}（{names}）｜まなびナビ",
                         f"{label}（{rng}）向けの ちからだめし{pl}。{flow}、全{len(ps)}問。おわると、6段階のステップと、段階・ちから・分野ごとのグラフが出ます。",
-                        path, body, crumbs, robots=ROBOTS))
+                        path, body, crumbs, robots=ROBOTS, og=OG))
     before = len(bt.WRITTEN)
     bt.problem_pages(path, ps, age, crumbs,
                      h1=lambda n, p: f"{label}の ちからだめし{PATS[pat]} もんだい{n}「{p['type']}」",
@@ -202,19 +203,72 @@ def test_pages(age, label, rng, base, uses, k, pat):
                      back=f"{label}の ちからだめし{pl}（全{len(ps)}問の一覧・印刷）にもどる", robots=ROBOTS, attrs=attrs)
     WRITTEN.extend(bt.WRITTEN[before:])
     del bt.WRITTEN[before:]  # 対策ガイドの数に入れない
-    return len(ps), path
+    return len(ps), path, levels, meta, qmeta
+
+
+OG = "/assets/og-chikara.png"  # X などでリンクを貼ったときの画像（作り方は CLAUDE.md）
+
+
+def random_btn(age, text):
+    """ランダムに出題して はじめるボタン。JS がその年齢の候補（/chikara/{age}-pool.json）から問題をえらぶ。JS が無いときはパターンAの1問目へ"""
+    return (f'<a class="rnd" href="/chikara/{age}/1.html" data-random="/chikara/{age}-pool.json">'
+            f'{icons.icon("play")}<span>{esc(text)}</span></a>')
+
+
+def write_pool(age):
+    """ランダム出題の候補（JSON）。もとの練習のセットの全部の問題（それぞれの1問ずつのページ）を、段階・分野ごとにまとめる。
+    ちょうど＝この年齢の分野（TESTS の練習。分野ごとに k 問えらぶ）、やさしめ・むずかしめ＝となりの年齢の全部のセット（SIDE_N 問えらぶ）"""
+    t = next(x for x in TESTS if x[0] == age)
+    _, label, _, base, uses, k = t
+    i = AGE_ORDER.index(age)
+
+    def items(hub, name, ps):
+        return [{"u": f"{hub[:-5]}/{j + 1}.html", "t": p["type"], "c": cat_of(hub), "a": name} for j, p in enumerate(ps)]
+
+    def side(a):
+        mod = MODS[a]
+        b = "/shogakusei" if a == "1nen" else "/youji"
+        out = []
+        for slug, name, _, make in mod.SETS:
+            out += items(f"{b}/{a}/{slug}.html", name, make())
+        return out
+
+    areas = []
+    for use in uses:
+        if use[0] == "set":
+            _, mod, slug = use
+            name, make = next((nm, mk) for s_, nm, d, mk in mod.SETS if s_ == slug)
+            hub = f"{base}/{age}/{slug}.html"
+            areas.append({"name": name, "hub": hub, "k": k, "items": items(hub, name, make())})
+        else:
+            _, area, lv = use
+            name, mod, _, _ = TAISAKU[area]
+            hub = f"/shogaku/taisaku/{area}/renshu-{lv}.html"
+            nm = f"{name}（{bt.LEVELS[lv]}）"
+            areas.append({"name": nm, "hub": hub, "k": k, "items": items(hub, nm, mod.problems(lv))})
+    levels = []
+    if i > 0:
+        a = AGE_ORDER[i - 1]
+        levels.append({"name": "やさしめ", "label": LABEL[a], "url": AGE_PAGE[a], "k": SIDE_N, "items": side(a)})
+    levels.append({"name": "ちょうど", "label": label, "url": AGE_PAGE[age]})
+    if i + 1 < len(AGE_ORDER):
+        a = AGE_ORDER[i + 1]
+        levels.append({"name": "むずかしめ", "label": LABEL[a], "url": AGE_PAGE[a], "k": SIDE_N, "items": side(a)})
+    with open(os.path.join(OUT, f"{age}-pool.json"), "w", encoding="utf-8") as fp:
+        json.dump({"age": age, "label": label, "levels": levels, "areas": areas}, fp, ensure_ascii=False, separators=(",", ":"))
+    return sum(len(x["items"]) for x in areas) + sum(len(x.get("items", [])) for x in levels)
 
 
 def tests_html(items):
     """年齢ごとの ちからだめし。A・B・C のボタンで、そのパターンの1問目から始まる。年齢の名前は一覧・印刷のページへ"""
     rows = []
     for age, label, ns in items:
-        btns = "".join(f'<a class="pat" href="{hub[:-5]}/1.html" data-start data-hub="{hub}" aria-label="{esc(label)} パターン{PATS[q]}（{n}もん）をはじめる">{PATS[q]}</a>'
-                       for q, (n, hub) in enumerate(ns))
-        rows.append(f'<li>{icons.age_badge(age)}<span class="st"><b><a href="{ns[0][1]}">{esc(label)}</a></b><small>{ns[0][0]}もん・3パターン</small></span>'
-                    f'<span class="pbtns">{btns}</span></li>')
+        btns = "".join(f'<a class="pat" href="{x[1][:-5]}/1.html" data-start data-hub="{x[1]}" aria-label="{esc(label)} パターン{PATS[q]}（{x[0]}もん）をはじめる">{PATS[q]}</a>'
+                       for q, x in enumerate(ns))
+        rows.append(f'<li>{icons.age_badge(age)}<span class="st"><b><a href="{ns[0][1]}">{esc(label)}</a></b><small>{ns[0][0]}もん</small></span>'
+                    f'<span class="pbtns">{random_btn(age, "ランダム")}<span class="abc">{btns}</span></span></li>')
     return (f'<ul class="ctests">{"".join(rows)}</ul>'
-            '<p class="small">A・B・C は問題のちがうパターンです。押すと1問目から始まります。年齢の名前からは、一覧（印刷・答えつき）のページへ。</p>')
+            '<p class="small">「ランダム」は、押すたびに その年齢の問題の中から えらんで出題します。A・B・C は問題が決まったパターンで、印刷もできます（年齢の名前から一覧のページへ）。</p>')
 
 
 def write_db():
@@ -231,7 +285,7 @@ def guide(name, path, crumbs, hooks):
     if not m["sources"]:
         raise SystemExit(f"{name}.md に出典がありません")
     body = f'<h1>{esc(m["heading"])}</h1>' + bt.md(m["body"], hooks) + bt.sources_html(m["sources"])
-    write(path, bt.page(m["title"] + "｜まなびナビ", m["description"], path, body, crumbs, robots=ROBOTS))
+    write(path, bt.page(m["title"] + "｜まなびナビ", m["description"], path, body, crumbs, robots=ROBOTS, og=OG))
 
 
 def build():
@@ -241,6 +295,8 @@ def build():
     DB_ROWS.clear()
     items = [(t[0], t[1], [test_pages(*t, pat) for pat in range(len(PATS))]) for t in TESTS]
     write_db()
+    for age, label, ns in items:
+        print(f"  ランダム出題の候補 {label}: {write_pool(age)}問")
     top = [("ホーム", "/"), ("ちからだめし", "/chikara/")]
     guide("index", "/chikara/", top, {"tests": lambda: tests_html(items)})
     guide("chinou-kensa", "/chikara/chinou-kensa.html", top + [("知能検査（IQテスト）とは", "/chikara/chinou-kensa.html")], {})
