@@ -88,34 +88,108 @@ svg.fig .mark.shake{transform-box:fill-box;transform-origin:center;animation:sha
 a.start{display:inline-block;font-size:1.05rem;font-weight:700;padding:.7em 1.6em;border-radius:999px;background:var(--main);color:#fff;text-decoration:none}
 .startbox .pick{margin:10px 0 0;line-height:2.1}
 .startbox .pick a{display:inline-block;min-width:2.1em;text-align:center;margin-right:2px}
-h1.qh1{font-size:1.05rem;margin:6px 0 4px;color:#555}
-.qtop{display:flex;align-items:center;gap:12px;margin:4px 0 2px}
-.qtop .quit{font-size:.9rem;padding:.4em 1em;border-radius:999px;background:#ece8dd;color:var(--ink);text-decoration:none}
-.qtop .count{font-weight:700;font-size:1.05rem}
-.qtop .autoread{margin-left:auto;font-size:.9rem}
-.drill.single .q{margin:8px 0 12px}
-.drill.single .q h3{font-size:1.15rem}
+/* ---- 1もんずつのページ：子ども向け学習アプリのような画面 ----
+   ヘッダー・パンくず・フッターを隠して問題だけに集中。上に「×・すすみぐあい・番号」、下に「まえへ・つぎへ」を固定。
+   カードの枠線は使わず、背景色・余白・大きさで区切る */
+body:has(.drill.single)>header,body:has(.drill.single)>footer,main:has(.drill.single)>.crumbs{display:none}
+.drill.single{--warm:#fff1d6;--accent:#f59e0b;padding-bottom:4px}
+.qtop{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;margin:0 -4px;padding:10px 4px 8px;background:var(--bg)}
+.qtop .quit{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#ece8dd;color:#5c574d;font-size:1.6rem;line-height:1;text-decoration:none}
+.qtop .bar{flex:1;display:flex;gap:3px;min-width:0}
+.qtop .bar a{flex:1;display:flex;align-items:center;height:28px;min-width:0}
+.qtop .bar a::before{content:"";width:100%;height:12px;border-radius:6px;background:#e3dfd3;transition:background .3s}
+.qtop .bar a.ok::before{background:#ffc93c}
+.qtop .bar a.cur::before{background:var(--main);height:16px;border-radius:8px}
+.qtop .bar a.cur.ok::before{background:linear-gradient(90deg,var(--main) 50%,#ffc93c 50%)}
+.qtop .count{flex:none;font-weight:800;font-size:1.15rem;color:var(--ink);min-width:3.2em;text-align:right}
+.qtop .count small{font-size:.8rem;font-weight:600;color:#8a8577}
+h1.qh1{font-size:.82rem;font-weight:600;margin:2px 0 10px;color:#8a8577;line-height:1.5}
+.drill.single .q{margin:0 0 6px}
+.drill.single .q h3{display:none}
 .drill.single .q.enter{animation:slidein .28s ease-out}
 @keyframes slidein{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.drill.single .q.enter{animation:none}}
-.focusnav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 24px}
-.focusnav .prev,.focusnav .next,.donebox .again{font:inherit;font-size:1.1rem;padding:.7em 1.5em;border:0;border-radius:999px;background:#ece8dd;color:var(--ink);cursor:pointer;text-decoration:none;white-space:nowrap}
-.focusnav .off{opacity:.35}
-.focusnav .next.go,.donebox .again{background:var(--main);color:#fff;font-weight:700}
-.focusnav .dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;flex:1 1 200px}
-.focusnav .dots a,.donebox .stars span{display:inline-block;width:14px;height:14px;border-radius:50%;background:#ddd8cb}
-.focusnav .dots a.ok,.donebox .stars span.ok{background:#ffd60a}
-.focusnav .dots a.cur{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--main)}
-.donebox{text-align:center;padding:28px 12px;background:#f6f4ee;border-radius:12px;margin:12px 0 28px}
-.donebox .msg{font-size:1.35rem;font-weight:700;margin:0 0 10px}
-.donebox .stars{margin:0 0 18px}.donebox .stars span{width:22px;height:22px;margin:3px}
-.donebox .back{display:inline-block;margin-left:14px}
-.kaisetsu{margin:28px 0 8px}
-.kaisetsu h2{font-size:1.05rem}
+/* 問題文：吹き出し。左の丸いボタンで声が出る */
+.drill.single .yomiage{position:relative;display:flex;align-items:center;gap:12px;min-height:56px;margin:0 0 18px;padding:12px 16px;border-radius:18px;background:var(--warm);font-size:1.18rem;font-weight:700;line-height:1.7;color:#3a3326}
+.drill.single .yomiage::after{content:"";position:absolute;left:38px;bottom:-11px;border:12px solid transparent;border-bottom:0;border-top-color:var(--warm)}
+.drill.single .yomiage>span{display:none}
+.drill.single .yomiage{word-break:keep-all;overflow-wrap:anywhere}
+.yomiage button.speak.ico{flex:none;display:flex;align-items:center;justify-content:center;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:var(--accent);color:#fff;cursor:pointer;box-shadow:0 3px 0 #c77c06;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.yomiage button.speak.ico svg{width:28px;height:28px}
+.yomiage button.speak.ico:active{transform:translateY(2px);box-shadow:0 1px 0 #c77c06}
+.yomiage button.speak.ico.on{background:#e8590c;box-shadow:0 3px 0 #b8460a;animation:talk 1s ease-in-out infinite}
+@keyframes talk{50%{transform:scale(1.08)}}
+/* 絵：えらんだものはオレンジでうかぶ。せいかいで大きな○ */
+.figwrap{position:relative;border-radius:16px}
+.figwrap.nudge{animation:nudge .45s}
+@keyframes nudge{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.drill.single svg.fig g.opt rect.frame{transition:fill .15s,stroke .15s}
+.drill.single svg.fig g.opt{transform-box:fill-box;transform-origin:center;transition:transform .12s}
+.drill.single svg.fig g.opt:active{transform:scale(.95)}
+@media (hover:hover){.drill.single svg.fig g.opt:hover rect.frame{stroke:var(--accent)}}
+.drill.single svg.fig g.opt.sel rect.frame{fill:#fff4d9;stroke:var(--accent);stroke-width:4}
+.maru{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.maru svg{width:min(58%,250px);height:auto;filter:drop-shadow(0 0 6px #fff);animation:maruout 1.5s ease-in forwards}
+.maru circle{fill:none;stroke:#e5484d;stroke-width:10;stroke-linecap:round;stroke-dasharray:290;stroke-dashoffset:290;transform:rotate(-100deg);transform-origin:center;animation:draw .5s ease-out forwards}
+.maru circle.in{stroke-width:7;stroke-dasharray:190;stroke-dashoffset:190;animation-delay:.25s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes maruout{0%,70%{opacity:.92}100%{opacity:0}}
+/* ボタン：こたえあわせは大きく押しやすく。やりなおすは小さめ */
+.drill.single .ctrl{gap:10px;margin:16px 0 0}
+.drill.single .ctrl button.check{min-width:min(100%,260px);padding:.75em 2em;font-size:1.2rem;font-weight:800;border-radius:999px;box-shadow:0 4px 0 #137046}
+.drill.single .ctrl button.check:active{transform:translateY(3px);box-shadow:0 1px 0 #137046}
+.drill.single .ctrl button.clear{display:inline-flex;align-items:center;gap:6px;padding:.6em 1.1em;font-size:.95rem;color:#5c574d}
+.drill.single .ctrl button.clear svg{width:18px;height:18px}
+.drill.single .fb{order:-1;flex-basis:100%;min-height:1.7em;text-align:center;font-size:1.3rem;font-weight:800}
+.drill.single .fb.ok,.drill.single .fb.ng{animation:fbpop .35s ease-out}
+@keyframes fbpop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:none;opacity:1}}
+.drill.single .fb.ok::before{content:none}.drill.single .fb.ng::before{content:none}
+.drill.single .fb.ok{color:#e5484d}.drill.single .fb.ng{color:#b45309}
+/* おうちの方むけの切りかえ */
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 0}
+.opts .tgl{font:inherit;font-size:.8rem;padding:.3em .9em;border:0;border-radius:999px;background:transparent;color:#8a8577;cursor:pointer}
+.opts .tgl::before{content:"";display:inline-block;width:.7em;height:.7em;margin-right:.4em;border-radius:50%;background:#cfc9bb;vertical-align:.02em}
+.opts .tgl[aria-pressed=true]{color:#5c574d;background:#ece8dd}
+.opts .tgl[aria-pressed=true]::before{background:var(--main)}
+/* 下に固定：まえへ・つぎへ */
+.focusnav{position:sticky;bottom:0;z-index:20;display:flex;align-items:center;gap:10px;margin:10px -4px 0;padding:14px 4px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(251,250,246,0),var(--bg) 26%)}
+.focusnav .prev,.focusnav .next,.donebox .again{font:inherit;border:0;border-radius:999px;cursor:pointer;text-decoration:none;white-space:nowrap;text-align:center}
+.focusnav .prev{flex:none;padding:.75em 1.1em;font-size:.95rem;background:#ece8dd;color:#5c574d}
+.focusnav .prev.off{opacity:.35}
+.focusnav .next{flex:1;max-width:340px;margin-left:auto;padding:.8em 1.4em;font-size:1.15rem;font-weight:800;background:#e3dfd3;color:#5c574d}
+.focusnav a.next::after{content:"";display:inline-block;width:.42em;height:.42em;margin-left:.55em;border:solid currentColor;border-width:0 .16em .16em 0;transform:rotate(-45deg);vertical-align:.1em}
+.focusnav .next.go,.donebox .again{background:var(--main);color:#fff;box-shadow:0 4px 0 #137046}
+.focusnav .next.go{animation:nextgo 1.6s ease-in-out .4s 3}
+@keyframes nextgo{0%,100%{transform:none}50%{transform:scale(1.04)}}
+.focusnav .next:active,.donebox .again:active{transform:translateY(3px);box-shadow:0 1px 0 #137046}
+/* おわりの画面 */
+.donebox{text-align:center;padding:36px 12px 30px;margin:8px 0 28px;border-radius:20px;background:var(--warm)}
+.donebox .msg{font-size:1.6rem;font-weight:800;margin:0 0 14px;color:#3a3326;animation:fbpop .5s ease-out}
+.donebox .stars{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:420px;margin:0 auto 24px}
+.donebox .stars span{width:26px;height:26px;background:#e3dfd3;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:fbpop .4s ease-out both}
+.donebox .stars span.ok{background:#ffc93c}
+.donebox .again{display:inline-block;padding:.8em 1.8em;font-size:1.15rem;font-weight:800}
+.donebox .back{display:block;margin:18px 0 0;color:#5c574d}
+/* 保護者の方へ：問題の下で、色をかえて分ける */
+.kaisetsu{margin:36px 0 8px;padding:18px 20px;border-radius:14px;background:#f1efe8;font-size:.92rem}
+.kaisetsu h2{margin:0 0 8px;font-size:1rem;color:#5c574d}
 .kaisetsu details{margin:0 0 8px}
 .kaisetsu summary{cursor:pointer;color:var(--main);font-weight:700}
 .prog{font-size:.85rem;color:#9a6b00;margin-left:.5em;font-weight:700}
-@media (max-width:600px){.focusnav{gap:6px}.focusnav .prev,.focusnav .next{padding:.65em 1em;font-size:1rem}
-  .focusnav .dots{order:3;flex-basis:100%;gap:5px}.focusnav .dots a{width:12px;height:12px}}
-@media print{.startbox,.qtop,.focusnav,.donebox,.kaisetsu details{display:none!important}h1.qh1{color:#000}}
+/* 小さい子（1〜4歳）：文字とボタンをさらに大きく */
+.age-1sai .drill.single .yomiage,.age-2sai .drill.single .yomiage,.age-nensho .drill.single .yomiage,.age-nenchu .drill.single .yomiage{font-size:1.32rem}
+.age-1sai .drill.single .ctrl button.clear,.age-2sai .drill.single .ctrl button.clear,.age-nensho .drill.single .ctrl button.clear,.age-nenchu .drill.single .ctrl button.clear{font-size:1.02rem;padding:.65em 1.2em}
+.age-1sai .drill.single .fb,.age-2sai .drill.single .fb,.age-nensho .drill.single .fb,.age-nenchu .drill.single .fb{font-size:1.4rem}
+@media (max-width:600px){
+  .drill.single .yomiage{font-size:1.08rem;padding:10px 14px}
+  .age-1sai .drill.single .yomiage,.age-2sai .drill.single .yomiage,.age-nensho .drill.single .yomiage,.age-nenchu .drill.single .yomiage{font-size:1.2rem}
+  .qtop{gap:10px}.qtop .bar{gap:2px}
+  .focusnav .prev{padding:.75em .95em}
+}
+@media (prefers-reduced-motion:reduce){
+  .drill.single .q.enter,.figwrap.nudge,.focusnav .next.go,.yomiage button.speak.ico.on,.drill.single .fb.ok,.drill.single .fb.ng,.donebox .msg,.donebox .stars span{animation:none}
+  .maru svg{animation:maruout 1.5s steps(1) forwards}.maru circle{animation:none;stroke-dashoffset:0}
+}
+@media print{.startbox,.qtop,.focusnav,.donebox,.opts,.maru,.kaisetsu details,.yomiage button{display:none!important}h1.qh1{color:#000;font-size:1rem}.drill.single .q h3{display:block}.drill.single .yomiage{display:block;background:none;padding:0;font-size:1rem;font-weight:400}.drill.single .yomiage::after{content:none}.kaisetsu{background:none;padding:0}}
 .story-again{margin:12px 0;color:#555}.story-again summary{cursor:pointer;font-size:.9rem}.story-again .story-text{background:#f1efe8;padding:12px 16px;border-radius:8px;font-size:1rem}
+.drill.single [hidden],.drill.single[hidden]{display:none!important}
+main.wrap:has(.drill.single){max-width:760px}

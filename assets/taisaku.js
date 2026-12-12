@@ -44,7 +44,7 @@
     [/[（(]/g, '、'], [/[）)]/g, '、'], [/上の/g, 'うえの'], [/下の/g, 'したの'], [/上から/g, 'うえから'], [/下から/g, 'したから'],
     [/絵/g, 'え'], [/一番/g, 'いちばん'], [/[「」]/g, '']];
   const tidy = t => READ_FIX.reduce((s, [a, b]) => s.replace(a, b), t).replace(/、\s*([、。])/g, '$1').replace(/\s+/g, ' ').trim();
-  const resetBtn = () => { if (speakingBtn) { speakingBtn.textContent = speakingBtn.dataset.label; speakingBtn.classList.remove('on'); speakingBtn = null; } };
+  const resetBtn = () => { if (speakingBtn) { if (!speakingBtn.classList.contains('ico')) speakingBtn.textContent = speakingBtn.dataset.label; speakingBtn.classList.remove('on'); speakingBtn = null; } };
   const stopSpeak = () => { speakId++; if (canSpeak) speechSynthesis.cancel(); resetBtn(); };
   // 文ごとに区切って読む（長い文が途中で止まる端末があるため。区切りで少し間があく）
   const speak = (text, btn, rate) => {
@@ -52,7 +52,7 @@
     stopSpeak();
     const id = speakId;
     const parts = tidy(text).split(/(?<=[。！])/).map(s => s.trim()).filter(Boolean);
-    if (btn) { btn.dataset.label = btn.dataset.label || btn.textContent; btn.textContent = 'とめる'; btn.classList.add('on'); speakingBtn = btn; }
+    if (btn) { if (!btn.classList.contains('ico')) { btn.dataset.label = btn.dataset.label || btn.textContent; btn.textContent = 'とめる'; } btn.classList.add('on'); speakingBtn = btn; }
     parts.forEach((p, i) => {
       const u = new SpeechSynthesisUtterance(p);
       u.lang = 'ja-JP'; u.rate = rate || CFG.rate; u.pitch = CFG.pitch;
@@ -62,7 +62,38 @@
     });
   };
   const toggleSpeak = (text, btn, rate) => (speakingBtn === btn ? stopSpeak() : speak(text, btn, rate));
-  const readText = q => { const y = q.querySelector('.yomiage').cloneNode(true); const s = y.querySelector('span'); if (s) s.remove(); return y.textContent; };
+  const readText = q => { const y = q.querySelector('.yomiage').cloneNode(true); y.querySelectorAll('span, button').forEach(e => e.remove()); return y.textContent; };
+
+  // ---- 効果音（正解・おしい・おわり）。この端末で「こうかおん」を切ると鳴らない ----
+  const SND = 'manabi-sound';
+  let actx = null;
+  const tone = (seq, type, vol) => {
+    if (!store.get(SND, true)) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
+      const t0 = actx.currentTime + .02;
+      seq.forEach(([f, at, dur]) => {
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = type || 'triangle'; o.frequency.value = f;
+        g.gain.setValueAtTime(0, t0 + at);
+        g.gain.linearRampToValueAtTime(vol || .12, t0 + at + .015);
+        g.gain.exponentialRampToValueAtTime(.0001, t0 + at + dur);
+        o.connect(g); g.connect(actx.destination);
+        o.start(t0 + at); o.stop(t0 + at + dur + .05);
+      });
+    } catch (e) {}
+  };
+  const SFX = {
+    ok: () => tone([[784, 0, .16], [1047, .1, .16], [1319, .2, .4]]),
+    ng: () => tone([[392, 0, .16], [330, .15, .3]], 'sine', .1),
+    tap: () => tone([[880, 0, .06]], 'sine', .05),
+    done: () => tone([[523, 0, .14], [659, .13, .14], [784, .26, .14], [1047, .39, .2], [784, .6, .12], [1047, .72, .6]]),
+  };
+  const ICON = {
+    speak: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9v6h4l5 4.2V4.8L7.5 9z" fill="currentColor"/><path d="M15.8 8.6a4.8 4.8 0 0 1 0 6.8M18.4 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    redo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12a6.5 6.5 0 1 0 2-4.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M4.5 3.8v4.6h4.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  };
 
   // ---- 進み具合（せいかいした問題）をこの端末に記録 ----
   // 1問ずつのページでは、記録はセット（一覧のページ）ごとにまとめる。run は「今回とおして解いた分」（タブを閉じると消える）
@@ -87,6 +118,7 @@
   const SET = (drill && drill.dataset.set) || location.pathname;
   const OFF = drill && drill.dataset.n ? +drill.dataset.n - 1 : 0;
   const markDone = qi => { addTo(store, PROG, SET, OFF + qi); addTo(ss, RUN, SET, OFF + qi); };
+  const one = drill && drill.classList.contains('single');
   qs.forEach((q, qi) => {
     const kind = q.dataset.kind;
     const key = JSON.parse(q.dataset.key);
@@ -97,6 +129,24 @@
     let sel = null, start = null, locked = false;
     q._solved = false;
     if (CFG.young) { if (sp) sp.textContent = 'もんだいを きく'; clear.textContent = 'やりなおす'; }
+    // 1もんずつのページ：アプリのような見た目に（問題文は吹き出し、きくボタンは吹き出しの中、絵は○を出せる枠の中）
+    let wrap = null;
+    if (one) {
+      wrap = h('div', 'figwrap'); svg.before(wrap); wrap.appendChild(svg);
+      if (sp) {
+        sp.classList.add('ico'); sp.innerHTML = ICON.speak; sp.setAttribute('aria-label', 'もんだいを きく');
+        q.querySelector('.yomiage').prepend(sp);
+      }
+      clear.insertAdjacentHTML('afterbegin', ICON.redo);
+      svg.querySelectorAll('g.opt').forEach(g => { const r = g.querySelector('rect'); if (r) r.classList.add('frame'); });
+    }
+    const maru = () => {
+      if (!wrap) return;
+      const d = h('div', 'maru');
+      d.innerHTML = '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46"/><circle class="in" cx="60" cy="60" r="30"/></svg>';
+      wrap.appendChild(d);
+      setTimeout(() => d.remove(), 1500);
+    };
 
     const say = (msg, ok) => { fb.textContent = msg; fb.className = 'fb ' + (ok === true ? 'ok' : ok === false ? 'ng' : ''); };
     const celebrate = () => {
@@ -112,13 +162,14 @@
     const result = ok => {
       if (ok) {
         const m = PRAISE[Math.floor(Math.random() * PRAISE.length)];
-        say(m, true); celebrate(); locked = CFG.young; q._solved = true; markDone(qi);
-        if (CFG.young || AGE === 'nencho' || AGE === '6sai') speak(m, null, 1);
+        say(m, true); celebrate(); maru(); SFX.ok(); locked = CFG.young; q._solved = true; markDone(qi);
+        if (CFG.young || AGE === 'nencho' || AGE === '6sai') setTimeout(() => speak(m, null, 1), store.get(SND, true) ? 450 : 0);
         q.dispatchEvent(new CustomEvent('solved'));
       } else {
-        say(RETRY, false);
+        say(RETRY, false); SFX.ng();
         svg.querySelectorAll('.mark').forEach(m => { m.classList.remove('shake'); void m.getBBox(); m.classList.add('shake'); });
-        if (CFG.young) speak(RETRY, null, 1);
+        if (wrap) { wrap.classList.remove('nudge'); void wrap.offsetWidth; wrap.classList.add('nudge'); }
+        if (CFG.young) setTimeout(() => speak(RETRY, null, 1), store.get(SND, true) ? 400 : 0);
       }
     };
 
@@ -129,7 +180,8 @@
         const r = g.querySelector('rect');
         const x = +r.getAttribute('x'), y = +r.getAttribute('y'), w = +r.getAttribute('width'), hh = +r.getAttribute('height');
         svg.appendChild(el('ellipse', { class: 'mark', cx: x + w / 2, cy: y + hh / 2, rx: w * .46, ry: Math.min(w, hh) * .46 }));
-        sel = +g.dataset.i; say('');
+        svg.querySelectorAll('g.opt.sel').forEach(o => o.classList.remove('sel')); g.classList.add('sel');
+        sel = +g.dataset.i; say(''); if (one) SFX.tap();
         // 年少：○をつけたらすぐ答え合わせ（続けて押してもまちがえないよう、少しのあいだ受けつけない）
         if (CFG.auto) { locked = true; setTimeout(() => { locked = false; result(sel === key); }, 350); }
       }));
@@ -146,7 +198,7 @@
           const want = (n === i + 1) ? i : i + 1;
           boxes.forEach((x, j) => { if (j < want && !x._mark) put(x); if (j >= want) take(x); });
         } else if (b._mark) take(b); else put(b);
-        say('');
+        say(''); if (one) SFX.tap();
       }));
     }
     if (kind === 'cells') {
@@ -211,6 +263,7 @@
       svg.querySelectorAll('.mark, g.drawn line').forEach(m => m.remove());
       svg.querySelectorAll('rect.box, rect.cell').forEach(b => { b._mark = null; });
       svg.querySelectorAll('circle.dot.on').forEach(d => d.classList.remove('on'));
+      svg.querySelectorAll('g.opt.sel').forEach(o => o.classList.remove('sel'));
       sel = null; start = null; locked = false; say('');
     });
     if (sp) sp.addEventListener('click', () => toggleSpeak(readText(q), sp));
@@ -219,42 +272,46 @@
 
 
   // ---- 1もんずつ：1問ごとに別のページ。「つぎへ」などはページを読みこみ直さずに中身だけ入れかえる（読み上げを続けられるように） ----
-  const one = drill && drill.classList.contains('single');
   if (one) {
     const N = +drill.dataset.total, n = +drill.dataset.n;
     const top = root.querySelector('.qtop'), nav = root.querySelector('.focusnav'), done = root.querySelector('.donebox');
     const next = nav.querySelector('.next');
-    let autoBox = null;
-    if (canSpeak) {
-      const lab = h('label', 'autoread');
-      autoBox = document.createElement('input'); autoBox.type = 'checkbox';
-      autoBox.checked = store.get('manabi-autoread', CFG.young);
-      autoBox.addEventListener('change', () => store.set('manabi-autoread', autoBox.checked));
-      lab.append(autoBox, document.createTextNode(' じどうで よむ'));
-      top.append(lab);
-    }
+    // おうちの方むけの切りかえ（効果音・ページを開いたら問題を読む）。この端末に覚えておく
+    const opts = h('div', 'opts noprint');
+    const toggle = (label, key, def) => {
+      const b = h('button', 'tgl', label); b.type = 'button';
+      const show = () => b.setAttribute('aria-pressed', store.get(key, def) ? 'true' : 'false');
+      b.addEventListener('click', () => { store.set(key, !store.get(key, def)); show(); });
+      show(); opts.appendChild(b); return b;
+    };
+    toggle('こうかおん', SND, true);
+    const autoOn = () => canSpeak && store.get('manabi-autoread', CFG.young);
+    if (canSpeak) toggle('ひらいたら よむ', 'manabi-autoread', CFG.young);
+    nav.before(opts);
     const paint = () => {
       const run = runOf(SET);
-      [...nav.querySelectorAll('.dots a')].forEach((d, j) => d.classList.toggle('ok', run.includes(j)));
+      [...top.querySelectorAll('.bar a')].forEach((d, j) => d.classList.toggle('ok', run.includes(j)));
       next.classList.toggle('go', !!qs[0]._solved);
     };
     paint();
     qs[0].addEventListener('solved', paint);
-    if (viaNav) { qs[0].classList.add('enter'); if (autoBox && autoBox.checked) setTimeout(() => qs[0]._read(), 350); }
+    if (viaNav) { qs[0].classList.add('enter'); if (autoOn()) setTimeout(() => qs[0]._read(), 350); }
     if (next.tagName === 'BUTTON') next.addEventListener('click', () => {
       stopSpeak();
       const run = runOf(SET), k = run.length;
-      qs[0].hidden = true; nav.hidden = true; done.hidden = false;
+      qs[0].hidden = true; nav.hidden = true; opts.hidden = true; done.hidden = false;
+      root.querySelectorAll('h1.qh1, .story-again').forEach(e => { e.hidden = true; });
       top.querySelector('.count').textContent = 'おわり';
       const stars = h('p', 'stars');
-      for (let j = 0; j < N; j++) stars.appendChild(h('span', run.includes(j) ? 'ok' : ''));
+      for (let j = 0; j < N; j++) { const st = h('span', run.includes(j) ? 'ok' : ''); st.style.animationDelay = (j * 40) + 'ms'; stars.appendChild(st); }
       const msg = k >= N ? 'ぜんぶ できたね！' : `${N}もんのうち、${k}もん できたね`;
       const again = h('a', 'again', 'もういちど さいしょから');
       again.href = SET.replace(/\.html$/, '/1.html'); again.dataset.pj = ''; again.dataset.reset = '';
       const back = h('a', 'back', 'いちらんに もどる'); back.href = SET;
       done.replaceChildren(h('p', 'msg', msg), stars, again, back);
       window.scrollTo(0, 0);
-      speak(msg, null, 1);
+      SFX.done();
+      setTimeout(() => speak(msg, null, 1), store.get(SND, true) ? 900 : 0);
     });
   }
   // ---- 練習の一覧に、せいかいした数を出す ----

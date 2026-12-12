@@ -196,14 +196,15 @@ def problem_pages(hub, ps, age, crumbs, h1, title, desc, back, robots=None, pre=
         n = i + 1
         path = f"{base}/{n}.html"
         prev = f'<a class="prev" data-pj href="{base}/{n - 1}.html">まえへ</a>' if n > 1 else '<span class="prev off">まえへ</span>'
-        nxt = f'<a class="next" data-pj href="{base}/{n + 1}.html">つぎへ</a>' if n < total else '<button type="button" class="next">おわる</button>'
+        nxt = f'<a class="next" data-pj href="{base}/{n + 1}.html">つぎへ</a>' if n < total else '<button type="button" class="next">おしまい</button>'
         dots = "".join(f'<a data-pj href="{base}/{k}.html"' + (' class="cur" aria-current="page"' if k == n else "") + f' aria-label="{k}もんめ"></a>'
                        for k in range(1, total + 1))
-        body = (f'<h1 class="qh1">{esc(h1(n, p))}</h1>' + (pre(n, p) if pre else "") +
-                f'<div class="drill single" data-age="{age}" data-set="{hub}" data-n="{n}" data-total="{total}">'
-                f'<div class="qtop noprint"><a class="quit" href="{hub}">やめる</a><span class="count">{n} / {total}</span></div>'
+        body = (f'<div class="drill single" data-age="{age}" data-set="{hub}" data-n="{n}" data-total="{total}">'
+                f'<div class="qtop noprint"><a class="quit" href="{hub}" aria-label="やめる（一覧にもどる）">×</a>'
+                f'<div class="bar" aria-label="すすみぐあい">{dots}</div><span class="count">{n}<small> / {total}</small></span></div>'
+                f'<h1 class="qh1">{esc(h1(n, p))}</h1>' + (pre(n, p) if pre else "")
                 + problem_html(n, p) +
-                f'<nav class="focusnav noprint" aria-label="もんだいの移動">{prev}<div class="dots">{dots}</div>{nxt}</nav>'
+                f'<nav class="focusnav noprint" aria-label="もんだいの移動">{prev}{nxt}</nav>'
                 '<div class="donebox noprint" hidden></div></div>'
                 '<section class="kaisetsu"><h2>こたえと考え方（保護者の方へ）</h2>'
                 f'<details><summary>こたえを見る</summary><p>こたえ：{esc(p["answer"])}</p></details>'
