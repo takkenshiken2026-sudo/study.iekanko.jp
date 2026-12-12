@@ -229,3 +229,14 @@ nav.quick h2.ih2{margin:0 0 4px}
   .atab .ac{width:44px;height:44px;line-height:44px}.atab .ac b{font-size:1.3rem}
   .atab.on .ac{transform:scale(1.06)}
 }
+/* ---- 年齢ごとの子どもの絵（scripts/kids_art.py）：年齢の色のうすい丸の中に絵 ---- */
+svg.kid{display:block;width:100%;height:100%}
+.abadge.kidb{display:block;overflow:hidden;padding:0;background:var(--t)}
+.atab .ac{display:block;overflow:hidden;line-height:normal;background:var(--t)}
+.atab .al{font-size:.74rem;font-weight:800;line-height:1.1;color:var(--s);white-space:nowrap}
+.atab .al b{font-size:1rem;margin-right:1px}
+.atab .as{margin-top:-2px}
+.atab.on .ac{background:var(--t);color:inherit;box-shadow:0 0 0 2.5px #fff,0 0 0 5px var(--s)}
+@media (hover:hover){.atab:hover .ac{transform:translateY(-2px)}.atab.on:hover .ac{transform:scale(1.1)}}
+@media (min-width:860px){.atab .al{font-size:.86rem}.atab .al b{font-size:1.2rem}}
+@media (min-width:860px){.atab .ac{width:76px;height:76px}}

@@ -8,6 +8,8 @@
 """
 from html import escape as esc
 
+from kids_art import KIDS
+
 _S = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
 _F = 'fill="currentColor" stroke="none"'
 P = {
@@ -114,9 +116,15 @@ def set_icon(age, slug, size=""):
     return f'<span class="sic c-{color}{" " + size if size else ""}">{icon(name)}</span>'
 
 
+def kid(age):
+    """年齢ごとの子どもの絵（自作の SVG）"""
+    return KIDS[age]().replace("<svg ", '<svg class="kid" aria-hidden="true" ', 1)
+
+
 def age_badge(age, size=""):
-    big, small, color = AGE_BADGE[age]
-    return f'<span class="abadge c-{color}{" " + size if size else ""}" aria-hidden="true">{big}<small>{small}</small></span>'
+    """年齢・学年のしるし：年齢の色の丸に、その年齢の子どもの絵"""
+    _, _, color = AGE_BADGE[age]
+    return f'<span class="abadge kidb c-{color}{" " + size if size else ""}" aria-hidden="true">{kid(age)}</span>'
 
 
 def header_nav():
@@ -163,7 +171,7 @@ def age_picker(groups, lead="なんさい？ えらんでね"):
     for age, label, sub, url, sets in groups:
         big, small, color = AGE_BADGE[age]
         tabs.append(f'<a class="atab c-{color}" href="#a-{age}" role="tab" data-age="{age}" aria-controls="a-{age}">'
-                    f'<span class="ac"><b>{big}</b><small>{small}</small></span><span class="as">{AGE_SUB.get(age, "") or "&nbsp;"}</span></a>')
+                    f'<span class="ac">{kid(age)}</span><span class="al"><b>{big}</b>{small}</span><span class="as">{AGE_SUB.get(age, "") or "&nbsp;"}</span></a>')
         btns = []
         for slug, name, n, hub in sets:
             ic, _ = SET_ICON.get((age, slug)) or SET_ICON[slug]
