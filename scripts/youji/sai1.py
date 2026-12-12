@@ -32,7 +32,7 @@ def _two(rng, t, pool):
 def _namae(rng):
     t = rng.choice(NAMES)
     opts, body = _two(rng, t, NAMES)
-    return dict(type="どっちかな", read=f"{t}は どっち？ ゆびで さわってね。",
+    return dict(type="どっちかな", name=t, read=f"{t}は どっち？ ゆびで さわってね。",
                 svg=svg(body, 220), answer=f"{POS2[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
 
 
@@ -65,7 +65,7 @@ def _taberu(rng):
     opts = [t, rng.choice(NOT_FOOD)]
     rng.shuffle(opts)
     body = choices(10, opts, size=200, draw=icon_in)
-    return dict(type="たべもの", read="もぐもぐ たべられるのは どっち？ ゆびで さわってね。",
+    return dict(type="たべもの", name=t, read="もぐもぐ たべられるのは どっち？ ゆびで さわってね。",
                 svg=svg(body, 220), answer=f"{POS2[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
 
 

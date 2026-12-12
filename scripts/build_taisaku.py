@@ -231,7 +231,7 @@ def problem_pages(hub, ps, age, crumbs, h1, title, desc, back, robots=None, pre=
                 '<details class="kaisetsu"><summary><h2>こたえと考え方（保護者の方へ）</h2></summary><div class="kbody">'
                 f'<p class="ans">こたえ：{esc(p["answer"])}</p>'
                 + (f'<p class="kangae"><b>考え方</b>{esc(p["explain"])}</p>' if p.get("explain") else "")
-                + f'<p>{esc(tips.tip(p["type"]))}</p></div></details>'
+                + f'<p>{esc(tips.tip(p["type"], p))}</p></div></details>'
                 f'<p class="noprint"><a href="{hub}">{esc(back)}</a></p>')
         write(path, page(title(n, p), desc(n, p), path, body, crumbs + [(f"もんだい{n}", path)], robots=robots))
 
