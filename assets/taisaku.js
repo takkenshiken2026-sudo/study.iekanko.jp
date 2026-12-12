@@ -12,18 +12,19 @@
   // ---- 年齢ごとの設定（ページの .drill の data-age で決まる） ----
   // auto：○をつけたらすぐ答え合わせ（1歳・2歳・年少）／fill：数の四角は左から順にうまる（年少・年中）／young：声でほめる・はげます
   const CFGS = {
-    '1sai': { rate: .75, pitch: 1.15, auto: true, fill: true, young: true },
-    '2sai': { rate: .75, pitch: 1.15, auto: true, fill: true, young: true },
-    nensho: { rate: .8, pitch: 1.1, auto: true, fill: true, young: true },
-    nenchu: { rate: .85, pitch: 1.05, auto: false, fill: true, young: true },
-    nencho: { rate: .9, pitch: 1, auto: false, fill: false, young: false },
-    '6sai': { rate: .9, pitch: 1, auto: false, fill: false, young: false },
-    '1nen': { rate: .95, pitch: 1, auto: false, fill: false, young: false },
+    // 読む速さは「少しゆっくり」まで（遅くしすぎたり高い声にしたりすると、機械っぽく聞こえるため）
+    '1sai': { rate: .88, pitch: 1, auto: true, fill: true, young: true },
+    '2sai': { rate: .88, pitch: 1, auto: true, fill: true, young: true },
+    nensho: { rate: .9, pitch: 1, auto: true, fill: true, young: true },
+    nenchu: { rate: .92, pitch: 1, auto: false, fill: true, young: true },
+    nencho: { rate: .95, pitch: 1, auto: false, fill: false, young: false },
+    '6sai': { rate: .95, pitch: 1, auto: false, fill: false, young: false },
+    '1nen': { rate: 1, pitch: 1, auto: false, fill: false, young: false },
   };
   let AGE = '', CFG = {}, PRAISE = [], RETRY = '';
   const setAge = drill => {
     AGE = drill ? drill.dataset.age : '';
-    CFG = CFGS[AGE] || { rate: .9, pitch: 1, auto: false, fill: false, young: false };
+    CFG = CFGS[AGE] || { rate: .95, pitch: 1, auto: false, fill: false, young: false };
     PRAISE = CFG.young ? ['やったね！ せいかい！', 'すごいね！ せいかい！', 'せいかい！ よくできたね'] : ['せいかい！', 'せいかい！ よくできました'];
     RETRY = CFG.young ? 'おしいね！ もういちど' : 'ちがうみたい。もういちど！';
     if (drill) document.body.classList.add('age-' + AGE);
@@ -32,18 +33,37 @@
   // ---- 読み上げ ----
   const canSpeak = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
   let voice = null, speakingBtn = null, speakId = 0;
-  // 聞きとりやすい日本語の声を優先して選ぶ（端末に入っている声から）
-  const PREF = ['Nanami', 'Kyoko', 'O-ren', 'Otoya', 'Google 日本語', 'Haruka', 'Ayumi', 'Sayaka', 'Ichiro'];
+  // 端末に入っている日本語の声から、いちばん自然な声を点数で選ぶ
+  //   高品質な声（Edge の Natural、iPhone・Mac の「拡張」「プレミアム」）＞ ふつうの声（Kyoko・Google 日本語 など）
+  //   iPhone の遊びの声（Eddy・Grandma・Bells など）は選ばない
+  const GOOD = ['Nanami', 'Keita', 'Kyoko', 'O-ren', 'Otoya', 'Hattori', 'Google 日本語', 'Haruka', 'Ayumi', 'Sayaka', 'Ichiro'];
+  const ODD = /Eddy|Flo|Grand|Reed|Rocko|Sandy|Shelley|Bells|Boing|Bubbles|Cellos|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Bahh|Albert|Fred|Junior|Ralph|Kathy|News/i;
+  const score = v => {
+    const n = v.name + ' ' + (v.voiceURI || '');
+    if (ODD.test(v.name)) return -100;
+    let s = 0;
+    if (/Natural|Neural|Online/i.test(n)) s += 60;
+    if (/premium|プレミアム/i.test(n)) s += 50;
+    else if (/enhanced|拡張|高品質/i.test(n)) s += 40;
+    const g = GOOD.findIndex(p => v.name.includes(p));
+    if (g >= 0) s += 20 - g;
+    if (/^ja[-_]JP/i.test(v.lang)) s += 2;
+    return s;
+  };
   const pickVoice = () => {
     const vs = speechSynthesis.getVoices().filter(v => /^ja/i.test(v.lang));
-    voice = PREF.map(p => vs.find(v => v.name.includes(p))).find(Boolean) || vs.find(v => v.localService) || vs[0] || null;
+    voice = vs.slice().sort((a, b) => score(b) - score(a))[0] || null;
   };
   if (canSpeak) { pickVoice(); if (speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', pickVoice); }
-  // 記号や読みまちがえやすい字を、読みやすいことばに直す
-  const READ_FIX = [[/○/g, 'まる'], [/●/g, 'くろいまる'], [/★/g, 'ほし'], [/▲/g, 'さんかく'], [/[？?]/g, 'はてな'],
+  // 記号や読みまちがえやすい字を、読みやすいことばに直す（「？」はそのまま残して、問いかけの上がり調子で読ませる）
+  const READ_FIX = [[/○/g, 'まる'], [/●/g, 'くろいまる'], [/★/g, 'ほし'], [/▲/g, 'さんかく'], [/\?/g, '？'],
     [/[（(]/g, '、'], [/[）)]/g, '、'], [/上の/g, 'うえの'], [/下の/g, 'したの'], [/上から/g, 'うえから'], [/下から/g, 'したから'],
     [/絵/g, 'え'], [/一番/g, 'いちばん'], [/[「」]/g, '']];
-  const tidy = t => READ_FIX.reduce((s, [a, b]) => s.replace(a, b), t).replace(/、\s*([、。])/g, '$1').replace(/\s+/g, ' ').trim();
+  // 子ども向けの文の「わかちがき」の空白は、読み上げでは間があいてぎこちなくなるので詰める
+  const JA = '\\u3000-\\u30ff\\u4e00-\\u9fff\\uff01-\\uff5e';
+  const GAP = new RegExp('([' + JA + '])\\s+(?=[' + JA + '])', 'g');
+  const tidy = t => READ_FIX.reduce((s, [a, b]) => s.replace(a, b), t).replace(/\s+/g, ' ').replace(GAP, '$1')
+    .replace(/([、。！？])\s*、+/g, '$1').replace(/、\s*([。！？])/g, '$1').replace(/^[、\s]+/, '').replace(/、\s*$/, '。').trim();
   const resetBtn = () => { if (speakingBtn) { if (!speakingBtn.classList.contains('ico')) speakingBtn.textContent = speakingBtn.dataset.label; speakingBtn.classList.remove('on'); speakingBtn = null; } };
   const stopSpeak = () => { speakId++; if (canSpeak) speechSynthesis.cancel(); resetBtn(); };
   // 文ごとに区切って読む（長い文が途中で止まる端末があるため。区切りで少し間があく）
@@ -51,11 +71,11 @@
     if (!canSpeak) return;
     stopSpeak();
     const id = speakId;
-    const parts = tidy(text).split(/(?<=[。！])/).map(s => s.trim()).filter(Boolean);
+    const parts = tidy(text).split(/(?<=[。！？])/).map(s => s.trim()).filter(Boolean);
     if (btn) { if (!btn.classList.contains('ico')) { btn.dataset.label = btn.dataset.label || btn.textContent; btn.textContent = 'とめる'; } btn.classList.add('on'); speakingBtn = btn; }
     parts.forEach((p, i) => {
       const u = new SpeechSynthesisUtterance(p);
-      u.lang = 'ja-JP'; u.rate = rate || CFG.rate; u.pitch = CFG.pitch;
+      u.lang = (voice && voice.lang) || 'ja-JP'; u.rate = rate || CFG.rate; u.pitch = CFG.pitch; u.volume = 1;
       if (voice) u.voice = voice;
       if (i === parts.length - 1) u.onend = u.onerror = () => { if (id === speakId) resetBtn(); };
       speechSynthesis.speak(u);
@@ -580,7 +600,7 @@
     a.classList.toggle('open');
     b.textContent = a.classList.contains('open') ? 'こたえを かくす' : 'こたえを ぜんぶ見る（保護者の方へ）';
   }));
-  root.querySelectorAll('button.speak-story').forEach(b => b.addEventListener('click', () => toggleSpeak(document.querySelector('.story-text').textContent, b, .85)));
+  root.querySelectorAll('button.speak-story').forEach(b => b.addEventListener('click', () => toggleSpeak(document.querySelector('.story-text').textContent, b, .9)));
   root.querySelectorAll('button.hide-story').forEach(b => b.addEventListener('click', () => {
     const t = document.querySelector('.story-text');
     const hidden = t.classList.toggle('closed');

@@ -227,11 +227,11 @@ def problem_pages(hub, ps, age, crumbs, h1, title, desc, back, robots=None, pre=
                 + problem_html(n, p) +
                 f'<nav class="focusnav noprint" aria-label="もんだいの移動">{prev}{nxt}</nav>'
                 '<div class="donebox noprint" hidden></div></div>'
-                '<section class="kaisetsu"><h2>こたえと考え方（保護者の方へ）</h2>'
-                + (f'<details><summary>こたえと考え方を見る</summary><p>こたえ：{esc(p["answer"])}</p><p class="kangae"><b>考え方</b>{esc(p["explain"])}</p></details>'
-                   if p.get("explain") else f'<details><summary>こたえを見る</summary><p>こたえ：{esc(p["answer"])}</p></details>')
-                + 
-                f'<p>{esc(tips.tip(p["type"]))}</p></section>'
+                # 保護者の方へ：はじめは閉じたアコーディオン（子どもが答えを先に見ないように）
+                '<details class="kaisetsu"><summary><h2>こたえと考え方（保護者の方へ）</h2></summary><div class="kbody">'
+                f'<p class="ans">こたえ：{esc(p["answer"])}</p>'
+                + (f'<p class="kangae"><b>考え方</b>{esc(p["explain"])}</p>' if p.get("explain") else "")
+                + f'<p>{esc(tips.tip(p["type"]))}</p></div></details>'
                 f'<p class="noprint"><a href="{hub}">{esc(back)}</a></p>')
         write(path, page(title(n, p), desc(n, p), path, body, crumbs + [(f"もんだい{n}", path)], robots=robots))
 

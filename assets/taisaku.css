@@ -176,10 +176,15 @@ h1.qh1{font-size:.82rem;font-weight:600;margin:2px 0 10px;color:#8a8577;line-hei
 .donebox .again{display:inline-block;padding:.8em 1.8em;font-size:1.15rem;font-weight:800}
 .donebox .back{display:block;margin:18px 0 0;color:#5c574d}
 /* 保護者の方へ：問題の下で、色をかえて分ける */
-.kaisetsu{margin:36px 0 8px;padding:18px 20px;border-radius:14px;background:#f1efe8;font-size:.92rem}
-.kaisetsu h2{margin:0 0 8px;font-size:1rem;color:#5c574d}
-.kaisetsu details{margin:0 0 8px}
-.kaisetsu summary{cursor:pointer;color:var(--main);font-weight:700}
+.kaisetsu{margin:36px 0 8px;border-radius:14px;background:#f1efe8;font-size:.92rem}
+.kaisetsu>summary{display:flex;align-items:center;gap:10px;padding:16px 20px;cursor:pointer;list-style:none;border-radius:14px;-webkit-tap-highlight-color:transparent}
+.kaisetsu>summary::-webkit-details-marker{display:none}
+.kaisetsu>summary::after{content:"";flex:none;margin-left:auto;width:9px;height:9px;border-right:2.5px solid #8a8375;border-bottom:2.5px solid #8a8375;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.kaisetsu[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.kaisetsu h2{margin:0;font-size:1rem;color:#5c574d}
+.kaisetsu .kbody{padding:0 20px 14px}
+.kaisetsu .kbody p{margin:0 0 10px}
+.kaisetsu .ans{font-weight:700;color:var(--main)}
 .prog{font-size:.85rem;color:#9a6b00;margin-left:.5em;font-weight:700}
 /* 小さい子（1〜4歳）：文字とボタンをさらに大きく */
 .age-1sai .drill.single .yomiage,.age-2sai .drill.single .yomiage,.age-nensho .drill.single .yomiage,.age-nenchu .drill.single .yomiage{font-size:1.32rem}
@@ -195,7 +200,7 @@ h1.qh1{font-size:.82rem;font-weight:600;margin:2px 0 10px;color:#8a8577;line-hei
   .drill.single .q.enter,.figwrap.nudge,.focusnav .next.go,.yomiage button.speak.ico.on,.drill.single .fb.ok,.drill.single .fb.ng,.donebox .msg,.donebox .stars span{animation:none}
   .maru svg{animation:maruout 1.5s steps(1) forwards}.maru circle{animation:none;stroke-dashoffset:0}
 }
-@media print{.startbox,.qtop,.focusnav,.donebox,.opts,.maru,.kaisetsu details,.yomiage button{display:none!important}h1.qh1{color:#000;font-size:1rem}.drill.single .q h3{display:block}.drill.single .yomiage{display:block;background:none;padding:0;font-size:1rem;font-weight:400}.drill.single .yomiage::after{content:none}.kaisetsu{background:none;padding:0}}
+@media print{.startbox,.qtop,.focusnav,.donebox,.opts,.maru,.kaisetsu,.yomiage button{display:none!important}h1.qh1{color:#000;font-size:1rem}.drill.single .q h3{display:block}.drill.single .yomiage{display:block;background:none;padding:0;font-size:1rem;font-weight:400}.drill.single .yomiage::after{content:none}}
 .story-again{margin:12px 0;color:#555}.story-again summary{cursor:pointer;font-size:.9rem}.story-again .story-text{background:#f1efe8;padding:12px 16px;border-radius:8px;font-size:1rem}
 .drill.single [hidden],.drill.single[hidden]{display:none!important}
 main.wrap:has(.drill.single){max-width:760px}
