@@ -104,7 +104,10 @@
     set(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
   };
   const runOf = set => ss.get(RUN, {})[set] || [];
-  const runReset = set => { const all = ss.get(RUN, {}); delete all[set]; ss.set(RUN, all); };
+  // ちからだめし：問題ごとの「1回目のこたえ」（1＝できた・0＝まちがえた）。今回とおして解いた分だけ（タブを閉じると消える）
+  const FIRST = 'manabi-first';
+  const firstOf = set => ss.get(FIRST, {})[set] || {};
+  const runReset = set => { for (const k of [RUN, FIRST]) { const all = ss.get(k, {}); delete all[set]; ss.set(k, all); } };
 
   // ---- ページの中身の準備（1問ずつのページでは、移るたびに呼ぶ） ----
   const init = (root, viaNav) => {
@@ -118,6 +121,12 @@
   const SET = (drill && drill.dataset.set) || location.pathname;
   const OFF = drill && drill.dataset.n ? +drill.dataset.n - 1 : 0;
   const markDone = qi => { addTo(store, PROG, SET, OFF + qi); addTo(ss, RUN, SET, OFF + qi); };
+  const CHECK = !!(drill && drill.hasAttribute('data-check'));
+  const markFirst = (qi, ok) => {
+    if (!CHECK) return;
+    const all = ss.get(FIRST, {}), m = all[SET] || {};
+    if (!((OFF + qi) in m)) { m[OFF + qi] = ok ? 1 : 0; all[SET] = m; ss.set(FIRST, all); }
+  };
   const one = drill && drill.classList.contains('single');
   qs.forEach((q, qi) => {
     const kind = q.dataset.kind;
@@ -160,6 +169,7 @@
       setTimeout(() => g.remove(), 1600);
     };
     const result = ok => {
+      markFirst(qi, ok);
       if (ok) {
         const m = PRAISE[Math.floor(Math.random() * PRAISE.length)];
         say(m, true); celebrate(); maru(); SFX.ok(); locked = CFG.young; q._solved = true; q.classList.add('solved'); markDone(qi);
@@ -304,11 +314,36 @@
       top.querySelector('.count').textContent = 'おわり';
       const stars = h('p', 'stars');
       for (let j = 0; j < N; j++) { const st = h('span', run.includes(j) ? 'ok' : ''); st.style.animationDelay = (j * 40) + 'ms'; stars.appendChild(st); }
-      const msg = k >= N ? 'ぜんぶ できたね！' : `${N}もんのうち、${k}もん できたね`;
+      let msg = k >= N ? 'ぜんぶ できたね！' : `${N}もんのうち、${k}もん できたね`;
       const again = h('a', 'again', 'もういちど さいしょから');
       again.href = SET.replace(/\.html$/, '/1.html'); again.dataset.pj = ''; again.dataset.reset = '';
       const back = h('a', 'back', 'いちらんに もどる'); back.href = SET;
-      done.replaceChildren(h('p', 'msg', msg), stars, again, back);
+      if (CHECK) {
+        // ちからだめし：星は「1回目でできた」（黄色）・「えらび直してできた」（うすい黄色）。分野ごとに、練習するページへ案内する
+        const fm = firstOf(SET);
+        const cls = j => (fm[j] === 1 ? 'ok' : run.includes(j) ? 'late' : '');
+        [...stars.children].forEach((st, j) => { st.className = cls(j); });
+        msg = 'ちからだめし おしまい！ よく がんばったね';
+        const res = h('div', 'kres');
+        res.appendChild(h('h2', '', 'ぶんやごとの ようす'));
+        const ul = h('ul');
+        JSON.parse(drill.dataset.areas).forEach(a => {
+          const f = a.qs.filter(j => fm[j] === 1).length;
+          const li = h('li', f === a.qs.length ? 'good' : '');
+          const st = h('span', 'kst');
+          a.qs.forEach(j => st.appendChild(h('span', cls(j))));
+          const go = h('a', 'kgo', 'れんしゅうする'); go.href = a.hub.replace(/\.html$/, '/1.html'); go.dataset.start = ''; go.dataset.hub = a.hub;
+          li.append(h('b', 'kn', a.name), st, h('span', 'kc', f === a.qs.length ? 'よくできた！' : f ? 'もう少し' : 'これから'), go);
+          ul.appendChild(li);
+        });
+        res.appendChild(ul);
+        const note = h('p', 'knote', 'おうちの方へ：きょうの ようすです。知能や発達を測るものではありません。「もう少し」「これから」の分野は、「れんしゅうする」から遊べます。');
+        const link = h('a', '', '知能検査（IQテスト）とは'); link.href = '/chikara/chinou-kensa.html';
+        note.append(' ', link);
+        res.appendChild(note);
+        back.textContent = 'ちからだめしの トップへ'; back.href = '/chikara/';
+        done.replaceChildren(h('p', 'msg', msg), stars, res, again, back);
+      } else done.replaceChildren(h('p', 'msg', msg), stars, again, back);
       window.scrollTo(0, 0);
       SFX.done();
       setTimeout(() => speak(msg, null, 1), store.get(SND, true) ? 900 : 0);

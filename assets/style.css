@@ -240,3 +240,7 @@ svg.kid{display:block;width:100%;height:100%}
 @media (hover:hover){.atab:hover .ac{transform:translateY(-2px)}.atab.on:hover .ac{transform:scale(1.1)}}
 @media (min-width:860px){.atab .al{font-size:.86rem}.atab .al b{font-size:1.2rem}}
 @media (min-width:860px){.atab .ac{width:76px;height:76px}}
+/* ちからだめし：年齢の一覧（行の頭は子どもの絵） */
+ul.ctests .abadge{width:54px;height:54px}
+@media (max-width:600px){ul.ctests .abadge{width:46px;height:46px}}
+.nw{white-space:nowrap}

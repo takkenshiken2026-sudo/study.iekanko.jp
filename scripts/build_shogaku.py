@@ -896,12 +896,14 @@ def main():
     build_youji.build()
     import build_shogakusei
     build_shogakusei.build()
+    import build_chikara
+    build_chikara.build()
     import build_home
     build_home.build()
     # サイトマップ（トップ＋shogaku・youji・shogakusei 以下の全ページ。noindex のページは入れない）
     locs = ["/"] + sorted(
         "/" + os.path.relpath(os.path.join(d, f), ROOT).replace(os.sep, "/").replace("index.html", "")
-        for top in (OUT, os.path.join(ROOT, "youji"), os.path.join(ROOT, "shogakusei")) for d, _, fs in os.walk(top) for f in fs if f.endswith(".html")
+        for top in (OUT, os.path.join(ROOT, "youji"), os.path.join(ROOT, "shogakusei"), os.path.join(ROOT, "chikara")) for d, _, fs in os.walk(top) for f in fs if f.endswith(".html")
         and 'content="noindex' not in open(os.path.join(d, f), encoding="utf-8").read(2000))
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as fp:
         fp.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')

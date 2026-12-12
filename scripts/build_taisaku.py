@@ -197,8 +197,9 @@ def short(t, n=60):
     return t if len(t) <= n else t[:n - 1] + "…"
 
 
-def problem_pages(hub, ps, age, crumbs, h1, title, desc, back, robots=None, pre=None):
-    """1問ずつのページ（{一覧のURL から .html をとったもの}/{番号}.html）。こたえと考え方（保護者の方へ）つき"""
+def problem_pages(hub, ps, age, crumbs, h1, title, desc, back, robots=None, pre=None, attrs=""):
+    """1問ずつのページ（{一覧のURL から .html をとったもの}/{番号}.html）。こたえと考え方（保護者の方へ）つき。
+    attrs：.drill に足す属性（ちからだめしの分野の情報など）"""
     base, total = hub[:-5], len(ps)
     for i, p in enumerate(ps):
         n = i + 1
@@ -210,7 +211,7 @@ def problem_pages(hub, ps, age, crumbs, h1, title, desc, back, robots=None, pre=
         # 上のバーは .drill の外（下の「こたえと考え方」を読むあいだも上に残る）。下の「つぎへ」は .drill の中（問題の下までで止まる）
         body = (f'<div class="qtop noprint"><a class="quit" href="{hub}" aria-label="やめる（一覧にもどる）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></a>'
                 f'<div class="bar" aria-label="すすみぐあい">{dots}</div><span class="count">{n}<small> / {total}</small></span></div>'
-                f'<div class="drill single" data-age="{age}" data-set="{hub}" data-n="{n}" data-total="{total}">'
+                f'<div class="drill single" data-age="{age}" data-set="{hub}" data-n="{n}" data-total="{total}"{attrs}>'
                 f'<h1 class="qh1">{esc(h1(n, p))}</h1>' + (pre(n, p) if pre else "")
                 + problem_html(n, p) +
                 f'<nav class="focusnav noprint" aria-label="もんだいの移動">{prev}{nxt}</nav>'
