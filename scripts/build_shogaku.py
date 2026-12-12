@@ -613,7 +613,7 @@ def main():
     by_pref = {}
     for m in master:
         by_pref.setdefault(m["pref_code"], []).append(m)
-    top = [("トップ", "/"), ("小学校受験", "/shogaku/")]
+    top = [("ホーム", "/"), ("小学校受験", "/shogaku/")]
     n_pages = 0
     for pc, schools in by_pref.items():
         slug = SLUG[pc]

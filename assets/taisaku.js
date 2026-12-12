@@ -25,7 +25,7 @@
     AGE = drill ? drill.dataset.age : '';
     CFG = CFGS[AGE] || { rate: .9, pitch: 1, auto: false, fill: false, young: false };
     PRAISE = CFG.young ? ['やったね！ せいかい！', 'すごいね！ せいかい！', 'せいかい！ よくできたね'] : ['せいかい！', 'せいかい！ よくできました'];
-    RETRY = CFG.young ? 'おしいね。もういちど やってみよう' : 'ちがうみたい。もういちど かんがえてみよう';
+    RETRY = CFG.young ? 'おしいね！ もういちど' : 'ちがうみたい。もういちど！';
     if (drill) document.body.classList.add('age-' + AGE);
   };
 
@@ -162,7 +162,7 @@
     const result = ok => {
       if (ok) {
         const m = PRAISE[Math.floor(Math.random() * PRAISE.length)];
-        say(m, true); celebrate(); maru(); SFX.ok(); locked = CFG.young; q._solved = true; markDone(qi);
+        say(m, true); celebrate(); maru(); SFX.ok(); locked = CFG.young; q._solved = true; q.classList.add('solved'); markDone(qi);
         if (CFG.young || AGE === 'nencho' || AGE === '6sai') setTimeout(() => speak(m, null, 1), store.get(SND, true) ? 450 : 0);
         q.dispatchEvent(new CustomEvent('solved'));
       } else {

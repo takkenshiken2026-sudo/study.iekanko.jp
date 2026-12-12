@@ -166,7 +166,12 @@ def q_attrs(kind, key):
 
 def problem_html(no, p):
     return (f'<section class="q"{q_attrs(p["kind"], p["key"])}><h3>もんだい {no}<span class="qtype">{esc(p["type"])}</span></h3>'
-            f'<p class="yomiage"><span>読み上げ</span>{esc(p["read"])}</p>{p["svg"]}{CTRL}</section>')
+            f'<p class="yomiage"><span>読み上げ</span>{nobr(esc(p["read"]))}</p>{p["svg"]}{CTRL}</section>')
+
+
+def nobr(t):
+    """「○を」の○だけが行の終わりに残らないよう、○のあとで改行しない印（U+2060）を入れる"""
+    return t.replace("○", "○\u2060")
 
 
 def answers_html(items):
@@ -175,8 +180,9 @@ def answers_html(items):
 
 
 PRINT_NOTE = ('<p class="noprint small pnote">画面で解くときは、絵や四角をタップして○をつけ、「こたえあわせ」をおします。'
-              '「よみあげ」をおすと、問題文を音声で読み上げます（端末の読み上げ機能を使います）。<br>'
-              '<button type="button" class="print">' + icons.icon("print") + 'このページを印刷する</button>　印刷するとA4の紙に分かれ、答えは別の紙になります。</p>')
+              '「よみあげ」をおすと、問題文を音声で読み上げます（端末の読み上げ機能を使います）。</p>'
+              '<p class="noprint printrow"><button type="button" class="print">' + icons.icon("print") + 'このページを印刷する</button>'
+              '<span>印刷するとA4の紙に分かれ、答えは別の紙になります。</span></p>')
 
 
 def start_html(hub, n):
@@ -202,7 +208,7 @@ def problem_pages(hub, ps, age, crumbs, h1, title, desc, back, robots=None, pre=
         dots = "".join(f'<a data-pj href="{base}/{k}.html"' + (' class="cur" aria-current="page"' if k == n else "") + f' aria-label="{k}もんめ"></a>'
                        for k in range(1, total + 1))
         # 上のバーは .drill の外（下の「こたえと考え方」を読むあいだも上に残る）。下の「つぎへ」は .drill の中（問題の下までで止まる）
-        body = (f'<div class="qtop noprint"><a class="quit" href="{hub}" aria-label="やめる（一覧にもどる）">×</a>'
+        body = (f'<div class="qtop noprint"><a class="quit" href="{hub}" aria-label="やめる（一覧にもどる）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></a>'
                 f'<div class="bar" aria-label="すすみぐあい">{dots}</div><span class="count">{n}<small> / {total}</small></span></div>'
                 f'<div class="drill single" data-age="{age}" data-set="{hub}" data-n="{n}" data-total="{total}">'
                 f'<h1 class="qh1">{esc(h1(n, p))}</h1>' + (pre(n, p) if pre else "")
@@ -515,8 +521,22 @@ def write(path, text):
     WRITTEN.append(path)
 
 
+def quick_nav(body):
+    """対策ガイドのトップの上のほうに置く「分野からえらぶ」。md の「## 分野別のガイド」の行から作る（二重に書かない）"""
+    sec = body.split("## 分野別のガイド", 1)[1].split("\n## ", 1)[0]
+    chips = []
+    for name, k in re.findall(r"^- \[([^\]]+)\]\(/shogaku/taisaku/([a-z]+)/\)", sec, re.M):
+        ic, color = icons.GUIDE_ICON[k]
+        label = name.replace("のチェック表", "")
+        chips.append(f'<a href="/shogaku/taisaku/{k}/"><span class="sic sm c-{color}">{icons.icon(ic)}</span>{esc(label)}</a>')
+    return ('<nav class="quick" aria-label="分野からえらぶ"><h2 class="ih2">' + icons.icon("search") + '分野からえらぶ</h2>'
+            '<div class="chips flat">' + "".join(chips) + '</div></nav>')
+
+
 def guide(name, path, crumbs, hooks):
     m = read_md(name)
+    if "{{quick}}" in m["body"]:
+        hooks = {**hooks, "quick": lambda: quick_nav(m["body"])}
     if not m["sources"]:
         raise SystemExit(f"{name}.md に出典がありません")
     body = f'<h1>{esc(m["heading"])}</h1>' + md(m["body"], hooks) + sources_html(m["sources"])

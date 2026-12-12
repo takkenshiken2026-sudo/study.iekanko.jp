@@ -41,6 +41,11 @@ P = {
     "check": f'<rect x="3.5" y="3.5" width="17" height="17" rx="3" {_S}/><path d="M8 12.3l2.8 2.8L16.5 9" {_S}/>',
     "home": f'<path d="M4 11l8-6.5 8 6.5M6.5 9.5v10h11v-10" {_S}/>',
 }
+# 線の中心が 24×24 のまん中からずれているアイコンを、まん中へ寄せる量（描いた線の範囲を測って決めた）
+NUDGE = {"hand": (.9, -.2), "bigsmall": (0, -1), "apple": (0, .6), "search": (-.5, -.5), "note": (.5, 0),
+         "star": (0, .4), "bubble": (0, -.5), "dots": (0, -.4), "pencil": (.4, -.2)}
+# 文字のアイコンは字の形で重心がちがう（「あ」は下・「字」は上に寄って見える）ので、字ごとに少し動かす
+GLYPH_NUDGE = {"あ": (.5, -.8), "ア": (0, -.6), "字": (0, .5)}
 COLORS = ("orange", "green", "blue", "pink", "purple", "teal", "red")
 
 # 練習のセット → (アイコン, 色)。同じslugでも年齢で中身がちがうものは (年齢, slug) で上書き
@@ -89,10 +94,18 @@ def iconize_list_links(html):
 def icon(name, cls="ic"):
     if name.startswith("glyph:"):
         t = name[6:]
-        fs = {1: 16, 2: 13, 3: 10.5}.get(len(t), 9)
-        inner = f'<text x="12" y="{12 + fs * .36:.1f}" text-anchor="middle" font-size="{fs}" font-weight="800" fill="currentColor">{esc(t)}</text>'
+        # 上下のまん中は dominant-baseline="central"（書体がかわってもまん中に来る）。
+        # 3文字（123・+10・100）は小さくなりすぎないよう、横はばを決めて字を大きくする
+        fs = {1: 17, 2: 14}.get(len(t), 12.5)
+        fit = ' textLength="19" lengthAdjust="spacingAndGlyphs"' if len(t) >= 3 else ""
+        gx, gy = GLYPH_NUDGE.get(t, (0, 0))
+        inner = (f'<text x="{12 + gx:g}" y="{12 + gy:g}" text-anchor="middle" dominant-baseline="central" font-size="{fs}" '
+                 f'font-weight="800" fill="currentColor"{fit}>{esc(t)}</text>')
     else:
         inner = P[name]
+        if name in NUDGE:
+            dx, dy = NUDGE[name]
+            inner = f'<g transform="translate({dx} {dy})">{inner}</g>'
     return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{inner}</svg>'
 
 

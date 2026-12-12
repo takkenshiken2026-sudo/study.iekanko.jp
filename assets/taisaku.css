@@ -88,9 +88,9 @@ svg.fig .mark.shake{transform-box:fill-box;transform-origin:center;animation:sha
 a.start{display:inline-flex;align-items:center;gap:.5em;font-size:1.15rem;font-weight:800;padding:.75em 1.8em .75em 1.4em;border-radius:999px;background:var(--main);color:#fff;text-decoration:none;box-shadow:0 4px 0 #137046}
 a.start:active{transform:translateY(3px);box-shadow:0 1px 0 #137046}
 a.start svg.ic{width:1.3em;height:1.3em}
-.startbox .pick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0 0;line-height:1.5}
-.startbox .pick .small{flex-basis:100%}
-.startbox .pick a{display:inline-flex;align-items:center;justify-content:center;width:2.4em;height:2.4em;border-radius:50%;background:#f1efe8;color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem}
+.startbox .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px;max-width:600px;margin:22px 0 0;line-height:1.5}
+.startbox .pick .small{grid-column:1/-1;margin:0 0 -2px;font-weight:700;color:#5c574d}
+.startbox .pick a{display:flex;align-items:center;justify-content:center;aspect-ratio:1;max-width:52px;width:100%;justify-self:center;border-radius:50%;background:#f1efe8;color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem}
 .startbox .pick a:hover{background:#e3f4ea;color:var(--main)}
 /* ---- 1もんずつのページ：子ども向け学習アプリのような画面 ----
    ヘッダー・パンくず・フッターを隠して問題だけに集中。上に「×・すすみぐあい・番号」、下に「まえへ・つぎへ」を固定。
@@ -99,6 +99,7 @@ body:has(.drill.single)>header,body:has(.drill.single)>footer,main:has(.drill.si
 .drill.single{--warm:#fff1d6;--accent:#f59e0b;padding-bottom:4px}
 .qtop{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;margin:0 -4px;padding:10px 4px 8px;background:var(--bg)}
 .qtop .quit{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#ece8dd;color:#5c574d;font-size:1.6rem;line-height:1;text-decoration:none}
+.qtop .quit svg{width:22px;height:22px}
 .qtop .bar{flex:1;display:flex;gap:3px;min-width:0}
 .qtop .bar a{flex:1;display:flex;align-items:center;height:28px;min-width:0}
 .qtop .bar a::before{content:"";width:100%;height:12px;border-radius:6px;background:#e3dfd3;transition:background .3s}
@@ -138,12 +139,13 @@ h1.qh1{font-size:.82rem;font-weight:600;margin:2px 0 10px;color:#8a8577;line-hei
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes maruout{0%,70%{opacity:.92}100%{opacity:0}}
 /* ボタン：こたえあわせは大きく押しやすく。やりなおすは小さめ */
-.drill.single .ctrl{gap:10px;margin:16px 0 0}
-.drill.single .ctrl button.check{min-width:min(100%,260px);padding:.75em 2em;font-size:1.2rem;font-weight:800;border-radius:999px;box-shadow:0 4px 0 #137046}
+.drill.single .ctrl{gap:10px;margin:12px 0 0;flex-wrap:wrap;justify-content:center;align-items:center}
+.drill.single .ctrl button.clear{order:1}
+.drill.single .ctrl button.check{order:2;flex:1 1 170px;max-width:260px;min-width:0;padding:.75em 1em;font-size:1.2rem;font-weight:800;border-radius:999px;box-shadow:0 4px 0 #137046}
 .drill.single .ctrl button.check:active{transform:translateY(3px);box-shadow:0 1px 0 #137046}
-.drill.single .ctrl button.clear{display:inline-flex;align-items:center;gap:6px;padding:.6em 1.1em;font-size:.95rem;color:#5c574d}
+.drill.single .ctrl button.clear{order:1;display:inline-flex;align-items:center;gap:6px;padding:.6em 1.1em;font-size:.95rem;color:#5c574d}
 .drill.single .ctrl button.clear svg{width:18px;height:18px}
-.drill.single .fb{order:-1;flex-basis:100%;min-height:1.7em;text-align:center;font-size:1.3rem;font-weight:800}
+.drill.single .fb{order:-1;flex-basis:100%;min-height:1.7em;line-height:1.4;text-align:center;font-size:1.3rem;font-weight:800}
 .drill.single .fb.ok,.drill.single .fb.ng{animation:fbpop .35s ease-out}
 @keyframes fbpop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:none;opacity:1}}
 .drill.single .fb.ok::before{content:none}.drill.single .fb.ng::before{content:none}
@@ -155,7 +157,7 @@ h1.qh1{font-size:.82rem;font-weight:600;margin:2px 0 10px;color:#8a8577;line-hei
 .opts .tgl[aria-pressed=true]{color:#5c574d;background:#ece8dd}
 .opts .tgl[aria-pressed=true]::before{background:var(--main)}
 /* 下に固定：まえへ・つぎへ */
-.focusnav{position:sticky;bottom:0;z-index:20;display:flex;align-items:center;gap:10px;margin:10px -4px 0;padding:14px 4px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(251,250,246,0),var(--bg) 26%)}
+.focusnav{position:sticky;bottom:0;z-index:20;display:flex;align-items:center;gap:10px;margin:10px -4px 0;padding:16px 4px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(251,250,246,0),var(--bg) 14px)}
 .focusnav .prev,.focusnav .next,.donebox .again{font:inherit;border:0;border-radius:999px;cursor:pointer;text-decoration:none;white-space:nowrap;text-align:center}
 .focusnav .prev{flex:none;padding:.75em 1.1em;font-size:.95rem;background:#ece8dd;color:#5c574d}
 .focusnav .prev.off{opacity:.35}
@@ -201,3 +203,13 @@ main.wrap:has(.drill.single){max-width:760px}
 .setnote h2{margin:0 0 8px;font-size:1.05rem;color:#5c574d}
 .setnote p{margin:.4em 0;font-size:.95rem}
 .kangae b{display:inline-block;margin-right:.6em;padding:0 .7em;border-radius:999px;background:#e3f4ea;color:var(--main);font-size:.85rem}
+
+/* 2026-12-12 細部の見直し */
+/* せいかいしたら、こたえあわせ・やりなおすはしまい、「つぎへ」だけを目立たせる */
+.drill.single .q.solved .ctrl button.check,.drill.single .q.solved .ctrl button.clear{display:none}
+.drill.single .q.solved .ctrl .fb{min-height:0;margin:6px 0 4px}
+/* 印刷ボタンと説明を1行に（せまい画面では説明がボタンの下に回る） */
+.printrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:10px 0 0;font-size:.85rem;color:#6b665d}
+.printrow button.print{flex:none}
+/* 問題の見出し（小さい灰色の字）は、スマホでは1行におさめる */
+@media (max-width:600px){h1.qh1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
