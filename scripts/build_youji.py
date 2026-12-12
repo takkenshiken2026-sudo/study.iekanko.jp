@@ -57,14 +57,16 @@ def practice_pages(age, label, mod, crumbs, base="/youji", rng_text=None, robots
         path = f"{base}/{age}/{slug}.html"
         body = (f'<h1 class="seth1">{icons.set_icon(age, slug)}<span>{label}の「{esc(name)}」</span></h1><p class="lead">{esc(desc)}　全{len(ps)}問。問題文は保護者の方が読み上げてください。{esc(getattr(mod, "LEAD", ""))}</p>'
                 + bt.start_html(path, len(ps)) + bt.PRINT_NOTE + f'<div class="drill" data-age="{age}">' + "".join(bt.problem_html(i + 1, p) for i, p in enumerate(ps)) + "</div>" + bt.answers_html([p["answer"] for p in ps])
+                + (f'<section class="setnote noprint"><h2>おうちの方へ</h2>' + "".join(f"<p>{esc(t)}</p>" for t in mod.NOTES[slug]) + '</section>' if getattr(mod, "NOTES", None) else "")
                 + f'<p class="noprint"><a href="{base}/{age}/">{label}のページにもどる</a></p>')
-        put(path, bt.page(f"{label}の「{name}」（{desc}）｜まなびナビ", f"{label}（{rng_text}）向けの「{name}」の練習。{desc}。画面で解けて、印刷もできます（答えつき）。",
+        rt = getattr(mod, "SUBJECT", {}).get(slug, rng_text)  # 小学生は教科（算数・国語）を出す
+        put(path, bt.page(f"{label}の「{name}」（{desc}）｜まなびナビ", f"{label}（{rt}）向けの「{name}」の練習。{desc}。画面で解けて、印刷もできます（答えつき）。",
                             path, body, crumbs + [(name, path)], robots=robots))
         WRITTEN_BEFORE = len(bt.WRITTEN)
         bt.problem_pages(path, ps, age, crumbs + [(name, path)],
                          h1=lambda n, p, name=name: f"{label}の「{name}」もんだい{n}「{p['type']}」",
-                         title=lambda n, p, name=name: f"{label}の「{name}」もんだい{n}「{p['type']}」（{rng_text}）｜まなびナビ",
-                         desc=lambda n, p, name=name: f"{bt.short(p['read'])} {label}（{rng_text}）向け「{name}」の{n}問目。画面で解けて、こたえと考え方つき。",
+                         title=lambda n, p, name=name, rt=rt: f"{label}の「{name}」もんだい{n}「{p['type']}」（{rt}）｜まなびナビ",
+                         desc=lambda n, p, name=name, rt=rt: f"{bt.short(p['read'])} {label}（{rt}）向け「{name}」の{n}問目。画面で解けて、こたえと考え方つき。",
                          back=f"{name}（全{len(ps)}問の一覧・印刷）にもどる", robots=robots)
         out.extend(bt.WRITTEN[WRITTEN_BEFORE:])
         del bt.WRITTEN[WRITTEN_BEFORE:]  # 対策ガイドの数に入れない

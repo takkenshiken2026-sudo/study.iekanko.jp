@@ -274,7 +274,7 @@
   // ---- 1もんずつ：1問ごとに別のページ。「つぎへ」などはページを読みこみ直さずに中身だけ入れかえる（読み上げを続けられるように） ----
   if (one) {
     const N = +drill.dataset.total, n = +drill.dataset.n;
-    const top = root.querySelector('.qtop'), nav = root.querySelector('.focusnav'), done = root.querySelector('.donebox');
+    const top = document.querySelector('.qtop'), nav = root.querySelector('.focusnav'), done = root.querySelector('.donebox');
     const next = nav.querySelector('.next');
     // おうちの方むけの切りかえ（効果音・ページを開いたら問題を読む）。この端末に覚えておく
     const opts = h('div', 'opts noprint');

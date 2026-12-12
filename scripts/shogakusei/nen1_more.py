@@ -9,6 +9,41 @@ POS2 = ["左", "右"]
 POS3 = ["いちばん左", "まんなか", "いちばん右"]
 INK = 'stroke="#333" stroke-width="3" stroke-linejoin="round"'
 
+# 1問ずつのページの「考え方」（保護者の方へ）で使う説明。絵からできた漢字は、教科書でもよく扱う代表的なものだけ
+ORIGIN = {"山": "山がならんでいる形からできた字です。", "川": "水が流れている様子からできた字です。", "木": "立っている木の形からできた字です。",
+          "林": "「木」を2つならべて、木がたくさん生えている林を表します。", "森": "「木」を3つ重ねて、林よりもっと木が多い森を表します。",
+          "日": "お日さま（太陽）の形からできた字です。", "月": "細い月（三日月）の形からできた字です。", "火": "もえている火の形からできた字です。",
+          "水": "流れる水の形からできた字です。", "目": "目の形を、たてにした字です。", "口": "口の形からできた字です。", "耳": "耳の形からできた字です。",
+          "手": "指をひらいた手の形からできた字です。", "雨": "雲から雨がふってくる様子からできた字です。", "竹": "竹の枝と葉の形からできた字です。",
+          "貝": "貝の形からできた字です。", "車": "車輪のついた車を、上から見た形からできた字です。",
+          "上": "線の上にしるしをつけて、「うえ」を表します。", "下": "線の下にしるしをつけて、「した」を表します。"}
+SOLID_FEATURE = {"はこ": "平らな面だけでできていて、ころがりません。上に積み重ねることができます。",
+                 "さいころ": "平らな面だけでできていて、どの面も同じ大きさの真四角です。",
+                 "つつ": "横にするところがり、立てると積み重ねられます。上と下が丸い面です。",
+                 "ボール": "平らな面がなく、どの向きにもよくころがります。"}
+KAKI_WHY = {"こっぷ": "つまる音は、小さい「っ」で書きます。",
+            "ちょうちょ": "「ちょ」は小さい「ょ」を使います。のばす「ちょう」は、「お」ではなく「う」を書きます。",
+            "でんしゃ": "「しゃ」は小さい「ゃ」を使います。はねる音「ん」もわすれずに書きます。",
+            "ふうせん": "のばす「ふう」は「う」で書きます。ひらがなでは「ー」は使いません。",
+            "ひこうき": "のばす「こう」は、「お」ではなく「う」で書きます。ひらがなでは「ー」は使いません。",
+            "ぼうし": "のばす「ぼう」は、「お」ではなく「う」で書きます。ひらがなでは「ー」は使いません。",
+            "とけい": "「けい」は「けー」のように聞こえますが、「い」を書きます。",
+            "たいよう": "のばす「よう」は、「お」ではなく「う」で書きます。ひらがなでは「ー」は使いません。"}
+JOSHI_WHY = {"は": "だれ（なに）のことを話しているかを表すときは、「わ」と読んでも「は」と書きます。",
+             "を": "「なにを」するのかを表すときは、「お」と読んでも「を」と書きます。",
+             "へ": "行く先（どこへ）を表すときは、「え」と読んでも「へ」と書きます。"}
+YOMU_HINT = {"さかなは ぜんぶで なんびきに なりましたか。": "3びきいたところに、あとから2ひききたので、3＋2＝5で5ひきです。文の中の数を使って、たし算で考えます。",
+             "さいしょに したことは どれですか。": "「はじめに てを あらいました」と書いてあります。「はじめに」「つぎに」「さいごに」という言葉に気をつけると、したことの順番がわかります。",
+             "たろうさんの えんぴつは なんぼん のこりましたか。": "2ほんのうち1ぽんをかしたので、2−1＝1で1ぽんのこりました。文の中の数を使って、ひき算で考えます。"}
+
+
+def yomu_explain(text, q, ans):
+    if q in YOMU_HINT:
+        return YOMU_HINT[q]
+    s = next((x.strip() for x in text.split("。") if ans in x.replace(" ", "")), None)
+    assert s, (text, ans)
+    return f"文の中の「{s}。」というところに、答えの「{ans}」が書いてあります。質問の言葉と同じ言葉を、文の中からさがすと見つけやすくなります。"
+
 
 # ---------- かたち ----------
 def solid(kind, x, y, s, fill="#ffe7a3"):
@@ -62,7 +97,7 @@ def _katachi_namae(rng):
     opts = kinds[:]
     rng.shuffle(opts)
     body = choices(15, opts, size=125, draw=lambda k, x, y, s: solid(k, x, y, s))
-    return dict(type="かたちのなかま", read=f"「{obj}」と おなじ なかまの かたちは どれですか。○をつけましょう。",
+    return dict(explain=f"「{obj}」は、{SOLID_NAME[t]}のなかまです。{SOLID_FEATURE[t]}", type="かたちのなかま", read=f"「{obj}」と おなじ なかまの かたちは どれですか。○をつけましょう。",
                 svg=svg(body, 155), answer=f"{POS[opts.index(t)]}（{SOLID_NAME[t]}）", kind="choice", key=opts.index(t))
 
 
@@ -76,7 +111,7 @@ def _utsushi(rng):
     rng.shuffle(opts)
     where = {"つつ": "したの ところ", "さいころ": "どこか 1つの めん", "はこ": "いちばん ひろい めん"}[t]
     body = area(225, 8, 150, 140) + solid(t, 230, 8, 140) + choices(165, opts, size=120, draw=lambda k, x, y, s: flat(k, x, y, s))
-    return dict(type="かたちをうつす", read=f"うえの かたちの {where}を かみに おいて、まわりを なぞります。どんな かたちが かけますか。○をつけましょう。",
+    return dict(explain=f"{SOLID_NAME[t].replace(' ', '')}の{where.replace(' ', '')}をなぞると、{face}がかけます。" + {"つつ": "つつの上と下は、丸い面です。", "さいころ": "さいころの面は、どれも真四角です。", "はこ": "はこのいちばん広い面は、長四角です。"}[t] + "家にある空きばこやつつで、実際になぞってみると分かりやすくなります。", type="かたちをうつす", read=f"うえの かたちの {where}を かみに おいて、まわりを なぞります。どんな かたちが かけますか。○をつけましょう。",
                 svg=svg(body, 300), answer=f"{POS[opts.index(face)]}（{face}）", kind="choice", key=opts.index(face))
 
 
@@ -92,15 +127,16 @@ def _tsukuru(rng):
     }
     name = rng.choice(["ましかく2", "ましかく4", "おおきいさんかく2", "おおきいさんかく4", "ながしかく4"])
     n, outer, inner = shapes[name]
-    tri = f'<path d="M0 0 L40 40 L0 40 Z" fill="#9ad0a8" {INK}/>'
-    body = area(40, 8, 170, 160) + f'<g transform="translate(85 50)">{tri}</g>'
-    body += '<text x="125" y="130" font-size="17" text-anchor="middle" fill="#555">さんかくの いた</text>'
+    leg = {"ましかく2": 120, "ましかく4": 84.85, "おおきいさんかく2": 84.85, "おおきいさんかく4": 60, "ながしかく4": 90}[name] * .98  # みぎの かたちの いた1まいと おなじ大きさ
+    tri = f'<path d="M0 0 L{leg:.1f} {leg:.1f} L0 {leg:.1f} Z" fill="#9ad0a8" {INK}/>'
+    body = area(40, 8, 170, 160) + f'<g transform="translate({125 - leg / 2:.1f} {100 - leg / 2:.1f})">{tri}</g>'
+    body += '<text x="125" y="32" font-size="17" text-anchor="middle" fill="#555">さんかくの いた</text>'
     body += area(240, 8, 320, 160) + (f'<g transform="translate(340 28) scale(.98)"><path d="{outer}" fill="#9ad0a8" {INK}/>'
                                       f'<path d="{inner}" stroke="#333" stroke-width="2" stroke-dasharray="6 5" fill="none"/></g>')
     opts = [2, 3, 4, 5]
     rng.shuffle(opts)
     body += choices(185, [f"{v}まい" for v in opts], size=110, draw=lambda t, x, y, s: text_in(t, x, y, s))
-    return dict(type="かたちをつくる", read="みぎの かたちは、ひだりの さんかくの いたを なんまい ならべて つくりましたか。○をつけましょう。（てんせんは いたの さかいめです）",
+    return dict(explain=f"点線で区切られたところを数えると、さんかくが{n}つあります。だから、さんかくの板{n}まいでできています。色板を実際にならべて、形をつくってみるとよく分かります。", type="かたちをつくる", read="みぎの かたちは、ひだりの さんかくの いたを なんまい ならべて つくりましたか。○をつけましょう。（てんせんは いたの さかいめです）",
                 svg=svg(body, 310), answer=f"{POS[opts.index(n)]}（{n}まい）", kind="choice", key=opts.index(n))
 
 
@@ -123,7 +159,7 @@ def _ichi(rng):
     opts = [t] + rng.sample([v for v in items if v != t], 3)
     rng.shuffle(opts)
     body += choices(240, opts, size=110, draw=icon_in)
-    return dict(type="ばしょをあらわす", read=f"{say(rn, tb)}で、{say(cn, lr)}に あるものは どれですか。したから えらんで ○をつけましょう。",
+    return dict(explain=f"まず「{say(rn, tb)}」の段（横の列）を見つけます。その段で「{say(cn, lr)}」を数えると、「{t}」があります。上と下、左と右のどちらから数えるのかに気をつけます。", type="ばしょをあらわす", read=f"{say(rn, tb)}で、{say(cn, lr)}に あるものは どれですか。したから えらんで ○をつけましょう。",
                 svg=svg(body, 365), answer=f"{POS[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
 
 
@@ -151,7 +187,7 @@ def _nagai(rng):
     long_ = "あ" if a > b else "い"
     opts = ["あ", "い"]
     body += choices(160, opts, size=110, draw=lambda t, x, y, s: text_in(t, x, y, s))
-    return dict(type="ながさくらべ", read="あの テープと いの テープ、ながいのは どちらですか。ますの かずで くらべて ○をつけましょう。",
+    return dict(explain=f"ますの数を数えると、あは{a}こ分、いは{b}こ分です。{long_}のほうが{abs(a - b)}こ分長いです。左のはしがそろっていないので、はしの位置ではなく、ますの数でくらべるのがポイントです。", type="ながさくらべ", read="あの テープと いの テープ、ながいのは どちらですか。ますの かずで くらべて ○をつけましょう。",
                 svg=svg(body, 285), answer=f"{POS2[opts.index(long_)]}（{long_}。あは ます{a}こぶん、いは ます{b}こぶん）", kind="choice", key=opts.index(long_))
 
 
@@ -169,7 +205,7 @@ def _ikutsubun(rng):
         opts[-1] = d
     rng.shuffle(opts)
     body += choices(160, [f"{v}こぶん" for v in opts], size=115, draw=lambda t, x, y, s: text_in(t, x, y, s))
-    return dict(type="いくつぶんながい", read="あかい テープは、あおい テープより ます なんこぶん ながいですか。○をつけましょう。",
+    return dict(explain=f"赤いテープはます{a}こ分、青いテープはます{b}こ分です。{a}−{b}＝{d}で、{d}こ分長いです。左のはしがそろっているので、右のはしのちがいを数えても分かります。", type="いくつぶんながい", read="あかい テープは、あおい テープより ます なんこぶん ながいですか。○をつけましょう。",
                 svg=svg(body, 290), answer=f"{POS[opts.index(d)]}（あかは{a}こぶん、あおは{b}こぶんで、{d}こぶん ながい）", kind="choice", key=opts.index(d))
 
 
@@ -184,7 +220,7 @@ def _kasa(rng):
     more = "あ" if a > b else "い"
     opts = ["あ", "い"]
     body = "".join(out) + choices(175, opts, size=110, draw=lambda t, x, y, s: text_in(t, x, y, s))
-    return dict(type="かさくらべ", read="やかんと ポットの みずを、おなじ コップに うつしました。みずが おおく はいっていたのは どちらですか。○をつけましょう。",
+    return dict(explain=f"同じ大きさのコップに分けたので、コップの数が多いほうが、水が多く入っていたことになります。あはコップ{a}はい分、いは{b}はい分なので、{more}のほうが{abs(a - b)}はい分多いです。", type="かさくらべ", read="やかんと ポットの みずを、おなじ コップに うつしました。みずが おおく はいっていたのは どちらですか。○をつけましょう。",
                 svg=svg(body, 300), answer=f"{POS2[opts.index(more)]}（{more}。あは コップ{a}はいぶん、いは {b}はいぶん）", kind="choice", key=opts.index(more))
 
 
@@ -205,7 +241,7 @@ def _hirosa(rng):
     wide = 0 if na > nb else 1
     body += choices(175, ["あ", "い"], size=110, draw=lambda t, x, y, s: text_in(t, x, y, s))
     body += '<text x="38" y="32" font-size="20" fill="#333">あ</text><text x="328" y="32" font-size="20" fill="#333">い</text>'
-    return dict(type="ひろさくらべ", read="あと い、ひろいのは どちらですか。ますの かずで くらべて ○をつけましょう。",
+    return dict(explain=f"同じ大きさのますがいくつあるかでくらべます。あはます{na}こ、いはます{nb}こなので、{'あ' if wide == 0 else 'い'}のほうが広いです。形がちがっても、ますの数でくらべられます。", type="ひろさくらべ", read="あと い、ひろいのは どちらですか。ますの かずで くらべて ○をつけましょう。",
                 svg=svg(body, 300), answer=f"{POS2[wide]}（{'あ' if wide == 0 else 'い'}。あは ます{na}こ、いは ます{nb}こ）", kind="choice", key=wide)
 
 
@@ -214,7 +250,7 @@ def _hirosa(rng):
 KAKI = {"コップ": ("こっぷ", ["こつぷ", "こぷ", "こっぶ"]), "ちょうちょ": ("ちょうちょ", ["ちようちよ", "ちょおちょ", "ちょちょ"]),
         "でんしゃ": ("でんしゃ", ["でんしや", "でんしゅ", "でしゃ"]), "ふうせん": ("ふうせん", ["ふせん", "ふーせん", "ふおせん"]),
         "ひこうき": ("ひこうき", ["ひこおき", "ひこき", "ひこーき"]), "ぼうし": ("ぼうし", ["ぼおし", "ぼし", "ぼーし"]),
-        "とけい": ("とけい", ["とけえ", "ときい", "とけ"]), "きって": ("きって", ["きつて", "きて", "きいて"])}
+        "とけい": ("とけい", ["とけえ", "ときい", "とけ"]), "たいよう": ("たいよう", ["たいよお", "たいよー", "たよう"]), "きって": ("きって", ["きつて", "きて", "きいて"])}
 
 
 def _kaki(rng):
@@ -224,7 +260,7 @@ def _kaki(rng):
     rng.shuffle(opts)
     pic = clock(10, 10, 235, 13, 130) if name == "とけい" else icon_in(name, 230, 8, 140)
     body = area(230, 8, 140, 140) + pic + choices(165, opts, size=128, draw=lambda t, x, y, s: text_in(t, x, y, s))
-    return dict(type="ただしいかきかた", read="うえの えの なまえを、ただしく ひらがなで かいているのは どれですか。○をつけましょう。",
+    return dict(explain=f"絵は「{ok}」です。{KAKI_WHY[ok]}", type="ただしいかきかた", read="うえの えの なまえを、ただしく ひらがなで かいているのは どれですか。○をつけましょう。",
                 svg=svg(body, 310), answer=f"{POS[opts.index(ok)]}（{ok}）", kind="choice", key=opts.index(ok))
 
 
@@ -243,7 +279,7 @@ def _joshi(rng):
     body = f'<rect x="20" y="10" width="560" height="90" rx="10" fill="#f6f4ee"/>' + \
         f'<text x="300" y="68" font-size="{min(34, 520 / len(sent)):.0f}" text-anchor="middle" fill="#333" font-weight="700">{sent}</text>'
     body += choices(120, opts, size=110, draw=lambda t, x, y, s: text_in(t, x, y, s))
-    return dict(type="は・へ・を", read="（　）に はいる ひらがなは どれですか。○をつけましょう。",
+    return dict(explain=f"「{sent.replace('（　）', ok)}」となります。{JOSHI_WHY[ok]}", type="は・へ・を", read="（　）に はいる ひらがなは どれですか。○をつけましょう。",
                 svg=svg(body, 245), answer=f"{POS[opts.index(ok)]}（{sent.replace('（　）', '「' + ok + '」')}）", kind="choice", key=opts.index(ok))
 
 
@@ -297,7 +333,7 @@ def _bun(rng):
     draw = (lambda t, x, y, s: text_in(t[2:], x, y, s)) if opts[0].startswith("w:") else icon_in
     body += choices(h + 24, opts, size=125, draw=draw)
     ans = opts[k][2:] if opts[k].startswith("w:") else opts[k]
-    return dict(type="ぶんをよむ", read=f"うえの ぶんを よみましょう。{q} ○をつけましょう。",
+    return dict(explain=yomu_explain(text, q, ans), type="ぶんをよむ", read=f"うえの ぶんを よみましょう。{q} ○をつけましょう。",
                 svg=svg(body, h + 160), answer=f"{POS3[k]}（{ans}）", kind="choice", key=k)
 
 
@@ -317,5 +353,5 @@ def _kanji_bun(rng):
             f'<text x="300" y="72" font-size="44" text-anchor="middle" fill="#333" font-weight="700">'
             f'<tspan fill="#d6336c" text-decoration="underline">{k}</tspan>{rest}</text>')
     body += choices(120, opts, size=120, draw=lambda t, x, y, s: text_in(t, x, y, s))
-    return dict(type="ぶんのなかのかんじ", read="あかい かんじの よみかたは どれですか。○をつけましょう。",
+    return dict(explain=f"「{k}{rest.replace(' ', '')}」の「{k}」は「{yomi}」と読みます。" + ORIGIN.get(k, ""), type="ぶんのなかのかんじ", read="あかい かんじの よみかたは どれですか。○をつけましょう。",
                 svg=svg(body, 255), answer=f"{POS[opts.index(yomi)]}（{k}＝{yomi}）", kind="choice", key=opts.index(yomi))

@@ -15,8 +15,7 @@ import build_taisaku as bt  # noqa: E402
 import build_youji as by  # noqa: E402
 import nen1  # noqa: E402
 
-# 新しい場所なので、ユーザーの指示があるまでは検索に出さない
-ROBOTS = "noindex,follow"
+ROBOTS = "index,follow"  # 2026-12-12 公開（ユーザーの指示「良質なコンテンツにして公開」）
 OUT = os.path.join(ROOT, "shogakusei")
 DATA = os.path.join(ROOT, "data", "shogakusei")
 GRADES = [("1nen", "小学1年生", "小学1年生", nen1)]

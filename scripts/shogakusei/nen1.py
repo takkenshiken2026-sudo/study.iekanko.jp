@@ -13,7 +13,7 @@ from draw import svg, area, choices, icon_in  # noqa: E402
 from common import uniq_problems, text_in, numeral_in, dot_rows, clock  # noqa: E402
 from sai6 import fun  # noqa: E402
 from nen1_more import (_katachi_namae, _utsushi, _tsukuru, _ichi, _nagai, _ikutsubun, _kasa, _hirosa,  # noqa: E402
-                       _kaki, _joshi, _bun, _kanji_bun, BUN_KANJI, YOMU)
+                       _kaki, _joshi, _bun, _kanji_bun, BUN_KANJI, YOMU, ORIGIN)
 
 POS = ["いちばん左", "左から2番目", "左から3番目", "いちばん右"]
 POS2 = ["左", "右"]
@@ -49,7 +49,7 @@ def _tasu(rng):
     b = min(b, 10 - a)
     opts = num_opts(rng, a + b, 0, 12)
     body = big_text(f"{a} ＋ {b} ＝ ？") + choices(110, opts, size=110, draw=numeral_in)
-    return dict(type="たしざん", read=f"{a}たす{b}は、いくつですか。こたえに○をつけましょう。",
+    return dict(explain=f"{a}と{b}をあわせて{a + b}です。{a}のつづきから{b}つ数えると「{'、'.join(str(a + i) for i in range(1, b + 1))}」で、{a + b}になります。", type="たしざん", read=f"{a}たす{b}は、いくつですか。こたえに○をつけましょう。",
                 svg=svg(body, 235), answer=f"{POS[opts.index(a + b)]}（{a}＋{b}＝{a + b}）", kind="choice", key=opts.index(a + b))
 
 
@@ -58,7 +58,7 @@ def _hiku(rng):
     b = rng.randint(1, a - 1)
     opts = num_opts(rng, a - b, 0, 12)
     body = big_text(f"{a} − {b} ＝ ？") + choices(110, opts, size=110, draw=numeral_in)
-    return dict(type="ひきざん", read=f"{a}ひく{b}は、いくつですか。こたえに○をつけましょう。",
+    return dict(explain=f"{a}こから{b}こをとると、のこりは{a - b}こです。答えの{a - b}に{b}をたすと{a}にもどるので、たし算でたしかめられます。", type="ひきざん", read=f"{a}ひく{b}は、いくつですか。こたえに○をつけましょう。",
                 svg=svg(body, 235), answer=f"{POS[opts.index(a - b)]}（{a}−{b}＝{a - b}）", kind="choice", key=opts.index(a - b))
 
 
@@ -79,7 +79,8 @@ def _juu(rng):
     opts = num_opts(rng, ans, 0, 20)
     body = big_text(f"{a} {op} {b} ＝ ？") + choices(110, opts, size=110, draw=numeral_in)
     word = "たす" if op == "＋" else "ひく"
-    return dict(type="10といくつ", read=f"{a}{word}{b}は、いくつですか。こたえに○をつけましょう。",
+    return dict(explain=(f"10と{b}で{ans}です。十のくらいが1、一のくらいが{b}の数になります。" if kind == "10+" else
+                         f"{a}を10と{a - 10}に分けます。一のくらいだけ計算して{a - 10}{op}{b}＝{ans - 10}、10とあわせて{ans}です。"), type="10といくつ", read=f"{a}{word}{b}は、いくつですか。こたえに○をつけましょう。",
                 svg=svg(body, 235), answer=f"{POS[opts.index(ans)]}（{a}{op.replace('−', '−')}{b}＝{ans}）", kind="choice", key=opts.index(ans))
 
 
@@ -113,7 +114,11 @@ def _bunsho(rng):
     opts = num_opts(rng, ans, 0, 12)
     body = pics + f'<text x="300" y="130" font-size="30" text-anchor="middle" fill="#333" font-weight="700">しき：{a} {op} {b} ＝ ？</text>'
     body += choices(150, [f"{v}{unit}" for v in opts], size=110, draw=lambda t, x, y, s: text_in(t, x, y, s))
-    return dict(type="ぶんしょうだい", read=read + "こたえに○をつけましょう。",
+    return dict(explain=(f"「あわせて」はたし算です。{a}{unit}と{b}{unit}をあわせて、{a}＋{b}＝{ans}で{ans}{unit}です。" if kind == "awase" else
+                         f"「ふえると」はたし算です。{a}{unit}に{b}{unit}ふえるので、{a}＋{b}＝{ans}で{ans}{unit}です。" if kind == "fueru" else
+                         f"「のこりは」はひき算です。{a}{unit}から{b}{unit}へるので、{a}−{b}＝{ans}で{ans}{unit}です。" if kind == "nokori" else
+                         f"「どれだけ多い」はひき算です。{name}と{other}を1つずつ組にすると、組にならない{name}が{ans}{unit}のこります。{a}−{b}＝{ans}で{ans}{unit}多いです。"),
+                type="ぶんしょうだい", read=read + "こたえに○をつけましょう。",
                 svg=svg(body, 275), answer=f"{POS[opts.index(ans)]}（{a}{op}{b}＝{ans}{unit}）", kind="choice", key=opts.index(ans))
 
 
@@ -128,7 +133,7 @@ def _kuriagari(rng):
     body += '<text x="300" y="125" font-size="40" text-anchor="middle" fill="#333" font-weight="700">＋</text>'
     body += choices(170, opts, size=105, draw=numeral_in)
     big, small = (a, b) if a >= b else (b, a)
-    return dict(type="くりあがり", read=f"{a}たす{b}は、いくつですか。こたえに○をつけましょう。",
+    return dict(explain=f"「10のまとまり」をつくって考えます。{big}はあと{10 - big}で10。{small}を{10 - big}と{small - (10 - big)}に分けて、{big}＋{10 - big}＝10。10と{small - (10 - big)}で{ans}です。", type="くりあがり", read=f"{a}たす{b}は、いくつですか。こたえに○をつけましょう。",
                 svg=svg(body, 290), answer=f"{POS[opts.index(ans)]}（{a}＋{b}＝{ans}。{big}はあと{10 - big}で10、{small}を{10 - big}と{small - (10 - big)}にわけて、10と{ans - 10}で{ans}）",
                 kind="choice", key=opts.index(ans))
 
@@ -144,7 +149,7 @@ def _kurisagari(rng):
     body += ten_frame(60, 80, 10) + ten_frame(370, 80, a - 10)
     body += f'<text x="300" y="176" font-size="21" text-anchor="middle" fill="#555">{a}は 10と{a - 10}</text>'
     body += choices(192, opts, size=105, draw=numeral_in)
-    return dict(type="くりさがり", read=f"{a}ひく{b}は、いくつですか。こたえに○をつけましょう。",
+    return dict(explain=f"{a}を10と{a - 10}に分けます。{a - 10}から{b}はひけないので、10から{b}をひいて{10 - b}。のこしておいた{a - 10}とあわせて、{10 - b}＋{a - 10}＝{ans}です。", type="くりさがり", read=f"{a}ひく{b}は、いくつですか。こたえに○をつけましょう。",
                 svg=svg(body, 312), answer=f"{POS[opts.index(ans)]}（{a}−{b}＝{ans}。10から{b}をひいて{10 - b}、{10 - b}と{a - 10}で{ans}）",
                 kind="choice", key=opts.index(ans))
 
@@ -172,7 +177,8 @@ def _taba(rng):
             opts.append(v)
     rng.shuffle(opts)
     body = "".join(out) + choices(160, opts, size=105, draw=numeral_in)
-    return dict(type="10のまとまり", read="●が10こ入った はこと、ばらの●が あります。●は ぜんぶで いくつですか。○をつけましょう。",
+    return dict(explain=(f"10こ入りのはこが{t}こで{t * 10}、ばらが{o}こです。{t * 10}と{o}で{n}。十のくらいが{t}、一のくらいが{o}の数です。" if o else
+                         f"10こ入りのはこが{t}こで{n}です。ばらはないので、一のくらいは0になります。"), type="10のまとまり", read="●が10こ入った はこと、ばらの●が あります。●は ぜんぶで いくつですか。○をつけましょう。",
                 svg=svg(body, 280), answer=f"{POS[opts.index(n)]}（10が{t}こで{t * 10}、ばらが{o}こで{n}）", kind="choice", key=opts.index(n))
 
 
@@ -195,7 +201,7 @@ def _narabi(rng):
     opts = list(dict.fromkeys(opts))[:4]
     rng.shuffle(opts)
     body = cells + choices(125, opts, size=105, draw=numeral_in)
-    return dict(type="かずのならび", read=f"かずが じゅんばんに ならんでいます（{step}ずつ ふえています）。？に入る かずに ○をつけましょう。",
+    return dict(explain=f"となりどうしの数は{step}ずつふえています。{seq[hole - 1]}から{step}すすむと{ans}です。うしろの数からもどって、たしかめることもできます。", type="かずのならび", read=f"かずが じゅんばんに ならんでいます（{step}ずつ ふえています）。？に入る かずに ○をつけましょう。",
                 svg=svg(body, 245), answer=f"{POS[opts.index(ans)]}（{ans}）", kind="choice", key=opts.index(ans))
 
 
@@ -208,7 +214,10 @@ def _ookii(rng):
     want = max(opts) if big else min(opts)
     body = choices(10, opts, size=170, draw=numeral_in)
     word = "おおきい" if big else "ちいさい"
-    return dict(type="かずのおおきさ", read=f"{word} ほうの かずに ○をつけましょう。",
+    return dict(explain=((f"十のくらいをくらべます。{max(opts)}は十が{max(opts) // 10}こ、{min(opts)}は十が{min(opts) // 10}こなので、{max(opts)}のほうが大きい数です。"
+                          if max(opts) // 10 != min(opts) // 10 else
+                          f"十のくらいはどちらも{opts[0] // 10}なので、一のくらいをくらべます。{max(opts) % 10}と{min(opts) % 10}では{max(opts) % 10}のほうが大きいので、{max(opts)}のほうが大きい数です。")
+                         + ("" if big else f"小さいほうは{want}です。")), type="かずのおおきさ", read=f"{word} ほうの かずに ○をつけましょう。",
                 svg=svg(body, 190), answer=f"{POS2[opts.index(want)]}（{want}）", kind="choice", key=opts.index(want))
 
 
@@ -223,6 +232,18 @@ def two_lines(o, x, y, s):
             f'<text x="{x + s / 2:.1f}" y="{y + s * .78:.1f}" font-size="26" text-anchor="middle" fill="#333" font-weight="700">{fun(m) if m else "ちょうど"}</text>')
 
 
+def clock_ex(h, m):
+    """時計のはりの位置の説明"""
+    q, r = divmod(m, 5)
+    nxt = h % 12 + 1
+    hand = f"短いはりは{h}と{nxt}のあいだにあるので「{h}じ」です。"
+    if m >= 45:
+        hand += f"{nxt}に近いですが、まだ{nxt}をこえていないので{h}じです。"
+    long_ = (f"長いはりは「{q}」の数字（{fun(q * 5)}）から{r}めもりすすんだところなので「{fun(m)}」です。" if q else
+             f"長いはりは「12」から{r}めもりすすんだところなので「{fun(m)}」です。")
+    return hand + long_
+
+
 def _yomu(rng):
     h = rng.randint(1, 11)
     m = rng.choice([v for v in range(1, 60) if v % 5])
@@ -235,7 +256,7 @@ def _yomu(rng):
     opts = opts[:4]
     rng.shuffle(opts)
     body = area(210, 8, 180, 180) + clock(h, m, 220, 18, 160) + choices(205, opts, size=115, draw=two_lines)
-    return dict(type="なんじなんぷん", read="とけいは、なんじ なんぷんを さしていますか。○をつけましょう。（ながいはりの めもり 1つが 1ぷんです）",
+    return dict(explain=clock_ex(h, m) + f"あわせて{_jikoku(h, m)}です。", type="なんじなんぷん", read="とけいは、なんじ なんぷんを さしていますか。○をつけましょう。（ながいはりの めもり 1つが 1ぷんです）",
                 svg=svg(body, 335), answer=f"{POS[opts.index((h, m))]}（{_jikoku(h, m)}）", kind="choice", key=opts.index((h, m)))
 
 
@@ -246,8 +267,8 @@ def _dono(rng):
     opts = list(dict.fromkeys(cands))[:4]
     rng.shuffle(opts)
     body = choices(15, opts, size=130, draw=lambda o, x, y, s: clock(o[0], o[1], x + 5, y + 5, s - 10))
-    return dict(type="どのとけい", read=f"{_jikoku(h, m)}の とけいは、どれですか。○をつけましょう。",
-                svg=svg(body, 160), answer=f"{POS[opts.index((h, m))]}（みじかいはりが{h}と{h + 1}のあいだ、ながいはりが{m}ぷんのめもり）", kind="choice", key=opts.index((h, m)))
+    return dict(explain=f"{_jikoku(h, m)}の時計をさがします。" + clock_ex(h, m) + "短いはりが次の数字をこえている時計や、長いはりの位置がちがう時計はまちがいです。", type="どのとけい", read=f"{_jikoku(h, m)}の とけいは、どれですか。○をつけましょう。",
+                svg=svg(body, 160), answer=f"{POS[opts.index((h, m))]}（みじかいはりが{h}と{h + 1}のあいだ、ながいはりが{fun(m)}のめもり）", kind="choice", key=opts.index((h, m)))
 
 
 # ---------- かたかな ----------
@@ -267,6 +288,28 @@ NITA = {"シ": "ツ", "ツ": "シ", "ソ": "ン", "ン": "ソ", "ク": "ワ", "�
         "ピ": "ビ", "ビ": "ピ", "ペ": "ベ", "ボ": "ポ", "ゴ": "コ", "ド": "ト", "ザ": "サ", "ャ": "ヤ", "ッ": "ツ"}
 NITA["カ"] = "ヤ"  # 「力」は漢字なので使わない
 KATA_E = {"バナナ": "バナナ", "トマト": "トマト", "コップ": "コップ", "ボール": "ボール"}
+REAL_WORDS = {"ポール"}  # まちがいの選択肢にすると、べつの正しいことばになってしまうもの
+KATA_READ = {**KATA, "ボール": "ボール"}
+
+
+NITA_TIP = {"シ": "「シ」は点を左にたてにならべ、下から上へはらいます。「ツ」は点を上に横にならべ、上から下へはらいます。",
+            "ツ": "「ツ」は点を上に横にならべ、上から下へはらいます。「シ」は点を左にたてにならべ、下から上へはらいます。",
+            "ソ": "「ソ」は点を上にならべ、上から下へはらいます。「ン」は点が左に1つで、下から上へはらいます。",
+            "ン": "「ン」は点が左に1つで、下から上へはらいます。「ソ」は点を上にならべ、上から下へはらいます。",
+            "ク": "「ク」は1画めが左へはらう短い線、「ワ」は1画めがたての短い線です。",
+            "ワ": "「ワ」は1画めがたての短い線、「ク」は1画めが左へはらう短い線です。",
+            "ル": "「ル」は2画、「レ」は1画で書きます。", "レ": "「レ」は1画、「ル」は2画で書きます。",
+            "ッ": "つまる音は小さい「ッ」で、ますの右上に小さく書きます。",
+            "ャ": "小さい「ャ」は、ますの右上に小さく書きます。", "ュ": "小さい「ュ」は、ますの右上に小さく書きます。", "ョ": "小さい「ョ」は、ますの右上に小さく書きます。"}
+
+
+def kata_tips(w):
+    tips = list(dict.fromkeys(NITA_TIP[c] for c in w if c in NITA_TIP))
+    if not tips and any(c in "ガギグゲゴザジズゼゾダヂヅデドバビブベボパピプペポ" for c in w):
+        tips.append("「゛」（てんてん）や「゜」（まる）があるかないかで音がかわるので、よく見てえらびます。")
+    if not tips:
+        tips.append("形のにている字に気をつけて、1字ずつ見くらべます。")
+    return "".join(tips[:2])
 
 
 def kata_wrongs(rng, w):
@@ -295,7 +338,7 @@ def _kaku(rng):
     opts = [w] + rng.sample(wr, 3)
     rng.shuffle(opts)
     body = big_text(f"「{KATA[w]}」", 62, 44) + choices(100, opts, size=128, draw=lambda t, x, y, s: text_in(t, x, y, s))
-    return dict(type="かたかなでかく", read=f"「{KATA[w]}」を かたかなで かくと、どれですか。ただしい ほうに ○をつけましょう。",
+    return dict(explain=f"「{KATA[w]}」は、かたかなで「{w}」と書きます。" + kata_tips(w), type="かたかなでかく", read=f"「{KATA[w]}」を かたかなで かくと、どれですか。ただしい ほうに ○をつけましょう。",
                 svg=svg(body, 245), answer=f"{POS[opts.index(w)]}（{w}）", kind="choice", key=opts.index(w))
 
 
@@ -305,21 +348,21 @@ def _yomi(rng):
     opts = [KATA[w]] + others
     rng.shuffle(opts)
     body = big_text(w, 70, 56) + choices(100, opts, size=128, draw=lambda t, x, y, s: text_in(t, x, y, s))
-    return dict(type="かたかなをよむ", read="うえの かたかなの ことばは、なんと よみますか。○をつけましょう。",
+    return dict(explain=f"「{w}」は「{KATA[w]}」と読みます。かたかなは、ひらがなと同じ音を別の字で表します。外国から来たことばや、動物の名前などを書くときに使います。", type="かたかなをよむ", read="うえの かたかなの ことばは、なんと よみますか。○をつけましょう。",
                 svg=svg(body, 245), answer=f"{POS[opts.index(KATA[w])]}（{w}＝{KATA[w]}）", kind="choice", key=opts.index(KATA[w]))
 
 
 def _kata_e(rng):
-    w = rng.choice(["バナナ", "トマト", "コップ"])
+    w = rng.choice(["バナナ", "トマト", "コップ", "ボール"])
     icon = w
-    wr = kata_wrongs(rng, w)
+    wr = [v for v in kata_wrongs(rng, w) if v not in REAL_WORDS]
     opts = [w] + rng.sample(wr, min(3, len(wr)))
     while len(opts) < 4:
         v = rng.choice([k for k in KATA if k not in opts])
         opts.append(v)
     rng.shuffle(opts)
     body = area(230, 8, 140, 140) + icon_in(icon, 230, 8, 140) + choices(165, opts, size=128, draw=lambda t, x, y, s: text_in(t, x, y, s))
-    return dict(type="えとかたかな", read="うえの えの なまえを、ただしく かたかなで かいているのは どれですか。○をつけましょう。",
+    return dict(explain=f"絵は「{KATA_READ[w]}」です。かたかなで「{w}」と書きます。" + ("のばす音は「ー」で書きます。" if "ー" in w else "") + kata_tips(w), type="えとかたかな", read="うえの えの なまえを、ただしく かたかなで かいているのは どれですか。○をつけましょう。",
                 svg=svg(body, 310), answer=f"{POS[opts.index(w)]}（{w}）", kind="choice", key=opts.index(w))
 
 
@@ -331,6 +374,7 @@ YOMI = {"山": "やま", "川": "かわ", "木": "き", "花": "はな", "犬": 
         "中": "なか", "一年生": "いちねんせい", "大きい": "おおきい", "小さい": "ちいさい", "赤い": "あかい", "白い": "しろい",
         "青い": "あおい", "早い": "はやい", "金": "きん", "子ども": "こども", "名まえ": "なまえ", "天気": "てんき", "夕日": "ゆうひ"}
 NUM = "一二三四五六七八九十"
+NUMYOMI = {"一": "いち", "二": "に", "三": "さん", "四": "し・よん", "五": "ご", "六": "ろく", "七": "しち・なな", "八": "はち", "九": "きゅう・く", "十": "じゅう"}
 E_KANJI = {"はな": "花", "き": "木", "いぬ": "犬", "あめ": "雨", "くるま": "車", "ほん": "本"}
 
 
@@ -346,7 +390,8 @@ def _kanji_yomi(rng):
     opts = [YOMI[w]] + rng.sample(pool, 3)
     rng.shuffle(opts)
     body = big_text(w, 72, 60) + choices(100, opts, size=128, draw=lambda t, x, y, s: text_in(t, x, y, s))
-    return dict(type="かんじをよむ", read="うえの かんじは、なんと よみますか。○をつけましょう。",
+    kana = "".join(c for c in w if "぀" <= c <= "ゟ")
+    return dict(explain=f"「{w}」は「{YOMI[w]}」と読みます。" + ORIGIN.get(w, "") + (f"漢字のあとのひらがな（「{kana}」）も、いっしょに読みます。" if kana else ""), type="かんじをよむ", read="うえの かんじは、なんと よみますか。○をつけましょう。",
                 svg=svg(body, 245), answer=f"{POS[opts.index(YOMI[w])]}（{w}＝{YOMI[w]}）", kind="choice", key=opts.index(YOMI[w]))
 
 
@@ -358,7 +403,7 @@ def _kanji_kazu(rng):
     opts = [k] + near + rng.sample([c for c in pool if c not in near], 3 - len(near))
     rng.shuffle(opts)
     body = area(200, 8, 200, 140) + dot_rows(n, 230, 8, 140) + choices(165, opts, size=120, draw=lambda t, x, y, s: text_in(t, x, y, s))
-    return dict(type="かずのかんじ", read="●の かずを かんじで かくと、どれですか。○をつけましょう。",
+    return dict(explain=f"●は{n}こあります。{n}を漢字で書くと「{k}」です。読み方は「{NUMYOMI[k]}」です。", type="かずのかんじ", read="●の かずを かんじで かくと、どれですか。○をつけましょう。",
                 svg=svg(body, 300), answer=f"{POS[opts.index(k)]}（{k}＝{n}）", kind="choice", key=opts.index(k))
 
 
@@ -367,12 +412,39 @@ def _kanji_e(rng):
     opts = [k] + rng.sample([c for c in "山川日月火水石草竹虫貝糸手目口耳足空森林" if c != k], 3)
     rng.shuffle(opts)
     body = area(230, 8, 140, 140) + icon_in(name, 230, 8, 140) + choices(165, opts, size=120, draw=lambda t, x, y, s: text_in(t, x, y, s))
-    return dict(type="えとかんじ", read="うえの えを あらわす かんじは、どれですか。○をつけましょう。",
+    return dict(explain=f"絵は「{YOMI[k]}」です。「{YOMI[k]}」は漢字で「{k}」と書きます。" + ORIGIN.get(k, ""), type="えとかんじ", read="うえの えを あらわす かんじは、どれですか。○をつけましょう。",
                 svg=svg(body, 300), answer=f"{POS[opts.index(k)]}（{k}＝{YOMI[k]}）", kind="choice", key=opts.index(k))
 
 
 for _w in [k for k, _, _ in BUN_KANJI] + list(YOMI) + list(E_KANJI.values()) + list(NUM) + list("山川日月火水石草竹虫貝糸手目口耳足空森林"):
     _check(_w)
+
+
+SUBJECT = {k: "算数" for k in ("keisan", "kuriagari", "kazu100", "tokei", "katachi", "nagasa")} | {k: "国語" for k in ("hiragana", "katakana", "kanji", "yomu")}
+
+# セットの一覧ページの「おうちの方へ」（家庭での見方・声かけ）
+NOTES = {
+    "keisan": ["10までのたし算・ひき算は、このあと学ぶくりあがり・くりさがりの計算の土台になります。はじめは指やおはじきで数えてもかまいません。慣れてきたら、「5と3で8」のように、数のまとまりで答えられるようにしていきます。",
+               "文章題では、「あわせて」「ふえると」はたし算、「のこりは」「どれだけ多い」はひき算になります。ことばだけで判断せず、場面を思いうかべたり、絵やおはじきを動かしたりして確かめると、式の意味が分かりやすくなります。"],
+    "kuriagari": ["くりあがりのあるたし算は、「10のまとまり」をつくって考えます。「8はあと2で10」のように、10をつくる組み合わせがすぐに言えると、計算がぐっと楽になります。",
+                  "くりさがりのひき算は、このセットでは「13を10と3に分け、10から8をひいて2、2と3で5」のように、10からひく考え方で説明しています。ほかに「13−4は、3をひいて10、さらに1をひいて9」とする考え方もあります。10円玉と1円玉、おはじきなどで、実際にくずして確かめると理解しやすくなります。"],
+    "kazu100": ["2けたの数は、「10がいくつと、1がいくつ」で表します。「35は10が3こと1が5こ」のように、十のくらい・一のくらいのことばと結びつけていきます。",
+                "数の大きさは、まず十のくらいをくらべ、同じときは一のくらいをくらべます。10円玉と1円玉で数えたり、100までの数の表で「となりの数」「10ずつ」の並び方を見たりするのもおすすめです。"],
+    "tokei": ["時計は、短いはりで「なんじ」、長いはりで「なんぷん」を読みます。まず短いはりを見る順番を決めておくと、読みまちがいが少なくなります。",
+              "長いはりが45分をすぎると、短いはりが次の数字に近づくため、1時間先の時刻と読みまちがえやすくなります。「まだ次の数字をこえていないね」と、短いはりの位置をいっしょに確かめましょう。「ふん」と「ぷん」の読み方（1ぷん・2ふん・3ぷん…）は、声に出して言うと身につきます。"],
+    "katachi": ["空きばこ、ラップのしん、ボールなど、身のまわりのものをなかま分けしたり、積んだり、ころがしたりする遊びが、形の学習のもとになります。面を紙にうつしとると、まる・真四角・長四角が見つかります。",
+                "三角の色板をならべて形をつくる遊びや、「上から2番目、左から3番目」のように位置をことばで言う練習も、家で手軽にできます。"],
+    "nagasa": ["長さ・かさ・広さは、まずじかに重ねてくらべ、次にひもやテープなどほかのものを使ってくらべ、さらに「ますいくつ分」「コップなんばい分」のように、同じもののいくつ分でくらべる、という順に考えを広げていきます。",
+               "はしがそろっていないときは、見た目の位置ではなく、ますの数を数えてくらべることがポイントです。家では、えんぴつやクリップを並べて「えんぴつ何本分？」と長さをはかる遊びがおすすめです。"],
+    "hiragana": ["小さい「っ」「ゃ」「ゅ」「ょ」、のばす音、助詞の「は」「へ」「を」は、1年生が書きまちがえやすいところです。ことばをゆっくり声に出し、手をたたきながら音の数を数えると、小さい字やのばす音に気づきやすくなります。",
+                 "「は」「へ」「を」は、読むときの音（わ・え・お）と書く字がちがいます。短い文を親子で読み、「ここは何と書く？」と、いっしょに確かめましょう。"],
+    "katakana": ["かたかなは、外国から来たことばや、外国の地名・人の名前などを書くときに使います。身のまわりのかたかなのことばを、おかしの袋や看板からさがすのも楽しい練習です。",
+                 "「シ」と「ツ」、「ソ」と「ン」のように形のにている字は、点のならび方と、はらう向きのちがいで見分けます。書くときは、ひと画ずつ向きを確かめながら書きましょう。"],
+    "kanji": ["1年生では、学年別漢字配当表の80字を学びます。このセットで使う漢字も、その80字だけにしています。「山」「川」「木」のように、ものの形からできた字は、絵と結びつけると覚えやすくなります。",
+              "同じ漢字でも、ことばによって読み方がかわることがあります（「月（つき）」「一月（いちがつ）」など）。カレンダーや本の中から、知っている漢字をさがしてみましょう。"],
+    "yomu": ["短い文を読んで、「だれが」「どこで」「なにを」「いくつ」を答える練習です。答えは文の中に書いてあるので、質問のことばと同じことばを、文の中からさがすと見つけやすくなります。",
+             "読んだあとに「だれが出てきた？」「そのあとどうなった？」と、親子でお話のように話してみると、内容をとらえる力が育ちます。声に出して読むことも大切にしてください。"],
+}
 
 
 def _sets():

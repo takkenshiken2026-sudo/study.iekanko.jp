@@ -201,15 +201,18 @@ def problem_pages(hub, ps, age, crumbs, h1, title, desc, back, robots=None, pre=
         nxt = f'<a class="next" data-pj href="{base}/{n + 1}.html">つぎへ</a>' if n < total else '<button type="button" class="next">おしまい</button>'
         dots = "".join(f'<a data-pj href="{base}/{k}.html"' + (' class="cur" aria-current="page"' if k == n else "") + f' aria-label="{k}もんめ"></a>'
                        for k in range(1, total + 1))
-        body = (f'<div class="drill single" data-age="{age}" data-set="{hub}" data-n="{n}" data-total="{total}">'
-                f'<div class="qtop noprint"><a class="quit" href="{hub}" aria-label="やめる（一覧にもどる）">×</a>'
+        # 上のバーは .drill の外（下の「こたえと考え方」を読むあいだも上に残る）。下の「つぎへ」は .drill の中（問題の下までで止まる）
+        body = (f'<div class="qtop noprint"><a class="quit" href="{hub}" aria-label="やめる（一覧にもどる）">×</a>'
                 f'<div class="bar" aria-label="すすみぐあい">{dots}</div><span class="count">{n}<small> / {total}</small></span></div>'
+                f'<div class="drill single" data-age="{age}" data-set="{hub}" data-n="{n}" data-total="{total}">'
                 f'<h1 class="qh1">{esc(h1(n, p))}</h1>' + (pre(n, p) if pre else "")
                 + problem_html(n, p) +
                 f'<nav class="focusnav noprint" aria-label="もんだいの移動">{prev}{nxt}</nav>'
                 '<div class="donebox noprint" hidden></div></div>'
                 '<section class="kaisetsu"><h2>こたえと考え方（保護者の方へ）</h2>'
-                f'<details><summary>こたえを見る</summary><p>こたえ：{esc(p["answer"])}</p></details>'
+                + (f'<details><summary>こたえと考え方を見る</summary><p>こたえ：{esc(p["answer"])}</p><p class="kangae"><b>考え方</b>{esc(p["explain"])}</p></details>'
+                   if p.get("explain") else f'<details><summary>こたえを見る</summary><p>こたえ：{esc(p["answer"])}</p></details>')
+                + 
                 f'<p>{esc(tips.tip(p["type"]))}</p></section>'
                 f'<p class="noprint"><a href="{hub}">{esc(back)}</a></p>')
         write(path, page(title(n, p), desc(n, p), path, body, crumbs + [(f"もんだい{n}", path)], robots=robots))
