@@ -99,7 +99,7 @@ def picker_page_body(m, hooks, age=None, picker=None, data=DATA):
 
 
 def ages_html():
-    return icons.age_rows([(a, label, f"{rng}・{len(SETS_INFO[a])}セット{sum(x[3] for x in SETS_INFO[a])}問", f"/youji/{a}/",
+    return icons.age_picker([(a, label, f"{rng}・{len(SETS_INFO[a])}セット・{sum(x[3] for x in SETS_INFO[a])}問", f"/youji/{a}/",
                             [(sl, nm, n, hub) for sl, nm, _, n, hub in SETS_INFO[a]]) for a, label, rng, _ in AGES])
 
 

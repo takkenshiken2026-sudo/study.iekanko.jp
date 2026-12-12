@@ -149,3 +149,30 @@ def age_rows(groups):
                    f'<span class="at"><b>{esc(label)}</b><small>{esc(sub)}</small></span><span class="more">くわしく</span></a>'
                    f'<div class="chips">{chips}</div></section>')
     return '<div class="agepick">' + "".join(out) + "</div>"
+
+
+# 年齢タブの下に出す小さな字（3歳から上は呼び名をそえる）
+AGE_SUB = {"1sai": "", "2sai": "", "nensho": "年少", "nenchu": "年中", "nencho": "年長", "6sai": "入学まえ", "1nen": "小学生"}
+
+
+def age_picker(groups, lead="なんさい？ えらんでね"):
+    """トップ・年齢別の学習のトップの「えらぶ」。まず年齢のボタン（タブ）をえらび、その年齢の練習だけを出す。
+    groups: [(age, 見出し, 説明, ページのURL, [(slug, 名前, 問題数, 一覧のURL)])]
+    JS が動かないときは、全部の年齢がたてに並ぶ（タブはその年齢へのページ内リンク）"""
+    tabs, panels = [], []
+    for age, label, sub, url, sets in groups:
+        big, small, color = AGE_BADGE[age]
+        tabs.append(f'<a class="atab c-{color}" href="#a-{age}" role="tab" data-age="{age}" aria-controls="a-{age}">'
+                    f'<span class="ac"><b>{big}</b><small>{small}</small></span><span class="as">{AGE_SUB.get(age, "") or "&nbsp;"}</span></a>')
+        btns = []
+        for slug, name, n, hub in sets:
+            ic, _ = SET_ICON.get((age, slug)) or SET_ICON[slug]
+            btns.append(f'<li><a href="{hub[:-5]}/1.html" data-start data-hub="{hub}"><span class="sic sm">{icon(ic)}</span>'
+                        f'<span class="st"><b>{esc(name)}</b><small>{n}もん</small></span><span class="go">{icon("play")}</span></a></li>')
+        panels.append(f'<section class="apanel c-{color}" id="a-{age}" role="tabpanel" data-age="{age}">'
+                      f'<div class="aphead"><h3>{esc(label)}<small>{esc(sub)}</small></h3>'
+                      f'<a class="more" href="{url}">くわしく</a></div>'
+                      f'<ul class="asets">{"".join(btns)}</ul></section>')
+    return (f'<div class="apick"><p class="alead">{esc(lead)}</p>'
+            f'<nav class="atabs" role="tablist" aria-label="年齢をえらぶ">{"".join(tabs)}</nav>'
+            + "".join(panels) + '</div>')

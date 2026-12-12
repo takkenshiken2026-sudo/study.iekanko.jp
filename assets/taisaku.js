@@ -384,6 +384,34 @@
   // ページを離れたら読み上げを止める（別のページで声が続かないように）
   window.addEventListener('pagehide', stopSpeak);
 
+  // ---- トップなどの「年齢をえらぶ」：えらんだ年齢の練習だけを出す（えらんだ年齢はこの端末に覚えておく） ----
+  document.querySelectorAll('.apick').forEach(box => {
+    const tabs = [...box.querySelectorAll('.atab')], panels = [...box.querySelectorAll('.apanel')];
+    if (!tabs.length) return;
+    const AGEKEY = 'manabi-age';
+    const pick = (age, save) => {
+      if (!panels.some(p => p.dataset.age === age)) age = panels[0].dataset.age;
+      tabs.forEach(t => { const on = t.dataset.age === age; t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; });
+      panels.forEach(p => { p.classList.toggle('on', p.dataset.age === age); });
+      if (save) store.set(AGEKEY, age);
+    };
+    box.classList.add('js');
+    pick((location.hash.match(/^#a-([\w]+)$/) || [])[1] || store.get(AGEKEY, ''), false);
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', e => { e.preventDefault(); pick(t.dataset.age, true); });
+      // ← → キーでも年齢をかえられる
+      t.addEventListener('keydown', e => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        const n = tabs[(i + d + tabs.length) % tabs.length];
+        pick(n.dataset.age, true); n.focus();
+      });
+    });
+    // 練習をはじめたら、その年齢を覚えておく（もどってきたとき同じ年齢が開く）
+    panels.forEach(p => p.addEventListener('click', e => { if (e.target.closest('a[data-start]')) store.set(AGEKEY, p.dataset.age); }));
+  });
+
   // ---- チェック表 ----
   document.querySelectorAll('.checklist[data-store]').forEach(box => {
     const key = box.dataset.store;

@@ -38,9 +38,8 @@ def build():
   </section>
   <section class="home-sec">
     <h2 class="ih2">{icons.icon("star")}年齢をえらんで、すぐ はじめる</h2>
-    <p class="small">ボタンを押すと、その練習の1問目から始まります。画面で解けて、印刷もできます。年齢の名前を押すと、遊び方や練習のこつのページへ進みます。</p>
-    {icons.age_rows(groups)}
-    <p class="small">年齢は目安です。やさしい・むずかしいと感じたら、自由に行き来してください。→ <a href="/youji/">年齢別の学習（1歳〜6歳）</a>・<a href="/shogakusei/">小学生の学習</a></p>
+    {icons.age_picker(groups)}
+    <p class="small">ボタンを押すと1問目から始まります。画面で解けて、「くわしく」のページからは印刷もできます。年齢は目安です。やさしい・むずかしいと感じたら、自由に行き来してください。→ <a href="/youji/">年齢別の学習（1歳〜6歳）</a>・<a href="/shogakusei/">小学生の学習</a></p>
   </section>
   <section class="home-sec">
     <h2 class="ih2 exam">{icons.icon("school")}小学校・中学校受験情報</h2>
