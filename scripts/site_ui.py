@@ -127,6 +127,12 @@ def age_badge(age, size=""):
     return f'<span class="abadge kidb c-{color}{" " + size if size else ""}" aria-hidden="true">{kid(age)}</span>'
 
 
+def chikara_link(age, label):
+    """年齢・学年のページから、その年齢の ちからだめし（/chikara/）へ案内する1行"""
+    return (f'<ul class="linkrows"><li><a href="/chikara/{age}.html"><span class="sic c-pink">{icon("check")}</span>'
+            f'<span class="st"><b>{esc(label)}の ちからだめし</b><small>いろいろな分野を少しずつ。できたところと、練習したいところがわかります</small></span></a></li></ul>')
+
+
 def header_nav():
     items = [("/youji/", "star", "年齢別"), ("/shogakusei/", "pencil", "小学生"),
              ("/shogaku/taisaku/", "book", "受験対策"), ("/shogaku/", "school", "学校さがし")]

@@ -19,7 +19,7 @@ import sai1, sai2, nensho, nenchu, nencho, sai6  # noqa: E402,E401
 import nen1  # noqa: E402
 import kazu, zukei, suiri  # noqa: E402,E401
 
-ROBOTS = "noindex,follow"  # 新しいコーナーは、ユーザーの指示があるまで検索にのせない
+ROBOTS = "index,follow"  # 2026-12-12 公開（ユーザーの指示「公開」）
 OUT = os.path.join(ROOT, "chikara")
 DATA = os.path.join(ROOT, "data", "chikara")
 esc = bt.esc

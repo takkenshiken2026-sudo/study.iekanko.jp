@@ -32,6 +32,7 @@ def build():
         ("/shogaku/taisaku/", "book", "orange", "小学校受験の対策ガイド", "分野別のガイドと練習問題"),
         ("/shogaku/taisaku/ohanashi/", "bubble", "pink", "お話の記憶", "お話を聞いて答える練習（18話）"),
     ])
+    chikara = link_rows([("/chikara/", "check", "pink", "ちからだめし", "1歳〜小学1年生。いろいろな分野を少しずつ解いて、できたところ・練習したいところを見つける")])
     body = f"""<section class="hero hero-s">
     <h1>子どもの「学ぶ」と「受験」を、<br>ひとつの場所で。</h1>
     <p>1歳から小学生まで、家庭で取り組める学習ページと、全国の小学校受験の情報（学校の公式の募集要項をもとに作成）をまとめています。</p>
@@ -40,6 +41,7 @@ def build():
     <h2 class="ih2">{icons.icon("star")}年齢をえらんで、すぐ はじめる</h2>
     {icons.age_picker(groups)}
     <p class="small">ボタンを押すと1問目から始まります。画面で解けて、「くわしく」のページからは印刷もできます。年齢は目安です。やさしい・むずかしいと感じたら、自由に行き来してください。→ <a href="/youji/">年齢別の学習（1歳〜6歳）</a>・<a href="/shogakusei/">小学生の学習</a></p>
+    {chikara}
   </section>
   <section class="home-sec">
     <h2 class="ih2 exam">{icons.icon("school")}小学校・中学校受験情報</h2>

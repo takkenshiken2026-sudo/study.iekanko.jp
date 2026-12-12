@@ -50,7 +50,7 @@ def build():
     for g, label, rng, mod in GRADES:
         cr = top + [(label, f"/shogakusei/{g}/")]
         picker = by.practice_pages(g, label, mod, cr, base="/shogakusei", rng_text=rng, robots=ROBOTS, written=WRITTEN)
-        guide(g, f"/shogakusei/{g}/", cr, {"renshu": lambda: by.PICK_NOTE}, age=g, picker=picker)
+        guide(g, f"/shogakusei/{g}/", cr, {"renshu": lambda g=g, label=label: by.PICK_NOTE + by.icons.chikara_link(g, label)}, age=g, picker=picker)
     guide("index", "/shogakusei/", top, {"grades": grades_html})
     print(f"小学生の学習 {len(WRITTEN)}ページ（{ROBOTS}）")
     return WRITTEN

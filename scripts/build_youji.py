@@ -119,7 +119,7 @@ def build():
     for age, label, rng, mod in AGES:
         cr = top + [(label, f"/youji/{age}/")]
         picker = practice_pages(age, label, mod, cr)
-        guide(age, f"/youji/{age}/", cr, {"renshu": lambda: PICK_NOTE, "taisaku": taisaku_links}, age=age, picker=picker)
+        guide(age, f"/youji/{age}/", cr, {"renshu": lambda age=age, label=label: PICK_NOTE + icons.chikara_link(age, label), "taisaku": taisaku_links}, age=age, picker=picker)
     guide("index", "/youji/", top, {"ages": ages_html})
     print(f"年齢別の学習 {len(WRITTEN)}ページ（{ROBOTS}）")
     return WRITTEN
