@@ -15,7 +15,7 @@ svg.fig{display:block;width:100%;max-width:600px;height:auto;margin:0 auto}
 .story{background:#f1efe8;padding:16px 20px;border-radius:8px;margin:20px 0}
 .story h2{margin-top:0}
 .story-text{font-size:1.1rem;line-height:2.1}
-button.print,button.reset{font:inherit;font-size:.9rem;padding:.35em 1em;border:0;border-radius:6px;background:var(--main);color:#fff;cursor:pointer}
+button.print,button.reset{display:inline-flex;align-items:center;gap:.4em;font:inherit;font-size:.9rem;padding:.35em 1em;border:0;border-radius:6px;background:var(--main);color:#fff;cursor:pointer}
 button.reset{background:#8a8577}
 table.list.check{min-width:0;table-layout:auto}
 table.list.check th.wk,table.list.check td.wk{width:3.2em;text-align:center;vertical-align:middle}
@@ -85,9 +85,13 @@ svg.fig .mark.shake{transform-box:fill-box;transform-origin:center;animation:sha
 /* ---- 1もんずつ：1問ごとに別のページ（/…/3.html） ---- */
 .q svg.fig,.focusnav a,.qtop a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .startbox{margin:18px 0 8px}
-a.start{display:inline-block;font-size:1.05rem;font-weight:700;padding:.7em 1.6em;border-radius:999px;background:var(--main);color:#fff;text-decoration:none}
-.startbox .pick{margin:10px 0 0;line-height:2.1}
-.startbox .pick a{display:inline-block;min-width:2.1em;text-align:center;margin-right:2px}
+a.start{display:inline-flex;align-items:center;gap:.5em;font-size:1.15rem;font-weight:800;padding:.75em 1.8em .75em 1.4em;border-radius:999px;background:var(--main);color:#fff;text-decoration:none;box-shadow:0 4px 0 #137046}
+a.start:active{transform:translateY(3px);box-shadow:0 1px 0 #137046}
+a.start svg.ic{width:1.3em;height:1.3em}
+.startbox .pick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0 0;line-height:1.5}
+.startbox .pick .small{flex-basis:100%}
+.startbox .pick a{display:inline-flex;align-items:center;justify-content:center;width:2.4em;height:2.4em;border-radius:50%;background:#f1efe8;color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem}
+.startbox .pick a:hover{background:#e3f4ea;color:var(--main)}
 /* ---- 1もんずつのページ：子ども向け学習アプリのような画面 ----
    ヘッダー・パンくず・フッターを隠して問題だけに集中。上に「×・すすみぐあい・番号」、下に「まえへ・つぎへ」を固定。
    カードの枠線は使わず、背景色・余白・大きさで区切る */

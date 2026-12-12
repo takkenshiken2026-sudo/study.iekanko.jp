@@ -30,11 +30,16 @@ def write(path, html):
     WRITTEN.append(path)
 
 
-def guide(name, path, crumbs, hooks):
+def grades_html():
+    return by.icons.age_rows([(g, label, f"{len(by.SETS_INFO[g])}セット{sum(x[3] for x in by.SETS_INFO[g])}問", f"/shogakusei/{g}/",
+                               [(sl, nm, n, hub) for sl, nm, _, n, hub in by.SETS_INFO[g]]) for g, label, _, _ in GRADES])
+
+
+def guide(name, path, crumbs, hooks, age=None, picker=None):
     m = bt.read_md(name, DATA)
     if not m["sources"]:
         raise SystemExit(f"{name}.md に出典がありません")
-    body = f'<h1>{bt.esc(m["heading"])}</h1>' + bt.md(m["body"], hooks) + bt.sources_html(m["sources"]) + NOTE
+    body = by.picker_page_body(m, hooks, age, picker) + bt.sources_html(m["sources"]) + NOTE
     write(path, bt.page(m["title"] + "｜まなびナビ", m["description"], path, body, crumbs, robots=ROBOTS))
 
 
@@ -43,11 +48,11 @@ def build():
         shutil.rmtree(OUT)
     WRITTEN.clear()
     top = [("ホーム", "/"), ("小学生の学習", "/shogakusei/")]
-    guide("index", "/shogakusei/", top, {})
     for g, label, rng, mod in GRADES:
         cr = top + [(label, f"/shogakusei/{g}/")]
-        links = by.practice_pages(g, label, mod, cr, base="/shogakusei", rng_text=rng, robots=ROBOTS, written=WRITTEN)
-        guide(g, f"/shogakusei/{g}/", cr, {"renshu": lambda links=links: links})
+        picker = by.practice_pages(g, label, mod, cr, base="/shogakusei", rng_text=rng, robots=ROBOTS, written=WRITTEN)
+        guide(g, f"/shogakusei/{g}/", cr, {"renshu": lambda: by.PICK_NOTE}, age=g, picker=picker)
+    guide("index", "/shogakusei/", top, {"grades": grades_html})
     print(f"小学生の学習 {len(WRITTEN)}ページ（{ROBOTS}）")
     return WRITTEN
 

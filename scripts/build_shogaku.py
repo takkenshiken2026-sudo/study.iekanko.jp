@@ -12,6 +12,7 @@ import csv, html, json, os, re, shutil, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from school_media import school_header_html  # noqa: E402
+import site_ui as icons  # noqa: E402
 
 OUT = os.path.join(ROOT, "shogaku")
 SITE = "https://study.iekanko.jp"
@@ -106,7 +107,7 @@ def page(title, desc, path, body, crumbs, head=""):
 {head}<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="/">まなび<span>ナビ</span></a></div></header>
+{icons.header_nav()}
 <main class="wrap">
 <nav class="crumbs">{nav}</nav>
 {body}
@@ -895,6 +896,8 @@ def main():
     build_youji.build()
     import build_shogakusei
     build_shogakusei.build()
+    import build_home
+    build_home.build()
     # サイトマップ（トップ＋shogaku・youji・shogakusei 以下の全ページ。noindex のページは入れない）
     locs = ["/"] + sorted(
         "/" + os.path.relpath(os.path.join(d, f), ROOT).replace(os.sep, "/").replace("index.html", "")

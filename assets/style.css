@@ -84,3 +84,81 @@ table.cmp th a{font-weight:600}table.cmp button.rm{font-size:.75rem;margin-left:
 .map.big{height:560px}
 figure.aerial{max-width:720px}
 table.list.find th:first-child{white-space:nowrap}
+/* ---- アイコン・メニュー・もんだいの えらび方（2026-12-12）。枠線は使わず、色の丸と余白で分ける ---- */
+svg.ic{width:1.25em;height:1.25em;flex:none;vertical-align:-.25em}
+.c-orange{--t:#fff0dc;--s:#d9730d}.c-green{--t:#e3f4ea;--s:#1a8f5a}.c-blue{--t:#e3eefb;--s:#2f6fce}.c-pink{--t:#fde7ef;--s:#d0457a}
+.c-purple{--t:#efe8fb;--s:#7a52c7}.c-teal{--t:#ddf3f1;--s:#138a80}.c-red{--t:#fde6e4;--s:#d6453d}
+.sic{display:inline-flex;align-items:center;justify-content:center;flex:none;width:52px;height:52px;border-radius:16px;background:var(--t);color:var(--s)}
+.sic svg.ic{width:30px;height:30px}
+.sic.sm{width:30px;height:30px;border-radius:10px}.sic.sm svg.ic{width:19px;height:19px}
+.abadge{display:inline-flex;align-items:baseline;justify-content:center;flex:none;width:58px;height:58px;padding-top:7px;border-radius:50%;background:var(--s);color:#fff;font-weight:800;font-size:1.7rem;line-height:1.3}
+.abadge small{font-size:.6rem;font-weight:700;margin-left:1px}
+/* ヘッダーのメニュー */
+header .wrap{gap:12px}
+.gnav{display:flex;gap:4px;margin-left:auto}
+.gnav a{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:600}
+.gnav a:hover{background:#f1efe8}
+.gnav svg.ic{color:var(--main)}
+@media (max-width:600px){
+  header .wrap{height:58px;padding:0 10px 0 16px}
+  .gnav{gap:0}
+  .gnav a{flex-direction:column;gap:1px;padding:4px 7px;font-size:.66rem;line-height:1.2;border-radius:10px}
+  .gnav svg.ic{width:22px;height:22px}
+}
+/* トップ */
+.hero.hero-s{padding:34px 0 10px}
+.hero.hero-s h1{font-size:clamp(1.4rem,3.6vw,2rem)}
+.hero.hero-s p{max-width:40em;margin:0 auto;font-size:.95rem}
+.home-sec{margin:26px 0 44px}
+h2.ih2{display:flex;align-items:center;gap:10px;font-size:1.3rem;margin:0 0 4px;color:var(--main)}
+h2.ih2 svg.ic{width:28px;height:28px}
+h2.ih2.exam{color:#c2410c}
+/* 年齢をえらぶ：年齢ごとに、セットのボタンが並ぶ */
+.agepick{display:grid;gap:22px;margin:16px 0 18px}
+@media (min-width:860px){.agepick{grid-template-columns:1fr 1fr;gap:26px 36px}}
+.agehead{display:flex;align-items:center;gap:14px;color:var(--ink);text-decoration:none;padding:4px 0}
+.agehead .at{display:flex;flex-direction:column;line-height:1.45}
+.agehead .at b{font-size:1.15rem}.agehead .at small{color:var(--muted);font-size:.82rem}
+.agehead .more{margin-left:auto;font-size:.8rem;color:var(--muted);white-space:nowrap}
+.agehead .more::after{content:"";display:inline-block;width:.45em;height:.45em;margin-left:.35em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);vertical-align:.08em}
+.agehead:hover .at b{color:var(--main)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0 72px}
+.chips a{display:inline-flex;align-items:center;gap:7px;padding:5px 14px 5px 5px;border-radius:999px;background:#f1efe8;color:var(--ink);text-decoration:none;font-size:.92rem;font-weight:600;touch-action:manipulation}
+.chips a:hover{background:#e8e4d8}
+.chips a .prog{margin-left:2px;font-size:.78rem}
+@media (max-width:600px){.chips{margin-left:0}.chips a{font-size:.9rem}}
+/* もんだいを えらぶ（年齢・学年のページ） */
+h2.pickh2{display:flex;align-items:center;gap:8px;color:var(--main)}
+h2.pickh2 svg.ic{width:24px;height:24px}
+ul.setpick{list-style:none;margin:10px 0 30px;padding:0;display:grid;gap:6px}
+@media (min-width:860px){ul.setpick{grid-template-columns:1fr 1fr;gap:6px 24px}}
+ul.setpick li{display:flex;align-items:center;gap:4px}
+ul.setpick a.go{flex:1;min-width:0;display:flex;align-items:center;gap:14px;padding:10px 10px 10px 4px;border-radius:16px;color:var(--ink);text-decoration:none;touch-action:manipulation}
+ul.setpick a.go:hover{background:#f1efe8}
+ul.setpick .st{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.45}
+ul.setpick .st b{font-size:1.08rem}
+ul.setpick .st small{color:var(--muted);font-size:.8rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ul.setpick .st .prog{margin:2px 0 0;font-size:.78rem}
+ul.setpick .sn{flex:none;font-size:.78rem;color:var(--muted);font-weight:700}
+ul.setpick .play{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--main);color:#fff}
+ul.setpick .play svg.ic{width:20px;height:20px;margin-left:2px}
+ul.setpick a.lst{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 4px;width:52px;border-radius:12px;color:var(--muted);text-decoration:none;font-size:.62rem;line-height:1.2;text-align:center}
+ul.setpick a.lst:hover{background:#f1efe8}
+ul.setpick a.lst svg.ic{width:20px;height:20px}
+@media (max-width:600px){ul.setpick a.go{gap:12px}ul.setpick .sic{width:46px;height:46px;border-radius:14px}ul.setpick .sic svg.ic{width:26px;height:26px}ul.setpick .sn{display:none}}
+/* リンクの行（トップの受験情報） */
+ul.linkrows{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px}
+@media (min-width:860px){ul.linkrows{grid-template-columns:1fr 1fr;gap:4px 24px}}
+ul.linkrows a{display:flex;align-items:center;gap:14px;padding:10px 4px;border-radius:16px;color:var(--ink);text-decoration:none}
+ul.linkrows a:hover{background:#f1efe8}
+ul.linkrows .st{flex:1;display:flex;flex-direction:column;line-height:1.45}
+ul.linkrows .st small{color:var(--muted);font-size:.82rem}
+ul.linkrows a::after{content:"";flex:none;width:.55em;height:.55em;margin-right:10px;border:solid #b9b3a5;border-width:0 2.5px 2.5px 0;transform:rotate(-45deg)}
+/* 見出しにアイコン */
+h1.seth1,h1.ageh1{display:flex;align-items:center;gap:14px}
+@media print{.gnav{display:none}}
+.agepick:has(>.agerow:only-child){grid-template-columns:1fr}
+ul:has(>li.ili){list-style:none;padding-left:0}
+li.ili{position:relative;padding-left:42px;margin:.7em 0;min-height:32px}
+li.ili>.sic{position:absolute;left:0;top:.05em}
+li.ili>a{font-weight:700}

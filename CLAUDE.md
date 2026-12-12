@@ -16,7 +16,9 @@
 - 本体 iekanko.jp は別リポジトリ（takkenshiken2026-sudo/iekanko.jp）。
   **本体リポジトリの Pages 設定の Custom domain は絶対に変更しない**（変えると iekanko.jp が止まる）。
 - 受験情報は学校の公式情報（募集要項・公式サイト）を出典に、確認日つきで載せる。推測で埋めない。
-- 2026-12-10 にトップと小学校受験ページ（shogaku/）を公開（index）。未完成の新セクションは `noindex` で作り、ユーザーの指示で公開する。
+- 2026-12-10 にトップと小学校受験ページ（shogaku/）を公開（index）。
+- **トップページ `index.html` は `scripts/build_home.py` が作る**（2026-12-12〜。手で直さない）。年齢・学年ごとにセットのボタンが並び、押すとその練習の1問目へすぐ進む（ユーザーの指示「問題までの導線が遠い」）。
+- **アイコンと共通の部品は `scripts/site_ui.py`**（自作の線画SVG。`scripts/taisaku/icons.py`（問題の絵）とは別物なので名前をまちがえない）。全ページのヘッダーのメニュー（年齢別・小学生・受験対策・学校さがし）、年齢・学年のページの「もんだいを えらぶ」（行を押すと1問目から、右の「いちらん」で全問・印刷のページ）、年齢をえらぶ行（`age_rows`）、対策ガイドの一覧の行頭アイコン（`GUIDE_ICON`）。新しいセット・ページを足したら `SET_ICON`・`GUIDE_ICON` にも書く。未完成の新セクションは `noindex` で作り、ユーザーの指示で公開する。
 - `sitemap.xml` は `scripts/build_shogaku.py` が生成する（新セクションを足したらそこに含める）。
 
 ## ユーザーの好み
@@ -111,7 +113,7 @@ python3 scripts/check_update.py       # 公開前チェック（PASS/HOLD/FAIL�
 
 ## 年齢別の学習（/youji/、2026-12-11 作成・同日公開）
 - 生成：`build_shogaku.py` の最後に `scripts/build_youji.py` が呼ばれる（単独でも実行可）。ページの部品・画面で解けるしくみは受験対策ガイドと共通。
-  2026-12-11 にユーザーの指示で公開（`ROBOTS = index,follow`、sitemap に入る）。トップ（index.html は手書き）の「子ども向け学習コンテンツ」からリンク。
+  2026-12-11 にユーザーの指示で公開（`ROBOTS = index,follow`、sitemap に入る）。トップ（index.html）から年齢ごとのボタンでリンク。
 - 文章：`data/youji/*.md`。練習問題：`scripts/youji/nensho.py`（年少・数は5まで）・`nenchu.py`（年中・8まで）・`nencho.py`（年長・ひらがなとすうじ）。
   年齢は1歳ごと（2026-12-11 ユーザーの指示）：1歳 `/youji/1sai/`（sai1.py）・2歳 `/youji/2sai/`（sai2.py）・3歳（年少）`/youji/nensho/`・4歳（年中）`/youji/nenchu/`・5歳（年長）`/youji/nencho/`・6歳（入学まえ）`/youji/6sai/`（sai6.py）。3〜5歳はURLを変えず表示だけ年齢で書く。
   1歳・2歳は画面でタップするかんたんな問題（ユーザーの選択）。WHO指針（1歳は画面の時間をすすめない・2歳は1日1時間以内）と日本小児科医会の提言（2歳までテレビ・ビデオを控える）をページに明記し、1セット10問（`COUNT = 10`）・「1回に1〜2問」とする。

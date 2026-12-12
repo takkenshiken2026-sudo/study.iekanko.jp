@@ -321,6 +321,13 @@
     const n = (prog[p] || []).length;
     if (n) a.after(h('span', 'prog', `★${n}もん せいかい`));
   });
+  // もんだいを えらぶ・年齢のボタン：せいかいした数を★で出す
+  root.querySelectorAll('a[data-hub]').forEach(a => {
+    const n = (prog[a.dataset.hub] || []).length;
+    if (!n) return;
+    const t = a.querySelector('.st');
+    (t || a).appendChild(h('span', 'prog', t ? `★${n}もん せいかい` : `★${n}`));
+  });
 
   // ---- 答え・お話 ----
   root.querySelectorAll('button.show-ans').forEach(b => b.addEventListener('click', () => {
@@ -367,8 +374,8 @@
   });
   // 一覧の「1もんずつ とく」から始めたときは、今回の記録を0にする
   document.addEventListener('click', e => {
-    const a = e.target.closest && e.target.closest('a.start');
-    if (a) runReset(location.pathname);
+    const a = e.target.closest && e.target.closest('a.start, a[data-start]');
+    if (a) runReset(a.dataset.hub || location.pathname);
   });
   window.addEventListener('popstate', e => { if (e.state && e.state.pj) go(location.href, false); });
   if (document.querySelector('.drill.single')) history.replaceState({ pj: 1 }, '');

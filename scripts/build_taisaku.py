@@ -21,7 +21,9 @@ import csv, html, json, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts", "taisaku"))
+sys.path.insert(1, os.path.join(ROOT, "scripts"))
 import kazu, zukei, joshiki, gengo, suiri, ichi, draw, tips  # noqa: E402
+import site_ui as icons  # noqa: E402
 
 SITE = "https://study.iekanko.jp"
 OUT = os.path.join(ROOT, "shogaku", "taisaku")
@@ -53,7 +55,7 @@ def page(title, desc, path, body, crumbs, robots=None):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="/">まなび<span>ナビ</span></a></div></header>
+{icons.header_nav()}
 <main class="wrap">
 <nav class="crumbs">{nav}</nav>
 {body}
@@ -126,7 +128,7 @@ def md(text, hooks):
             while i < len(lines) and lines[i].strip() and not re.match(r"(#{2,3} |- |\||> |\{\{)", lines[i]):
                 p.append(lines[i]); i += 1
             out.append(f"<p>{inline(''.join(p))}</p>")
-    return "\n".join(out)
+    return icons.iconize_list_links("\n".join(out))
 
 
 def sources_html(srcs):
@@ -174,15 +176,15 @@ def answers_html(items):
 
 PRINT_NOTE = ('<p class="noprint small pnote">画面で解くときは、絵や四角をタップして○をつけ、「こたえあわせ」をおします。'
               '「よみあげ」をおすと、問題文を音声で読み上げます（端末の読み上げ機能を使います）。<br>'
-              '<button type="button" class="print">このページを印刷する</button>　印刷するとA4の紙に分かれ、答えは別の紙になります。</p>')
+              '<button type="button" class="print">' + icons.icon("print") + 'このページを印刷する</button>　印刷するとA4の紙に分かれ、答えは別の紙になります。</p>')
 
 
 def start_html(hub, n):
     """一覧のページの上：「1もんずつ とく」と、問題をえらぶ番号"""
     base = hub[:-5]
     nums = "".join(f'<a href="{base}/{k}.html">{k}</a>' for k in range(1, n + 1))
-    return (f'<div class="startbox noprint"><a class="start" href="{base}/1.html">1もんずつ とく（1もんめから）</a>'
-            f'<p class="pick small">もんだいを えらぶ：{nums}</p></div>')
+    return (f'<div class="startbox noprint"><a class="start" href="{base}/1.html">{icons.icon("play")}1もんめから はじめる</a>'
+            f'<p class="pick"><span class="small">もんだいを えらぶ</span>{nums}</p></div>')
 
 
 def short(t, n=60):

@@ -1,0 +1,138 @@
+"""サイトで使うアイコン（自作の線画SVG。外部の素材は使わない）と、練習のえらび方（年齢・セットのボタン）の部品。
+
+- icon(name)：24×24の線画。色は文字色（currentColor）。名前が "glyph:あ" のときは文字のアイコン
+- set_icon(age, slug)：練習のセットごとのアイコンと色
+- header_nav()：全ページのヘッダーのメニュー
+- set_list(...)：年齢・学年のページの「もんだいを えらぶ」（タップすると1問目からすぐ始まる）
+- age_rows(...)：年齢をえらぶ（年齢ごとにセットのボタンが並び、そこからすぐ始められる）
+"""
+from html import escape as esc
+
+_S = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
+_F = 'fill="currentColor" stroke="none"'
+P = {
+    "play": f'<path d="M8 5.2v13.6L18.8 12z" {_F}/>',
+    "list": f'<path d="M9 6.5h11M9 12h11M9 17.5h11" {_S}/><circle cx="4.5" cy="6.5" r="1.4" {_F}/><circle cx="4.5" cy="12" r="1.4" {_F}/><circle cx="4.5" cy="17.5" r="1.4" {_F}/>',
+    "print": f'<path d="M7 9V3.5h10V9M7 17H4.5V9.5h15V17H17M7 14h10v6.5H7z" {_S}/>',
+    "star": f'<path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" {_S}/>',
+    "pencil": f'<path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5zM13.5 7l3 3" {_S}/>',
+    "book": f'<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13" {_S}/>',
+    "school": f'<path d="M3 20.5h18M5 20.5v-9l7-5 7 5v9M10 20.5v-5h4v5M12 6.5V3h3.5" {_S}/>',
+    "search": f'<circle cx="10.5" cy="10.5" r="6" {_S}/><path d="M15 15l5.5 5.5" {_S}/>',
+    "hand": f'<path d="M9 11.5V5a1.6 1.6 0 0 1 3.2 0v5.5M12.2 10V8.6a1.6 1.6 0 0 1 3.2 0V11M15.4 10.4a1.6 1.6 0 0 1 3.2 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.8-2.4L4 14.6a1.6 1.6 0 0 1 2.5-2L9 15" {_S}/>',
+    "note": f'<path d="M9 18V5.5l10-2V16" {_S}/><circle cx="6.5" cy="18" r="2.5" {_S}/><circle cx="16.5" cy="16" r="2.5" {_S}/>',
+    "pair": f'<rect x="3" y="6" width="8" height="12" rx="2" {_S}/><rect x="13" y="6" width="8" height="12" rx="2" {_S}/><circle cx="7" cy="12" r="1.8" {_F}/><circle cx="17" cy="12" r="1.8" {_F}/>',
+    "apple": f'<path d="M12 7.5c-1.5-1-5.5-1.5-6.8 2.2-1.2 3.6 1.3 9.8 4.3 10 1 .1 1.6-.5 2.5-.5s1.5.6 2.5.5c3-.2 5.5-6.4 4.3-10C17.5 6 13.5 6.5 12 7.5zM12 7.5c0-2 .8-3.5 2.5-4.3" {_S}/>',
+    "paw": f'<ellipse cx="12" cy="16" rx="4.2" ry="3.6" {_S}/><circle cx="6" cy="10.5" r="1.8" {_S}/><circle cx="9.5" cy="6.5" r="1.8" {_S}/><circle cx="14.5" cy="6.5" r="1.8" {_S}/><circle cx="18" cy="10.5" r="1.8" {_S}/>',
+    "group": f'<circle cx="12" cy="12" r="9" {_S}/><circle cx="9" cy="10" r="1.7" {_F}/><circle cx="15" cy="10" r="1.7" {_F}/><circle cx="12" cy="15.2" r="1.7" {_F}/>',
+    "palette": f'<path d="M12 3.5a8.5 8.5 0 0 0 0 17c1.3 0 1.8-1 1.3-2.1-.6-1.3.3-2.4 1.7-2.4h2c2 0 3.5-1.5 3.5-3.5 0-5-3.8-9-8.5-9z" {_S}/><circle cx="7.8" cy="11" r="1.3" {_F}/><circle cx="10" cy="7.3" r="1.3" {_F}/><circle cx="14.6" cy="7.5" r="1.3" {_F}/>',
+    "bigsmall": f'<circle cx="8.5" cy="13" r="5.5" {_S}/><circle cx="18" cy="15.5" r="3" {_S}/>',
+    "shapes": f'<circle cx="7" cy="7.5" r="3.5" {_S}/><path d="M17 3.8l3.8 6.6h-7.6z" {_S}/><rect x="4" y="14" width="6.5" height="6.5" rx="1" {_S}/>',
+    "dots": f'<circle cx="6.5" cy="7" r="2.2" {_F}/><circle cx="12" cy="7" r="2.2" {_F}/><circle cx="17.5" cy="7" r="2.2" {_F}/><circle cx="9.2" cy="13" r="2.2" {_F}/><circle cx="14.8" cy="13" r="2.2" {_F}/><path d="M5 19h14" {_S}/>',
+    "shadow": f'<path d="M7 18.5c-1.8 0-3-1.2-3-2.8 0-2.2 2.2-3 3-5.2.7-2 1.8-5 4-5s3 2 3 3.8" {_S}/><path d="M13 20c-2.2 0-3.6-1.4-3.6-3.3 0-2.6 2.6-3.6 3.6-6.2.8-2.4 2.2-5 4.6-5s3.6 2.4 3.6 5.2c0 5-3.2 9.3-8.2 9.3z" {_F}/>',
+    "bubble": f'<path d="M4 5.5h16v10H11l-4.5 4v-4H4z" {_S}/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>',
+    "grid": f'<rect x="3.5" y="3.5" width="17" height="17" rx="2" {_S}/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17" {_S}/><circle cx="17.6" cy="6.4" r="1.6" {_F}/>',
+    "bulb": f'<path d="M9 17.5h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.5.4.6.9.6 1.5v.7h6v-.7c0-.6.1-1.1.6-1.5A6 6 0 0 0 12 3z" {_S}/>',
+    "clock": f'<circle cx="12" cy="12" r="8.5" {_S}/><path d="M12 7v5l3.2 2" {_S}/>',
+    "plusminus": f'<path d="M7 4v7M3.5 7.5h7M14 7.5h6.5M4 17.5h6.5M14 15h6.5M14 20h6.5" {_S}/>',
+    "ruler": f'<rect x="2.5" y="8" width="19" height="8" rx="1.5" {_S}/><path d="M6.5 8v3.5M10.5 8v2.5M14.5 8v3.5M18.5 8v2.5" {_S}/>',
+    "calendar": f'<rect x="3.5" y="5" width="17" height="15.5" rx="2" {_S}/><path d="M3.5 10h17M8 3v4M16 3v4" {_S}/><circle cx="8.5" cy="14.5" r="1.3" {_F}/><circle cx="12" cy="14.5" r="1.3" {_F}/>',
+    "ball": f'<circle cx="12" cy="12" r="8.5" {_S}/><path d="M4 9.5c4 1.5 12 1.5 16 0M4 14.5c4-1.5 12-1.5 16 0M12 3.5c-2.5 4-2.5 13 0 17" {_S}/>',
+    "check": f'<rect x="3.5" y="3.5" width="17" height="17" rx="3" {_S}/><path d="M8 12.3l2.8 2.8L16.5 9" {_S}/>',
+    "home": f'<path d="M4 11l8-6.5 8 6.5M6.5 9.5v10h11v-10" {_S}/>',
+}
+COLORS = ("orange", "green", "blue", "pink", "purple", "teal", "red")
+
+# 練習のセット → (アイコン, 色)。同じslugでも年齢で中身がちがうものは (年齢, slug) で上書き
+SET_ICON = {
+    "namae": ("hand", "orange"), ("2sai", "namae"): ("shapes", "blue"),
+    "oto": ("note", "pink"), "onaji": ("pair", "teal"), "taberu": ("apple", "red"),
+    "nakama": ("paw", "green"), ("2sai", "nakama"): ("group", "green"),
+    "iro": ("palette", "pink"), "ookisa": ("bigsmall", "blue"), "kazu": ("dots", "orange"),
+    "kage": ("shadow", "purple"), "katachi": ("shapes", "blue"), "kotoba": ("bubble", "green"),
+    "ichi": ("grid", "purple"), "chishiki": ("bulb", "teal"), "hiragana": ("glyph:あ", "pink"),
+    "tokei": ("clock", "teal"), "suuji": ("glyph:123", "orange"), "keisan": ("plusminus", "orange"),
+    "kuriagari": ("glyph:+10", "red"), "kazu100": ("glyph:100", "blue"), "nagasa": ("ruler", "green"),
+    "katakana": ("glyph:ア", "purple"), "kanji": ("glyph:字", "red"), "yomu": ("book", "teal"),
+}
+# 年齢・学年 → (バッジの大きな字, 小さな字, 色)
+AGE_BADGE = {
+    "1sai": ("1", "さい", "pink"), "2sai": ("2", "さい", "orange"), "nensho": ("3", "さい", "green"),
+    "nenchu": ("4", "さい", "blue"), "nencho": ("5", "さい", "purple"), "6sai": ("6", "さい", "teal"),
+    "1nen": ("1", "ねん", "red"),
+}
+
+
+# 対策ガイドのページ → (アイコン, 色)。一覧の行の頭にアイコンを出す（md の「- [名前](URL)：説明」）
+GUIDE_ICON = {
+    "ohanashi": ("bubble", "pink"), "kazu": ("dots", "orange"), "zukei": ("shapes", "blue"), "joshiki": ("bulb", "teal"),
+    "gengo": ("glyph:あ", "green"), "suiri": ("glyph:?", "purple"), "ichi": ("grid", "red"), "seikatsu": ("check", "green"),
+    "koudou": ("group", "orange"), "undou": ("ball", "blue"), "seisaku": ("pencil", "pink"), "kobetsu": ("bubble", "teal"),
+    "mensetsu": ("pair", "purple"), "jiki": ("calendar", "orange"), "junbi": ("book", "green"), "tsukirei": ("star", "pink"),
+    "kyoushitsu": ("school", "blue"), "kokuritsu": ("school", "teal"), "shutsugan": ("pencil", "orange"), "katachi": ("search", "purple"),
+}
+
+
+def iconize_list_links(html):
+    """<li><a href="/shogaku/taisaku/xxx/">…</a> の行に、ページのアイコンをつける"""
+    import re
+
+    def sub(m):
+        k = m.group(2)
+        if k not in GUIDE_ICON:
+            return m.group(0)
+        name, color = GUIDE_ICON[k]
+        return f'<li class="ili"><span class="sic sm c-{color}">{icon(name)}</span>{m.group(1)}'
+    return re.sub(r'<li>(<a href="/shogaku/taisaku/([a-z]+)/">)', sub, html)
+
+
+def icon(name, cls="ic"):
+    if name.startswith("glyph:"):
+        t = name[6:]
+        fs = {1: 16, 2: 13, 3: 10.5}.get(len(t), 9)
+        inner = f'<text x="12" y="{12 + fs * .36:.1f}" text-anchor="middle" font-size="{fs}" font-weight="800" fill="currentColor">{esc(t)}</text>'
+    else:
+        inner = P[name]
+    return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{inner}</svg>'
+
+
+def set_icon(age, slug, size=""):
+    name, color = SET_ICON.get((age, slug)) or SET_ICON[slug]
+    return f'<span class="sic c-{color}{" " + size if size else ""}">{icon(name)}</span>'
+
+
+def age_badge(age, size=""):
+    big, small, color = AGE_BADGE[age]
+    return f'<span class="abadge c-{color}{" " + size if size else ""}" aria-hidden="true">{big}<small>{small}</small></span>'
+
+
+def header_nav():
+    items = [("/youji/", "star", "年齢別"), ("/shogakusei/", "pencil", "小学生"),
+             ("/shogaku/taisaku/", "book", "受験対策"), ("/shogaku/", "school", "学校さがし")]
+    links = "".join(f'<a href="{u}">{icon(i)}<span>{t}</span></a>' for u, i, t in items)
+    return ('<header><div class="wrap"><a class="logo" href="/">まなび<span>ナビ</span></a>'
+            f'<nav class="gnav" aria-label="サイトのメニュー">{links}</nav></div></header>')
+
+
+def set_list(age, sets):
+    """sets: [(slug, 名前, 説明, 問題数, 一覧のURL)]。行ぜんたいをタップすると1問目から始まる。右の小さなボタンは一覧・印刷"""
+    rows = []
+    for slug, name, desc, n, hub in sets:
+        rows.append(
+            f'<li><a class="go" href="{hub[:-5]}/1.html" data-start data-hub="{hub}">{set_icon(age, slug)}'
+            f'<span class="st"><b>{esc(name)}</b><small>{esc(desc)}</small></span>'
+            f'<span class="sn">{n}もん</span><span class="play">{icon("play")}</span></a>'
+            f'<a class="lst" href="{hub}" title="全{n}問の一覧（印刷・答えつき）">{icon("list")}<span>いちらん</span></a></li>')
+    return '<ul class="setpick" id="sets">' + "".join(rows) + "</ul>"
+
+
+def age_rows(groups):
+    """groups: [(age, 見出し, 説明, ページのURL, [(slug, 名前, 問題数, 一覧のURL)])]。年齢ごとに、セットのボタンからすぐ始められる"""
+    out = []
+    for age, label, sub, url, sets in groups:
+        chips = "".join(f'<a href="{hub[:-5]}/1.html" data-start data-hub="{hub}">{set_icon(age, slug, "sm")}{esc(name)}</a>'
+                        for slug, name, n, hub in sets)
+        out.append(f'<section class="agerow"><a class="agehead" href="{url}">{age_badge(age)}'
+                   f'<span class="at"><b>{esc(label)}</b><small>{esc(sub)}</small></span><span class="more">くわしく</span></a>'
+                   f'<div class="chips">{chips}</div></section>')
+    return '<div class="agepick">' + "".join(out) + "</div>"
