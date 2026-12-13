@@ -36,7 +36,7 @@ heading: 早生まれ・月齢と小学校受験
 
 {{stats}}
 
-民間サイトの「考慮あり・なし」は、学校の説明をどう分類したかによって変わることがあります。気になる学校は、公式のQ&Aや説明会で確かめてください。
+「考慮あり・なし」は、学校の説明をどう分類したかによって変わることがあります。気になる学校は、公式のQ&Aや説明会で確かめてください。
 
 ## 早生まれの子どもの準備で大切なこと
 
@@ -50,4 +50,4 @@ sources:
 - 明星学園小学校「よくある質問」 | https://www.myojogakuen.ed.jp/elementary_school/admission_info/faq/
 - 湘南学園小学校「よくある質問」 | https://www.shogak.ac.jp/elementary/admission_office/faq
 - 文部科学省「子どもの発達や学びのプロセス」（発達の姿は目安であること） | https://www.mext.go.jp/content/20250627-mxt_youji-000043262_14.pdf
-- 月齢の考慮の集計：当サイトの学校データ（民間サイトの記載） | /shogaku/
+- 月齢の考慮の集計：当サイトの学校データ | /shogaku/

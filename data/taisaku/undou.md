@@ -16,7 +16,7 @@ heading: 運動テストの対策
 
 ## 実際に行われている動き
 
-学校の公式資料と民間サイトに書かれている運動の中身を数えると、次のようになります。
+学校の公式資料などに書かれている運動の中身を数えると、次のようになります。
 
 {{kw}}
 
@@ -51,4 +51,4 @@ sources:
 - 文部科学省「幼稚園教育要領」（平成29年告示） | https://www.mext.go.jp/content/1384661_3_2.pdf
 - 成田高等学校付属小学校「入学案内」 | https://www.narita.ac.jp/ps/entrance.html
 - 湘南学園小学校「よくある質問」 | https://www.shogak.ac.jp/elementary/admission_office/faq
-- 運動の中身の集計：当サイトの学校データ（学校の公式資料と民間サイトの記載） | /shogaku/
+- 運動の中身の集計：当サイトの学校データ | /shogaku/

@@ -82,4 +82,4 @@ heading: 小学校受験の対策ガイド
 sources:
 - 文部科学省「幼稚園教育要領」（平成29年告示） | https://www.mext.go.jp/content/1384661_3_2.pdf
 - 成田高等学校付属小学校「入学案内」 | https://www.narita.ac.jp/ps/entrance.html
-- 試験の柱の集計：当サイトの学校データ（学校の公式資料と民間サイトの記載） | /shogaku/
+- 試験の柱の集計：当サイトの学校データ | /shogaku/

@@ -65,4 +65,4 @@ sources:
 - 慶應義塾横浜初等部「Q&A」 | https://www.yokohama-e.keio.ac.jp/admission/qa.html
 - 湘南学園小学校「よくある質問」 | https://www.shogak.ac.jp/elementary/admission_office/faq
 - 東京農業大学稲花小学校「入試案内」 | https://www.nodaitoka.ed.jp/admission/guide/
-- 面接の形の集計：当サイトの学校データ（学校の公式資料と民間サイトの記載） | /shogaku/
+- 面接の形の集計：当サイトの学校データ | /shogaku/

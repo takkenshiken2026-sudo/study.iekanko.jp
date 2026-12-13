@@ -57,4 +57,4 @@ sources:
 - 文部科学省「幼稚園教育要領」（平成29年告示）言葉の内容 | https://www.mext.go.jp/content/1384661_3_2.pdf
 - 安田小学校「入試案内」 | https://www.yasuda-u.ac.jp/es/entry-guide/
 - 東京女学館小学校「入試情報」 | https://ps.tjk.ed.jp/admission/info/
-- 内容の集計：当サイトの学校データ（学校の公式資料と民間サイトの記載） | /shogaku/
+- 内容の集計：当サイトの学校データ | /shogaku/

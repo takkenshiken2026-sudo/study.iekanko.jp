@@ -157,7 +157,7 @@ def hashira():
     rows = "".join(f'<tr><td>{lab}</td><td>{round(100 * cnt[k][0] / cnt[k][1])}%<span class="small">（{cnt[k][0]}/{cnt[k][1]}校）</span></td><td>{esc(d)}</td></tr>'
                    for k, lab, d in keys)
     return ('<div class="table-scroll"><table class="list guide"><thead><tr><th>柱</th><th>行う学校の割合</th><th>中身</th></tr></thead>'
-            f'<tbody>{rows}</tbody></table></div><p class="small">割合の分母は、その項目の有無が学校の公式資料または民間サイトで分かった学校の数（当サイトの学校データより集計）。</p>')
+            f'<tbody>{rows}</tbody></table></div><p class="small">割合の分母は、その項目の有無が学校の公式資料などで分かった学校の数（当サイトの学校データより集計）。</p>')
 
 
 # ---------- 練習問題のページ ----------
@@ -384,7 +384,7 @@ def kw_table(fields, kws, head):
     body = "".join(f"<tr><td>{esc(l)}</td><td>{n}校</td></tr>" for n, l in cnt)
     return ('<div class="table-scroll"><table class="list guide"><thead><tr>'
             f'<th>{esc(head)}</th><th>記載のある学校</th></tr></thead><tbody>{body}</tbody></table></div>'
-            f'<p class="small">試験の中身が書かれている{total}校の記載（学校の公式資料と民間サイト）から、その言葉が出てくる学校を数えました。'
+            f'<p class="small">試験の中身が書かれている{total}校の記載（学校の公式資料など）から、その言葉が出てくる学校を数えました。'
             '書かれていない学校で行っていないとは限りません。年度によって内容は変わります。</p>')
 
 
@@ -406,7 +406,7 @@ def mensetsu_kei():
            "子どもと保護者の両方（一緒か別々かは記載から分からない）", "形式が分からない"]
     body = "".join(f"<tr><td>{l}</td><td>{n}校</td></tr>" for l, n in zip(lab, c))
     return ('<div class="table-scroll"><table class="list guide"><thead><tr><th>面接の形</th><th>学校の数</th></tr></thead>'
-            f'<tbody>{body}</tbody></table></div><p class="small">面接があると分かった{len(rows)}校の内訳（当サイトの学校データ。学校の公式資料と民間サイトの記載から分類）。'
+            f'<tbody>{body}</tbody></table></div><p class="small">面接があると分かった{len(rows)}校の内訳（当サイトの学校データ。学校の公式資料などの記載から分類）。'
             '形は年度や入試の回によって変わることがあります。</p>')
 
 
@@ -527,7 +527,7 @@ def katachi_list(key):
     if key == "chusen":
         return school_list({r["school_code"] for r in ex if r["lottery"].startswith("あり")}, "（募集要項に抽選があると書かれている学校）")
     if key == "getsurei":
-        return school_list(_fact_codes("exam_age", "あり"), "（民間サイトで「月齢を考慮する」とされている学校）")
+        return school_list(_fact_codes("exam_age", "あり"), "（「月齢を考慮する」とされている学校）")
     if key == "seisaku":
         f = ("exam_exercise", "exam_behavior", "exam_individual", "exam_paper")
         return school_list(set().union(*[_fact_codes(x, "有", lambda r: any(w in r["evidence"] for w in ("制作", "工作", "絵画", "巧緻"))) for x in f]),
@@ -552,7 +552,7 @@ def kokuritsu_stats():
 def getsurei_stats():
     rows = [r for r in _csv("school_facts.csv") if r["field"] == "exam_age"]
     y = sum(r["value"] == "あり" for r in rows)
-    return (f'<p>民間サイトの情報では、月齢の考慮について分かった{len(rows)}校のうち、「考慮あり」が{y}校、「考慮なし」が{len(rows) - y}校です。'
+    return (f'<p>月齢の考慮について分かった{len(rows)}校のうち、「考慮あり」が{y}校、「考慮なし」が{len(rows) - y}校です。'
             '学校ごとの情報は、各学校のページの「試験で行うこと」に載せています。</p>')
 
 
