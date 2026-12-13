@@ -191,9 +191,9 @@ def _naka(rng):
 def _onaji_basho(rng):
     """2×2のマスの、おなじ ばしょに ○"""
     cells = sorted(rng.sample([(0, 0), (0, 1), (1, 0), (1, 1)], rng.choice([1, 1, 2])))
-    size = 180
-    rx = W - 70 - size
-    body = area(20, 5, W - 40, size + 30) + grid(set(cells), 70, 20, size, 2, "dot") + grid(set(), rx, 20, size, 2) + tap_cells(rx, 20, size, 2)
+    size = 220  # スマホでもマスを押しやすく
+    rx = W - 60 - size
+    body = area(20, 5, W - 40, size + 30) + grid(set(cells), 60, 20, size, 2, "dot") + grid(set(), rx, 20, size, 2) + tap_cells(rx, 20, size, 2)
     name = [["ひだりうえ", "みぎうえ"], ["ひだりした", "みぎした"]]
     return dict(type="おなじばしょ", read="ひだりの ●と おなじ ばしょに なるように、みぎの マスを タップして ○を かきましょう。",
                 svg=svg(body, size + 40), answer="・".join(name[r][c] for r, c in cells) + "のマス", kind="cells", key=[list(x) for x in cells])

@@ -551,7 +551,7 @@
       // 指で押しやすいよう、見えない円を重ねる（となりの点との あいだの半分近くまで）。見える点も少し大きくする
       const dots = [...svg.querySelectorAll('circle.dot')], cs = dots.map(d => [+d.getAttribute('cx'), +d.getAttribute('cy')]);
       let md = 1e9; cs.forEach((p, i) => cs.forEach((q, j) => { if (j > i) md = Math.min(md, Math.hypot(p[0] - q[0], p[1] - q[1])); }));
-      const hr = md < 1e9 ? Math.max(18, md * .47) : 18;
+      const hr = md < 1e9 ? Math.max(18, md * .5) : 18;
       if (one && md < 1e9) dots.forEach(d => { if (+d.getAttribute('r') < md * .11) d.setAttribute('r', (md * .11).toFixed(1)); });
       dots.forEach(d => {
         const hit = el('circle', { class: 'hit', cx: d.getAttribute('cx'), cy: d.getAttribute('cy'), r: hr.toFixed(1) });

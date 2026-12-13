@@ -50,8 +50,8 @@ def _diff(rng, n, k):
     cells = rng.sample(range(n * n), k)
     for i in cells:
         right[i] = rng.choice([x for x in POOL if x != names[i]])
-    size = 250
-    body = area(20, 5, W - 40, size + 30) + icon_grid(names, 35, 20, size, n) + icon_grid(right, W - 35 - size, 20, size, n) + tap_cells(W - 35 - size, 20, size, n)
+    size = 265  # スマホでもマスを押しやすいよう、左右の余白をつめてマスを大きくする
+    body = area(20, 5, W - 40, size + 30) + icon_grid(names, 25, 20, size, n) + icon_grid(right, W - 25 - size, 20, size, n) + tap_cells(W - 25 - size, 20, size, n)
     key = sorted([[i // n, i % n] for i in cells])
     read = ("左と右の絵は、1つだけちがうところがあります。右の絵の、ちがうマスに○をつけましょう。" if k == 1 else
             f"左と右の絵は、{k}つちがうところがあります。右の絵の、ちがうマスぜんぶに○をつけましょう。")
@@ -61,8 +61,8 @@ def _diff(rng, n, k):
 
 def _copy(rng, n, k):
     cells = sorted(rng.sample([(r, c) for r in range(n) for c in range(n)], k))
-    size = 240
-    body = area(20, 5, W - 40, size + 30) + grid(set(cells), 45, 20, size, n, "dot") + grid(set(), W - 45 - size, 20, size, n, "dot") + tap_cells(W - 45 - size, 20, size, n)
+    size = 265
+    body = area(20, 5, W - 40, size + 30) + grid(set(cells), 25, 20, size, n, "dot") + grid(set(), W - 25 - size, 20, size, n, "dot") + tap_cells(W - 25 - size, 20, size, n)
     key = [list(x) for x in cells]
     return dict(type="おなじ場所に印", read="左のマスの●と同じ場所になるように、右のマスに○をかきましょう。",
                 svg=svg(body, size + 40), answer="左と同じ場所（" + "、".join(_place(r, c) for r, c in cells) + "）", kind="cells", key=key)

@@ -186,8 +186,14 @@ def _dot_copy(rng, n=4, k=5):
                 break
         if len(segs) == k:
             break
-    size = 200 if n == 4 else 220
-    body = area(20, 10, W - 40, size + 40) + dots(segs, 60, 30, size, n) + dots([], W - 60 - size, 30, size, n, target=True)
+    # お手本（左）は小さめ、こたえ（右）は大きめにして、あいだに矢印。スマホでも点を押しやすく、2つの点の並びを見分けやすい
+    size = 270 if n == 4 else 240
+    ex = round(size * .66)
+    ey = 30 + (size - ex) / 2
+    ay = 30 + size / 2
+    body = area(12, 10, W - 24, size + 40) + dots(segs, 35, ey, ex, n) + dots([], W - 30 - size, 30, size, n, target=True)
+    body += (f'<path d="M{45 + ex} {ay} L{W - 62 - size} {ay}" stroke="#9a9488" stroke-width="5" stroke-linecap="round"/>'
+             f'<path d="M{W - 74 - size} {ay - 12} L{W - 60 - size} {ay} L{W - 74 - size} {ay + 12}" fill="none" stroke="#9a9488" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')
     return dict(type="てんつなぎ", read="左の点と線を見て、右の点に同じように線をかきましょう。",
                 svg=svg(body, size + 60), answer="左と同じ形にかけていれば正解（線の数・向き・点の位置を見くらべる）",
                 kind="dots", key=[[list(a), list(b)] for a, b in segs])
@@ -288,8 +294,8 @@ def _mirror_dots(rng, n=4, k=4):
         mir = [((a[0], n - 1 - a[1]), (b[0], n - 1 - b[1])) for a, b in segs]
         if sorted(map(sorted, mir)) != sorted(map(sorted, segs)):  # 左右対称の形は「うつす」と同じになるので使わない
             break
-    size = 200
-    body = area(20, 10, W - 40, size + 40) + dots(segs, 60, 30, size, n) + dots([], W - 60 - size, 30, size, n, target=True)
+    size = 250
+    body = area(20, 10, W - 40, size + 40) + dots(segs, 40, 30, size, n) + dots([], W - 40 - size, 30, size, n, target=True)
     body += f'<rect x="{W / 2 - 6}" y="18" width="12" height="{size + 24}" rx="4" fill="#7cc4fa" stroke="#333" stroke-width="2"/>'
     return dict(type="かがみうつし", read="まん中にたてに鏡があります。左の線が鏡にうつると、右がわにはどう見えますか。右の点に線をかきましょう。",
                 svg=svg(body, size + 60), answer="左の形を、左右を入れかえてかけていれば正解（鏡のがわから見て同じ形）",
