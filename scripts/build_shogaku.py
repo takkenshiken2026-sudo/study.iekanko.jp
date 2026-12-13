@@ -473,21 +473,17 @@ def list_ratio(code):
 
 
 def hensachi_html(code):
-    h = '<h2>偏差値（民間の推定値）</h2>'
+    # 偏差値は他社サイトの推定値を集めたもの。他社の名前・リンクは出さず、中央値（目安）と幅だけを出す（ユーザー方針 2026-12）
+    h = '<h2>偏差値（目安）</h2>'
     rows = HS.get(code)
     if not rows:
-        return h + '<p>偏差値を載せている出典は見つかりませんでした（系列中学がない学校などは、偏差値が付けられていません）。</p>'
+        return h + '<p>偏差値の推定値は見つかりませんでした（系列中学がない学校などは、偏差値が付けられていません）。</p>'
     sm = hs_summary(code)
     rng = f'{sm["lo"]}～{sm["hi"]}' if sm["lo"] != sm["hi"] else str(sm["lo"])
-    h += (f'<p><strong>目安：{sm["med"]}</strong>（{sm["n"]}件の出典の中央値。出典による幅 {rng}）</p>'
-          '<p class="small">小学校受験の偏差値は、学校や公的機関は公表していません。下の数値は民間サイトの推定値で、'
-          '多くは系列中学の偏差値をもとにしています。出典によって数値が大きく違うことがあるため、目安としてご覧ください。</p>')
-    h += '<table class="facts hs"><tbody>'
-    for r in sorted(rows, key=lambda r: r["source"]):
-        note = f'<br><span class="small">{esc(r["note"])}</span>' if r["note"] else ""
-        h += (f'<tr><th><a href="{esc(r["source_url"])}" rel="nofollow noopener" target="_blank">{esc(r["source"])}</a></th>'
-              f'<td><strong>{esc(r["value"])}</strong>　<span class="small">{esc(r["basis"])}</span>{note}</td></tr>')
-    h += f'</tbody></table><p class="small">取得日：{esc(rows[0]["retrieved_on"])}</p>'
+    h += (f'<p><strong>目安：{sm["med"]}</strong>（{sm["n"]}件の推定値の中央値。幅 {rng}）</p>'
+          '<p class="small">小学校受験の偏差値は、学校や公的機関は公表していません。ここに載せているのは、公開されている推定値'
+          '（多くは系列中学の偏差値をもとにしたもの）の中央値です。推定のしかたによって数値が大きく違うことがあるため、目安としてご覧ください。'
+          f'偏差値は学校の良し悪しを表すものではありません（確認日：{esc(rows[0]["retrieved_on"])}）。</p>')
     return h
 
 
@@ -589,7 +585,7 @@ def quick_facts(m, e, y):
     items, words, desc = [], [], []
     sm = hs_summary(code)
     if sm:
-        items.append(("偏差値の目安", f"{sm['med']}", f"民間{sm['n']}件の中央値", "#hensachi"))
+        items.append(("偏差値の目安", f"{sm['med']}", f"推定値{sm['n']}件の中央値", "#hensachi"))
         words.append("偏差値"); desc.append(f"偏差値の目安{sm['med']}")
     rp = res_primary(code)
     if rp:
@@ -672,7 +668,7 @@ def school_page(m, e, img, crumbs, pq=None):
         src.append(("入試案内ページ", e["admission_url"]))
     for u in urls((e or {}).get("source_urls")):
         if u not in [s for _, s in src]:
-            src.append(("募集要項・公式資料", u))
+            src.append(("報道" if "hokkaido-np.co.jp" in u else "募集要項・公式資料", u))  # 閉校を新聞の報道で確かめた学校（公式発表なし）
     # あわせて見る（ほかの学校とくらべるページへ。2026-12-13 追加）
     j = next(i for i, (_, a, b) in enumerate(REGIONS) if a <= int(m["pref_code"]) <= b)
     rel = [(f"/shogaku/calendar/#r{j}", f"併願カレンダー（{REGIONS[j][0]}の試験日）"), ("/shogaku/sagasu/", "条件で探す・比べる"),
@@ -702,7 +698,7 @@ def school_page(m, e, img, crumbs, pq=None):
     for a, b in (('<h2>場所と最寄り駅</h2>', '<h2 id="basho">場所と最寄り駅</h2>'),
                  ('<h2>学費</h2>', f'<h2 id="gakuhi">{esc(name)}の学費</h2>'),
                  ('<h2>入試結果（志願者数・倍率）</h2>', f'<h2 id="kekka">{esc(name)}の倍率・入試結果</h2>'),
-                 ('<h2>偏差値（民間の推定値）</h2>', f'<h2 id="hensachi">{esc(name)}の偏差値（民間の推定値）</h2>'),
+                 ('<h2>偏差値（目安）</h2>', f'<h2 id="hensachi">{esc(name)}の偏差値（目安）</h2>'),
                  ('<h3>試験で行うこと</h3>', '<h3 id="shiken">試験で行うこと（考査の内容）</h3>')):
         body = body.replace(a, b, 1)
     body = re.sub(r'<h2>([^<]*入試の概要)</h2>', lambda mm: f'<h2 id="gaiyo">{esc(name)}の{mm[1]}</h2>', body, count=1)
@@ -893,24 +889,24 @@ def hensachi_pref_pages(rk, hdir, top):
         path = f"/shogaku/hensachi/{slug}/"
         body = (f'<h1>{esc(pn)}の小学校受験 偏差値ランキング（{len(part)}校）</h1>'
                 f'<p class="lead">{esc(pn)}の国立・私立小学校の偏差値の目安です。小学校受験の偏差値は学校や公的機関は公表しておらず、'
-                '民間サイトが系列中学の偏差値などをもとに推定したものです。当サイトでは複数の出典の数値を集め、その中央値を「目安」としています。'
+                '公開されている推定値（多くは系列中学の偏差値をもとにしたもの）を集め、その中央値を「目安」としています。'
                 '偏差値は学校の良し悪しを表すものではありません。</p>'
-                '<div class="table-scroll"><table class="list hsrank"><thead><tr><th>順位</th><th>学校名</th><th>設置</th><th>目安</th><th>出典による幅</th></tr></thead><tbody>')
+                '<div class="table-scroll"><table class="list hsrank"><thead><tr><th>順位</th><th>学校名</th><th>設置</th><th>目安</th><th>推定値の幅</th></tr></thead><tbody>')
         prev, rank = None, 0
         for i, (sm, m) in enumerate(part, 1):
             if sm["med"] != prev:
                 rank, prev = i, sm["med"]
             body += (f'<tr><td data-label="順位">{rank}</td><td><a href="/shogaku/{slug}/{m["school_code"].lower()}.html">{esc(m["name"])}</a></td>'
                      f'<td data-label="設置">{esc(m["establishment"])}</td><td data-label="目安"><strong>{sm["med"]}</strong></td>'
-                     f'<td data-label="出典による幅">{(str(sm["lo"]) + "～" + str(sm["hi"])) if sm["lo"] != sm["hi"] else sm["lo"]}（{sm["n"]}件）</td></tr>')
+                     f'<td data-label="推定値の幅">{(str(sm["lo"]) + "～" + str(sm["hi"])) if sm["lo"] != sm["hi"] else sm["lo"]}（{sm["n"]}件）</td></tr>')
         body += ('</tbody></table></div>'
-                 f'<p class="small">出典ごとの数値と算出の考え方は、各校のページで確認できます。偏差値の載っていない学校（系列中学がない学校など）はふくみません。</p>'
+                 f'<p class="small">偏差値の載っていない学校（系列中学がない学校など）はふくみません。</p>'
                  f'<h2>あわせて見る</h2><ul class="rel"><li><a href="/shogaku/{slug}/">{esc(pn)}の小学校受験 学校一覧</a></li>'
                  '<li><a href="/shogaku/hensachi/">全国の偏差値ランキング（地方別）</a></li><li><a href="/shogaku/joken/">条件別の学校一覧</a></li></ul>')
         os.makedirs(os.path.join(hdir, slug))
         open(os.path.join(hdir, slug, "index.html"), "w", encoding="utf-8").write(page(
             f"{pn}の小学校受験 偏差値ランキング（{len(part)}校）｜まなびナビ",
-            f"{pn}の国立・私立小学校{len(part)}校の偏差値の目安をランキングにしました。複数の民間サイトの推定値の中央値で、出典ごとの数値も確認できます。",
+            f"{pn}の国立・私立小学校{len(part)}校の偏差値の目安をランキングにしました。公開されている複数の推定値の中央値です。",
             path, body, top + [("偏差値ランキング", "/shogaku/hensachi/"), (pn, path)]))
         made.append((pc, slug, pn, len(part)))
     return made
@@ -1042,7 +1038,7 @@ def main():
         items = [f'<li><a href="/shogaku/{SLUG[c]}/">{esc(PNAME[c])}</a><span class="count">{len(by_pref[c])}校</span></li>'
                  for c, _, _ in PREF if a <= int(c) <= b and c in by_pref]
         body += f'<h2>{rname}</h2><ul class="pref-list">{"".join(items)}</ul>'
-    body += ('<h2>偏差値について</h2><p>小学校受験の偏差値は公式には公表されていません。民間サイトの推定値を集めた'
+    body += ('<h2>偏差値について</h2><p>小学校受験の偏差値は公式には公表されていません。公開されている推定値をまとめた'
              '<a href="/shogaku/hensachi/">偏差値ランキング（全国・地域別）</a>をご覧ください。</p>')
     body += ('<h2>条件別の学校一覧</h2><p>ペーパーテストがない・面接がない・国立・女子校・キリスト教系・給食・スクールバスなど、よく調べられる条件ごとの'
              '<a href="/shogaku/joken/">条件別の小学校一覧</a>があります。</p>')
@@ -1058,7 +1054,7 @@ def main():
              '<a href="/shogaku/kakomon/">過去問を公開・紹介している小学校の一覧</a>にまとめています。</p>')
     body += ('<h2>このページの情報について</h2><p>対象は、文部科学省の学校コード一覧に載っている国立・私立の小学校'
              '（義務教育学校を含む）と、入学者選抜を行う公立小学校です。入試日程・募集人数などは各校の公式情報をもとにしています。'
-             '偏差値は民間サイトの推定値で、学校ページごとに出典を載せています。倍率・学費は目安です。最新の情報は各学校の募集要項でご確認ください。</p>')
+             '偏差値・倍率・学費は目安です。最新の情報は各学校の募集要項でご確認ください。</p>')
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(page(
         "全国の小学校受験 学校一覧（都道府県別）｜まなびナビ",
         f"全国の国立・私立小学校{len(master)}校の入試情報を都道府県別にまとめています。募集人数・試験日・出願期間などを公式の募集要項をもとに掲載。",
@@ -1096,33 +1092,30 @@ def main():
     rk = sorted(((hs_summary(c), mm[c]) for c in HS if c in mm), key=lambda x: (-x[0]["med"], x[1]["pref_code"]))
     body = ('<h1>小学校受験 偏差値ランキング（全国）</h1>'
             '<p class="lead">全国の国立・私立小学校の偏差値の目安です。小学校受験の偏差値は学校や公的機関は公表しておらず、'
-            '民間サイトが系列中学の偏差値などをもとに推定したものです。当サイトでは複数の出典の数値を集め、その中央値を「目安」としています。</p>'
-            '<p class="small">出典によって数値が大きく違う学校があります。学校ページで出典ごとの数値と算出の考え方を確認できます。'
+            '公開されている推定値（多くは系列中学の偏差値をもとにしたもの）を集め、その中央値を「目安」としています。</p>'
+            '<p class="small">推定のしかたによって数値が大きく違う学校があります（表の「推定値の幅」）。'
             '偏差値は学校の良し悪しを表すものではありません。</p>')
     for reg, a, b in REGIONS:
         part = [x for x in rk if a <= int(x[1]["pref_code"]) <= b]
         if not part:
             continue
         body += (f'<h2>{reg}（{len(part)}校）</h2><div class="table-scroll"><table class="list hsrank"><thead><tr>'
-                 '<th>順位</th><th>学校名</th><th>都道府県</th><th>目安</th><th>出典による幅</th></tr></thead><tbody>')
+                 '<th>順位</th><th>学校名</th><th>都道府県</th><th>目安</th><th>推定値の幅</th></tr></thead><tbody>')
         prev, rank = None, 0
         for i, (sm, m) in enumerate(part, 1):
             if sm["med"] != prev:
                 rank, prev = i, sm["med"]
             body += (f'<tr><td data-label="順位">{rank}</td><td><a href="/shogaku/{SLUG[m["pref_code"]]}/{m["school_code"].lower()}.html">{esc(m["name"])}</a></td>'
                      f'<td data-label="都道府県">{esc(PNAME[m["pref_code"]])}</td><td data-label="目安"><strong>{sm["med"]}</strong></td>'
-                     f'<td data-label="出典による幅">{(str(sm["lo"]) + "～" + str(sm["hi"])) if sm["lo"] != sm["hi"] else sm["lo"]}（{sm["n"]}件）</td></tr>')
+                     f'<td data-label="推定値の幅">{(str(sm["lo"]) + "～" + str(sm["hi"])) if sm["lo"] != sm["hi"] else sm["lo"]}（{sm["n"]}件）</td></tr>')
         body += '</tbody></table></div>'
     hs_prefs = hensachi_pref_pages(rk, hdir, top)
     body += ('<h2>都道府県別の偏差値ランキング</h2><ul class="pref-list">' + "".join(
         f'<li><a href="/shogaku/hensachi/{s}/">{esc(n)}</a><span class="count">{c}校</span></li>' for _, s, n, c in hs_prefs) + '</ul>')
-    srcs = sorted({(r["source"].split("（")[0], r["source_url"] if not r["source"].startswith("ウカル子") else "https://ukaruco.jp/") for v in HS.values() for r in v})
-    body += ('<h2>出典</h2><ul class="sources">' + "".join(
-        f'<li><a href="{esc(u)}" rel="nofollow noopener" target="_blank">{esc(n)}</a></li>' for n, u in dict(srcs).items()) +
-        f'</ul><p class="small">取得日：{esc(next(iter(HS.values()))[0]["retrieved_on"])}。偏差値の載っていない学校（系列中学がない学校など）は掲載していません。</p>')
+    body += (f'<p class="small">確認日：{esc(next(iter(HS.values()))[0]["retrieved_on"])}。偏差値の載っていない学校（系列中学がない学校など）は掲載していません。</p>')
     open(os.path.join(hdir, "index.html"), "w", encoding="utf-8").write(page(
         "小学校受験 偏差値ランキング（全国・地域別）｜まなびナビ",
-        "全国の国立・私立小学校の偏差値の目安を地域別に一覧。複数の民間サイトの推定値をまとめ、出典ごとの数値も確認できます。",
+        "全国の国立・私立小学校の偏差値の目安を地域別に一覧。公開されている複数の推定値の中央値をまとめています。",
         "/shogaku/hensachi/", region_jump(body), top + [("偏差値ランキング", "/shogaku/hensachi/")]))
     # 学費一覧
     def link(m):
@@ -1254,7 +1247,7 @@ def main():
             '<tbody id="res"></tbody></table></div>'
             '<h2 id="cmp-h">選んだ学校を比べる</h2><p id="cmp-note" class="small">一覧の「比べる」にチェックを入れると、ここに並びます（4校まで）。</p>'
             '<div class="table-scroll"><table class="facts cmp" id="cmp"></table></div>'
-            '<p class="small">偏差値は民間サイトの推定値、倍率・授業料は目安です。駅からの距離は直線距離です。'
+            '<p class="small">偏差値・倍率・授業料は目安です。駅からの距離は直線距離です。'
             '試験の内容は「わかっている学校だけ」を対象に絞り込みます。くわしい出典は各学校のページをご覧ください。'
             '地図で探すときは<a href="/shogaku/chizu/">地図から探す</a>へ。</p>'
             '<noscript><p>この機能はJavaScriptを使います。<a href="/shogaku/">都道府県別の一覧</a>からも探せます。</p></noscript>'
