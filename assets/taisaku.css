@@ -323,3 +323,13 @@ p.pats small{color:#7a756b;font-size:.78rem}
 .donebox .nextset small{display:block;color:#5c574d;font-size:.9rem;font-weight:700}
 .donebox .nextset b{display:block;font-size:1.2rem;color:var(--main)}
 .donebox .nextset b::after{content:" ▶"}
+/* 1もんずつの画面：数の答えの四角（絵の下の大きなボタン。taisaku.js） */
+.cboxes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:360px;margin:14px auto 4px}
+.cbox{flex:0 0 auto;width:min(64px,calc((100% - 40px)/5));aspect-ratio:1;position:relative;padding:0;border:3px solid #9a9488;border-radius:12px;background:#fff;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.cbox:active{transform:scale(.94)}
+.cbox:focus-visible{outline:4px solid #2a62b8;outline-offset:2px}
+.cbox.on::after{content:"";position:absolute;inset:14%;border:6px solid #e5484d;border-radius:50%;animation:cbon .18s ease-out}
+.cbox.shake{animation:shake .45s}
+@keyframes cbon{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.cbox.on::after,.cbox.shake{animation:none}}
+@media print{.cboxes{display:none}}

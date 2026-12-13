@@ -447,6 +447,7 @@
       } else {
         say(RETRY, false); SFX.ng(); q.dispatchEvent(new CustomEvent('missed'));
         svg.querySelectorAll('.mark').forEach(m => { m.classList.remove('shake'); void m.getBBox(); m.classList.add('shake'); });
+        q.querySelectorAll('.cboxes .cbox.on').forEach(m => { m.classList.remove('shake'); void m.offsetWidth; m.classList.add('shake'); });
         if (wrap) { wrap.classList.remove('nudge'); void wrap.offsetWidth; wrap.classList.add('nudge'); }
         if (CFG.young) setTimeout(() => speak(RETRY, null, 1), store.get(SND, true) ? 400 : 0);
       }
@@ -490,6 +491,29 @@
         } else if (b._mark) take(b); else put(b);
         say(''); if (one) SFX.tap();
       }));
+    }
+    // 1もんずつの画面：数の四角は絵といっしょに縮んで小さくなるので、絵の下に大きなボタンとして出す（押すと絵の中の四角にも○が入る）。
+    // 印刷するときは、もとの絵の四角にもどす
+    let cbox = null;
+    const syncBoxes = () => { if (cbox) [...cbox.children].forEach((bt, i) => { const on = !!bt._rect._mark; bt.classList.toggle('on', on); bt.setAttribute('aria-pressed', on); }); };
+    if (kind === 'count' && one) {
+      const boxes = [...svg.querySelectorAll('rect.box')];
+      const vb = svg.viewBox.baseVal, vbH = vb.height;
+      const by = Math.min(...boxes.map(b => +b.getAttribute('y'))), bs = +boxes[0].getAttribute('height');
+      if (boxes.length && by + bs >= vbH - 30) {  // 四角が絵のいちばん下にあるときだけ
+        cbox = h('div', 'cboxes'); cbox.setAttribute('role', 'group'); cbox.setAttribute('aria-label', 'こたえの しかく');
+        boxes.forEach((b, i) => {
+          const bt = h('button', 'cbox'); bt.type = 'button'; bt._rect = b; bt.setAttribute('aria-label', `しかく ${i + 1}`);
+          bt.addEventListener('click', () => { b.dispatchEvent(new MouseEvent('click')); syncBoxes(); });
+          cbox.appendChild(bt);
+          b.setAttribute('tabindex', '-1'); b.classList.add('scr-hide');
+        });
+        (wrap || svg).after(cbox);
+        const crop = on => { svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.width} ${on ? by - 8 : vbH}`); svg.classList.toggle('cropped', on); };
+        crop(true);
+        addEventListener('beforeprint', () => crop(false)); addEventListener('afterprint', () => crop(true));
+        clear.addEventListener('click', () => setTimeout(syncBoxes));
+      }
     }
     if (kind === 'cells') {
       svg.querySelectorAll('rect.cell').forEach(b => b.addEventListener('click', () => {
