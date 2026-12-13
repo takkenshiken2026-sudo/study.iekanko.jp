@@ -158,6 +158,14 @@ python3 scripts/check_update.py       # 公開前チェック（PASS/HOLD/FAIL�
   リンクを貼ったときのカード画像は `assets/og-chikara.png`（1200×630。kids_art の子どもの絵を並べた HTML を Playwright で撮ったもの）。og タグは `bt.page(og=...)` で ちからだめしの一覧・年齢のページ・解説ページだけに付く。
 - トップ（年齢をえらぶ の下）と、各年齢・学年のページ（`site_ui.chikara_link`）から案内。check_update はページ数 ≥404 を確かめる。
 
+## やりなおし（復習、/yarinaoshi.html、2026-12-13 作成・同日公開）
+- 練習の1問ずつのページで **1回目にまちがえた問題** を、localStorage `manabi-review`（`{items:{ページのpath:{set,type,age,h1,step,due,miss,added}}, learned}`）に記録（taisaku.js の `revAdd`、`result(false)` が出す `missed` イベント）。
+- 間隔：つぎの日 → やりなおしで1回で正解ごとに 3日後 → 1週間後 → 1か月後（`INTV=[1,3,7,30]`）→ 4回つづけたら「おぼえた」（`learned` を+1して消す）。やりなおしでまちがえたら step 0・つぎの日。日付は端末の地方時の日数（`today()`）。
+- 出すのは **同じセット・同じ種類（`.drill` の `data-type`）の べつのページ**（なければ同じページ）。build が `assets/review-map.json`（セット→ページ番号ごとの種類）を書く（`build_taisaku.review_pages()`、`build_shogaku.py` の最後のほう）。
+- `/yarinaoshi.html`（noindex,follow・サイトマップに入れない）の `#review-app` が、ページを fetch して `.drill.single` と `details.kaisetsu` を取りこみ、`data-review` つきで `init` する（INREV のときは記録・まえへ／つぎへ を出さない）。1回10問まで・「あとで」で後回し・記録をぜんぶ消すボタン。
+- 入口：トップの「年齢をえらんで」の上（`data-review-slot`、記録があるときだけ出る。見た目は style.css）と、練習をおえたときの donebox のリンク。記録はこの端末だけ（送信しない）。
+- 次の段階の案は Claude Doc「まなびナビ 学習コンテンツ設計書」のロードマップ。
+
 ## 進み具合（2026-12-11 時点）
 - 済：小学校受験の全国データ（入試情報・校章写真・過去問・偏差値・学校生活・学費・倍率）を収集し公開。
 - 済（2026-12-11）：場所と最寄り駅（地図・航空写真・近くの学校）、試験で行うこと、併願カレンダー、創立年・児童数・行事、

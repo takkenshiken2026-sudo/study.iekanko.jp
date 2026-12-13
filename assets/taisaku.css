@@ -293,3 +293,17 @@ p.pats small{color:#7a756b;font-size:.78rem}
 .kres .kshare a.xpost{background:#111;color:#fff}
 .kres .kshare button.oshare{background:#fff;color:#3a3326}
 .kres .kshare+.knote{text-align:center;margin-top:4px}
+/* やりなおし（まちがえた問題の復習） */
+.review-app{margin:8px 0 28px;padding:24px 18px;border-radius:20px;background:var(--warm)}
+.rv-lead{font-size:1.4rem;font-weight:800;margin:0 0 10px;color:#3a3326}
+.rv-start,.rv-next{font:inherit;border:0;border-radius:999px;cursor:pointer;padding:.75em 2em;font-size:1.15rem;font-weight:800;background:var(--main);color:#fff;box-shadow:0 4px 0 #137046;margin:6px 0 10px}
+.rv-start:active,.rv-next:active{transform:translateY(3px);box-shadow:0 1px 0 #137046}
+.rv-list{margin:6px 0 0;padding-left:1.2em;color:#5c574d;font-size:.9rem;line-height:1.7}
+.rv-note{color:#5c574d}
+.rv-count{margin:0 0 8px;font-weight:700;color:#5c574d}
+.review-app .rv-stage{background:var(--card,#fff);border-radius:16px;padding:12px 10px}
+.rv-nav{display:flex;justify-content:flex-end;gap:10px;margin:14px 0 4px}
+.rv-skip{font:inherit;border:0;border-radius:999px;cursor:pointer;padding:.6em 1.4em;background:#e3dfd3;color:#5c574d;font-weight:700}
+.rv-about{margin:0 0 24px}
+.rv-clear{font:inherit;border:0;border-radius:999px;cursor:pointer;padding:.5em 1.2em;background:#efece4;color:#5c574d;font-size:.85rem}
+@media print{.review-app{display:none}}

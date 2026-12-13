@@ -124,6 +124,19 @@
     set(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
   };
   const runOf = set => ss.get(RUN, {})[set] || [];
+  // ---- やりなおし（まちがえた問題の復習）：この端末だけに記録する ----
+  // まちがえた問題は「つぎの日」に、やりなおしで正解したら 3日後 → 1週間後 → 1か月後 にもう一度。4回つづけて正解で「おぼえた」
+  // 出すのは同じ問題ではなく、同じセット・同じ種類の べつの問題（/assets/review-map.json）。ないときは同じ問題
+  const REV = 'manabi-review', INTV = [1, 3, 7, 30];
+  const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+  const revLoad = () => { const d = store.get(REV, {}); d.items = d.items || {}; d.learned = d.learned || 0; return d; };
+  const revAdd = (path, drill, h1, set) => {
+    const d = revLoad(), it = d.items[path] || { added: today() };
+    Object.assign(it, { set, type: drill.dataset.type || '', age: drill.dataset.age || '', h1, step: 0, due: today() + 1, miss: (it.miss || 0) + 1 });
+    d.items[path] = it; store.set(REV, d);
+  };
+  const revDue = d => Object.entries(d.items).filter(([, it]) => it.due <= today()).sort((a, b) => a[1].due - b[1].due || a[1].added - b[1].added);
+  const mmdd = day => { const t = new Date(day * 864e5); return `${t.getUTCMonth() + 1}月${t.getUTCDate()}日`; };
   // ちからだめし：問題ごとの「1回目のこたえ」（1＝できた・0＝まちがえた）。今回とおして解いた分だけ（タブを閉じると消える）
   const FIRST = 'manabi-first';
   const firstOf = set => ss.get(FIRST, {})[set] || {};
@@ -374,6 +387,11 @@
     if (!((OFF + qi) in m)) { m[OFF + qi] = ok ? 1 : 0; all[SET] = m; ss.set(FIRST, all); }
   };
   const one = drill && drill.classList.contains('single');
+  const INREV = !!(root.dataset && root.dataset.review);  // やりなおし画面の中（上のバーや「つぎへ」は使わない）
+  if (one && !INREV) {
+    const h1 = (root.querySelector('h1.qh1') || {}).textContent || document.title, set0 = drill.dataset.set, path0 = location.pathname;
+    qs.forEach(q => q.addEventListener('missed', () => { if (!q._missed) { q._missed = true; revAdd(path0, drill, h1, set0); } }));
+  }
   qs.forEach((q, qi) => {
     const kind = q.dataset.kind;
     const key = JSON.parse(q.dataset.key);
@@ -422,7 +440,7 @@
         if (CFG.young || AGE === 'nencho' || AGE === '6sai') setTimeout(() => speak(m, null, 1), store.get(SND, true) ? 450 : 0);
         q.dispatchEvent(new CustomEvent('solved'));
       } else {
-        say(RETRY, false); SFX.ng();
+        say(RETRY, false); SFX.ng(); q.dispatchEvent(new CustomEvent('missed'));
         svg.querySelectorAll('.mark').forEach(m => { m.classList.remove('shake'); void m.getBBox(); m.classList.add('shake'); });
         if (wrap) { wrap.classList.remove('nudge'); void wrap.offsetWidth; wrap.classList.add('nudge'); }
         if (CFG.young) setTimeout(() => speak(RETRY, null, 1), store.get(SND, true) ? 400 : 0);
@@ -528,7 +546,7 @@
 
 
   // ---- 1もんずつ：1問ごとに別のページ。「つぎへ」などはページを読みこみ直さずに中身だけ入れかえる（読み上げを続けられるように） ----
-  if (one) {
+  if (one && !INREV) {
     if (RMODE) rewriteForRun(root, drill, RR, RI);
     const N = RMODE ? RR.list.length : +drill.dataset.total, n = RMODE ? RI + 1 : +drill.dataset.n;
     const top = document.querySelector('.qtop'), nav = root.querySelector('.focusnav'), done = root.querySelector('.donebox');
@@ -574,6 +592,8 @@
         }
         done.replaceChildren(h('p', 'msg', msg), stars, chikaraResult(drill, SET, run, stars, RMODE ? RR : null), again, back);
       } else done.replaceChildren(h('p', 'msg', msg), stars, again, back);
+      const nRev = Object.keys(revLoad().items).length;
+      if (nRev) { const rv = h('a', 'back', `まちがえた問題の やりなおし（${nRev}もん）`); rv.href = '/yarinaoshi.html'; done.appendChild(rv); }
       window.scrollTo(0, 0);
       SFX.done();
       setTimeout(() => speak(msg, null, 1), store.get(SND, true) ? 900 : 0);
@@ -661,6 +681,100 @@
   if (document.querySelector('.drill.single')) history.replaceState({ pj: 1 }, '');
 
   init(document, false);
+
+  // ---- やりなおしの案内（トップなど。記録があるときだけ出す） ----
+  document.querySelectorAll('[data-review-slot]').forEach(slot => {
+    const d = revLoad(), all = Object.keys(d.items).length, due = revDue(d).length;
+    if (!all) return;
+    const a = h('a', 'rv-slot');
+    a.href = '/yarinaoshi.html';
+    a.append(h('b', '', due ? `きょうの やりなおし ${due}もん` : 'やりなおし'), h('small', '', due ? 'まちがえた問題を、もういちど。1回10もんまで' : `つぎは ${mmdd(Math.min(...Object.values(d.items).map(it => it.due)))}（${all}もん まっています）`));
+    slot.replaceChildren(a); slot.hidden = false;
+  });
+
+  // ---- やりなおしの画面（/yarinaoshi.html） ----
+  const app = document.getElementById('review-app');
+  if (app) {
+    let map = null;
+    const getMap = async () => { if (map) return map; try { map = await (await fetch('/assets/review-map.json')).json(); } catch (e) { map = {}; } return map; };
+    // 同じセット・同じ種類の、べつの問題をえらぶ
+    const pickUrl = async (path, it) => {
+      const types = (await getMap())[it.set] || [], base = it.set.replace(/\.html$/, '');
+      const cand = types.map((t, i) => `${base}/${i + 1}.html`).filter((u, i) => types[i] === it.type && u !== path);
+      return cand.length ? cand[Math.floor(Math.random() * cand.length)] : path;
+    };
+    const home = () => {
+      const d = revLoad(), due = revDue(d), all = Object.keys(d.items).length;
+      app.replaceChildren();
+      if (!all) {
+        app.append(h('p', 'rv-lead', 'いまは やりなおしの問題は ありません。'), h('p', 'small', '練習で まちがえた問題が、ここに あつまります。'));
+      } else if (!due.length) {
+        const nx = Math.min(...Object.values(d.items).map(it => it.due));
+        app.append(h('p', 'rv-lead', 'きょうの やりなおしは おわりです。'), h('p', 'small', `つぎは ${mmdd(nx)}。いま ${all}もん まっています。`));
+      } else {
+        const n = Math.min(10, due.length);
+        app.append(h('p', 'rv-lead', `きょうの やりなおし：${due.length}もん`));
+        if (due.length > n) app.append(h('p', 'small', `1回に ${n}もんずつ やります（のこりは つぎの回に）。`));
+        const ul = h('ul', 'rv-list');
+        due.slice(0, n).forEach(([, it]) => ul.appendChild(h('li', '', it.h1.replace(/もんだい\d+/, ''))));
+        const go1 = h('button', 'rv-start', 'はじめる'); go1.type = 'button';
+        go1.addEventListener('click', () => run(due.slice(0, n)));
+        app.append(go1, h('p', 'small rv-note', 'おうちの方へ：出るのは、まちがえた問題と同じ種類の べつの問題です（同じ問題のときもあります）。'), ul);
+      }
+      if (d.learned) app.append(h('p', 'small', `これまでに おぼえた問題：${d.learned}もん`));
+    };
+    const run = async queue => {
+      let k = 0, good = 0, learned = 0;
+      const show = async () => {
+        stopSpeak();
+        if (k >= queue.length) {
+          app.replaceChildren(h('p', 'rv-lead', 'きょうの やりなおし おわり！'), h('p', '', `${queue.length}もんのうち、1回で できたのは ${good}もん。` + (learned ? `${learned}もんを おぼえたよ！` : '')));
+          const back = h('button', 'rv-start', 'もどる'); back.type = 'button'; back.addEventListener('click', home); app.append(back);
+          return;
+        }
+        const [path, it] = queue[k], url = await pickUrl(path, it);
+        let m = null;
+        try { const r = await fetch(url); if (!r.ok) throw new Error(r.status); m = new DOMParser().parseFromString(await r.text(), 'text/html').querySelector('main'); } catch (e) { m = null; }
+        const drill = m && m.querySelector('.drill.single');
+        if (!drill) { const d = revLoad(); delete d.items[path]; store.set(REV, d); k++; return show(); }  // 問題のページがなくなっていたら記録から外す
+        drill.querySelectorAll('.focusnav, .donebox').forEach(e => e.remove());
+        const stage = h('div', 'rv-stage'); stage.dataset.review = '1';
+        stage.append(h('p', 'rv-count', `やりなおし ${k + 1} / ${queue.length}`), document.adoptNode(drill));
+        const kai = m.querySelector('details.kaisetsu'); if (kai) stage.appendChild(document.adoptNode(kai));
+        app.replaceChildren(stage);
+        init(stage, true);
+        window.scrollTo(0, 0);
+        const q = stage.querySelector('.q[data-kind]');
+        let first = null;
+        const nav = h('div', 'rv-nav noprint');
+        const skip = h('button', 'rv-skip', 'あとで'); skip.type = 'button';
+        skip.addEventListener('click', () => { k++; show(); });
+        nav.append(skip); drill.appendChild(nav);
+        q.addEventListener('missed', () => { if (first === null) first = false; });
+        q.addEventListener('solved', () => {
+          if (first === null) first = true;
+          const d = revLoad(), cur = d.items[path];
+          if (cur) {
+            if (first) {
+              good++; cur.step = (cur.step || 0) + 1;
+              if (cur.step >= INTV.length) { delete d.items[path]; d.learned++; learned++; } else cur.due = today() + INTV[cur.step];
+            } else { cur.step = 0; cur.due = today() + 1; }
+            store.set(REV, d);
+          }
+          const nx = h('button', 'rv-next go', k + 1 < queue.length ? 'つぎへ' : 'おしまい'); nx.type = 'button';
+          nx.addEventListener('click', () => { k++; show(); });
+          nav.replaceChildren(nx);
+        });
+      };
+      show();
+    };
+    home();
+    document.querySelectorAll('button.rv-clear').forEach(b => b.addEventListener('click', () => {
+      if (!confirm('やりなおしの記録を ぜんぶ消します。よろしいですか？')) return;
+      try { localStorage.removeItem(REV); } catch (e) {}
+      home();
+    }));
+  }
   // ページを離れたら読み上げを止める（別のページで声が続かないように）
   window.addEventListener('pagehide', stopSpeak);
 

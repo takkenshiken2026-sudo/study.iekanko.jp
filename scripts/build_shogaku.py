@@ -900,6 +900,7 @@ def main():
     build_chikara.build()
     import build_home
     build_home.build()
+    build_taisaku.review_pages()  # やりなおし（全部の練習の問題の種類がそろってから）
     # サイトマップ（トップ＋shogaku・youji・shogakusei 以下の全ページ。noindex のページは入れない）
     locs = ["/"] + sorted(
         "/" + os.path.relpath(os.path.join(d, f), ROOT).replace(os.sep, "/").replace("index.html", "")

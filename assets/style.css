@@ -262,3 +262,10 @@ p.rndrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:14px
 p.rndrow a.rnd{font-size:1.08rem;padding:.7em 1.4em .7em 1.1em}
 p.rndrow small{color:var(--muted);font-size:.8rem}
 .nw{white-space:nowrap}
+/* やりなおし（トップの案内） */
+.rv-wrap{margin:0 0 18px}
+.rv-slot{display:flex;flex-direction:column;gap:2px;padding:12px 18px;border-radius:16px;background:#fff4dc;color:var(--ink);text-decoration:none}
+.rv-slot b{font-size:1.05rem}
+.rv-slot small{color:#5c574d}
+.rv-slot:hover{background:#f6ecd3}
+@media print{.rv-wrap{display:none}}

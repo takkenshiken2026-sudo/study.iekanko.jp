@@ -208,10 +208,15 @@ def short(t, n=60):
     return t if len(t) <= n else t[:n - 1] + "…"
 
 
+# やりなおし（復習）用：セット（一覧のURL）→ 問題ごとの種類。同じ種類の べつの問題を出すのに使う（/assets/review-map.json）
+REVIEW_MAP = {}
+
+
 def problem_pages(hub, ps, age, crumbs, h1, title, desc, back, robots=None, pre=None, attrs=""):
     """1問ずつのページ（{一覧のURL から .html をとったもの}/{番号}.html）。こたえと考え方（保護者の方へ）つき。
     attrs：.drill に足す属性（ちからだめしの分野の情報など）"""
     base, total = hub[:-5], len(ps)
+    REVIEW_MAP[hub] = [p["type"] for p in ps]
     for i, p in enumerate(ps):
         n = i + 1
         path = f"{base}/{n}.html"
@@ -222,7 +227,7 @@ def problem_pages(hub, ps, age, crumbs, h1, title, desc, back, robots=None, pre=
         # 上のバーは .drill の外（下の「こたえと考え方」を読むあいだも上に残る）。下の「つぎへ」は .drill の中（問題の下までで止まる）
         body = (f'<div class="qtop noprint"><a class="quit" href="{hub}" aria-label="やめる（一覧にもどる）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></a>'
                 f'<div class="bar" aria-label="すすみぐあい">{dots}</div><span class="count">{n}<small> / {total}</small></span></div>'
-                f'<div class="drill single" data-age="{age}" data-set="{hub}" data-n="{n}" data-total="{total}"{attrs}>'
+                f'<div class="drill single" data-age="{age}" data-set="{hub}" data-n="{n}" data-total="{total}" data-type="{esc(p['type'])}"{attrs}>'
                 f'<h1 class="qh1">{esc(h1(n, p))}</h1>' + (pre(n, p) if pre else "")
                 + problem_html(n, p) +
                 f'<nav class="focusnav noprint" aria-label="もんだいの移動">{prev}{nxt}</nav>'
@@ -234,6 +239,22 @@ def problem_pages(hub, ps, age, crumbs, h1, title, desc, back, robots=None, pre=
                 + f'<p>{esc(tips.tip(p["type"], p))}</p></div></details>'
                 f'<p class="noprint"><a href="{hub}">{esc(back)}</a></p>')
         write(path, page(title(n, p), desc(n, p), path, body, crumbs + [(f"もんだい{n}", path)], robots=robots))
+
+
+def review_pages():
+    """やりなおし（まちがえた問題の復習）のページと、セットごとの問題の種類の一覧。全部の練習を作ったあとに呼ぶ"""
+    json.dump(REVIEW_MAP, open(os.path.join(ROOT, "assets", "review-map.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    body = ('<h1>まちがえた問題の やりなおし</h1>'
+            '<div id="review-app" class="review-app"><noscript><p>このページは JavaScript を使います。</p></noscript></div>'
+            '<section class="rv-about"><h2>おうちの方へ：やりなおしのしくみ</h2>'
+            '<p>練習で1回目にまちがえた問題を、この端末に記録しておき、<b>つぎの日</b>にもう一度出します。'
+            'やりなおしで1回で正解すると、つぎは<b>3日後</b>、その次は<b>1週間後</b>、<b>1か月後</b>と、間をあけて出します。'
+            '4回つづけて正解したら「おぼえた」として終わります。まちがえたときは、また次の日からやり直します。</p>'
+            '<p>出るのは、まちがえた問題と<b>同じ種類の べつの問題</b>です（答えの場所を覚えてしまわないように）。同じ種類の問題がないときは、同じ問題が出ます。</p>'
+            '<p>記録はこの端末のブラウザの中だけにあり、どこにも送りません。ブラウザの履歴やサイトのデータを消すと、記録も消えます。</p>'
+            '<p><button type="button" class="rv-clear">やりなおしの記録を ぜんぶ消す</button></p></section>')
+    write("/yarinaoshi.html", page("まちがえた問題の やりなおし｜まなびナビ", "練習でまちがえた問題を、日をあけてもう一度解く復習のページ。",
+                                   "/yarinaoshi.html", body, [("トップ", "/"), ("やりなおし", "/yarinaoshi.html")], robots="noindex,follow"))
 
 
 def renshu_pages(area, label, mod, crumbs):
