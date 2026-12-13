@@ -1,4 +1,6 @@
 """練習問題の図を組み立てる共通部品（SVG）。幅 600 の座標系で描く。"""
+import collections
+
 from icons import use, color_dot
 
 W = 600
@@ -120,14 +122,41 @@ def double(plan):
     return [f for f in plan for _ in (0, 1)]
 
 
+def opt_pos(p):
+    """選ぶ問題の (選択肢の数, 正解の位置)。選ぶ問題でなければ None"""
+    if p.get("kind") != "choice":
+        return None
+    return (p["svg"].count('class="opt"'), p["key"])
+
+
+def pos_score(p, used):
+    """正解の位置のかたよりを防ぐ：この位置がこれまでに何回正解だったか（少ないほど良い）"""
+    k = opt_pos(p)
+    return 0 if k is None else used[k]
+
+
+def pos_ok(p, used):
+    """この問題の正解の位置が、同じ数の選択肢の中で いちばん少ない位置なら True"""
+    k = opt_pos(p)
+    return k is None or used[k] <= min(used[(k[0], i)] for i in range(k[0]))
+
+
 def unique_problems(rng, plan):
-    """plan の関数で1問ずつ作る。同じ答えの文（＝同じ中身）の問題が1つの段階で重ならないよう、作り直す"""
-    out, seen = [], set()
+    """plan の関数で1問ずつ作る。同じ答えの文（＝同じ中身）の問題が1つの段階で重ならないよう、作り直す。
+    選ぶ問題は、正解の位置（左・まん中・右…）が1つのセットでかたよらないように選ぶ（2026-12-13 追加）"""
+    out, seen, used = [], set(), collections.Counter()
     for f in plan:
+        cands = []
         for _ in range(100):
             p = _try(f, rng)
-            if p["type"] + p["answer"] not in seen:
+            if p["type"] + p["answer"] in seen:
+                continue
+            cands.append(p)
+            if len(cands) >= 12 or pos_ok(p, used):
                 break
+        p = min(cands, key=lambda c: pos_score(c, used)) if cands else p
         seen.add(p["type"] + p["answer"])
+        if opt_pos(p):
+            used[opt_pos(p)] += 1
         out.append(p)
     return out

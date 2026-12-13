@@ -250,7 +250,7 @@ def _tatta(rng):
     body = area(40, 8, 220, 200) + clock(h, m1, 60, 18, 180) + area(340, 8, 220, 200) + clock(h, m2, 360, 18, 180)
     body += '<text x="300" y="125" font-size="44" text-anchor="middle" fill="#e5484d" font-weight="800">→</text>'
     body += choices(232, opts, size=115, draw=lambda v, x, y, s: text_in(fun(v), x, y, s))
-    return dict(type="なんぷん たった", read="ひだりの とけいから みぎの とけいまで、なんぷん たちましたか。ながい はりが いくつ すすんだかを 見て、○を つけましょう。",
+    return dict(type="なんぷん たった", read="ひだりの とけいから みぎの とけいまで、なんぷん たちましたか。ながい はりが いくつ すすんだかを みて、○を つけましょう。",
                 svg=svg(body, 362), answer=f"{POS[opts.index(d)]}（{_jikoku(h, m1)}→{_jikoku(h, m2)}で {fun(d)}）", kind="choice", key=opts.index(d))
 
 
@@ -287,7 +287,7 @@ def _dousuru(rng):
     opts = [t] + rng.sample([w for _, w in DOUSURU if w != t], 3)
     rng.shuffle(opts)
     body = choices(15, opts, size=125, draw=lambda w, x, y, s: text_in(w, x, y, s))
-    return dict(type="どうする ことば", read=f"「{a} ○○」。○○に 入る ことばは どれですか。○を つけましょう。",
+    return dict(type="どうする ことば", read=f"「{a} ○○」。○○に はいる ことばは どれですか。○を つけましょう。",
                 svg=svg(body, 155), answer=f"{POS[opts.index(t)]}（{a} {t}）", kind="choice", key=opts.index(t))
 
 

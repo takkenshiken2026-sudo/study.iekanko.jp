@@ -62,7 +62,10 @@ def school_header_html(row, name):
     out += f'<h1>{esc(name)}</h1></div>'
     if photo:
         alt = row.get("photo_alt") or f"{name}の風景"
-        out += f'<figure class="school-photo"><img src="{photo}" alt="{esc(alt)}" loading="lazy"></figure>'
+        # 大きさを書いておくと、読みこみ中に下の文字がずれない。ページの上の写真なので lazy にはしない（2026-12-13）
+        wh = _size(photo)
+        dim = f' width="{wh[0]}" height="{wh[1]}"' if wh else ""
+        out += f'<figure class="school-photo"><img src="{photo}" alt="{esc(alt)}"{dim} decoding="async"></figure>'
     if emblem or photo:
         what = "・".join(x for x, ok in (("校章", emblem), ("写真", photo)) if ok)
         page = row.get("photo_page") if photo else row.get("emblem_page")

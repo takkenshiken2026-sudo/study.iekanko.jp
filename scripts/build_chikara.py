@@ -22,6 +22,8 @@ import site_ui as icons  # noqa: E402
 import sai1, sai2, nensho, nenchu, nencho, sai6  # noqa: E402,E401
 import nen1  # noqa: E402
 import kazu, zukei, suiri  # noqa: E402,E401
+import collections  # noqa: E402
+from draw import opt_pos, pos_ok, pos_score  # noqa: E402
 
 ROBOTS = "index,follow"  # 2026-12-12 公開（ユーザーの指示「公開」）
 OUT = os.path.join(ROOT, "chikara")
@@ -88,21 +90,46 @@ def hub_of(age, pat):
     return f"/chikara/{age}.html" if pat == 0 else f"/chikara/{age}-{PATS[pat].lower()}.html"
 
 
-def areas_of(age, base, uses, k, pat):
+TAKEN = set()  # 位置のかたよりを直すために使った問題（練習ページのURL, 番号）。ほかのパターンでは使わない
+
+
+def pick_balanced(hub, ps, k, pat, used):
+    """picks() で選んだ問題のうち、選ぶ問題の正解の位置が多すぎるものは、同じ種類の べつの問題にかえる（2026-12-13 追加）。
+    かえる先は、どのパターンでも選ばれない問題だけ（パターンどうしで同じ問題が出ないように）"""
+    reserved = {i for q in range(len(PATS)) for i in picks(len(ps), k, q)}
+    out = []
+    for i in picks(len(ps), k, pat):
+        p = ps[i]
+        if not pos_ok(p, used):
+            alts = [j for j in range(len(ps)) if ps[j]["type"] == p["type"] and j not in reserved and (hub, j) not in TAKEN]
+            best = min(alts, key=lambda j: pos_score(ps[j], used), default=None)
+            if best is not None and pos_score(ps[best], used) < pos_score(p, used):
+                TAKEN.add((hub, best))
+                p = ps[best]
+        if opt_pos(p):
+            used[opt_pos(p)] += 1
+        out.append(p)
+    return out
+
+
+def areas_of(age, base, uses, k, pat, used=None):
     """この年齢の分野：[(分野の名前, アイコンのHTML, 練習ページのURL, [問題])]"""
+    used = collections.Counter() if used is None else used
     out = []
     for use in uses:
         if use[0] == "set":
             _, mod, slug = use
             name, make = next((nm, mk) for s, nm, d, mk in mod.SETS if s == slug)
             ps = make()
-            out.append((name, icons.set_icon(age, slug, "sm"), f"{base}/{age}/{slug}.html", [ps[i] for i in picks(len(ps), k, pat)]))
+            hub = f"{base}/{age}/{slug}.html"
+            out.append((name, icons.set_icon(age, slug, "sm"), hub, pick_balanced(hub, ps, k, pat, used)))
         else:
             _, area, lv = use
             name, mod, ic, color = TAISAKU[area]
             ps = mod.problems(lv)
+            hub = f"/shogaku/taisaku/{area}/renshu-{lv}.html"
             out.append((f"{name}（{bt.LEVELS[lv]}）", f'<span class="sic sm c-{color}">{icons.icon(ic)}</span>',
-                        f"/shogaku/taisaku/{area}/renshu-{lv}.html", [ps[i] for i in picks(len(ps), k, pat)]))
+                        hub, pick_balanced(hub, ps, k, pat, used)))
     return out
 
 
@@ -136,7 +163,12 @@ def test_pages(age, label, rng, base, uses, k, pat):
     i = AGE_ORDER.index(age)
     prev = AGE_ORDER[i - 1] if i > 0 else None
     nxt = AGE_ORDER[i + 1] if i + 1 < len(AGE_ORDER) else None
-    areas = areas_of(age, base, uses, k, pat)
+    used = collections.Counter()  # 正解の位置ごとの数（やさしめ・むずかしめの問題も数える）
+    for side in (prev, nxt):
+        for _, _, p in (side_of(side, pat) if side else []):
+            if opt_pos(p):
+                used[opt_pos(p)] += 1
+    areas = areas_of(age, base, uses, k, pat, used)
     ps, meta, levels, rows_db = [], [], [], []
 
     qmeta = []

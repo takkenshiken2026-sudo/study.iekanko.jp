@@ -1,5 +1,8 @@
 """年齢別の学習ページで使う、追加の絵の部品（形・かげえ・文字の選択肢）。"""
-from draw import W, BOX, _try
+import collections
+import re
+
+from draw import W, BOX, _try, opt_pos, pos_score
 
 SHAPES = ["まる", "さんかく", "しかく", "ほし"]
 SHAPE_YOMI = {"まる": "まる", "さんかく": "さんかく", "しかく": "しかく", "ほし": "ほしのかたち"}
@@ -59,18 +62,56 @@ def dot_rows(v, x, y, s):
     return "".join(out)
 
 
+# 幼児（1歳〜6歳）の問題文は、ひらがなと分かち書き（ことばの間をあける）にそろえる（2026-12-13 決定）。
+# 受験対策の練習（保護者が読み上げる問題）と共通の作り方の問題は、ここで年齢別のページ用に書きかえる
+KANA = [
+    (r"上の形と同じものを、下から1つさがして○をつけましょう。", "うえの かたちと おなじ ものを、したから 1つ さがして ○を つけましょう。"),
+    (r"上の絵では、3つの形が重なっています。いちばん下にある形はどれですか。下から1つえらんで○をつけましょう。",
+     "うえの えでは、3つの かたちが かさなって います。いちばん したに ある かたちは どれですか。したから 1つ えらんで ○を つけましょう。"),
+    (r"4つの絵の名前を言ってみましょう。", "4つの えの なまえを いって みましょう。"),
+    (r"名前のどこかに「(.)」の音が入っているものに○をつけましょう。", r"なまえの どこかに「\1」の おとが はいって いる ものに ○を つけましょう。"),
+    (r"名前の音の数がいちばん多いものに○をつけましょう。", "なまえの おとの かずが いちばん おおい ものに ○を つけましょう。"),
+    (r"上の絵からしりとりをします。上の絵のつぎにつながるものを下からさがして、○をつけましょう。",
+     "うえの えから しりとりを します。うえの えの つぎに つながる ものを したから さがして、○を つけましょう。"),
+    (r"^(.+?)のすぐ(右|左|上|下)のマスにあるものはどれですか。", lambda m: f"{m[1]}の すぐ {DIR[m[2]]}の マスに ある ものは どれですか。"),
+    (r"上から(\d)番目、左から(\d)番目のおへやにいるものはどれですか。", r"うえから \1ばんめ、ひだりから \2ばんめの おへやに いる ものは どれですか。"),
+    (r"赤いわくの(.+?)から、(右|左|上|下)に(\d)つすすみます。ついたところにあるものはどれですか。",
+     lambda m: f"あかい わくの {m[1]}から、{DIR[m[2]]}に {m[3]}つ すすみます。ついた ところに ある ものは どれですか。"),
+    (r"左と右の絵は、1つだけちがうところがあります。右の絵の、ちがうマスに○をつけましょう。",
+     "ひだりと みぎの えは、1つだけ ちがう ところが あります。みぎの えの、ちがう マスに ○を つけましょう。"),
+    (r"左のマスの●と同じ場所になるように、右のマスに○をかきましょう。", "ひだりの マスの ●と おなじ ばしょに なるように、みぎの マスに ○を かきましょう。"),
+    (r"下からえらんで○をつけましょう。", "したから えらんで ○を つけましょう。"),
+]
+DIR = {"右": "みぎ", "左": "ひだり", "上": "うえ", "下": "した"}
+
+
+def kana(read):
+    for a, b in KANA:
+        read = re.sub(a, b, read)
+    return read
+
+
 def uniq_problems(rng, plan):
-    """同じ段の中で、同じ答え（位置はちがっても同じもの）が重ならないように作る"""
+    """同じ段の中で、同じ答え（位置はちがっても同じもの）が重ならないように作る。
+    選ぶ問題は、正解の位置が1つのセットでかたよらないように選ぶ（2026-12-13 追加）"""
     # まず「同じもの」が重ならないように作る。種類が少なくて重なってしまうときは、せめて「同じ答え（位置も同じ）」をさける
-    out, seen, seen_full, seen_svg = [], set(), set(), set()
+    out, seen, seen_full, seen_svg, used = [], set(), set(), set(), collections.Counter()
     for f in plan:
         cands = [_try(f, rng) for _ in range(200)]
-        p = next((c for c in cands if c["type"] + c["answer"].split("（")[-1] not in seen), None) \
-            or next((c for c in cands if c["type"] + c["read"] + c["answer"] not in seen_full), None) \
-            or next(c for c in cands if c["read"] + c["svg"] not in seen_svg)
+        for c in cands:
+            c["read"] = kana(c["read"])
+        for ok in (lambda c: c["type"] + c["answer"].split("（")[-1] not in seen,
+                   lambda c: c["type"] + c["read"] + c["answer"] not in seen_full,
+                   lambda c: c["read"] + c["svg"] not in seen_svg):
+            tier = [c for c in cands if ok(c)]
+            if tier:
+                break
+        p = min(tier, key=lambda c: pos_score(c, used))
         seen.add(p["type"] + p["answer"].split("（")[-1])
         seen_full.add(p["type"] + p["read"] + p["answer"])
         seen_svg.add(p["read"] + p["svg"])
+        if opt_pos(p):
+            used[opt_pos(p)] += 1
         out.append(p)
     return out
 

@@ -38,12 +38,23 @@ table.list.check .src a{color:inherit}
  .story{page-break-after:always;break-after:page}
  .answers{page-break-before:always;break-before:page;background:none}
  .yomiage{background:none;padding:0}
- svg.fig{max-width:170mm}
+ svg.fig{display:block;width:100%;max-width:160mm;height:auto;max-height:48mm;margin:0 auto}
+ /* 印刷：1枚に3〜4問。問題が紙の切れ目で分かれないように。「読み上げ」の札は出さない（2026-12-13） */
+ .q{break-inside:avoid;page-break-inside:avoid;margin:0 0 4mm;padding:0}
+ .q h3{font-size:10.5pt;margin:0 0 1mm}
+ .yomiage{margin:0 0 2mm;font-size:11pt}
+ .yomiage>span:first-child{display:none}
+ .drill:not(.single)::before{content:"なまえ\3000＿＿＿＿＿＿＿＿＿＿\3000\3000ひづけ\3000＿＿がつ＿＿にち";display:block;margin:0 0 5mm;font-size:12pt;letter-spacing:.05em}
+ h1{font-size:15pt;margin:0 0 2mm}
+ .lead{font-size:9.5pt;margin:0 0 3mm}
  a{color:inherit;text-decoration:none}
  table.list.check tbody tr:nth-child(odd){background:#f3f3f3}
 }
 /* 画面で解く（タップで○・こたえあわせ） */
 svg.fig g.opt,svg.fig rect.box,svg.fig rect.cell,svg.fig circle.hit{cursor:pointer}
+svg.fig [tabindex]:focus{outline:none}
+svg.fig g.opt:focus-visible>rect:first-child,svg.fig rect.box:focus-visible,svg.fig rect.cell:focus-visible,svg.fig circle.hit:focus-visible{stroke:#2a62b8;stroke-width:5;stroke-dasharray:none}
+svg.fig circle.hit:focus-visible{fill:rgba(42,98,184,.15)}
 svg.fig circle.hit{fill:transparent}
 svg.fig circle.dot.on{fill:#e5484d}
 svg.fig .mark{fill:none;stroke:#e5484d;stroke-width:5;pointer-events:none}
@@ -307,3 +318,8 @@ p.pats small{color:#7a756b;font-size:.78rem}
 .rv-about{margin:0 0 24px}
 .rv-clear{font:inherit;border:0;border-radius:999px;cursor:pointer;padding:.5em 1.2em;background:#efece4;color:#5c574d;font-size:.85rem}
 @media print{.review-app{display:none}}
+/* おわりの画面の「つぎは これ」（2026-12-13 追加） */
+.donebox .nextset{display:block;max-width:380px;margin:0 auto 20px;padding:14px 18px;border-radius:16px;background:#fff;color:#2b2a26;text-decoration:none;box-shadow:0 2px 0 #e3dccb}
+.donebox .nextset small{display:block;color:#5c574d;font-size:.9rem;font-weight:700}
+.donebox .nextset b{display:block;font-size:1.2rem;color:var(--main)}
+.donebox .nextset b::after{content:" ▶"}

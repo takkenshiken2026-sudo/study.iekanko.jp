@@ -1,6 +1,6 @@
 /* 小学校受験のページ：入試が「終わった・期間中・あと何日」を、見ている人の今日の日付で表示する。
    - 学校ページ：<p class="exam-status" data-first data-last data-y hidden>
-   - 併願カレンダー：<tr data-date>（終わった日は うすくして、地域ごとの表の下にまとめる） */
+   - 併願カレンダー：<tr data-date>（終わった日は うすくして、地域ごとの表の下に たたんで まとめる） */
 (function () {
   'use strict';
   const pad = n => String(n).padStart(2, '0');
@@ -34,8 +34,17 @@
     const all = tb.querySelectorAll('tr[data-date]').length;
     const sep = document.createElement('tr');
     sep.className = 'cal-sep';
-    sep.innerHTML = `<td colspan="2">${past.length === all ? 'この地域の試験日は、すべて終わりました' : 'ここから下は、終わった試験日です'}（${past.length}日）</td>`;
+    // 終わった試験日は、はじめは たたんでおく（スマホで一覧が長くなりすぎないように）。ボタンで ひらく
+    const head = past.length === all ? 'この地域の試験日は、すべて終わりました' : '終わった試験日';
+    sep.innerHTML = `<td colspan="2"><button type="button" aria-expanded="false">${head}（${past.length}日）を見る</button></td>`;
     tb.appendChild(sep);
-    past.forEach(tr => { tr.classList.add('past'); tb.appendChild(tr); });
+    past.forEach(tr => { tr.classList.add('past'); tr.hidden = true; tb.appendChild(tr); });
+    const btn = sep.querySelector('button');
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = `${head}（${past.length}日）を${open ? 'とじる' : '見る'}`;
+      past.forEach(tr => { tr.hidden = !open; });
+    });
   });
 })();

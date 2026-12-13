@@ -44,8 +44,14 @@ def practice_pages(age, label, mod, crumbs, base="/youji", rng_text=None, robots
         out.append(path)
 
     links = []
-    for slug, name, desc, make in mod.SETS:
+    chikara = ("1sai", "2sai", "nensho", "nenchu", "nencho", "6sai", "1nen")  # ちからだめしがある年齢
+    for si, (slug, name, desc, make) in enumerate(mod.SETS):
         ps = make()
+        # おわりの画面の「つぎは これ」：同じ年齢の つぎのセット。さいごのセットのあとは、その年齢の ちからだめし
+        if si + 1 < len(mod.SETS):
+            nxt = (f"{base}/{age}/{mod.SETS[si + 1][0]}/1.html", f"{label}の「{mod.SETS[si + 1][1]}」")
+        else:
+            nxt = (f"/chikara/{age}.html", f"{label}の ちからだめし") if age in chikara else None
         assert len(ps) == getattr(mod, "COUNT", 20), (age, slug, len(ps))  # 1歳・2歳は10問、ほかは20問
         for p in ps:
             if p["kind"] == "count":
@@ -67,7 +73,7 @@ def practice_pages(age, label, mod, crumbs, base="/youji", rng_text=None, robots
                          h1=lambda n, p, name=name: f"{label}の「{name}」もんだい{n}「{p['type']}」",
                          title=lambda n, p, name=name, rt=rt: f"{label}の「{name}」もんだい{n}「{p['type']}」（{rt}）｜まなびナビ",
                          desc=lambda n, p, name=name, rt=rt: f"{bt.short(p['read'])} {label}（{rt}）向け「{name}」の{n}問目。画面で解けて、こたえと考え方つき。",
-                         back=f"{name}（全{len(ps)}問の一覧・印刷）にもどる", robots=robots)
+                         back=f"{name}（全{len(ps)}問の一覧・印刷）にもどる", robots=robots, nxt=nxt)
         out.extend(bt.WRITTEN[WRITTEN_BEFORE:])
         del bt.WRITTEN[WRITTEN_BEFORE:]  # 対策ガイドの数に入れない
         links.append((slug, name, desc, len(ps), path))

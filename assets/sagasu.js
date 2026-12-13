@@ -2,6 +2,12 @@
   var f = document.getElementById('f'), res = document.getElementById('res'), cnt = document.getElementById('count');
   var cmp = document.getElementById('cmp'), note = document.getElementById('cmp-note');
   var D, sel = [], sortKey = 'p', sortDir = 1;
+  // 一度に出す数（スマホで一覧が長くなりすぎないように。「もっと見る」で増やす）
+  var STEP = 30, limit = STEP;
+  var more = document.createElement('p'); more.className = 'more-row';
+  var moreBtn = document.createElement('button'); moreBtn.type = 'button'; moreBtn.className = 'more';
+  more.appendChild(moreBtn); res.closest('.table-scroll, table').after(more);
+  moreBtn.addEventListener('click', function () { limit += STEP; render(true); });
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
   var yen = function (v) { return v == null ? '—' : v === 0 ? 'なし' : (v / 10000).toFixed(1).replace('.0', '') + '万円'; };
   var dist = function (m) { return m == null ? '' : m < 1000 ? '約' + Math.round(m / 50) * 50 + 'm' : '約' + (m / 1000).toFixed(1) + 'km'; };
@@ -25,7 +31,8 @@
     if (p.q) { var q = p.q.trim(); if (q && (s.n + ' ' + (s.st || '')).indexOf(q) < 0) return false; }
     return true;
   }
-  function render() {
+  function render(keep) {
+    if (keep !== true) limit = STEP;
     var p = params(), list = D.schools.filter(function (s) { return match(s, p); });
     list.sort(function (a, b) {
       var x = a[sortKey], y = b[sortKey];
@@ -34,7 +41,10 @@
       return (x < y ? -1 : x > y ? 1 : 0) * sortDir || (a.n < b.n ? -1 : 1);
     });
     cnt.textContent = list.length + '校が見つかりました';
-    res.innerHTML = list.map(function (s) {
+    var rest = list.length - limit;
+    more.hidden = rest <= 0;
+    moreBtn.textContent = 'もっと見る（のこり ' + rest + '校）';
+    res.innerHTML = list.slice(0, limit).map(function (s) {
       var i = D.schools.indexOf(s);
       return '<tr><td><input type="checkbox" data-i="' + i + '"' + (sel.indexOf(i) >= 0 ? ' checked' : '') + ' aria-label="' + esc(s.n) + 'を比べる"></td>' +
         '<td><a href="' + s.u + '">' + esc(s.n) + '</a> <span class="small">' + esc(s.e) + '</span></td>' +
@@ -71,7 +81,7 @@
   });
   cmp.addEventListener('click', function (ev) {
     var j = ev.target.getAttribute('data-j'); if (j == null) return;
-    sel.splice(+j, 1); renderCmp(); render();
+    sel.splice(+j, 1); renderCmp(); render(true);
   });
   document.querySelectorAll('th[data-sort]').forEach(function (th) {
     th.tabIndex = 0; th.title = 'クリックで並べ替え';

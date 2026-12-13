@@ -18,7 +18,7 @@ def _read(rng):
     rng.shuffle(opts)
     body = area(225, 10, 150, 150) + use(t, 245, 25, 110)
     body += choices(185, [EASY[o] for o in opts], size=130, draw=text_in)
-    return dict(type="ひらがなをよむ", read="上の絵の名前は、どれですか。字を読んで、合っているものに○をつけましょう。",
+    return dict(type="ひらがなをよむ", read="うえの えの なまえは、どれですか。じを よんで、あっている ものに ○を つけましょう。",
                 svg=svg(body, 330), answer=f"{POS[opts.index(t)]}（{EASY[t]}）", kind="choice", key=opts.index(t))
 
 
@@ -29,7 +29,7 @@ def _head_char(rng):
     opts = [ch] + others
     rng.shuffle(opts)
     body = area(225, 10, 150, 150) + use(t, 245, 25, 110) + choices(185, opts, size=110, draw=text_in)
-    return dict(type="はじめのもじ", read=f"上の絵は「{EASY[t]}」です。はじめの字はどれですか。○をつけましょう。",
+    return dict(type="はじめのもじ", read=f"うえの えは「{EASY[t]}」です。はじめの じは どれですか。○を つけましょう。",
                 svg=svg(body, 310), answer=f"{POS[opts.index(ch)]}（{ch}）", kind="choice", key=opts.index(ch))
 
 
@@ -39,7 +39,7 @@ def _num_to_dots(rng):
     rng.shuffle(opts)
     body = area(240, 10, 120, 140) + numeral_in(n, 240, 10, 140)
     body += choices(175, opts, size=120, draw=dot_rows)
-    return dict(type="すうじとかず", read=f"上のすうじと同じ数の●が入っている四角に、○をつけましょう。",
+    return dict(type="すうじとかず", read=f"うえの すうじと おなじ かずの ●が はいっている しかくに、○を つけましょう。",
                 svg=svg(body, 310), answer=f"{POS[opts.index(n)]}（{n}）", kind="choice", key=opts.index(n))
 
 
@@ -50,7 +50,7 @@ def _dots_to_num(rng):
     opts = [n] + rng.sample([v for v in range(1, 11) if v != n], 3)
     rng.shuffle(opts)
     body += choices(230, opts, size=105, draw=numeral_in)
-    return dict(type="かぞえてすうじ", read=f"{name}はいくつありますか。数をあらわすすうじに○をつけましょう。",
+    return dict(type="かぞえてすうじ", read=f"{name}は いくつ ありますか。かずを あらわす すうじに ○を つけましょう。",
                 svg=svg(body, 350), answer=f"{POS[opts.index(n)]}（{n}）", kind="choice", key=opts.index(n))
 
 
@@ -70,7 +70,7 @@ def _missing(rng):
     body = area(90, 10, 420, 150) + use(t, 110, 25, 120)
     body += f'<text x="{370:.1f}" y="102" font-size="40" text-anchor="middle" fill="#333" font-weight="700">{shown}</text>'
     body += choices(185, opts, size=110, draw=text_in)
-    return dict(type="ぬけている字", read=f"上の絵の名前の、□のところに入る字はどれですか。○をつけましょう。",
+    return dict(type="ぬけている字", read=f"うえの えの なまえの、□の ところに はいる じは どれですか。○を つけましょう。",
                 svg=svg(body, 310), answer=f"{POS[opts.index(ch)]}（{word}の「{ch}」）", kind="choice", key=opts.index(ch))
 
 
@@ -81,7 +81,7 @@ def _tail_char(rng):
     opts = [ch] + others
     rng.shuffle(opts)
     body = area(225, 10, 150, 150) + use(t, 245, 25, 110) + choices(185, opts, size=110, draw=text_in)
-    return dict(type="おわりのもじ", read=f"上の絵は「{EASY[t]}」です。さいごの字はどれですか。○をつけましょう。",
+    return dict(type="おわりのもじ", read=f"うえの えは「{EASY[t]}」です。さいごの じは どれですか。○を つけましょう。",
                 svg=svg(body, 310), answer=f"{POS[opts.index(ch)]}（{ch}）", kind="choice", key=opts.index(ch))
 
 
@@ -105,7 +105,7 @@ def _num_seq(rng):
             body += f'<rect x="{x}" y="25" width="{c}" height="{c}" rx="8" fill="#fff" stroke="#9a9488" stroke-width="2"/>' + numeral_in(v, x, 25, c)
     body += choices(150, opts, size=100, draw=numeral_in)
     how = "1つずつふえる" if step > 0 else "1つずつへる"
-    return dict(type="すうじのならび", read="すうじが、じゅんばんにならんでいます。？のところに入るすうじはどれですか。○をつけましょう。",
+    return dict(type="すうじのならび", read="すうじが、じゅんばんに ならんでいます。？の ところに はいる すうじは どれですか。○を つけましょう。",
                 svg=svg(body, 265), answer=f"{POS[opts.index(ans)]}（{ans}。{how}）", kind="choice", key=opts.index(ans))
 
 
@@ -123,7 +123,7 @@ def _ato10(rng):
     opts = [ans] + rng.sample([v for v in range(1, 8) if v != ans], 3)
     rng.shuffle(opts)
     body += choices(180, opts, size=100, draw=numeral_in)
-    return dict(type="あといくつ", read="10このマスに●が入っています。あといくつで、マスがぜんぶうまって10になりますか。すうじに○をつけましょう。",
+    return dict(type="あといくつ", read="10この マスに ●が はいっています。あと いくつで、マスが ぜんぶ うまって 10に なりますか。すうじに ○を つけましょう。",
                 svg=svg(body, 295), answer=f"{POS[opts.index(ans)]}（{ans}。いま●{n}こ）", kind="choice", key=opts.index(ans))
 
 
@@ -177,7 +177,7 @@ def _niteru_moji(rng):
     opts = g[:] + [rng.choice([c for c in ALL_MOJI if c not in g])]
     rng.shuffle(opts)
     body = choices(20, opts, size=125, draw=text_in)
-    return dict(type="にている もじ", read=f"「{ch}」の 字は どれですか。にている 字に 気を つけて、○を つけましょう。",
+    return dict(type="にている もじ", read=f"「{ch}」の じは どれですか。にている じに きを つけて、○を つけましょう。",
                 svg=svg(body, 160), answer=f"{POS[opts.index(ch)]}（{ch}）", kind="choice", key=opts.index(ch))
 
 
@@ -191,7 +191,7 @@ def _moji_sagashi(rng):
     opts = [t] + rng.sample(hasnt, 3)
     rng.shuffle(opts)
     body = choices(20, opts, size=125, draw=text_in)
-    return dict(type="もじさがし", read=f"「{ch}」の 字が 入っている ことばは どれですか。字を 読んで、○を つけましょう。",
+    return dict(type="もじさがし", read=f"「{ch}」の じが はいっている ことばは どれですか。じを よんで、○を つけましょう。",
                 svg=svg(body, 160), answer=f"{POS[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
 
 
@@ -199,7 +199,7 @@ def _moji_kazu(rng):
     from draw import answer_boxes
     t = rng.choice([w for w in EASY if 2 <= len(EASY[w]) <= 5])
     body = area(225, 10, 150, 150) + use(t, 245, 25, 110) + answer_boxes(185, n=6, size=60)
-    return dict(type="もじの かず", read=f"上の絵の 名前を ひらがなで 書くと、なん文字に なりますか。その数だけ ○を つけましょう。",
+    return dict(type="もじの かず", read=f"うえの えの なまえを ひらがなで かくと、なんもじに なりますか。その かずだけ ○を つけましょう。",
                 svg=svg(body, 255), answer=f"{len(EASY[t])}こ（{EASY[t]}）", kind="count", key=len(EASY[t]))
 
 
@@ -215,7 +215,7 @@ def _narabekae(rng):
     for i, c in enumerate(chars):
         body += f'<rect x="{150 + i * 105}" y="22" width="90" height="90" rx="10" fill="#fff6dd" stroke="#c9a14a" stroke-width="3"/>' + text_in(c, 150 + i * 105, 22, 90)
     body += choices(150, opts, size=120, draw=icon_in)
-    return dict(type="もじを ならべかえ", name=t, read="上の 字を ならべかえると、どの絵の 名前に なりますか。○を つけましょう。",
+    return dict(type="もじを ならべかえ", name=t, read="うえの じを ならべかえると、どの えの なまえに なりますか。○を つけましょう。",
                 svg=svg(body, 285), answer=f"{POS[opts.index(t)]}（{EASY[t]}）", kind="choice", key=opts.index(t))
 
 
@@ -306,7 +306,7 @@ def _tobi(rng):
         body += f'<rect x="{x}" y="25" width="{c}" height="{c}" rx="8" fill="#fff" stroke="#9a9488" stroke-width="2"/>'
         body += (numeral_in(v, x, 25, c) if i != hole else f'<text x="{x + c / 2}" y="86" font-size="40" text-anchor="middle" fill="#e5484d" font-weight="700">？</text>')
     body += choices(150, opts, size=100, draw=numeral_in)
-    return dict(type="とびとびの かず", read="すうじが、2つずつ ふえて ならんでいます。？に 入る すうじは どれですか。○を つけましょう。",
+    return dict(type="とびとびの かず", read="すうじが、2つずつ ふえて ならんでいます。？に はいる すうじは どれですか。○を つけましょう。",
                 svg=svg(body, 265), answer=f"{POS[opts.index(ans)]}（{ans}。{'・'.join(map(str, seq))}）", kind="choice", key=opts.index(ans))
 
 

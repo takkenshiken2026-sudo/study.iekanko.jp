@@ -12,6 +12,7 @@ import csv, html, json, os, re, shutil, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from school_media import school_header_html  # noqa: E402
+import school_media  # noqa: E402
 import site_ui as icons  # noqa: E402
 
 OUT = os.path.join(ROOT, "shogaku")
@@ -57,6 +58,29 @@ FIELDS = [
 ]
 esc = html.escape
 
+
+
+def region_jump(body):
+    """地域ごとの見出し（<h2>関東（108校）</h2> など）に id をつけ、最初の見出しの前に「地域へジャンプ」を置く。
+    スマホで長い一覧を、下までスクロールしなくてよいように（2026-12-13 追加）"""
+    names = [r[0] for r in REGIONS]
+    found = []
+
+    def rep(m):
+        txt = m.group(1)
+        base = re.sub(r"（.*$", "", txt)
+        if base not in names:
+            return m.group(0)
+        j = names.index(base)
+        found.append((j, base, (re.search(r"（(\d+校)）", txt) or [None, ""])[1]))
+        return f'<h2 id="r{j}">{txt}</h2>'
+    new = re.sub(r"<h2>(.*?)</h2>", rep, body)
+    if len(found) < 3:
+        return body
+    nav = ('<nav class="jump" aria-label="地域へ移動">'
+           + "".join(f'<a href="#r{j}">{esc(n)}' + (f"<small>{c}</small>" if c else "") + "</a>" for j, n, c in found) + "</nav>")
+    i = new.index(f'<h2 id="r{found[0][0]}">')
+    return new[:i] + nav + new[i:]
 
 def read(name):
     return list(csv.DictReader(open(os.path.join(ROOT, "data", name), encoding="utf-8")))
@@ -175,7 +199,9 @@ def photo_html(m):
     lic = esc(ev["license"])
     if ev.get("license_url"):
         lic = f'<a href="{esc(ev["license_url"])}" rel="nofollow noopener" target="_blank">{lic}</a>'
-    return (f'<figure class="aerial photo"><img src="{esc(r["value"])}" loading="lazy" alt="{esc(m["name"])}の外観（Wikimedia Commons）">'
+    wh = school_media._size(r["value"])  # 大きさを書いておくと、読みこみ中に文字がずれない
+    dim = f' width="{wh[0]}" height="{wh[1]}"' if wh else ""
+    return (f'<figure class="aerial photo"><img src="{esc(r["value"])}"{dim} loading="lazy" alt="{esc(m["name"])}の外観（Wikimedia Commons）">'
             f'<figcaption>写真：{esc(ev["artist"])}／{lic}／<a href="{esc(r["source_url"])}" rel="nofollow noopener" target="_blank">Wikimedia Commons</a>'
             '（自由に利用できるライセンスの写真です。撮影時期により現在と異なることがあります）</figcaption></figure>')
 
@@ -741,7 +767,7 @@ def main():
     open(os.path.join(hdir, "index.html"), "w", encoding="utf-8").write(page(
         "小学校受験 偏差値ランキング（全国・地域別）｜まなびナビ",
         "全国の国立・私立小学校の偏差値の目安を地域別に一覧。複数の民間サイトの推定値をまとめ、出典ごとの数値も確認できます。",
-        "/shogaku/hensachi/", body, top + [("偏差値ランキング", "/shogaku/hensachi/")]))
+        "/shogaku/hensachi/", region_jump(body), top + [("偏差値ランキング", "/shogaku/hensachi/")]))
     # 学費一覧
     def link(m):
         return f'<a href="/shogaku/{SLUG[m["pref_code"]]}/{m["school_code"].lower()}.html">{esc(m["name"])}</a>'
@@ -758,7 +784,7 @@ def main():
         part = sorted((x for x in fr if a <= int(x[1]["pref_code"]) <= b), key=lambda x: (int(x[0]["tuition_year"]), x[1]["name"]))
         if not part:
             continue
-        body += (f'<h2>{reg}（{len(part)}校）</h2><div class="table-scroll"><table class="list rank"><thead><tr>'
+        body += (f'<h2>{reg}（{len(part)}校）</h2><div class="table-scroll"><table class="list rank fee"><thead><tr>'
                  '<th>学校名</th><th>都道府県</th><th>授業料（年額）</th><th>入学金</th><th>出典</th></tr></thead><tbody>')
         for r, m in part:
             body += (f'<tr><td>{link(m)}</td><td data-label="都道府県">{esc(PNAME[m["pref_code"]])}</td>'
@@ -769,7 +795,7 @@ def main():
     open(os.path.join(gdir, "index.html"), "w", encoding="utf-8").write(page(
         "私立小学校の学費一覧（授業料・入学金）｜小学校受験｜まなびナビ",
         "全国の私立小学校の授業料（年額）と入学金を地域別に一覧。学校の公式資料・自治体の公表資料などをもとに、出典つきで掲載。",
-        "/shogaku/gakuhi/", body, top + [("学費一覧", "/shogaku/gakuhi/")]))
+        "/shogaku/gakuhi/", region_jump(body), top + [("学費一覧", "/shogaku/gakuhi/")]))
     # 倍率一覧
     bdir = os.path.join(OUT, "bairitsu"); os.makedirs(bdir)
     rr = [(res_primary(c), mm[c]) for c in RES if c in mm and res_primary(c)]
@@ -794,7 +820,7 @@ def main():
     open(os.path.join(bdir, "index.html"), "w", encoding="utf-8").write(page(
         "小学校受験の倍率一覧（志願者数・合格者数）｜まなびナビ",
         "国立・私立小学校の入試倍率を地域別に一覧。志願者数・合格者数・入学年度つき。",
-        "/shogaku/bairitsu/", body, top + [("倍率一覧", "/shogaku/bairitsu/")]))
+        "/shogaku/bairitsu/", region_jump(body), top + [("倍率一覧", "/shogaku/bairitsu/")]))
     # 併願カレンダー
     import datetime
     cdir = os.path.join(OUT, "calendar"); os.makedirs(cdir)
@@ -826,7 +852,7 @@ def main():
     open(os.path.join(cdir, "index.html"), "w", encoding="utf-8").write(page(
         "小学校受験 併願カレンダー（試験日の一覧）｜まなびナビ",
         "全国の国立・私立小学校の試験日を地域別・日付順に一覧にしました。併願の日程を考えるときに。募集要項をもとに作成。",
-        "/shogaku/calendar/", body, top + [("併願カレンダー", "/shogaku/calendar/")]))
+        "/shogaku/calendar/", region_jump(body), top + [("併願カレンダー", "/shogaku/calendar/")]))
     # 条件で探す・比べる・地図（ビルド時にJSONを作り、ブラウザ側のJSで絞り込む）
     sdir = os.path.join(OUT, "sagasu"); os.makedirs(sdir)
     data = []

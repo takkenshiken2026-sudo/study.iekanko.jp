@@ -207,9 +207,12 @@ def short(t, n=60):
 REVIEW_MAP = {}
 
 
-def problem_pages(hub, ps, age, crumbs, h1, title, desc, back, robots=None, pre=None, attrs=""):
+def problem_pages(hub, ps, age, crumbs, h1, title, desc, back, robots=None, pre=None, attrs="", nxt=None):
     """1問ずつのページ（{一覧のURL から .html をとったもの}/{番号}.html）。こたえと考え方（保護者の方へ）つき。
-    attrs：.drill に足す属性（ちからだめしの分野の情報など）"""
+    attrs：.drill に足す属性（ちからだめしの分野の情報など）
+    nxt：(URL, 名前)。おわりの画面に「つぎは これ」として出す、つぎのセット（2026-12-13 追加）"""
+    if nxt:
+        attrs += f' data-next="{esc(nxt[0], quote=True)}" data-next-name="{esc(nxt[1], quote=True)}"'
     base, total = hub[:-5], len(ps)
     REVIEW_MAP[hub] = [p["type"] for p in ps]
     for i, p in enumerate(ps):
@@ -217,7 +220,7 @@ def problem_pages(hub, ps, age, crumbs, h1, title, desc, back, robots=None, pre=
         path = f"{base}/{n}.html"
         prev = f'<a class="prev" data-pj href="{base}/{n - 1}.html">まえへ</a>' if n > 1 else '<span class="prev off">まえへ</span>'
         nxt = f'<a class="next" data-pj href="{base}/{n + 1}.html">つぎへ</a>' if n < total else '<button type="button" class="next">おしまい</button>'
-        dots = "".join(f'<a data-pj href="{base}/{k}.html"' + (' class="cur" aria-current="page"' if k == n else "") + f' aria-label="{k}もんめ"></a>'
+        dots = "".join(f'<a data-pj href="{base}/{k}.html"' + (' class="cur" aria-current="page"' if k == n else "") + f' aria-label="{k}もんめ" tabindex="-1"></a>'
                        for k in range(1, total + 1))
         # 上のバーは .drill の外（下の「こたえと考え方」を読むあいだも上に残る）。下の「つぎへ」は .drill の中（問題の下までで止まる）
         body = (f'<div class="qtop noprint"><a class="quit" href="{hub}" aria-label="やめる（一覧にもどる）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></a>'
@@ -253,6 +256,18 @@ def review_pages():
                                    "/yarinaoshi.html", body, [("トップ", "/"), ("やりなおし", "/yarinaoshi.html")], robots="noindex,follow"))
 
 
+AREAS = (("kazu", "数量"), ("zukei", "図形"), ("joshiki", "常識"), ("gengo", "言語"), ("suiri", "推理"), ("ichi", "位置・観察"))
+
+
+def renshu_next(area, lv):
+    """受験対策の練習の、つぎのセット：同じ分野の つぎの段階 → 3の次は、つぎの分野の「はじめ」"""
+    if lv < 3:
+        return (f"/shogaku/taisaku/{area}/renshu-{lv + 1}/1.html", f"{dict(AREAS)[area]}の練習問題（{LEVELS[lv + 1]}）")
+    keys = [a for a, _ in AREAS]
+    a2 = keys[(keys.index(area) + 1) % len(keys)]
+    return (f"/shogaku/taisaku/{a2}/renshu-1/1.html", f"{dict(AREAS)[a2]}の練習問題（{LEVELS[1]}）")
+
+
 def renshu_pages(area, label, mod, crumbs):
     links = []
     for lv in (1, 2, 3):
@@ -278,7 +293,7 @@ def renshu_pages(area, label, mod, crumbs):
                       h1=lambda n, p, lv=lv: f"{label}の練習問題（{LEVELS[lv]}）もんだい{n}「{p['type']}」",
                       title=lambda n, p, lv=lv: f"{label}の練習問題（{LEVELS[lv]}）もんだい{n}「{p['type']}」｜小学校受験の対策｜まなびナビ",
                       desc=lambda n, p, lv=lv: f"{short(p['read'])} 小学校受験の{label}の練習問題（{LEVELS[lv]}）の{n}問目。画面で解けて、こたえと考え方つき（自作問題）。",
-                      back=f"{label}の練習問題（{LEVELS[lv]}）全{len(ps)}問の一覧・印刷にもどる")
+                      back=f"{label}の練習問題（{LEVELS[lv]}）全{len(ps)}問の一覧・印刷にもどる", nxt=renshu_next(area, lv))
         links.append(f'<li><a href="{path}">練習問題（{LEVELS[lv]}）</a>：{esc(types)}　{len(ps)}問</li>')
     return '<ul class="renshu">' + "".join(links) + "</ul>"
 

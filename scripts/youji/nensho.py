@@ -16,7 +16,7 @@ def _count(rng):
     n = rng.randint(1, 5)
     body = area(20, 10, W - 40, 200) + "".join(use(name, x, y, 76) for x, y in scatter(rng, n, 40, 20, W - 80, 180, 76))
     body += answer_boxes(232, n=5, size=60)
-    return dict(type="かぞえよう", read=f"{name}はいくつありますか。ひとつずつ指でさしながら数えて、その数だけ下の四角に○をつけましょう。",
+    return dict(type="かぞえよう", read=f"{name}は いくつ ありますか。ひとつずつ ゆびで さしながら かぞえて、その かずだけ したの しかくに ○を つけましょう。",
                 svg=svg(body, 304), answer=f"{n}こ", kind="count", key=n)
 
 
@@ -41,7 +41,7 @@ def _same_num(rng):
     rng.shuffle(opts)
     body = area(160, 10, 280, 150) + "".join(use(name, x, y, 52) for x, y in scatter(rng, k, 170, 20, 260, 130, 52))
     body += choices(185, opts, size=120, draw=lambda v, x, y, s: dot_box(rng, v, x, y, s))
-    return dict(type="おなじかず", read=f"上の{name}と同じ数の●が入っている四角に、○をつけましょう。",
+    return dict(type="おなじかず", read=f"うえの {name}と おなじ かずの ●が はいっている しかくに、○を つけましょう。",
                 svg=svg(body, 320), answer=f"{['いちばん左', 'まんなか', 'いちばん右'][opts.index(k)]}（●{k}こ）", kind="choice", key=opts.index(k))
 
 
@@ -51,7 +51,7 @@ def _same_pic(rng):
     opts = [t] + rng.sample(pool, 3)
     rng.shuffle(opts)
     body = area(225, 10, 150, 150) + use(t, 245, 25, 110) + choices(185, opts, size=115, draw=icon_in)
-    return dict(type="おなじえ", read="上の絵と同じ絵を、下からさがして○をつけましょう。",
+    return dict(type="おなじえ", read="うえの えと おなじ えを、したから さがして ○を つけましょう。",
                 svg=svg(body, 315), answer=f"{POS[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
 
 
@@ -124,7 +124,7 @@ def _ikutsu(rng):
     rng.shuffle(opts)
     yomi = ["", "ひとつ", "ふたつ", "みっつ", "よっつ", "いつつ"][k]
     body = choices(15, opts, size=140, draw=lambda v, x, y, s: dot_rows(v, x, y, s))
-    return dict(type="いくつかな", read=f"●が{yomi}入っている四角はどれかな。○をつけましょう。",
+    return dict(type="いくつかな", read=f"●が {yomi} はいっている しかくは どれかな。○を つけましょう。",
                 svg=svg(body, 170), answer=f"{['いちばん左', 'まんなか', 'いちばん右'][opts.index(k)]}（●{k}こ）", kind="choice", key=opts.index(k))
 
 
@@ -211,7 +211,7 @@ def _plus1(rng):
     body += f'<text x="455" y="122" font-size="44" text-anchor="middle" fill="#e5484d" font-weight="800">＋</text>'
     body += f'<circle cx="530" cy="110" r="52" fill="#fff" stroke="#e5484d" stroke-width="3" stroke-dasharray="8 6"/>' + use(name, 495, 75, 70)
     body += answer_boxes(232, n=5, size=60)
-    return dict(type="ひとつ ふえると", read=f"{name}が あと ひとつ ふえると、いくつに なるかな。その数だけ 下の四角に ○を つけましょう。",
+    return dict(type="ひとつ ふえると", read=f"{name}が あと ひとつ ふえると、いくつに なるかな。その かずだけ したの しかくに ○を つけましょう。",
                 svg=svg(body, 304), answer=f"{n + 1}こ（{n}こと 1こ）", kind="count", key=n + 1)
 
 
@@ -223,7 +223,7 @@ def _awase(rng):
     body += "".join(use(name, x, y, 64) for x, y in scatter(rng, a, 30, 20, 240, 170, 64))
     body += "".join(use(name, x, y, 64) for x, y in scatter(rng, b, 330, 20, 240, 170, 64))
     body += '<text x="300" y="120" font-size="40" text-anchor="middle" fill="#333" font-weight="800">と</text>' + answer_boxes(222, n=5, size=60)
-    return dict(type="あわせて いくつ", read=f"ひだりの {name}と みぎの {name}、あわせると いくつかな。その数だけ 下の四角に ○を つけましょう。",
+    return dict(type="あわせて いくつ", read=f"ひだりの {name}と みぎの {name}、あわせると いくつかな。その かずだけ したの しかくに ○を つけましょう。",
                 svg=svg(body, 294), answer=f"{a + b}こ（{a}こと{b}こ）", kind="count", key=a + b)
 
 
@@ -341,7 +341,7 @@ def _aida(rng):
     opts = [b, a, c, rng.choice([x for x in NAME_POOL if x not in (a, b, c)])]
     rng.shuffle(opts)
     body += choices(185, opts, size=115, draw=icon_in)
-    return dict(type="あいだ", read=f"{a}と {c}の あいだに あるのは どれかな。下から えらんで ○を つけましょう。",
+    return dict(type="あいだ", read=f"{a}と {c}の あいだに あるのは どれかな。したから えらんで ○を つけましょう。",
                 svg=svg(body, 315), answer=f"{POS[opts.index(b)]}（{b}）", kind="choice", key=opts.index(b))
 
 
@@ -367,7 +367,7 @@ def _naka_kazu(rng):
     body += "".join(use(name, x, y, 58) for x, y in scatter(rng, k, 60, 100, 260, 115, 58))
     body += "".join(use(name, x, y, 58) for x, y in scatter(rng, m, 360, 30, 200, 190, 58))
     body += answer_boxes(260, n=5, size=60)
-    return dict(type="なかの かず", read=f"はこの なかに ある {name}は いくつかな。はこの そとの {name}は かぞえないよ。その数だけ ○を つけましょう。",
+    return dict(type="なかの かず", read=f"はこの なかに ある {name}は いくつかな。はこの そとの {name}は かぞえないよ。その かずだけ ○を つけましょう。",
                 svg=svg(body, 332), answer=f"{k}こ（そとに{m}こ）", kind="count", key=k)
 
 

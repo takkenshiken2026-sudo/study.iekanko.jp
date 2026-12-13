@@ -117,7 +117,7 @@
 
   // ---- 進み具合（せいかいした問題）をこの端末に記録 ----
   // 1問ずつのページでは、記録はセット（一覧のページ）ごとにまとめる。run は「今回とおして解いた分」（タブを閉じると消える）
-  const PROG = 'manabi-progress', RUN = 'manabi-run';
+  const PROG = 'manabi-progress', RUN = 'manabi-run', LAST = 'manabi-last';  // LAST：さいごに開いた練習（トップの「つづきから」）
   const addTo = (st, k, set, i) => { const all = st.get(k, {}); const a = new Set(all[set] || []); a.add(i); all[set] = [...a]; st.set(k, all); };
   const ss = {
     get(k, d) { try { const v = JSON.parse(sessionStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
@@ -388,6 +388,11 @@
   };
   const one = drill && drill.classList.contains('single');
   const INREV = !!(root.dataset && root.dataset.review);  // やりなおし画面の中（上のバーや「つぎへ」は使わない）
+  // ---- つづきから：さいごに開いた練習を覚えておく（トップの「つづきから」に使う） ----
+  if (one && !INREV && !RMODE && !CHECK) {
+    const nm = ((root.querySelector('h1.qh1') || {}).textContent || '').replace(/\s*(もんだい|しつもん)\d+.*$/, '');
+    store.set(LAST, { set: SET, n: +drill.dataset.n, total: +drill.dataset.total, name: nm, next: drill.dataset.next || '', nextName: drill.dataset.nextName || '', t: Date.now() });
+  }
   if (one && !INREV) {
     const h1 = (root.querySelector('h1.qh1') || {}).textContent || document.title, set0 = drill.dataset.set, path0 = location.pathname;
     qs.forEach(q => q.addEventListener('missed', () => { if (!q._missed) { q._missed = true; revAdd(path0, drill, h1, set0); } }));
@@ -447,6 +452,17 @@
       }
     };
 
+    // キーボード・読み上げソフトでも答えられるように（Tab で移動、Enter か スペースで えらぶ）
+    const tapable = (n, label) => {
+      n.setAttribute('tabindex', '0'); n.setAttribute('role', 'button'); n.setAttribute('aria-label', label);
+      n.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); n.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
+    };
+    // role="img" のままだと中の えらぶ ところが読み上げソフトから見えないので、group にする
+    if (svg.querySelector('g.opt, rect.box, rect.cell, circle.dot')) { svg.setAttribute('role', 'group'); svg.setAttribute('aria-label', 'もんだいの え'); }
+    const opts = [...svg.querySelectorAll('g.opt')];
+    opts.forEach((g, i) => tapable(g, opts.length === 2 ? ['ひだり', 'みぎ'][i] : i === 0 ? 'いちばん ひだり' : i === opts.length - 1 ? 'いちばん みぎ' : `ひだりから ${i + 1}ばんめ`));
+    svg.querySelectorAll('rect.box').forEach((b, i) => tapable(b, `しかく ${i + 1}`));
+    svg.querySelectorAll('rect.cell').forEach(b => tapable(b, `うえから ${+b.dataset.r + 1}だんめ、ひだりから ${+b.dataset.c + 1}ばんめの マス`));
     if (kind === 'choice') {
       svg.querySelectorAll('g.opt').forEach(g => g.addEventListener('click', () => {
         if (locked) return;
@@ -493,6 +509,7 @@
         // 指で押しやすいよう、見えない大きめの円を重ねる
         const hit = el('circle', { class: 'hit', cx: d.getAttribute('cx'), cy: d.getAttribute('cy'), r: 18 });
         d.after(hit);
+        tapable(hit, `てん（うえから ${+d.dataset.r + 1}だんめ、ひだりから ${+d.dataset.c + 1}ばんめ）`);
         hit.addEventListener('click', () => {
           if (!start) { start = d; d.classList.add('on'); return; }
           start.classList.remove('on');
@@ -591,7 +608,16 @@
           delete again.dataset.pj; delete again.dataset.reset; again.dataset.random = `/chikara/${RR.age}-pool.json`;
         }
         done.replaceChildren(h('p', 'msg', msg), stars, chikaraResult(drill, SET, run, stars, RMODE ? RR : null), again, back);
-      } else done.replaceChildren(h('p', 'msg', msg), stars, again, back);
+      } else {
+        done.replaceChildren(h('p', 'msg', msg), stars);
+        // つぎは これ：つぎのセットをすすめる（2026-12-13 追加）
+        if (drill.dataset.next) {
+          const nx = h('a', 'nextset'); nx.href = drill.dataset.next;
+          nx.append(h('small', '', 'つぎは これ'), h('b', '', drill.dataset.nextName));
+          done.appendChild(nx);
+        }
+        done.append(again, back);
+      }
       const nRev = Object.keys(revLoad().items).length;
       if (nRev) { const rv = h('a', 'back', `まちがえた問題の やりなおし（${nRev}もん）`); rv.href = '/yarinaoshi.html'; done.appendChild(rv); }
       window.scrollTo(0, 0);
@@ -777,6 +803,27 @@
   }
   // ページを離れたら読み上げを止める（別のページで声が続かないように）
   window.addEventListener('pagehide', stopSpeak);
+
+  // ---- トップの「つづきから」：さいごに開いた練習の、まだ できていない問題から ----
+  (() => {
+    const box = location.pathname === '/' && document.querySelector('.apick');
+    const L = store.get(LAST, null);
+    if (!box || !L || !L.set || Date.now() - (L.t || 0) > 45 * 864e5) return;
+    const solved = new Set(store.get(PROG, {})[L.set] || []);
+    // さいごに開いた問題から。もう できていたら、そのあとの まだの問題（なければ はじめから さがす）
+    let k = Math.max(0, (L.n || 1) - 1);
+    while (k < L.total && solved.has(k)) k++;
+    if (k >= L.total) { k = 0; while (k < L.total && solved.has(k)) k++; }
+    const a = h('a', 'resume');
+    if (k < L.total) {
+      a.href = L.set.replace(/\.html$/, `/${k + 1}.html`);
+      a.append(h('small', '', 'つづきから'), h('b', '', L.name), h('span', '', `${k + 1}もんめから（${solved.size} / ${L.total}もん できた）`));
+    } else if (L.next) {
+      a.href = L.next;
+      a.append(h('small', '', 'つぎは これ'), h('b', '', L.nextName), h('span', '', `「${L.name}」は ぜんぶ できました`));
+    } else return;
+    box.before(a);
+  })();
 
   // ---- トップなどの「年齢をえらぶ」：えらんだ年齢の練習だけを出す（えらんだ年齢はこの端末に覚えておく） ----
   document.querySelectorAll('.apick').forEach(box => {
