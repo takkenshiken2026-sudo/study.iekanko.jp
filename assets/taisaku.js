@@ -634,6 +634,15 @@
     };
     paint();
     qs[0].addEventListener('solved', paint);
+    // 「こたえあわせ」は下の帯へ（小さいスマホでもスクロールせずに押せるように）。正解するまでは「こたえあわせ」を大きく、
+    // まえへ・つぎへ は矢印だけの丸いボタンにする。正解したら「つぎへ」が大きくなる
+    const chk = qs[0].querySelector('button.check');
+    if (chk && !chk.hidden) {
+      next.before(chk); nav.classList.add('hascheck');
+      next.setAttribute('aria-label', next.textContent.trim());
+      const upd = () => nav.classList.toggle('checking', !qs[0]._solved);
+      upd(); qs[0].addEventListener('solved', upd);
+    }
     if (viaNav) { qs[0].classList.add('enter'); if (autoOn()) setTimeout(() => qs[0]._read(), 350); }
     if (next.tagName === 'BUTTON') next.addEventListener('click', () => {
       stopSpeak();

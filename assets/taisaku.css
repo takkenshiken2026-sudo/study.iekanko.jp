@@ -338,3 +338,22 @@ svg.fig rect.hitpad{fill:transparent;stroke:none;pointer-events:all}
 @media print{svg.fig rect.hitpad{display:none}}
 /* 小さいスマホ（〜374px）：1もんずつの画面は左右の余白を少しせまくして、絵を大きく */
 @media (max-width:374px){main.wrap:has(.drill.single){padding-left:10px;padding-right:10px}}
+/* 1もんずつの画面：下の帯の「こたえあわせ」（taisaku.js）。正解するまでは こたえあわせ を大きく、まえへ・つぎへ は矢印だけの丸ボタン */
+.focusnav{background:var(--bg);box-shadow:0 -10px 14px -12px rgba(60,50,30,.25)}
+.focusnav button.check{display:none;flex:1;min-width:0;font:inherit;font-size:1.2rem;font-weight:800;padding:.78em 1em;border:0;border-radius:999px;background:var(--main);color:#fff;box-shadow:0 4px 0 #137046;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.focusnav button.check:active{transform:translateY(3px);box-shadow:0 1px 0 #137046}
+.focusnav.checking button.check{display:block}
+.focusnav.checking .prev,.focusnav.checking .next{flex:none;width:52px;height:52px;padding:0;margin:0;font-size:0;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.focusnav.checking .prev::before{content:"";width:.7rem;height:.7rem;border:solid currentColor;border-width:0 .2rem .2rem 0;transform:translateX(2px) rotate(135deg)}
+.focusnav.checking a.next::after,.focusnav.checking button.next::after{content:"";display:block;width:.7rem;height:.7rem;margin:0;border:solid currentColor;border-width:0 .2rem .2rem 0;transform:translateX(-2px) rotate(-45deg)}
+.focusnav.checking .prev.off::before{opacity:.6}
+.drill.single .ctrl:not(:has(button.clear:not([hidden]))) {margin-top:4px}
+.drill.single .fb:empty{min-height:0}
+/* せまい画面：問題文の吹き出しは「きく」ボタンのまわりに文字を回りこませて行数をへらす。四角が10こ（2だん）のときは少し小さく */
+@media (max-width:420px){
+  .drill.single .yomiage{display:block;line-height:1.6;margin-bottom:14px}
+  .drill.single .yomiage button.speak.ico{float:left;margin:0 10px 2px 0}
+  .drill.single .yomiage::before{content:none}
+  .cboxes:has(.cbox:nth-child(6)){gap:8px}
+  .cboxes:has(.cbox:nth-child(6)) .cbox{width:min(54px,calc((100% - 32px)/5))}
+}
