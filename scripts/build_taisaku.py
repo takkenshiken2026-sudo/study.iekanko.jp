@@ -36,7 +36,7 @@ QUOTE_MAX = 120  # 引用1つあたりの上限（文字）。引用は短く、
 esc = html.escape
 
 
-def page(title, desc, path, body, crumbs, robots=None, og=None):
+def page(title, desc, path, body, crumbs, robots=None, og=None, head=""):
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(crumbs)]}
     nav = " ／ ".join(f'<a href="{u}">{esc(n)}</a>' if i < len(crumbs) - 1 else esc(n) for i, (n, u) in enumerate(crumbs))
@@ -52,7 +52,7 @@ def page(title, desc, path, body, crumbs, robots=None, og=None):
 {og_tags(title, desc, path, og)}<link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/taisaku.css">
 <script src="/assets/taisaku.js" defer></script>
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+{head}<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
 {icons.header_nav()}

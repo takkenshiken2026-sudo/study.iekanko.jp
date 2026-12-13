@@ -106,7 +106,13 @@ if len(sp) < 212: fail.append(f'小学生の学習のページが足りない（
 cp = glob.glob('chikara/**/*.html', recursive=True)
 info.append(f'ちからだめし {len(cp)}ページ')
 if len(cp) < 404: fail.append(f'ちからだめしのページが足りない（{len(cp)}）')
-for p in tp + yp + sp + cp:
+ty = glob.glob('type/**/*.html', recursive=True)
+info.append(f'こども16タイプ診断 {len(ty)}ページ')
+if len(ty) < 18: fail.append(f'こども16タイプ診断のページが足りない（{len(ty)}）')
+for p in ty:
+    t = open(p, encoding='utf-8').read()
+    if '医療の診断' not in t: fail.append(f'「医療の診断ではない」の注意がない: {p}')
+for p in tp + yp + sp + cp + ty:
     t = open(p, encoding='utf-8').read()
     for w in ('合格できる', '必ず合格', '必勝', '絶対に受か', '合格保証', '確実に合格'):
         if w in t: fail.append(f'使わない表現「{w}」: {p}')

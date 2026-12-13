@@ -32,7 +32,11 @@ def build():
         ("/shogaku/taisaku/", "book", "orange", "小学校受験の対策ガイド", "分野別のガイドと練習問題"),
         ("/shogaku/taisaku/ohanashi/", "bubble", "pink", "お話の記憶", "お話を聞いて答える練習（18話）"),
     ])
-    chikara = link_rows([("/chikara/", "check", "pink", "ちからだめし", "1歳〜小学1年生。いろいろな分野を少しずつ解いて、できたところ・練習したいところを見つける")])
+    rows = [("/chikara/", "check", "pink", "ちからだめし", "1歳〜小学1年生。いろいろな分野を少しずつ解いて、できたところ・練習したいところを見つける")]
+    import build_type
+    if build_type.PUBLIC:  # 公開したらトップに入口を出す
+        rows.append(("/type/", "heart", "orange", "こども16タイプ診断", "2歳〜小学1年生。おうちの方が答えて、お子さんのタイプと関わり方のコツ・親子の相性がわかる"))
+    chikara = link_rows(rows)
     body = f"""<section class="hero hero-s">
     <h1>子どもの「学ぶ」と「受験」を、<br>ひとつの場所で。</h1>
     <p>1歳から小学生まで、家庭で取り組める学習ページと、全国の小学校受験の情報（学校の公式の募集要項をもとに作成）をまとめています。</p>

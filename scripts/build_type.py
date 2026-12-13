@@ -1,0 +1,222 @@
+"""こども16タイプ診断（/type/）を作る。データは scripts/type/data.py、動物の絵は scripts/type/animals.py。
+- /type/                 説明・はじめる・16タイプの一覧・出典
+- /type/shindan.html     診断の画面（assets/type.js が動かす。データはページ内の JSON。noindex）
+- /type/{コード}.html     タイプごとの解説（16ページ）
+年齢別・小学生の学習を作ったあとに呼ぶ（おすすめの練習にセットの一覧を使うため）。
+"""
+import itertools
+import json
+import os
+import random
+import shutil
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+sys.path.insert(0, os.path.join(ROOT, "scripts", "type"))
+import build_taisaku as bt  # noqa: E402
+import site_ui as icons  # noqa: E402
+import data as D  # noqa: E402
+from animals import animal, ANIMALS  # noqa: E402
+
+esc = bt.esc
+ROBOTS = "noindex,follow"  # 未公開（ユーザーの指示で公開するときに index,follow にする）
+PUBLIC = ROBOTS.startswith("index")
+OUT = os.path.join(ROOT, "type")
+HEAD = '<link rel="stylesheet" href="/assets/type.css">\n<script src="/assets/type.js" defer></script>\n'
+WRITTEN = []
+SOURCES = [("Temperament（Wikipedia 英語版）", "https://en.wikipedia.org/wiki/Temperament", "2026-12-13")]
+NG = ["障害", "障がい", "平均", "ふつうは", "普通は", "偏差値", "IQ", "合格", "劣", "悪い子", "ダメ"]
+
+
+def write(path, html):
+    full = os.path.join(ROOT, path.lstrip("/"))
+    if full.endswith("/"):
+        full += "index.html"
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8") as fp:
+        fp.write(html)
+    WRITTEN.append(path)
+
+
+def check():
+    """データの点検。足りないものがあれば build を止める"""
+    codes = ["".join(x) for x in itertools.product("GO", "YM", "KW", "HA")]
+    assert sorted(D.TYPES) == sorted(codes), "16タイプがそろっていない"
+    assert len({t["animal"] for t in D.TYPES.values()}) == 16 and all(t["animal"] in ANIMALS for t in D.TYPES.values())
+    for k, t in D.TYPES.items():
+        for f in ("name", "ja", "catch"):
+            assert t[f], (k, f)
+        assert len(t["strengths"]) == 3 and len(t["plays"]) == 3, k
+    assert sorted(D.LETTERS) == sorted("GOYMKWHA")
+    for qs, n in ((D.Q, 8), (D.PQ, 4)):
+        assert len({q["id"] for q in qs}) == len(qs)
+        for a in range(4):
+            mine = [q for q in qs if q["axis"] == a]
+            assert len(mine) == n and sum(q["sign"] < 0 for q in mine) == n // 2, (a, n)
+            assert any(q["id"].endswith(f"{a}0") and q["sign"] > 0 for q in mine)
+    for a, (key, _, l, r, _) in enumerate(D.AXES):
+        assert sorted(D.PAIR[a]) == sorted([l[0] + l[0], r[0] + r[0], l[0] + r[0], r[0] + l[0]])
+    texts = json.dumps([D.TYPES, D.LETTERS, D.PAIR, D.PAIR_SUM, D.Q, D.PQ, D.LIFE, D.LIKES], ensure_ascii=False)
+    for w in NG:
+        assert w not in texts, f"使わない言葉「{w}」"
+    # 16タイプすべてに届くこと（全部の答えを ±1 にしたとき）
+    got = set()
+    for signs in itertools.product((1, -1), repeat=4):
+        ans = {q["id"]: signs[q["axis"]] * q["sign"] * 2 for q in D.Q}
+        got.add(D.score(ans, D.Q)[0])
+    assert len(got) == 16, got
+    # かたより：でたらめな答え 1万回で、どのタイプも 3〜10%
+    rng = random.Random(1)
+    cnt = {}
+    for _ in range(10000):
+        ans = {q["id"]: rng.choice([2, 1, 0, -1, -2, None]) for q in D.Q}
+        c = D.score(ans, D.Q)[0]
+        cnt[c] = cnt.get(c, 0) + 1
+    bad = {c: n for c, n in cnt.items() if not 300 <= n <= 1000}
+    assert not bad and len(cnt) == 16, f"タイプのかたより {bad}"
+    return cnt
+
+
+def group_of(code):
+    return next(g for g in D.GROUPS if g[0] == code[:2])
+
+
+def recs():
+    """年齢 → すきなこと → おすすめの練習 [(名前, URL)]（その年齢のセットのうち、すきなことの「ちから」に当たるもの）"""
+    import build_youji as by
+    import build_shogakusei as bs
+    import build_chikara as bc
+    out = {}
+    for age, _ in D.AGES:
+        sets = by.SETS_INFO.get(age) or bs.SETS_INFO.get(age) or []
+        out[age] = {}
+        for key, _, _, cats, _ in D.LIKES:
+            hit = [(nm, hub) for sl, nm, _, n, hub in sets if bc.CAT.get(sl) in cats]
+            out[age][key] = hit[:3]
+        assert any(out[age].values()), age
+    return out
+
+
+def app_data():
+    """診断の画面（type.js）に渡すデータ"""
+    return {
+        "axes": [{"key": k, "name": n, "l": list(l), "r": list(r), "tie": t} for k, n, l, r, t in D.AXES],
+        "ages": D.AGES, "q": D.Q, "pq": D.PQ, "scale": D.SCALE, "min": [D.MIN_CHILD, D.MIN_PARENT],
+        "life": [{"key": k, "q": q, "a": a} for k, q, a in D.LIFE],
+        "likes": [{"key": k, "name": n, "icon": icons.icon(i), "play": pl} for k, n, i, _, pl in D.LIKES],
+        "groups": [{"head": h, "name": n, "cls": c, "catch": t} for h, n, c, t in D.GROUPS],
+        "types": {k: {"name": t["name"], "ja": t["ja"], "catch": t["catch"], "strengths": t["strengths"], "plays": t["plays"],
+                      "svg": animal(t["animal"])} for k, t in sorted(D.TYPES.items())},
+        "letters": D.LETTERS, "pair": D.PAIR, "pairSum": D.PAIR_SUM, "note": D.NOTE, "recs": recs(),
+    }
+
+
+def hero(code, h="h1", small=False):
+    t, g = D.TYPES[code], group_of(code)
+    tag = f'<{h} class="tname">{esc(t["name"])}</{h}>'
+    return (f'<div class="thero {g[2]}{" sm" if small else ""}"><div class="tani">{animal(t["animal"])}</div>'
+            f'<div class="tinfo"><p class="tcode">{code}<span>{esc(g[1])}</span></p>{tag}<p class="tja">{esc(t["ja"])}タイプ</p>'
+            f'<p class="tcatch">{esc(t["catch"])}</p></div></div>')
+
+
+def axes_html(code):
+    rows = []
+    for a, (key, name, l, r, _) in enumerate(D.AXES):
+        me, other = (l, r) if code[a] == l[0] else (r, l)
+        rows.append(f'<li><b class="tl">{me[0]}</b><span><b>{esc(me[1])}</b>（{esc(me[2])}）<small>{esc(name)}：{esc(l[1])}（{l[0]}）⇄ {esc(r[1])}（{r[0]}）</small></span></li>')
+    return f'<ul class="taxes">{"".join(rows)}</ul>'
+
+
+def letters_sections(code):
+    sc = "".join(f'<li><b>{esc(D.LETTERS[x]["scene"][0])}</b>{esc(D.LETTERS[x]["scene"][1])}</li>' for x in code)
+    say = "".join(f'<li><s>「{esc(D.LETTERS[x]["say"][0])}」</s><span>→「{esc(D.LETTERS[x]["say"][1])}」</span></li>' for x in code)
+    ln = []
+    for x in code:
+        txt, url, lab = D.LETTERS[x]["learn"]
+        ln.append(f'<li>{esc(txt)}{f" → <a href=\"{url}\">{esc(lab)}</a>" if url else ""}</li>')
+    return (f'<h2>こんなとき、こうすると楽に</h2><ul class="tlist">{sc}</ul>'
+            f'<h2>声かけの言いかえ</h2><ul class="tsay">{say}</ul>'
+            f'<h2>学び方のヒント</h2><ul class="tlist">{"".join(ln)}</ul>')
+
+
+def type_page(code):
+    t, g = D.TYPES[code], group_of(code)
+    path = f"/type/{code.lower()}.html"
+    mates = "".join(f'<li><a href="/type/{c.lower()}.html"><span class="mini {g[2]}">{animal(D.TYPES[c]["animal"])}</span>{c} {esc(D.TYPES[c]["name"])}</a></li>'
+                    for c in sorted(D.TYPES) if c[:2] == code[:2] and c != code)
+    body = (hero(code) + axes_html(code)
+            + f'<h2>このタイプの強み</h2><ul class="tlist">{"".join(f"<li>{esc(s)}</li>" for s in t["strengths"])}</ul>'
+            + letters_sections(code)
+            + f'<h2>相性のよい遊び</h2><ul class="tlist">{"".join(f"<li>{esc(s)}</li>" for s in t["plays"])}</ul>'
+            + f'<p class="tstart"><a class="tbtn" href="/type/shindan.html">診断してみる（約5分）</a></p>'
+            + f'<h2>同じ「{esc(g[1])}」のタイプ</h2><ul class="tmates">{mates}</ul>'
+            + f'<p class="tnote">{esc(D.NOTE)}</p><p class="small"><a href="/type/">こども16タイプ診断のトップへ</a></p>')
+    title = f'{code}「{t["name"]}」（{t["ja"]}）タイプの子の関わり方｜こども16タイプ診断'
+    desc = f'こども16タイプ診断の{code}「{t["name"]}」タイプ。{t["catch"]}。強み・関わり方のコツ・声かけの言いかえ・学び方のヒント。'
+    crumbs = [("ホーム", "/"), ("こども16タイプ診断", "/type/"), (f"{code} {t['name']}", path)]
+    write(path, bt.page(title, desc, path, body, crumbs, robots=ROBOTS, head=HEAD))
+
+
+def index_page():
+    groups = []
+    for head, name, cls, catch in D.GROUPS:
+        cards = "".join(f'<li><a href="/type/{c.lower()}.html"><span class="mini {cls}">{animal(D.TYPES[c]["animal"])}</span>'
+                        f'<span class="st"><b>{c}</b><small>{esc(D.TYPES[c]["name"])}</small></span></a></li>'
+                        for c in sorted(D.TYPES) if c[:2] == head)
+        groups.append(f'<section class="tgroup {cls}"><h3>{esc(name)}<small>{esc(catch)}</small></h3><ul class="tcards">{cards}</ul></section>')
+    axes = "".join(f'<tr><th>{esc(n)}</th><td><b>{l[0]}</b> {esc(l[1])}（{esc(l[2])}）</td><td><b>{r[0]}</b> {esc(r[1])}（{esc(r[2])}）</td></tr>'
+                   for _, n, l, r, _ in D.AXES)
+    src = "".join(f'<li><a href="{u}" rel="noopener">{esc(n)}</a>（{d} 確認）</li>' for n, u, d in SOURCES)
+    body = f"""<h1>こども16タイプ診断</h1>
+<p class="lead">おうちの方が、お子さんの毎日の様子について32の文に答えると、16のタイプのどれに近いかと、そのタイプに合う関わり方・声かけ・学び方のヒントがわかります。対象は2歳〜小学1年生、約5分です。おうちの方も答えると、親子の相性も見られます。</p>
+<p class="tstart"><a class="tbtn" href="/type/shindan.html">診断をはじめる</a><a class="tbtn sub" href="/type/shindan.html#oya">おうちの方の診断（相性を見る）</a></p>
+<h2>16のタイプ</h2>
+{"".join(groups)}
+<h2>4つのものさし</h2>
+<p>タイプは4つのものさしで決まります。どちらが良いということはありません。それぞれの はしの文字を4つ並べたものが、タイプのコードです（例：GYKH）。</p>
+<div class="table-scroll"><table class="list"><thead><tr><th>ものさし</th><th>かたほう</th><th>もうかたほう</th></tr></thead><tbody>{axes}</tbody></table></div>
+<p>4つのものさしは、子どもの「気質」（生まれつきの反応のしかた）の研究で使われてきた考え方を参考にしています。アメリカで1950年代はじめに始まった Thomas と Chess らの研究（ニューヨーク縦断研究）は、子どもの気質を9つの面から見ました。この診断では、そのうち「活動の量」「はじめてのものへの反応と慣れやすさ」「続ける力と気の散りやすさ」「反応の強さ」を、おうちの方が答えやすい形にしています。</p>
+<h2>この診断について</h2>
+<ul class="tlist"><li>医療の診断や、発達・能力の検査ではありません。気になることがあるときは、市区町村の子育て相談や、かかりつけの小児科に相談してください。</li>
+<li>タイプに良い・悪いはありません。ほかの子とくらべるものでもありません。</li>
+<li>結果は今の様子の「かたむき」です。半年ほどたつと変わることもあります。</li>
+<li>答えと結果は、この端末（ブラウザ）の中だけに保存し、どこにも送りません。名前や誕生日は聞きません。</li>
+<li>大人向けに流行している性格診断とは別のもので、ものさしもタイプも、このサイトが独自に作っています。</li></ul>
+<h2>出典</h2><ul class="sources">{src}</ul>"""
+    desc = "おうちの方が答える、2歳〜小学1年生の子どものタイプ診断。16のタイプと、関わり方・声かけ・学び方のヒント、親子の相性がわかります。"
+    write("/type/", bt.page("こども16タイプ診断｜2歳〜小学1年生の子どものタイプと関わり方｜まなびナビ", desc, "/type/", body,
+                            [("ホーム", "/"), ("こども16タイプ診断", "/type/")], robots=ROBOTS, head=HEAD))
+
+
+def app_page():
+    js = json.dumps(app_data(), ensure_ascii=False, sort_keys=True, separators=(",", ":")).replace("</", "<\\/")
+    body = f"""<h1 class="tapp-h">こども16タイプ診断</h1>
+<div id="type-app" class="tapp"><noscript><p>この診断は JavaScript を使います。ブラウザの設定で JavaScript を有効にしてください。</p></noscript></div>
+<script type="application/json" id="type-data">{js}</script>
+<p class="tnote">{esc(D.NOTE)}</p>"""
+    write("/type/shindan.html", bt.page("診断する｜こども16タイプ診断｜まなびナビ", "こども16タイプ診断の質問と結果のページです。", "/type/shindan.html", body,
+                                         [("ホーム", "/"), ("こども16タイプ診断", "/type/"), ("診断する", "/type/shindan.html")],
+                                         robots="noindex,follow", head=HEAD))
+
+
+def build():
+    if os.path.exists(OUT):
+        shutil.rmtree(OUT)
+    WRITTEN.clear()
+    cnt = check()
+    index_page()
+    app_page()
+    for code in sorted(D.TYPES):
+        type_page(code)
+    lo, hi = min(cnt.values()), max(cnt.values())
+    print(f"こども16タイプ診断 {len(WRITTEN)}ページ（{ROBOTS}）・でたらめな答えのタイプ分布 {lo / 100:.1f}〜{hi / 100:.1f}%")
+    return WRITTEN
+
+
+if __name__ == "__main__":
+    import build_youji
+    import build_shogakusei
+    build_youji.build()
+    build_shogakusei.build()
+    build()
