@@ -133,7 +133,12 @@ def age_badge(age, size=""):
 def chikara_link(age, label):
     """年齢・学年のページから、その年齢の ちからだめし（/chikara/）へ案内する1行"""
     return (f'<ul class="linkrows"><li><a href="/chikara/{age}.html"><span class="sic c-pink">{icon("check")}</span>'
-            f'<span class="st"><b>{esc(label)}の ちからだめし</b><small>いろいろな分野を少しずつ。できたところと、練習したいところがわかります</small></span></a></li></ul>')
+            f'<span class="st"><b>{esc(label)}の ちからだめし</b><small>いろいろな分野を少しずつ。できたところと、練習したいところがわかります</small></span></a></li>'
+            # こどもタイプ診断（2歳から）への案内（2026-12-13 追加）
+            + ('' if age == "1sai" else
+               f'<li><a href="/type/"><span class="sic c-orange">{icon("heart")}</span>'
+               '<span class="st"><b>こどもタイプ診断（16の どうぶつ）</b><small>ふだんの ようすから、その子に合う あそび方・声のかけ方がわかります。親子の相性も</small></span></a></li>')
+            + '</ul>')
 
 
 SITE_URL = "https://study.iekanko.jp"

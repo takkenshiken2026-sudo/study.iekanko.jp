@@ -172,7 +172,7 @@
     top.querySelector('.quit').href = `/chikara/${R.age}.html`;
     const h1 = root.querySelector('h1.qh1');
     if (h1) h1.textContent = `${R.label}の ちからだめし（ランダム） もんだい${ri + 1}「${R.qs[ri].t}」`;
-    const h3 = root.querySelector('.q h3');
+    const h3 = root.querySelector('.q h2.qh, .q h3');
     if (h3 && h3.firstChild) h3.firstChild.textContent = `もんだい ${ri + 1}`;
     let prev, next;
     if (ri > 0) { prev = h('a', 'prev', 'まえへ'); prev.href = u(ri - 1); prev.dataset.pj = ''; } else prev = h('span', 'prev off', 'まえへ');

@@ -596,6 +596,13 @@ def school_page(m, e, img, crumbs, pq=None):
     for u in urls((e or {}).get("source_urls")):
         if u not in [s for _, s in src]:
             src.append(("募集要項・公式資料", u))
+    # あわせて見る（ほかの学校とくらべるページへ。2026-12-13 追加）
+    j = next(i for i, (_, a, b) in enumerate(REGIONS) if a <= int(m["pref_code"]) <= b)
+    rel = [(f"/shogaku/calendar/#r{j}", f"併願カレンダー（{REGIONS[j][0]}の試験日）"), ("/shogaku/sagasu/", "条件で探す・比べる")]
+    if m["establishment"] == "私立":
+        rel.append(("/shogaku/gakuhi/", "学費一覧"))
+    rel += [("/shogaku/bairitsu/", "倍率一覧")] + ([("/shogaku/taisaku/", "受験対策ガイド（練習問題つき）")] if TAISAKU_PUBLIC else [])
+    body += ('<h2>あわせて見る</h2><ul class="rel">' + "".join(f'<li><a href="{u}">{esc(n)}</a></li>' for u, n in rel) + "</ul>")
     body += '<h2>出典・確認日</h2>'
     if src:
         body += "<ul class='sources'>" + "".join(
@@ -611,8 +618,111 @@ def school_page(m, e, img, crumbs, pq=None):
                 f'試験日{short(e["exam_dates"], 30)}' if e.get("exam_dates") else ""]
         desc += "、".join(b for b in bits if b) + "。公式の募集要項をもとに掲載。"
     # 同じ名前の学校があるので、都道府県名も入れる（例：明星小学校 東京都・大分県）
+    # 構造化データ（学校）：検索エンジンに「どの学校のページか」を伝える
+    sd = {"@context": "https://schema.org", "@type": "ElementarySchool", "name": name,
+          "address": {"@type": "PostalAddress", "addressRegion": PNAME[m["pref_code"]], "streetAddress": m["address"], "addressCountry": "JP"}}
+    if e and e.get("official_url"):
+        sd["url"] = e["official_url"]
+    ll = latlon(m["school_code"])
+    if ll:
+        sd["geo"] = {"@type": "GeoCoordinates", "latitude": round(ll[0], 6), "longitude": round(ll[1], 6)}
+    sd_tag = f'<script type="application/ld+json">{json.dumps(sd, ensure_ascii=False)}</script>\n'
     return page(f"{name}（{PNAME[m['pref_code']]}）の入試情報・{y + '年度' if y else '小学校受験'}｜まなびナビ", desc, crumbs[-1][1], body, crumbs,
-                MAP_HEAD if latlon(m["school_code"]) else "")
+                (MAP_HEAD if ll else "") + sd_tag)
+
+
+
+def pref_summary(pc, schools, by_pref, ey):
+    """都道府県ページの上の「まとめ」：学校の数・試験の時期・試験で行うことの多いもの（学校のデータから数える）。
+    試験の時期は ey 年度入学の入試（前の年の4月〜その年の3月）だけで数える（次の年度の日程を先に出している学校があるため）"""
+    cnt = {est: sum(1 for m in schools if m["establishment"] == est) for est in ("国立", "公立", "私立")}
+    rows = [("学校の数", f"{len(schools)}校（" + "・".join(f"{k}{v}校" for k, v in cnt.items() if v) + "）")]
+    lo, hi = f"{ey - 1}-04-01", f"{ey}-03-31"
+    ds = sorted(r["value"] for m in schools for r in fact(m["school_code"], "exam_date") if lo <= r["value"] <= hi)
+    if ds:
+        a, b = ds[0], ds[-1]
+        span = f"{a[:4]}年{int(a[5:7])}月" + ("" if a[:7] == b[:7] else f"〜{b[:4] + '年' if b[:4] != a[:4] else ''}{int(b[5:7])}月")
+        rows.append((f"試験の時期（{ey}年度入学）", f"{span}（試験日がわかる{len({m['school_code'] for m in schools if any(lo <= r['value'] <= hi for r in fact(m['school_code'], 'exam_date'))})}校）"))
+    kinds, known = {}, 0
+    for m in schools:
+        yes, no = exam_kinds(m["school_code"])
+        if yes or no:
+            known += 1
+        for lab, _ in yes:
+            kinds[lab] = kinds.get(lab, 0) + 1
+    if kinds:
+        top = sorted(kinds.items(), key=lambda x: (-x[1], x[0]))
+        rows.append(("試験で行うこと", "、".join(f"{k} {v}校" for k, v in top) + f"（内容がわかる{known}校のうち）"))
+    return ('<h2>' + esc(PNAME[pc]) + 'の小学校受験のまとめ</h2><table class="facts"><tbody>'
+            + "".join(f"<tr><th>{esc(k)}</th><td>{esc(v)}</td></tr>" for k, v in rows) + "</tbody></table>"
+            '<p class="small">当サイトの学校データ（公式の募集要項など）から数えたものです。くわしくは各校のページで確認してください。</p>')
+
+
+def pref_links(pc, by_pref):
+    """都道府県ページの下：同じ地方のほかの県と、くらべるページへのリンク"""
+    j = next(i for i, (_, a, b) in enumerate(REGIONS) if a <= int(pc) <= b)
+    reg, a, b = REGIONS[j]
+    near = [c for c, _, _ in PREF if a <= int(c) <= b and c != pc and c in by_pref]
+    h = '<h2>あわせて見る</h2><ul class="rel">'
+    h += f'<li><a href="/shogaku/sagasu/?area={int(pc)}-{int(pc)}">{esc(PNAME[pc])}の学校を、授業料・試験の内容などで しぼりこむ</a></li>'
+    h += f'<li><a href="/shogaku/calendar/#r{j}">併願カレンダー（{esc(reg)}の試験日）</a></li>'
+    h += '<li><a href="/shogaku/hensachi/">偏差値ランキング</a>・<a href="/shogaku/gakuhi/">学費一覧</a>・<a href="/shogaku/bairitsu/">倍率一覧</a></li>'
+    if TAISAKU_PUBLIC:
+        h += '<li><a href="/shogaku/taisaku/">受験対策ガイド（練習問題つき）</a></li>'
+    h += "</ul>"
+    if near:
+        h += (f'<h2>{esc(reg)}のほかの都道府県</h2><ul class="pref-list">'
+              + "".join(f'<li><a href="/shogaku/{SLUG[c]}/">{esc(PNAME[c])}</a><span class="count">{len(by_pref[c])}校</span></li>' for c in near) + "</ul>")
+    return h
+
+
+VER_RE = re.compile(r'(/assets/[\w./-]+\.(?:css|js))(?:\?v=\w+)?"')
+SKIP_DIRS = {".git", "data", "scripts", "audit", "node_modules"}
+
+
+def html_files():
+    for d, ds, fs in os.walk(ROOT):
+        ds[:] = [x for x in ds if x not in SKIP_DIRS and not x.startswith(".")]
+        for f in fs:
+            if f.endswith(".html"):
+                yield os.path.join(d, f)
+
+
+def stamp_assets():
+    """CSS・JS の読みこみに ?v=（ファイルの中身から作った短い印）をつける。
+    中身を変えたら印も変わるので、ブラウザに古い CSS・JS が残って表示がくずれない（2026-12-13 追加）"""
+    import hashlib
+    ver = {}
+
+    def v(m):
+        a = m.group(1)
+        if a not in ver:
+            fp = os.path.join(ROOT, a.lstrip("/"))
+            ver[a] = hashlib.md5(open(fp, "rb").read()).hexdigest()[:8] if os.path.exists(fp) else ""
+        return f'{a}?v={ver[a]}"' if ver[a] else m.group(0)
+    for fp in html_files():
+        s = open(fp, encoding="utf-8").read()
+        s2 = VER_RE.sub(v, s)
+        if s2 != s:
+            open(fp, "w", encoding="utf-8").write(s2)
+
+
+def lastmods(locs):
+    """サイトマップの lastmod：ページの中身（?v= の印はのぞく）が前回とちがえば今日の日付、同じなら前の日付のまま。
+    data/sitemap_lastmod.json に「URL → [中身の印, 日付]」を残しておく"""
+    import datetime, hashlib
+    path = os.path.join(ROOT, "data", "sitemap_lastmod.json")
+    old = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+    today = datetime.date.today().isoformat()
+    new = {}
+    for u in locs:
+        fp = os.path.join(ROOT, u.lstrip("/"), "index.html") if u.endswith("/") else os.path.join(ROOT, u.lstrip("/"))
+        h = hashlib.md5(re.sub(r"\?v=\w+", "", open(fp, encoding="utf-8").read()).encode()).hexdigest()[:12]
+        new[u] = [h, old[u][1] if u in old and old[u][0] == h else today]
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(new, f, ensure_ascii=False, indent=0, sort_keys=True)
+        f.write("\n")
+    return {u: d for u, (_, d) in new.items()}
 
 
 def main():
@@ -679,7 +789,8 @@ def main():
             sections.append(t + "</tbody></table></div>")
         body = (f'<h1>{esc(PNAME[pc])}の小学校受験（{len(schools)}校）</h1>'
                 f'<p class="lead">{esc(PNAME[pc])}で、入試（考査・抽選など）によって入学者を選ぶ国立・私立小学校の一覧です。'
-                '募集人数・試験日は各校の公式の募集要項から確認したものです。</p>' + "".join(sections))
+                '募集人数・試験日は各校の公式の募集要項から確認したものです。</p>' + pref_summary(pc, schools, by_pref, EY) + "".join(sections)
+                + pref_links(pc, by_pref))
         open(os.path.join(pdir, "index.html"), "w", encoding="utf-8").write(page(
             f"{PNAME[pc]}の小学校受験 学校一覧（{len(schools)}校）｜まなびナビ",
             f"{PNAME[pc]}の国立・私立小学校{len(schools)}校の入試情報（募集人数・試験日など）を、公式の募集要項をもとに一覧にしています。",
@@ -945,9 +1056,11 @@ def main():
         for top in (OUT, os.path.join(ROOT, "youji"), os.path.join(ROOT, "shogakusei"), os.path.join(ROOT, "chikara"), os.path.join(ROOT, "type"),
                     os.path.join(ROOT, "about"), os.path.join(ROOT, "privacy")) for d, _, fs in os.walk(top) for f in fs if f.endswith(".html")
         and 'content="noindex' not in open(os.path.join(d, f), encoding="utf-8").read(2000))
+    stamp_assets()
+    lm = lastmods(locs)
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as fp:
         fp.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
-        fp.write("".join(f"<url><loc>{SITE}{u}</loc></url>\n" for u in locs))
+        fp.write("".join(f"<url><loc>{SITE}{u}</loc><lastmod>{lm[u]}</lastmod></url>\n" for u in locs))
         fp.write("</urlset>\n")
     print(f"学校ページ {n_pages}、都道府県ページ {len(by_pref)}、一覧 1")
 

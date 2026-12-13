@@ -64,6 +64,7 @@ def build():
 <link rel="canonical" href="https://study.iekanko.jp/">
 {icons.head_links()}{icons.og_tags(TITLE, DESC, "/")}<link rel="stylesheet" href="/assets/style.css">
 <script src="/assets/taisaku.js" defer></script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"まなびナビ","url":"https://study.iekanko.jp/","inLanguage":"ja","publisher":{{"@type":"Organization","name":"くらしの制度ナビ","url":"https://iekanko.jp/"}}}}</script>
 </head>
 <body>
 {icons.header_nav()}

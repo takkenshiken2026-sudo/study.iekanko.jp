@@ -8,7 +8,7 @@ for f in glob.glob('**/*.html', recursive=True):
         if h.startswith(('http', 'mailto', 'data:')):
             continue
         n += 1
-        p = urljoin('/' + f, h).lstrip('/')
+        p = urljoin('/' + f, h.split('?')[0]).lstrip('/')  # ?v=（CSS・JS の版の印）や ?area= はファイル名ではない
         if p.endswith('/') or p == '':
             p += 'index.html'
         if not os.path.exists(p):

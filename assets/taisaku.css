@@ -5,7 +5,7 @@ blockquote{margin:1.2em 0;padding:12px 18px;background:#f1efe8;border-radius:8px
 blockquote p{margin:.2em 0}
 ul.renshu li{margin:.35em 0}
 .q{margin:28px 0 36px;break-inside:avoid;page-break-inside:avoid}
-.q h3{margin:0 0 6px;font-size:1.05rem}
+.q h3,.q h2.qh{margin:0 0 6px;font-size:1.05rem}
 .qtype{margin-left:10px;font-size:.8rem;font-weight:600;color:#6b665d;background:#ece8dd;padding:1px 10px;border-radius:999px}
 .yomiage{background:#fff6e5;padding:8px 14px;border-radius:8px;margin:0 0 10px;font-size:.95rem}
 .yomiage span{display:inline-block;font-size:.75rem;font-weight:700;color:#b45309;margin-right:8px}
@@ -41,7 +41,7 @@ table.list.check .src a{color:inherit}
  svg.fig{display:block;width:100%;max-width:160mm;height:auto;max-height:48mm;margin:0 auto}
  /* 印刷：1枚に3〜4問。問題が紙の切れ目で分かれないように。「読み上げ」の札は出さない（2026-12-13） */
  .q{break-inside:avoid;page-break-inside:avoid;margin:0 0 4mm;padding:0}
- .q h3{font-size:10.5pt;margin:0 0 1mm}
+ .q h3,.q h2.qh{font-size:10.5pt;margin:0 0 1mm}
  .yomiage{margin:0 0 2mm;font-size:11pt}
  .yomiage>span:first-child{display:none}
  .drill:not(.single)::before{content:"なまえ\3000＿＿＿＿＿＿＿＿＿＿\3000\3000ひづけ\3000＿＿がつ＿＿にち";display:block;margin:0 0 5mm;font-size:12pt;letter-spacing:.05em}
@@ -121,7 +121,7 @@ body:has(.drill.single)>header,body:has(.drill.single)>footer,main:has(.drill.si
 .qtop .count small{font-size:.8rem;font-weight:600;color:#8a8577}
 h1.qh1{font-size:.82rem;font-weight:600;margin:2px 0 10px;color:#8a8577;line-height:1.5}
 .drill.single .q{margin:0 0 6px}
-.drill.single .q h3{display:none}
+.drill.single .q h3,.drill.single .q h2.qh{display:none}
 .drill.single .q.enter{animation:slidein .28s ease-out}
 @keyframes slidein{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
 /* 問題文：吹き出し。左の丸いボタンで声が出る */
@@ -211,7 +211,7 @@ h1.qh1{font-size:.82rem;font-weight:600;margin:2px 0 10px;color:#8a8577;line-hei
   .drill.single .q.enter,.figwrap.nudge,.focusnav .next.go,.yomiage button.speak.ico.on,.drill.single .fb.ok,.drill.single .fb.ng,.donebox .msg,.donebox .stars span{animation:none}
   .maru svg{animation:maruout 1.5s steps(1) forwards}.maru circle{animation:none;stroke-dashoffset:0}
 }
-@media print{.startbox,.qtop,.focusnav,.donebox,.opts,.maru,.kaisetsu,.yomiage button{display:none!important}h1.qh1{color:#000;font-size:1rem}.drill.single .q h3{display:block}.drill.single .yomiage{display:block;background:none;padding:0;font-size:1rem;font-weight:400}.drill.single .yomiage::after{content:none}}
+@media print{.startbox,.qtop,.focusnav,.donebox,.opts,.maru,.kaisetsu,.yomiage button{display:none!important}h1.qh1{color:#000;font-size:1rem}.drill.single .q h3,.drill.single .q h2.qh{display:block}.drill.single .yomiage{display:block;background:none;padding:0;font-size:1rem;font-weight:400}.drill.single .yomiage::after{content:none}}
 .story-again{margin:12px 0;color:#555}.story-again summary{cursor:pointer;font-size:.9rem}.story-again .story-text{background:#f1efe8;padding:12px 16px;border-radius:8px;font-size:1rem}
 .drill.single [hidden],.drill.single[hidden]{display:none!important}
 main.wrap:has(.drill.single){max-width:760px}

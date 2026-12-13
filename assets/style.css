@@ -116,8 +116,15 @@ header .wrap{gap:12px}
 @media (max-width:600px){
   header .wrap{height:58px;padding:0 10px 0 16px}
   .gnav{gap:0}
-  .gnav a{flex-direction:column;gap:1px;padding:4px 7px;font-size:.66rem;line-height:1.2;border-radius:10px}
+  .gnav a{flex-direction:column;gap:1px;padding:4px 5px;font-size:.75rem;line-height:1.2;border-radius:10px;min-width:44px}
   .gnav svg.ic{width:22px;height:22px}
+  .gnav a{white-space:nowrap}
+}
+/* とても せまい画面（幅360px未満）：ロゴを小さくして、メニューを1行に */
+@media (max-width:359px){
+  header .wrap{padding:0 6px 0 10px;gap:6px}
+  header .logo{font-size:1.05rem}
+  .gnav a{padding:4px 3px;min-width:0;font-size:.72rem}
 }
 /* トップ */
 .hero.hero-s{padding:34px 0 10px}
@@ -133,7 +140,7 @@ h2.ih2.exam{color:#c2410c}
 .agehead{display:flex;align-items:center;gap:14px;color:var(--ink);text-decoration:none;padding:4px 0}
 .agehead .at{display:flex;flex-direction:column;line-height:1.45}
 .agehead .at b{font-size:1.15rem}.agehead .at small{color:var(--muted);font-size:.82rem}
-.agehead .more{margin-left:auto;font-size:.8rem;color:var(--muted);white-space:nowrap}
+.agehead .more{margin-left:auto;font-size:.85rem;color:var(--muted);white-space:nowrap}
 .agehead .more::after{content:"";display:inline-block;width:.45em;height:.45em;margin-left:.35em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);vertical-align:.08em}
 .agehead:hover .at b{color:var(--main)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0 72px}
@@ -216,7 +223,7 @@ nav.quick h2.ih2{margin:0 0 4px}
 .aphead{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin:0 2px 12px}
 .aphead h3{margin:0;font-size:1.2rem;color:var(--s);line-height:1.4}
 .aphead h3 small{margin-left:.6em;font-size:.78rem;font-weight:600;color:#6b665d}
-.aphead .more{margin-left:auto;font-size:.82rem;font-weight:700;color:var(--s);text-decoration:none;white-space:nowrap}
+.aphead .more{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 6px;margin-right:-6px;font-size:.88rem;font-weight:700;color:var(--s);text-decoration:none;white-space:nowrap}
 .aphead .more::after{content:"";display:inline-block;width:.42em;height:.42em;margin-left:.35em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);vertical-align:.08em}
 .asets{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 @media (min-width:560px){.asets{grid-template-columns:1fr 1fr}}
@@ -324,3 +331,4 @@ table.list.cal td:first-child br{display:none}
 table.list.cal td:first-child .small{font-weight:400;margin-left:.4em}
 table.list.cal td[data-label]::before{display:none}
 }
+ul.rel{padding-left:1.2em}ul.rel li{margin:.35em 0}

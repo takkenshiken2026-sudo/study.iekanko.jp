@@ -171,7 +171,7 @@ def q_attrs(kind, key):
 
 
 def problem_html(no, p):
-    return (f'<section class="q"{q_attrs(p["kind"], p["key"])}><h3>もんだい {no}<span class="qtype">{esc(p["type"])}</span></h3>'
+    return (f'<section class="q"{q_attrs(p["kind"], p["key"])}><h2 class="qh">もんだい {no}<span class="qtype">{esc(p["type"])}</span></h2>'
             f'<p class="yomiage"><span>読み上げ</span>{nobr(esc(p["read"]))}</p>{p["svg"]}{CTRL}</section>')
 
 
