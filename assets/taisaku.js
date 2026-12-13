@@ -411,6 +411,8 @@
     let wrap = null;
     if (one) {
       wrap = h('div', 'figwrap'); svg.before(wrap); wrap.appendChild(svg);
+      const yo = q.querySelector('.yomiage');
+      if (yo && !/[ 　]/.test(yo.textContent.replace(/^読み上げ/, '').trim())) yo.classList.add('nosp');
       if (sp) {
         sp.classList.add('ico'); sp.innerHTML = ICON.speak; sp.setAttribute('aria-label', 'もんだいを きく');
         q.querySelector('.yomiage').prepend(sp);
@@ -639,6 +641,9 @@
     const chk = qs[0].querySelector('button.check');
     if (chk && !chk.hidden) {
       next.before(chk); nav.classList.add('hascheck');
+      // やりなおす（けす）も帯へ。小さいスマホでも、いつも見える場所に
+      const clr = qs[0].querySelector('button.clear');
+      if (clr && !clr.hidden) { clr.setAttribute('aria-label', clr.textContent.trim()); chk.before(clr); }
       next.setAttribute('aria-label', next.textContent.trim());
       const upd = () => nav.classList.toggle('checking', !qs[0]._solved);
       upd(); qs[0].addEventListener('solved', upd);

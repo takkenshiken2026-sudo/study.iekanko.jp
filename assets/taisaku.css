@@ -357,3 +357,21 @@ svg.fig rect.hitpad{fill:transparent;stroke:none;pointer-events:all}
   .cboxes:has(.cbox:nth-child(6)){gap:8px}
   .cboxes:has(.cbox:nth-child(6)) .cbox{width:min(54px,calc((100% - 32px)/5))}
 }
+/* 帯の「やりなおす」：解いているあいだは、まえへ のかわりに丸いボタンで出す（まえの問題へは上の点からも行ける） */
+.focusnav button.clear{display:none}
+.focusnav.checking button.clear{display:flex;flex:none;align-items:center;justify-content:center;width:52px;height:52px;padding:0;margin:0;border:0;border-radius:50%;background:#ece8dd;color:#5c574d;font-size:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.focusnav.checking button.clear svg{width:26px;height:26px}
+.focusnav.checking button.clear:active{transform:scale(.94)}
+.focusnav.checking:has(button.clear) .prev{display:none}
+/* 漢字まじりで空白のない問題文は、ふつうに改行（句読点だけで改行すると行がでこぼこになる） */
+.drill.single .yomiage.nosp{word-break:normal;line-break:strict}
+/* 高さの低いスマホ：上の小さな見出し（セット名）は画面から消して、絵と四角を帯より上におさめる（読み上げソフト・検索には残す） */
+@media (max-height:760px){.drill.single h1.qh1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+/* とても低い画面（旧iPhone SEなど）：吹き出し・余白を少しつめ、絵の高さもおさえて、答える場所を帯より上に出す */
+@media (max-height:600px){
+  .qtop{padding:6px 4px 4px}
+  .drill.single .yomiage,.age-1sai .drill.single .yomiage,.age-2sai .drill.single .yomiage,.age-nensho .drill.single .yomiage,.age-nenchu .drill.single .yomiage{font-size:1.05rem;line-height:1.5;padding:8px 12px;margin-bottom:12px}
+  .drill.single .yomiage button.speak.ico{width:46px;height:46px}
+  .drill.single svg.fig{max-height:34vh}
+  .focusnav{padding-top:10px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+}
