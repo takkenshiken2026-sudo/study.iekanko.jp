@@ -173,16 +173,16 @@
       if (navigator.canShare({ files: [f] })) files[img] = f;
     }).catch(() => {});
   }
-  function shareBtns(text, url, code) {
-    const img = code ? `${D.og}${code.toLowerCase()}.png` : '';
+  // img：画像のパス、file：保存するときの名前、alt：画像の説明
+  function shareBtns(text, url, img, file, alt) {
     const x = `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
     const line = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(url)}`;
     let s = '<div class="tsharebox">';
-    if (img) s += `<p class="tshare-h">結果をシェア</p><img class="togimg" src="${img}" width="1200" height="630" alt="${h(code)}タイプのシェア用画像" loading="lazy">`;
+    if (img) s += `<p class="tshare-h">結果をシェア</p><img class="togimg" src="${img}" width="1200" height="630" alt="${h(alt)}" loading="lazy">`;
     s += '<div class="tshare">';
     if (navigator.share) s += `<button class="tbtn" data-act="share" data-img="${h(img)}" data-text="${h(text)}" data-url="${h(url)}">${img ? '画像つきで シェア' : 'シェアする'}</button>`;
     s += `<a class="tbtn sub" href="${x}" target="_blank" rel="noopener">X に ポスト</a><a class="tbtn sub" href="${line}" target="_blank" rel="noopener">LINE で 送る</a>`;
-    if (img) s += `<a class="tbtn sub" href="${img}" download="kodomo16-${code.toLowerCase()}.png">画像を保存</a>`;
+    if (img) s += `<a class="tbtn sub" href="${img}" download="${h(file)}">画像を保存</a>`;
     s += '</div>';
     if (img) s += '<p class="tshare-n">X や LINE に貼ると、リンクにこの画像が付いて表示されます。インスタグラムなどには「画像を保存」してから投稿できます。画像にお子さんの名前などは入りません。</p>';
     return s + '</div>';
@@ -220,10 +220,12 @@
       : '<p>おうちの方も自分のことを16の文で答えると、親子の にているところ・ちがうところと、関わり方のコツがわかります（約2分）。</p><p><button class="tbtn" data-act="new-oya">おうちの方も答える</button></p>') + '</div>';
     const url = `${SITE}/type/${code.toLowerCase()}.html`;
     html += `<p class="tmore"><a href="/type/${code.toLowerCase()}.html">${code}タイプの解説ページ</a></p>`;
-    html += shareBtns(`うちの子は ${code}「${t.name}」（${t.ja}）タイプでした #こども16タイプ診断`, url, code);
+    const img = `${D.og}${code.toLowerCase()}.png`;
+    html += shareBtns(`うちの子は ${code}「${t.name}」（${t.ja}）タイプでした #こども16タイプ診断`, url, img,
+      `kodomo16-${code.toLowerCase()}.png`, `${code}タイプのシェア用画像`);
     html += '<div class="tnav end"><button class="tbtn sub" data-act="new-child">もういちど診断する</button><button class="tlink" data-act="clear">この端末の記録を消す</button></div>';
     render(html);
-    prefetch(`${D.og}${code.toLowerCase()}.png`);
+    prefetch(img);
   }
 
   function parentOnly() {
@@ -250,11 +252,14 @@
         + `<p class="tpair-l">おうちの方 <b>${pc} ${h(nm(pc))}</b>　お子さん <b>${cc} ${h(nm(cc))}</b></p><p>${h(D.pair[a][pc + cc])}</p></li>`;
     }).join('');
     const tp = D.types[par.code], tc = D.types[ch.code];
+    const key = `${par.code.toLowerCase()}-${ch.code.toLowerCase()}`, img = `${D.og}pair/${key}.png`;
     render('<div class="tduo">' + heroHtml(par.code, 'おうちの方') + heroHtml(ch.code, 'お子さん') + '</div>'
-      + `<div class="tcard tsum"><p class="tsum-n">にているところ ${same} / 4</p><p>${h(D.pairSum[same])}</p></div>`
+      + `<div class="tcard tsum"><p class="tsum-n">${h(D.pairHead[same])}（にているところ ${same} / 4）</p><p>${h(D.pairSum[same])}</p></div>`
       + `<h2>ものさしごとの にている・ちがう</h2><ul class="tpairs">${rows}</ul>`
-      + shareBtns(`わが家は ${par.code} ${tp.ja}（親）× ${ch.code} ${tc.ja}（子） #こども16タイプ診断`, `${SITE}/type/`)
+      + shareBtns(`わが家は ${par.code} ${tp.ja}（親）× ${ch.code} ${tc.ja}（子）「${D.pairHead[same]}」でした #こども16タイプ診断`,
+        `${SITE}/type/pair/${key}.html`, img, `kodomo16-oyako-${key}.png`, `親子の相性 ${par.code}×${ch.code} のシェア用画像`)
       + `<div class="tnav end"><button class="tbtn sub" data-act="back-result">お子さんの結果にもどる</button><button class="tlink" data-act="new-oya">おうちの方の診断をやりなおす</button></div>`);
+    prefetch(img);
   }
 
   /* ---------- 操作 ---------- */

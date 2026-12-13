@@ -169,7 +169,7 @@ python3 scripts/check_update.py       # 公開前チェック（PASS/HOLD/FAIL�
 ## こども16タイプ診断（/type/、2026-12-13 作成・同日公開）
 - 2歳〜小学1年生の性格の「かたむき」を、保護者が32の文に答えて16タイプ（動物）にする。保護者自身も16の文で診断し、親子の相性を出す。設計は Claude Doc「まなびナビ こども16タイプ診断 実装設計書」。
 - ファイル：`scripts/type/data.py`（ものさし4つ・文・16タイプ・文字ごとの文章・相性の文）、`scripts/type/animals.py`（動物16のSVG、kids_art の顔を使う）、`scripts/build_type.py`（ページ生成と `check()`）、`assets/type.js`・`assets/type.css`。`build_shogaku.py` が build_chikara のあとに呼ぶ。
-- ページ：`/type/`（入口・16タイプ一覧）、`/type/{code小文字}.html` 16ページ、`/type/shindan.html`（診断アプリ。公開後も noindex）。計18ページ。
+- ページ：`/type/`（入口・16タイプ一覧）、`/type/{code小文字}.html` 16ページ、`/type/shindan.html`（診断アプリ。noindex）、`/type/pair/{親}-{子}.html` 親子の相性256ページ（シェアのリンク先。noindex・サイトマップに入らない）。計274ページ。
 - 公開：`build_type.py` の `ROBOTS = "index,follow"`（`PUBLIC` はそこから決まる）→ トップページにリンク、サイトマップに入る（shindan.html は noindex なので入らない）。
 - ものさし：G げんき／O おっとり、Y やってみる／M みてから、K こつこつ／W わくわく、H はっきり／A あじわう。なかま4つ（GY たんけん・GM はっけん・OY のびのび・OM じっくり）。
 - 点のつけかた（Python の `data.score` と type.js は同じにする）：+2〜−2、逆の文は符号を逆、「わからない」は数えない。`pct = floor(50 + 25*合計/答えた数 + 0.5)`。50より上は左の文字、下は右の文字、ちょうど50はそのものさしの最初の文（idの末尾0）で決め、それも0なら O/M/K/A。答えが子ども5/8・保護者3/4より少ないものさしがあれば「もう少し」画面。
@@ -178,9 +178,9 @@ python3 scripts/check_update.py       # 公開前チェック（PASS/HOLD/FAIL�
 - `check()` でビルドを止める条件：16タイプ・動物の重複なし・文章の欠け、ものさしごとに8文/4文で半分が逆の文、相性のキー、**NGワード**（`NG`：「障害」「平均」「ふつうは」「偏差値」「IQ」「合格」「劣」「ダメ」など、診断・比較・優劣を思わせる言葉）、16タイプすべてに到達できること、でたらめな答えでの分布が各3〜10%。
 - 16Personalities や MBTI の名前・タイプ名・文字・絵・質問はまねしない。「〜の子供版」とも書かない。医療の診断ではないことを各ページに書く（check_update が確認）。
 - 出典：Wikipedia「Temperament」（Thomas・Chess らのニューヨーク縦断研究と気質の9つの特徴。確認 2026-12-13）。
-- **SNS 用画像**：`assets/type-og/{コード小文字}.png`（16枚）と `index.png`（1200×630）。タイプのページ・入口・診断の画面の og:image（X は summary_large_image）。
+- **SNS 用画像**：`assets/type-og/{コード小文字}.png`（16枚）・`index.png`・`pair/{親}-{子}.png`（親子の相性256枚。見出しは `data.PAIR_HEAD`）、どれも1200×630。それぞれのページの og:image（X は summary_large_image）。
   `/type/` は build のたびに消して作り直すので、画像は assets に置く。**ふだんの build では作らない**。タイプ名・動物の絵・色を変えたら `python3 scripts/make_type_og.py` を手で実行（HTML を Node.js の Playwright で撮り、PIL で256色にして軽くする。書体 M PLUS Rounded 1c はリポジトリに入れず ~/.cache/manabi-fonts に取る）。画像が無いと `check()` が止める。
-- 結果画面のシェア（type.js の `shareBtns`）：画像の見本＋「画像つきで シェア」（navigator.share に PNG ファイル。結果を出したときに `prefetch` しておき、押したらすぐ共有）・「X に ポスト」（intent。URL はタイプのページ）・「LINE で 送る」・「画像を保存」（download）。親子の相性は文章と /type/ のリンクだけ。
+- 結果画面のシェア（type.js の `shareBtns`）：画像の見本＋「画像つきで シェア」（navigator.share に PNG ファイル。結果を出したときに `prefetch` しておき、押したらすぐ共有）・「X に ポスト」（intent。URL はタイプのページ）・「LINE で 送る」・「画像を保存」（download）。親子の相性の画面も同じボタンで、画像は pair/、リンクは /type/pair/{親}-{子}.html。
 
 ## 進み具合（2026-12-11 時点）
 - 済：小学校受験の全国データ（入試情報・校章写真・過去問・偏差値・学校生活・学費・倍率）を収集し公開。

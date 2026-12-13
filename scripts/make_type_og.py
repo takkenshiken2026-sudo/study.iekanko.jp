@@ -1,14 +1,15 @@
 """こども16タイプ診断の SNS 用画像（1200×630 の PNG）を作る。
 - assets/type-og/{コード小文字}.png  タイプごと（16枚）。結果のシェアと、タイプのページの og:image に使う
 - assets/type-og/index.png          入口・診断の画面の og:image
+- assets/type-og/pair/{親}-{子}.png  親子の相性（256枚）。相性のシェアと /type/pair/ のページの og:image に使う
 
 ふだんの build（build_shogaku.py）では作らない。タイプ名・動物の絵・キャッチを変えたときだけ手で実行する:
     python3 scripts/make_type_og.py
 Playwright（Node.js 版・Chromium）で HTML を撮る。書体は M PLUS Rounded 1c（SIL OFL）。リポジトリには入れず、
 環境変数 TYPE_OG_FONTS のフォルダ、なければ ~/.cache/manabi-fonts に置く（無ければ Google Fonts の GitHub から取る）。
 """
-import base64
 import os
+import shutil
 import subprocess
 import sys
 import urllib.request
@@ -31,15 +32,16 @@ def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def font_css():
+def font_css(tmp):
+    """書体を作業フォルダにコピーして、それを読む CSS を返す（HTML と同じフォルダに置く）"""
     os.makedirs(FONT_DIR, exist_ok=True)
     css = []
     for w, name in FONTS.items():
         p = os.path.join(FONT_DIR, name)
         if not os.path.exists(p):
             urllib.request.urlretrieve(FONT_URL + name, p)
-        b64 = base64.b64encode(open(p, "rb").read()).decode()
-        css.append(f"@font-face{{font-family:R;font-weight:{w};src:url(data:font/ttf;base64,{b64})}}")
+        shutil.copy(p, os.path.join(tmp, name))
+        css.append(f"@font-face{{font-family:R;font-weight:{w};src:url({name})}}")
     return "".join(css)
 
 
@@ -100,6 +102,51 @@ body{{background:#fbf8f2}}
 <div class="foot"><span>2歳〜小学1年生・約5分</span><b>まなび<span style="color:#1a8f5a">ナビ</span></b></div></body></html>"""
 
 
+def pair_card(par, ch, fonts):
+    """親子の相性の画像（おうちの方 × お子さん）"""
+    n = sum(a == b for a, b in zip(par, ch))
+
+    def side(code, who, cls):
+        t = D.TYPES[code]
+        g = next(g for g in D.GROUPS if g[0] == code[:2])
+        gc, gs = COLORS[g[2]]
+        return (f'<div class="side {cls}" style="--gc:{gc};--gs:{gs}"><p class="who">{who}</p><div class="cir">{animal(t["animal"], "a")}</div>'
+                f'<p class="pc">{code}</p><p class="pj">{esc(t["ja"])}タイプ</p></div>')
+    pills = []
+    for a, (_, _, l, r, _) in enumerate(D.AXES):
+        nm = (lambda x: l[1] if x == l[0] else r[1])
+        eq = par[a] == ch[a]
+        pills.append(f'<li class="{"eq" if eq else "ne"}">{esc(nm(par[a]))}<i>{"＝" if eq else "×"}</i>{esc(nm(ch[a]))}</li>')
+    head = esc(D.PAIR_HEAD[n]).replace(" ", "<br>", 1) if " " in D.PAIR_HEAD[n] else esc(D.PAIR_HEAD[n])
+    return f"""<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><style>{fonts}{BASE}
+body{{background:#fbf8f2}}
+.top{{position:absolute;left:48px;right:48px;top:30px;display:flex;justify-content:space-between;align-items:center}}
+.brand{{background:#fff;color:#1a8f5a}}
+.logo{{font-size:30px;font-weight:800}} .logo span{{color:#1a8f5a}}
+.side{{position:absolute;top:104px;width:330px;height:400px;border-radius:32px;background:var(--gc);text-align:center;padding-top:18px}}
+.side.l{{left:48px}} .side.r{{right:48px}}
+.who{{font-size:26px;color:#4a4a4a}}
+.cir{{width:200px;height:200px;margin:10px auto 0;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}}
+.cir svg{{width:170px;height:170px;display:block}}
+.pc{{font-size:60px;font-weight:800;letter-spacing:.06em;color:var(--gs);line-height:1.1;margin-top:12px}}
+.pj{{font-size:26px;color:#6b6b6b;font-weight:500}}
+.mid{{position:absolute;left:378px;right:378px;top:120px;text-align:center}}
+.x{{font-size:40px;color:#9a9a9a;font-weight:500}}
+.lab{{font-size:28px;color:#4a4a4a;margin-top:6px}}
+.n{{font-size:120px;font-weight:800;color:#1a8f5a;line-height:1}} .n small{{font-size:52px;color:#9a9a9a}}
+.hd{{font-size:34px;font-weight:800;line-height:1.35;margin-top:22px}}
+.pills{{position:absolute;left:48px;right:48px;top:528px;display:flex;justify-content:center;gap:12px;padding:0}}
+.pills li{{list-style:none;font-size:22px;border-radius:999px;padding:6px 16px;white-space:nowrap}}
+.pills li i{{font-style:normal;margin:0 6px}}
+.pills .eq{{background:#1a8f5a;color:#fff}}
+.pills .ne{{background:#fff;color:#7a52c7;box-shadow:inset 0 0 0 2px #cdb9ef}}
+</style></head><body>
+<div class="top"><p class="brand">こども16タイプ診断・親子の相性</p><p class="logo">まなび<span>ナビ</span></p></div>
+{side(par, "おうちの方", "l")}{side(ch, "お子さん", "r")}
+<div class="mid"><p class="x">×</p><p class="lab">にているところ</p><p class="n">{n}<small> / 4</small></p><p class="hd">{head}</p></div>
+<ul class="pills">{"".join(pills)}</ul></body></html>"""
+
+
 SHOT = """const { chromium } = require('playwright');
 (async () => {
   const [dir, ...names] = process.argv.slice(1);
@@ -116,23 +163,27 @@ SHOT = """const { chromium } = require('playwright');
 
 
 def main():
-    import shutil
     import tempfile
-    os.makedirs(OUT, exist_ok=True)
-    fonts = font_css()
-    jobs = [(c.lower(), card(c, fonts)) for c in sorted(D.TYPES)] + [("index", index_card(fonts))]
+    os.makedirs(os.path.join(OUT, "pair"), exist_ok=True)
     tmp = tempfile.mkdtemp()
-    for name, html in jobs:
-        with open(os.path.join(tmp, name + ".html"), "w", encoding="utf-8") as fp:
+    fonts = font_css(tmp)
+    codes = sorted(D.TYPES)
+    jobs = [(c.lower(), card(c, fonts)) for c in codes] + [("index", index_card(fonts))]
+    jobs += [(f"pair/{p.lower()}-{c.lower()}", pair_card(p, c, fonts)) for p in codes for c in codes]
+    names = []
+    for name, html in jobs:  # 作業フォルダには平らな名前で置く（書体と同じフォルダ）
+        flat = name.replace("/", "__")
+        names.append(flat)
+        with open(os.path.join(tmp, flat + ".html"), "w", encoding="utf-8") as fp:
             fp.write(html)
     # Playwright は Node.js 版を使う（require('playwright') が使える環境で実行する）
-    subprocess.run(["node", "-e", SHOT, tmp] + [n for n, _ in jobs], check=True)
+    subprocess.run(["node", "-e", SHOT, tmp] + names, check=True)
     from PIL import Image
-    for name, _ in jobs:  # 色数をへらして軽くする（見た目はほぼ同じ）
-        Image.open(os.path.join(tmp, name + ".png")).convert("RGB").quantize(
+    for (name, _), flat in zip(jobs, names):  # 色数をへらして軽くする（見た目はほぼ同じ）
+        Image.open(os.path.join(tmp, flat + ".png")).convert("RGB").quantize(
             colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(os.path.join(OUT, name + ".png"), optimize=True)
     shutil.rmtree(tmp)
-    print(f"{len(jobs)}枚 → {os.path.relpath(OUT, ROOT)}/")
+    print(f"{len(jobs)}枚 → {os.path.relpath(OUT, ROOT)}/（タイプ16・入口1・親子の相性{len(codes) ** 2}）")
 
 
 if __name__ == "__main__":

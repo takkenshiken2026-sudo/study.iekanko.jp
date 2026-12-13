@@ -30,6 +30,22 @@ OG_DIR = "/assets/type-og/"  # SNS 用画像（scripts/make_type_og.py で作る
 
 def og(code=None):
     return f"{OG_DIR}{code.lower() if code else 'index'}.png"
+
+
+def pair_key(par, ch):
+    return f"{par.lower()}-{ch.lower()}"
+
+
+def pair_og(par, ch):
+    return f"{OG_DIR}pair/{pair_key(par, ch)}.png"
+
+
+def pair_path(par, ch):
+    return f"/type/pair/{pair_key(par, ch)}.html"
+
+
+def same_count(par, ch):
+    return sum(a == b for a, b in zip(par, ch))
 SOURCES = [("Temperament（Wikipedia 英語版）", "https://en.wikipedia.org/wiki/Temperament", "2026-12-13")]
 NG = ["障害", "障がい", "平均", "ふつうは", "普通は", "偏差値", "IQ", "合格", "劣", "悪い子", "ダメ"]
 
@@ -62,7 +78,8 @@ def check():
             assert any(q["id"].endswith(f"{a}0") and q["sign"] > 0 for q in mine)
     for a, (key, _, l, r, _) in enumerate(D.AXES):
         assert sorted(D.PAIR[a]) == sorted([l[0] + l[0], r[0] + r[0], l[0] + r[0], r[0] + l[0]])
-    texts = json.dumps([D.TYPES, D.LETTERS, D.PAIR, D.PAIR_SUM, D.Q, D.PQ, D.LIFE, D.LIKES], ensure_ascii=False)
+    assert len(D.PAIR_HEAD) == 5 and len(D.PAIR_SUM) == 5
+    texts = json.dumps([D.TYPES, D.LETTERS, D.PAIR, D.PAIR_SUM, D.PAIR_HEAD, D.Q, D.PQ, D.LIFE, D.LIKES], ensure_ascii=False)
     for w in NG:
         assert w not in texts, f"使わない言葉「{w}」"
     # 16タイプすべてに届くこと（全部の答えを ±1 にしたとき）
@@ -80,7 +97,8 @@ def check():
         cnt[c] = cnt.get(c, 0) + 1
     bad = {c: n for c, n in cnt.items() if not 300 <= n <= 1000}
     assert not bad and len(cnt) == 16, f"タイプのかたより {bad}"
-    miss = [og(c) for c in [None] + sorted(D.TYPES) if not os.path.exists(os.path.join(ROOT, og(c).lstrip("/")))]
+    imgs = [og(c) for c in [None] + sorted(D.TYPES)] + [pair_og(a, b) for a in sorted(D.TYPES) for b in sorted(D.TYPES)]
+    miss = [x for x in imgs if not os.path.exists(os.path.join(ROOT, x.lstrip("/")))]
     assert not miss, f"SNS 用画像が無い（python3 scripts/make_type_og.py で作る）: {miss}"
     return cnt
 
@@ -115,15 +133,16 @@ def app_data():
         "groups": [{"head": h, "name": n, "cls": c, "catch": t} for h, n, c, t in D.GROUPS],
         "types": {k: {"name": t["name"], "ja": t["ja"], "catch": t["catch"], "strengths": t["strengths"], "plays": t["plays"],
                       "svg": animal(t["animal"])} for k, t in sorted(D.TYPES.items())},
-        "og": OG_DIR, "letters": D.LETTERS, "pair": D.PAIR, "pairSum": D.PAIR_SUM, "note": D.NOTE, "recs": recs(),
+        "og": OG_DIR, "letters": D.LETTERS, "pair": D.PAIR, "pairSum": D.PAIR_SUM, "pairHead": D.PAIR_HEAD, "note": D.NOTE, "recs": recs(),
     }
 
 
-def hero(code, h="h1", small=False):
+def hero(code, h="h1", small=False, label=""):
     t, g = D.TYPES[code], group_of(code)
     tag = f'<{h} class="tname">{esc(t["name"])}</{h}>'
+    who = f'<p class="twho">{esc(label)}</p>' if label else ""
     return (f'<div class="thero {g[2]}{" sm" if small else ""}"><div class="tani">{animal(t["animal"])}</div>'
-            f'<div class="tinfo"><p class="tcode">{code}<span>{esc(g[1])}</span></p>{tag}<p class="tja">{esc(t["ja"])}タイプ</p>'
+            f'<div class="tinfo">{who}<p class="tcode">{code}<span>{esc(g[1])}</span></p>{tag}<p class="tja">{esc(t["ja"])}タイプ</p>'
             f'<p class="tcatch">{esc(t["catch"])}</p></div></div>')
 
 
@@ -163,6 +182,30 @@ def type_page(code):
     desc = f'こども16タイプ診断の{code}「{t["name"]}」タイプ。{t["catch"]}。強み・関わり方のコツ・声かけの言いかえ・学び方のヒント。'
     crumbs = [("ホーム", "/"), ("こども16タイプ診断", "/type/"), (f"{code} {t['name']}", path)]
     write(path, bt.page(title, desc, path, body, crumbs, robots=ROBOTS, og=og(code), head=HEAD))
+
+
+def pair_page(par, ch):
+    """親子の相性のページ（256通り）。結果をシェアしたときのリンク先で、画像（og:image）を付ける。noindex"""
+    tp, tc = D.TYPES[par], D.TYPES[ch]
+    path, n = pair_path(par, ch), same_count(par, ch)
+    rows = []
+    for a, (_, name, l, r, _) in enumerate(D.AXES):
+        pc, cc = par[a], ch[a]
+        nm = (lambda x: l[1] if x == l[0] else r[1])
+        rows.append(f'<li class="{"eq" if pc == cc else "ne"}"><p class="tpair-h"><span>{esc(name)}</span><b>{"にている" if pc == cc else "ちがう"}</b></p>'
+                    f'<p class="tpair-l">おうちの方 <b>{pc} {esc(nm(pc))}</b>　お子さん <b>{cc} {esc(nm(cc))}</b></p><p>{esc(D.PAIR[a][pc + cc])}</p></li>')
+    body = (f'<h1>親子の相性：{par}（{esc(tp["ja"])}）× {ch}（{esc(tc["ja"])}）</h1>'
+            f'<div class="tduo">{hero(par, "p", True, "おうちの方")}{hero(ch, "p", True, "お子さん")}</div>'
+            f'<div class="tcard tsum"><p class="tsum-n">{esc(D.PAIR_HEAD[n])}（にているところ {n} / 4）</p><p>{esc(D.PAIR_SUM[n])}</p></div>'
+            f'<h2>ものさしごとの にている・ちがう</h2><ul class="tpairs">{"".join(rows)}</ul>'
+            f'<p class="tstart"><a class="tbtn" href="/type/shindan.html">うちの親子も診断してみる（約5分）</a></p>'
+            f'<ul class="tlist"><li><a href="/type/{par.lower()}.html">{par}「{esc(tp["name"])}」タイプの解説</a></li>'
+            f'<li><a href="/type/{ch.lower()}.html">{ch}「{esc(tc["name"])}」タイプの解説</a></li></ul>'
+            f'<p class="tnote">{esc(D.NOTE)}</p><p class="small"><a href="/type/">こども16タイプ診断のトップへ</a></p>')
+    title = f'親子の相性 {par}×{ch}（{tp["ja"]}×{tc["ja"]}）｜こども16タイプ診断｜まなびナビ'
+    desc = f'こども16タイプ診断の親子の相性。おうちの方 {par}（{tp["ja"]}）× お子さん {ch}（{tc["ja"]}）は「{D.PAIR_HEAD[n]}」。にているところ・ちがうところと関わり方のコツ。'
+    crumbs = [("ホーム", "/"), ("こども16タイプ診断", "/type/"), (f"親子の相性 {par}×{ch}", path)]
+    write(path, bt.page(title, desc, path, body, crumbs, robots="noindex,follow", og=pair_og(par, ch), head=HEAD))
 
 
 def index_page():
@@ -216,6 +259,9 @@ def build():
     app_page()
     for code in sorted(D.TYPES):
         type_page(code)
+    for par in sorted(D.TYPES):
+        for ch in sorted(D.TYPES):
+            pair_page(par, ch)
     lo, hi = min(cnt.values()), max(cnt.values())
     print(f"こども16タイプ診断 {len(WRITTEN)}ページ（{ROBOTS}）・でたらめな答えのタイプ分布 {lo / 100:.1f}〜{hi / 100:.1f}%")
     return WRITTEN
