@@ -5,6 +5,7 @@ WHO の指針（2019）は1歳の子どもに座ったままの画面の時間�
 """
 import random
 from draw import svg, choices, icon_in
+from icons import use
 from common import uniq_problems, peek, mirror, scene
 
 COUNT = 10
@@ -111,7 +112,9 @@ def _kakurenbo(rng):
 # ---------- なきごえ・おと：音のことばの なかま ----------
 NAKIGOE = [s for s in SOUNDS if s[0] in ("いぬ", "ねこ", "とり")]
 NORIMONO_OTO = [s for s in SOUNDS if s[0] in ("くるま", "でんしゃ", "ひこうき", "ふね")]
-UGOKI = [s for s in SOUNDS if s[0] in ("あめ", "ボール", "ちょうちょ", "さかな", "うさぎ")]
+UGOKI = [s for s in SOUNDS if s[0] in ("ボール", "ちょうちょ", "さかな", "うさぎ")]
+TENKI = [("あめ", "「ザーザー」って ふってくるのは どっち？"), ("たいよう", "「ぽかぽか」って あったかいのは どっち？"),
+         ("ゆきだるま", "「しんしん」って ゆきが ふったら つくるのは どっち？")]
 
 
 def _oto_of(group, kind):
@@ -208,21 +211,80 @@ def _hashiru(rng):
                 svg=svg(body, 220), answer=f"{POS2[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
 
 
+# ---------- 4つめの遊び方 ----------
+# にているけど ちがう（同じなかまの2つから名前で選ぶ）
+NITERU = [("りんご", "いちご"), ("りんご", "トマト"), ("みかん", "りんご"), ("いぬ", "ねこ"), ("うさぎ", "くま"),
+          ("くるま", "でんしゃ"), ("ひこうき", "とり"), ("ボール", "ふうせん"), ("ぼうし", "くつ"), ("バナナ", "みかん")]
+
+
+def _niteru(rng):
+    pair = list(rng.choice(NITERU))
+    t = rng.choice(pair)
+    rng.shuffle(pair)
+    body = choices(10, pair, size=200, draw=icon_in)
+    return dict(type="にているけど ちがう", name=t, read=f"{t}は どっち？ よく みてね。",
+                svg=svg(body, 220), answer=f"{POS2[pair.index(t)]}（{t}）", kind="choice", key=pair.index(t))
+
+
+def _tenki(rng):
+    t, read = rng.choice(TENKI)
+    opts, body = _two(rng, t, ["いぬ", "くるま", "ボール", "りんご", "ほん"])
+    return dict(type="てんきの ことば", read=f"{read} ゆびで さわってね。",
+                svg=svg(body, 220), answer=f"{POS2[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
+
+
+def _futatsu(rng):
+    """おなじ絵が2つ ならんでいるのは どっち？"""
+    a, b, c = rng.sample(NAMES, 3)
+    pairs = [(a, a), (b, c)]
+    rng.shuffle(pairs)
+    def draw(pr, x, y, s):
+        return use(pr[0], x + s * .04, y + s * .28, s * .44) + use(pr[1], x + s * .52, y + s * .28, s * .44)
+    body = choices(10, pairs, size=200, draw=draw)
+    k = pairs.index((a, a))
+    return dict(type="ふたつ おなじ", read="おなじ えが ふたつ ならんでいるのは どっち？ ゆびで さわってね。",
+                svg=svg(body, 220), answer=f"{POS2[k]}（{a}と{a}）", kind="choice", key=k)
+
+
+FOOD_NAMES = ["りんご", "バナナ", "いちご", "みかん", "ぶどう", "おにぎり", "トマト", "すいか", "にんじん", "なす", "だいこん"]
+
+
+def _food_name(rng):
+    t = rng.choice(FOOD_NAMES)
+    opts, body = _two(rng, t, FOOD_NAMES)
+    return dict(type="たべものの なまえ", name=t, read=f"{t}は どっち？ ゆびで さわってね。",
+                svg=svg(body, 220), answer=f"{POS2[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
+
+
+def _onaji_nakama(rng):
+    """うえの えと おなじ なかま（どうぶつ／のりもの）は どっち？"""
+    g1, g2 = (ANIMALS, VEHICLES) if rng.random() < .5 else (VEHICLES, ANIMALS)
+    top, t = rng.sample(g1, 2)
+    other = rng.choice(g2)
+    opts = [t, other]
+    rng.shuffle(opts)
+    body = f'<rect x="230" y="8" width="140" height="140" rx="16" fill="#f6f4ee"/>' + icon_in(top, 240, 18, 120, pad=.1)
+    body += choices(170, opts, size=190, draw=icon_in)
+    word = "どうぶつ" if g1 is ANIMALS else "のりもの"
+    return dict(type="おなじ なかま", read=f"うえの {top}と おなじ {word}の なかまは どっち？",
+                svg=svg(body, 370), answer=f"{POS2[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
+
+
 def _sets():
     def make(seed, plan):
         return lambda: uniq_problems(random.Random(seed), plan)
     # 1セットの中で、聞き方や遊び方を2〜3通りにして、やさしい順に並べる
     return [
         ("namae", "どっちかな", "名前を聞いて指でさわる・くまさんに「ちょうだい」・くさむらで かくれんぼ",
-         make("1sai-namae2", [_namae] * 4 + [_choudai] * 3 + [_kakurenbo] * 3)),
-        ("oto", "なきごえ・おと", "どうぶつの なきごえ・のりものの おと・「ピョンピョン」「ひらひら」などの うごきの ことば",
-         make("1sai-oto2", [_oto_of(NAKIGOE, "なきごえ")] * 3 + [_oto_of(NORIMONO_OTO, "のりものの おと")] * 3 + [_oto_of(UGOKI, "うごきの ことば")] * 4)),
-        ("onaji", "おなじは どっち", "同じ絵をさがす・大きさが ちがっても おなじ・むきが ちがっても おなじ",
-         make("1sai-onaji2", [_onaji] * 4 + [_onaji_size] * 3 + [_onaji_muki] * 3)),
-        ("taberu", "たべもの・せいかつ", "たべものは どっち・くまさんに ごはんを あげる・コップや くつなど 毎日 つかうもの",
-         make("1sai-taberu2", [_taberu] * 3 + [_ageru] * 3 + [_seikatsu] * 4)),
-        ("nakama", "どうぶつ・のりもの", "どうぶつ・のりものは どっち・おそらを とぶのは・うみに いるのは・みちや せんろを はしるのは",
-         make("1sai-nakama2", [_doubutsu] * 3 + [_sora] * 3 + [_mizu] * 2 + [_hashiru] * 2)),
+         make("1sai-namae3", [_namae] * 3 + [_choudai] * 2 + [_niteru] * 2 + [_kakurenbo] * 3)),
+        ("oto", "なきごえ・おと", "どうぶつの なきごえ・のりものの おと・「ピョンピョン」などの うごきの ことば・「ザーザー」「ぽかぽか」などの てんきの ことば",
+         make("1sai-oto3", [_oto_of(NAKIGOE, "なきごえ")] * 3 + [_oto_of(NORIMONO_OTO, "のりものの おと")] * 3 + [_oto_of(UGOKI, "うごきの ことば")] * 2 + [_tenki] * 2)),
+        ("onaji", "おなじは どっち", "同じ絵をさがす・大きさが ちがっても おなじ・むきが ちがっても おなじ・おなじ絵が2つ ならんでいるのは",
+         make("1sai-onaji3", [_onaji] * 3 + [_onaji_size] * 2 + [_futatsu] * 2 + [_onaji_muki] * 3)),
+        ("taberu", "たべもの・せいかつ", "たべものは どっち・くまさんに ごはんを あげる・たべものの なまえ・コップや くつなど 毎日 つかうもの",
+         make("1sai-taberu3", [_taberu] * 3 + [_ageru] * 2 + [_food_name] * 2 + [_seikatsu] * 3)),
+        ("nakama", "どうぶつ・のりもの", "どうぶつ・のりものは どっち・うえと おなじ なかま・おそらを とぶのは・うみに いるのは・みちや せんろを はしるのは",
+         make("1sai-nakama3", [_doubutsu] * 3 + [_onaji_nakama] * 2 + [_sora] * 2 + [_mizu] * 1 + [_hashiru] * 2)),
     ]
 
 

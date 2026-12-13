@@ -280,23 +280,97 @@ def _kakure(rng):
                 svg=svg(body, 190), answer=f"{POS3[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
 
 
+# ---------- 2歳の5つめの遊び方 ----------
+def _onaji_iro(rng):
+    """うえの まると おなじ いろの ものは どれ？"""
+    c = rng.choice(["あか", "きいろ"])
+    t = rng.choice(COLOR_OF[c])
+    others = [n for k, ns in COLOR_OF.items() if k not in (c, "オレンジ") for n in ns]
+    opts = [t] + rng.sample(others, 2)
+    rng.shuffle(opts)
+    body = area(240, 6, 120, 120) + color_in(c, 250, 16, 100) + choices(146, opts, size=160, draw=icon_in)
+    return dict(type="おなじ いろの もの", read="うえの まると おなじ いろの ものは どれ？ ゆびで さわってね。",
+                svg=svg(body, 316), answer=f"{POS3[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
+
+
+def _tsumiki(n, x, y, s, col):
+    """つみきを n こ つみあげる（下から）"""
+    h = s * .14
+    return "".join(f'<rect x="{x + s * .3:.1f}" y="{y + s - 8 - (i + 1) * h:.1f}" width="{s * .4:.1f}" height="{h - 2:.1f}" rx="3" fill="{col}" stroke="#333" stroke-width="2.5"/>' for i in range(n))
+
+
+def _takai(rng):
+    a, b = rng.choice([(2, 6), (3, 6), (1, 5), (2, 5)])
+    ns = [a, b]
+    rng.shuffle(ns)
+    tall = rng.random() < .5
+    cols = rng.sample(["#e5484d", "#0090ff", "#46a758", "#ffd60a"], 2)
+    body = choices(10, list(zip(ns, cols)), size=200, draw=lambda nc, x, y, sz: _tsumiki(nc[0], x, y, sz, nc[1]))
+    w = "たかい" if tall else "ひくい"
+    k = ns.index(max(ns) if tall else min(ns))
+    return dict(type="たかい・ひくい", read=f"つみきを つんだよ。{w}のは どっち？ ゆびで さわってね。",
+                svg=svg(body, 220), answer=f"{POS2[k]}（{w}ほう）", kind="choice", key=k)
+
+
+NAKI3 = [("いぬ", "「ワンワン」"), ("ねこ", "「ニャー」"), ("とり", "「ピヨピヨ」"), ("くるま", "「ブーブー」"), ("でんしゃ", "「ガタンゴトン」"), ("ひこうき", "「ブーン」")]
+
+
+def _naki3(rng):
+    t, w = rng.choice(NAKI3)
+    opts = [t] + rng.sample([n for n, _ in NAKI3 if n != t], 2)
+    rng.shuffle(opts)
+    body = choices(10, opts, size=160, draw=icon_in)
+    return dict(type="なきごえ", read=f"{w}は どれ？ ゆびで さわってね。",
+                svg=svg(body, 180), answer=f"{POS3[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
+
+
+def _onaji_nakama(rng):
+    g = rng.choice(["たべもの", "どうぶつ", "のりもの"])
+    top, t = rng.sample(GROUPS[g], 2)
+    opts = [t] + [rng.choice(GROUPS[k]) for k in rng.sample([k for k in GROUPS if k != g], 2)]
+    rng.shuffle(opts)
+    body = area(240, 6, 120, 120) + icon_in(top, 245, 11, 110, pad=.08) + choices(146, opts, size=160, draw=icon_in)
+    return dict(type="おなじ なかま", read=f"うえの {top}と おなじ なかまは どれ？ ゆびで さわってね。",
+                svg=svg(body, 316), answer=f"{POS3[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
+
+
+def _mittsu(rng):
+    name = rng.choice(["りんご", "いちご", "みかん", "ボール", "さかな", "はな", "ほし"])
+    ns = [1, 2, 3]
+    rng.shuffle(ns)
+    body = choices(10, ns, size=160, draw=lambda n, x, y, s: _pic_many(name, n, x, y, s))
+    return dict(type="みっつ", read=f"{name}が みっつ あるのは どれ？ 「いち、に、さん」って かぞえてみよう。",
+                svg=svg(body, 180), answer=f"{POS3[ns.index(3)]}（3こ）", kind="choice", key=ns.index(3))
+
+
+def _niteru_kage(rng):
+    """どうぶつどうしの かげ（耳や しっぽの ちがいを 見る）"""
+    pool = ["いぬ", "ねこ", "うさぎ", "くま", "とり"]
+    t = rng.choice(pool)
+    opts = [t] + rng.sample([x for x in pool if x != t], 2)
+    rng.shuffle(opts)
+    body = SIL + area(230, 8, 140, 140) + silhouette(use(t, 245, 20, 110)) + choices(170, opts, size=150, draw=icon_in)
+    return dict(type="にている かげ", name=t, read="どうぶつの かげだよ。どの どうぶつかな？ みみの かたちを よく みてね。",
+                svg=svg(body, 330), answer=f"{POS3[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
+
+
 def _sets():
     def make(seed, plan):
         return lambda: uniq_problems(random.Random(seed), plan)
     # 1セットの中で、聞き方や遊び方を3通りほどにして、やさしい順に並べる
     return [
-        ("iro", "いろ", "あか・あお・きいろ・みどりの まる・あかい もの・「あかい さんかく」のように いろと かたちを あわせて",
-         make("2sai-iro2", [_iro_maru] * 3 + [_iro_mono] * 3 + [_iro_katachi] * 4)),
-        ("ookisa", "おおきい・ちいさい", "おおきい・ちいさい・ながい・みじかい・3つの中で いちばん おおきい／ちいさい",
-         make("2sai-ookisa2", [_ookii] * 4 + [_nagai] * 3 + [_ichiban] * 3)),
-        ("namae", "なまえ・かたち", "名前・まる・しかく・さんかく・まるい もの・あめの ひに つかう ものなど",
-         make("2sai-namae2", [_namae] * 3 + [_katachi] * 3 + [_marui] * 2 + [_tsukau] * 2)),
-        ("nakama", "なかま", "たべもの・どうぶつ・のりもの・みにつける もの・おそらや うみに いるもの・なかまはずれ",
-         make("2sai-nakama2", [_nakama] * 4 + [_mini] * 2 + [_doko] * 2 + [_hazure] * 2)),
-        ("kazu", "ひとつ・ふたつ", "ひとつ・ふたつ・たくさん あるのは どっち・うえと おなじ かず",
-         make("2sai-kazu2", [_ikutsu] * 4 + [_takusan] * 3 + [_onaji_kazu] * 3)),
-        ("kage", "かげ", "かげから え・えから かげ・くさむらに かくれた え",
-         make("2sai-kage2", [_kage] * 4 + [_kage_rev] * 3 + [_kakure] * 3)),
+        ("iro", "いろ", "あか・あお・きいろ・みどりの まる・あかい もの・うえと おなじ いろの もの・「あかい さんかく」のように いろと かたちを あわせて",
+         make("2sai-iro3", [_iro_maru] * 2 + [_iro_mono] * 2 + [_onaji_iro] * 3 + [_iro_katachi] * 3)),
+        ("ookisa", "おおきい・ちいさい", "おおきい・ちいさい・ながい・みじかい・つみきの たかい・ひくい・3つの中で いちばん おおきい／ちいさい",
+         make("2sai-ookisa3", [_ookii] * 3 + [_nagai] * 2 + [_takai] * 2 + [_ichiban] * 3)),
+        ("namae", "なまえ・かたち", "名前・「ワンワン」は どれ・まる・しかく・さんかく・まるい もの・あめの ひに つかう ものなど",
+         make("2sai-namae3", [_namae] * 2 + [_naki3] * 2 + [_katachi] * 2 + [_marui] * 2 + [_tsukau] * 2)),
+        ("nakama", "なかま", "たべもの・どうぶつ・のりもの・うえと おなじ なかま・みにつける もの・おそらや うみに いるもの・なかまはずれ",
+         make("2sai-nakama3", [_nakama] * 3 + [_onaji_nakama] * 2 + [_mini] * 1 + [_doko] * 2 + [_hazure] * 2)),
+        ("kazu", "ひとつ・ふたつ", "ひとつ・ふたつ・みっつ・たくさん あるのは どっち・うえと おなじ かず",
+         make("2sai-kazu3", [_ikutsu] * 3 + [_takusan] * 2 + [_mittsu] * 2 + [_onaji_kazu] * 3)),
+        ("kage", "かげ", "かげから え・えから かげ・どうぶつどうしの にている かげ・くさむらに かくれた え",
+         make("2sai-kage3", [_kage] * 3 + [_kage_rev] * 2 + [_niteru_kage] * 2 + [_kakure] * 3)),
     ]
 
 
