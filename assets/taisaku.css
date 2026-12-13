@@ -375,3 +375,18 @@ svg.fig rect.hitpad{fill:transparent;stroke:none;pointer-events:all}
   .drill.single svg.fig{max-height:34vh}
   .focusnav{padding-top:10px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
 }
+/* ===== 小さい子むけの作り直し（2026-12） ===== */
+/* えらぶ絵を大きなカードに（taisaku.js が svg に .big をつけて並べ直す）。わくの線は大きくしても太くしない */
+svg.fig.big g.opt rect.frame{vector-effect:non-scaling-stroke;stroke-width:2.5}
+.drill.single svg.fig.big g.opt.sel rect.frame{stroke-width:5}
+.drill.single .ctrl button[hidden]{display:none}
+/* 正解するまでの帯：まえへ・つぎへ は左右のはしに小さな丸 */
+.focusnav.checking{justify-content:space-between}
+.focusnav.checking .next{margin-left:auto}
+/* おうちの方の設定は、ページの下のほうに小さく */
+.opts{margin:22px 0 4px;align-items:center}
+.opts .optl{font-size:.78rem;color:#8a8577;margin-right:2px}
+/* ✕：1回目で「やめる？」、もう1回で一覧へ */
+.qtop .quit{transition:width .15s,background .15s}
+.qtop .quit.arm{width:auto;padding:0 16px 0 12px;gap:4px;background:#e5484d;color:#fff;border-radius:24px}
+.qtop .quit.arm::after{content:"やめる？";font-size:1rem;font-weight:800;white-space:nowrap}

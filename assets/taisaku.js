@@ -466,8 +466,64 @@
     opts.forEach((g, i) => tapable(g, opts.length === 2 ? ['ひだり', 'みぎ'][i] : i === 0 ? 'いちばん ひだり' : i === opts.length - 1 ? 'いちばん みぎ' : `ひだりから ${i + 1}ばんめ`));
     svg.querySelectorAll('rect.box').forEach((b, i) => tapable(b, `しかく ${i + 1}`));
     svg.querySelectorAll('rect.cell').forEach(b => tapable(b, `うえから ${+b.dataset.r + 1}だんめ、ひだりから ${+b.dataset.c + 1}ばんめの マス`));
+    // 小さい子（1歳〜年中）の1もんずつ画面：横1列の えらぶ絵を、画面の幅いっぱいの大きなカードに並べ直す（4つなら 2×2）。
+    // 「ひだりから〜ばんめ」など並び順が問題の中身のときは並べ直さない。印刷するときは もとの並びにもどす
+    const POSW = /ひだり|みぎ|左|右|ばんめ|番目|まんなか|真ん中|となり|隣|じゅんばん|順番|ならん|並ん/;
+    const bigChoices = () => {
+      if (!(one && CFG.young && kind === 'choice' && opts.length >= 2 && opts.length <= 6)) return false;
+      if (POSW.test(readText(q)) || opts.some(g => g.parentNode !== svg || g.getAttribute('transform'))) return false;
+      const vb = svg.viewBox.baseVal, VB0 = svg.getAttribute('viewBox');
+      const sr = svg.getBoundingClientRect(); if (!sr.width) return false;
+      const B = opts.map(g => g.getBBox());
+      const top0 = Math.min(...B.map(b => b.y));
+      if (B.some(b => Math.abs(b.y - top0) > 3)) return false;  // 横1列のときだけ
+      // えらぶ絵より下や横に、ほかの絵があるときは並べ直さない
+      const inv = svg.getScreenCTM().inverse();
+      let above = vb.y;
+      for (const n of svg.children) {
+        if (opts.includes(n) || /^(defs|style|title|desc)$/i.test(n.tagName) || !n.getBBox) continue;
+        const b = n.getBBox(); if (!b.width && !b.height) continue;
+        const m = inv.multiply(n.getScreenCTM());
+        const ys = [[b.x, b.y], [b.x + b.width, b.y + b.height], [b.x, b.y + b.height], [b.x + b.width, b.y]].map(([x, y]) => m.b * x + m.d * y + m.f);
+        const bottom = Math.max(...ys);
+        if (bottom > top0 + 2) return false;
+        above = Math.max(above, bottom);
+      }
+      const k = opts.length;
+      const cw = Math.max(...B.map(b => b.width)), ch = Math.max(...B.map(b => b.height));
+      const W = vb.width, M = 20, G = 24, y0 = above > vb.y ? above + 22 : vb.y + 8;
+      // 画面の高さに入る大きさまで（下の帯にかくれないように）。2列・3列・1列（横1列のまま）のうち、いちばん大きくなる並べ方にする
+      const u = W / sr.width, nav = root.querySelector('.focusnav');
+      const availPx = innerHeight - (sr.top + scrollY) - (nav ? nav.getBoundingClientRect().height : 90) - 24;
+      const fit = c => { const r = Math.ceil(k / c); return Math.min((W - 2 * M - (c - 1) * G) / (c * cw), (availPx * u - (y0 - vb.y) - (r - 1) * G - 10) / (r * ch), 3); };
+      let cols = k, s = fit(k);
+      for (const c of [2, 3]) if (c < k && fit(c) > s * 1.05) { cols = c; s = fit(c); }
+      const rows = Math.ceil(k / cols);
+      if (!(s >= 1.12)) return false;
+      const cell = [cw * s, ch * s];
+      const lay = opts.map((g, i) => {
+        const r = Math.floor(i / cols), c = i % cols, inRow = r === rows - 1 ? k - r * cols : cols;
+        const x0 = vb.x + (W - (inRow * cell[0] + (inRow - 1) * G)) / 2;
+        const b = B[i];
+        const tx = x0 + c * (cell[0] + G) + (cell[0] - b.width * s) / 2 - b.x * s;
+        const ty = y0 + r * (cell[1] + G) + (cell[1] - b.height * s) / 2 - b.y * s;
+        const w = el('g', { class: 'lay' }); g.before(w); w.appendChild(g);
+        g._s = s;
+        // 見えない押せる場所：となりとの すき間の半分まで
+        const p = G / 2 / s;
+        g.appendChild(el('rect', { class: 'hitpad', x: b.x - p, y: b.y - p, width: b.width + 2 * p, height: b.height + 2 * p }));
+        g.setAttribute('aria-label', k === 4 && cols === 2 ? ['ひだり うえ', 'みぎ うえ', 'ひだり した', 'みぎ した'][i] : rows > 1 ? `${r ? 'した' : 'うえ'}の だんの ひだりから ${c + 1}ばんめ` : g.getAttribute('aria-label'));
+        return [w, `translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${s.toFixed(3)})`];
+      });
+      const VB1 = `${vb.x} ${vb.y} ${W} ${(y0 - vb.y + rows * cell[1] + (rows - 1) * G + 10).toFixed(1)}`;
+      const apply = on => { lay.forEach(([w, t]) => (on ? w.setAttribute('transform', t) : w.removeAttribute('transform'))); svg.setAttribute('viewBox', on ? VB1 : VB0); svg.classList.toggle('big', on); };
+      apply(true);
+      addEventListener('beforeprint', () => apply(false)); addEventListener('afterprint', () => apply(true));
+      return true;
+    };
+    const big = bigChoices();
     // えらぶ絵・文：細い線や1行の文は、押せるところが うすくなる。となりの えらぶところとの すき間の半分まで、見えない押せる場所を広げる
-    if (kind === 'choice' && opts.length) {
+    if (kind === 'choice' && opts.length && !big) {
       const vb = svg.viewBox.baseVal, PAD = 44;
       const bb = opts.map(g => { const r = g.querySelector('rect'); return r ? { x: +r.getAttribute('x'), y: +r.getAttribute('y'), w: +r.getAttribute('width'), h: +r.getAttribute('height') } : null; });
       opts.forEach((g, i) => {
@@ -491,7 +547,9 @@
         svg.querySelectorAll('.mark').forEach(m => m.remove());
         const r = g.querySelector('rect');
         const x = +r.getAttribute('x'), y = +r.getAttribute('y'), w = +r.getAttribute('width'), hh = +r.getAttribute('height');
-        svg.appendChild(el('ellipse', { class: 'mark', cx: x + w / 2, cy: y + hh / 2, rx: w * .46, ry: Math.min(w, hh) * .46 }));
+        const mk = el('ellipse', { class: 'mark', cx: x + w / 2, cy: y + hh / 2, rx: w * .46, ry: Math.min(w, hh) * .46 });
+        if (g._s) mk.style.strokeWidth = (5 / g._s).toFixed(2);  // 大きくした絵の中でも、○の線の太さはほかと同じに
+        (g._s ? g.parentNode : svg).appendChild(mk);
         svg.querySelectorAll('g.opt.sel').forEach(o => o.classList.remove('sel')); g.classList.add('sel');
         sel = +g.dataset.i; say(''); if (one) SFX.tap();
         // 年少：○をつけたらすぐ答え合わせ（続けて押してもまちがえないよう、少しのあいだ受けつけない）
@@ -575,7 +633,7 @@
     }
 
     const check = q.querySelector('button.check');
-    if (CFG.auto && kind === 'choice') check.hidden = true;
+    if (CFG.auto && kind === 'choice') { check.hidden = true; if (one) clear.hidden = true; }  // すぐ答え合わせ：ちがう絵をおせば、えらび直せる
     check.addEventListener('click', () => {
       if (kind === 'choice') {
         if (sel === null) return say('絵をタップして、○をつけてね');
@@ -628,7 +686,22 @@
     toggle('こうかおん', SND, true);
     const autoOn = () => canSpeak && store.get('manabi-autoread', CFG.young);
     if (canSpeak) toggle('ひらいたら よむ', 'manabi-autoread', CFG.young);
-    nav.before(opts);
+    // おうちの方の設定は、子どもがさわる問題の画面からはずして、下の「保護者の方へ」のあとに置く
+    opts.prepend(h('span', 'optl', 'おうちの方の設定'));
+    const kai = root.querySelector('details.kaisetsu');
+    if (kai) kai.after(opts); else done.after(opts);
+    // 小さい子：✕（やめる）は、まちがえて押しても すぐには出ない。1回目で「やめる？」、もう1回で一覧へ
+    const quit = top.querySelector('.quit');
+    if (quit && CFG.young) {
+      let armT = 0;
+      const disarm = () => { clearTimeout(armT); quit.classList.remove('arm'); };
+      quit.addEventListener('click', e => {
+        if (quit.classList.contains('arm')) return;
+        e.preventDefault(); quit.classList.add('arm');
+        armT = setTimeout(disarm, 3000);
+      });
+      root.addEventListener('pointerdown', e => { if (!quit.contains(e.target)) disarm(); });
+    }
     const paint = () => {
       const run = runOf(SET);
       [...top.querySelectorAll('.bar a')].forEach((d, j) => d.classList.toggle('ok', run.includes(j)));
@@ -644,10 +717,13 @@
       // やりなおす（けす）も帯へ。小さいスマホでも、いつも見える場所に
       const clr = qs[0].querySelector('button.clear');
       if (clr && !clr.hidden) { clr.setAttribute('aria-label', clr.textContent.trim()); chk.before(clr); }
-      next.setAttribute('aria-label', next.textContent.trim());
-      const upd = () => nav.classList.toggle('checking', !qs[0]._solved);
-      upd(); qs[0].addEventListener('solved', upd);
     }
+    // 正解するまでは、まえへ・つぎへ は矢印だけの小さな丸いボタン（大きなボタンを押して とばしてしまわないように）。
+    // 正解したら「つぎへ」が大きな緑のボタンになる
+    next.setAttribute('aria-label', next.textContent.trim());
+    const pv = nav.querySelector('.prev'); if (pv) pv.setAttribute('aria-label', pv.textContent.trim());
+    const upd = () => nav.classList.toggle('checking', !qs[0]._solved);
+    upd(); qs[0].addEventListener('solved', upd);
     if (viaNav) { qs[0].classList.add('enter'); if (autoOn()) setTimeout(() => qs[0]._read(), 350); }
     if (next.tagName === 'BUTTON') next.addEventListener('click', () => {
       stopSpeak();
