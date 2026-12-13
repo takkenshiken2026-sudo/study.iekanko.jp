@@ -126,3 +126,25 @@
 .tpairs .ne .tpair-h b{color:#7a52c7}
 .tpair-l{font-size:.9rem}
 @media print{.tsharebox,.tshare,.tnav,.tpairbox{display:none}}
+/* くわしい解説 */
+.tbar-d{font-size:.88rem;color:var(--ink);margin:2px 0 0;line-height:1.7}
+.th3{font-size:1rem;margin:16px 0 6px;color:var(--main)}
+.tplay{list-style:none;padding:0;display:grid;gap:8px;margin:0}
+.tplay li{background:var(--card);border-radius:14px;padding:10px 14px}
+.tplay b{display:block}
+.tplay span{font-size:.9rem;color:var(--muted)}
+.tnow{background:#fff7e6}
+.tnow-h{font-weight:800;color:#b5600b;margin:0 0 4px}
+.tnow p{margin:4px 0}
+.tages{list-style:none;padding:0;display:grid;gap:8px}
+.tages li{background:var(--card);border-radius:14px;padding:10px 14px}
+.tages b{display:block;color:#b5600b}
+.tcases{display:grid;gap:8px}
+.tcase{background:var(--card);border-radius:14px;padding:0 14px}
+.tcase summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tcase summary::-webkit-details-marker{display:none}
+.tcase summary::after{content:"＋";color:var(--main);font-weight:800;flex:none}
+.tcase[open] summary::after{content:"−"}
+.tcase p{margin:0 0 10px}
+.tcase p b{display:block;font-size:.82rem;color:var(--muted)}
+.tcase-d b{color:var(--main)!important}

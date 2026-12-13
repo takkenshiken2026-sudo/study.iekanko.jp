@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts", "type"))
 import build_taisaku as bt  # noqa: E402
 import site_ui as icons  # noqa: E402
 import data as D  # noqa: E402
+import detail as X  # noqa: E402
 from animals import animal, ANIMALS  # noqa: E402
 
 esc = bt.esc
@@ -68,7 +69,15 @@ def check():
     for k, t in D.TYPES.items():
         for f in ("name", "ja", "catch"):
             assert t[f], (k, f)
-        assert len(t["strengths"]) == 3 and len(t["plays"]) == 3, k
+        assert len(t["strengths"]) == 3, k
+    assert sorted(X.DETAIL) == sorted(codes), "くわしい解説が16タイプそろっていない"
+    for k, d in X.DETAIL.items():
+        need = {"about": 2, "play": 4, "learn": 3, "env": 3, "ages": 3, "cases": 5, "watch": 3}
+        for f, n in need.items():
+            assert len(d[f]) == n and all(d[f]), (k, f)
+        assert all(len(x) == 2 and all(x) for x in d["play"]) and all(len(x) == 3 and all(x) for x in d["cases"]), k
+    assert sorted(X.DEG) == sorted("GOYMKWHA") and len(X.BAL) == 4
+    assert sorted(X.AGE_STAGE) == sorted(a for a, _ in D.AGES) and len(X.STAGE_NAME) == 3
     assert sorted(D.LETTERS) == sorted("GOYMKWHA")
     for qs, n in ((D.Q, 8), (D.PQ, 4)):
         assert len({q["id"] for q in qs}) == len(qs)
@@ -79,7 +88,7 @@ def check():
     for a, (key, _, l, r, _) in enumerate(D.AXES):
         assert sorted(D.PAIR[a]) == sorted([l[0] + l[0], r[0] + r[0], l[0] + r[0], r[0] + l[0]])
     assert len(D.PAIR_HEAD) == 5 and len(D.PAIR_SUM) == 5
-    texts = json.dumps([D.TYPES, D.LETTERS, D.PAIR, D.PAIR_SUM, D.PAIR_HEAD, D.Q, D.PQ, D.LIFE, D.LIKES], ensure_ascii=False)
+    texts = json.dumps([D.TYPES, X.DETAIL, X.DEG, X.BAL, X.STAGE_NAME, D.LETTERS, D.PAIR, D.PAIR_SUM, D.PAIR_HEAD, D.Q, D.PQ, D.LIFE, D.LIKES], ensure_ascii=False)
     for w in NG:
         assert w not in texts, f"使わない言葉「{w}」"
     # 16タイプすべてに届くこと（全部の答えを ±1 にしたとき）
@@ -131,8 +140,9 @@ def app_data():
         "life": [{"key": k, "q": q, "a": a} for k, q, a in D.LIFE],
         "likes": [{"key": k, "name": n, "icon": icons.icon(i), "play": pl} for k, n, i, _, pl in D.LIKES],
         "groups": [{"head": h, "name": n, "cls": c, "catch": t} for h, n, c, t in D.GROUPS],
-        "types": {k: {"name": t["name"], "ja": t["ja"], "catch": t["catch"], "strengths": t["strengths"], "plays": t["plays"],
+        "types": {k: {"name": t["name"], "ja": t["ja"], "catch": t["catch"], "strengths": t["strengths"], "d": X.DETAIL[k],
                       "svg": animal(t["animal"])} for k, t in sorted(D.TYPES.items())},
+        "deg": X.DEG, "bal": X.BAL, "stage": X.AGE_STAGE, "stageName": X.STAGE_NAME,
         "og": OG_DIR, "letters": D.LETTERS, "pair": D.PAIR, "pairSum": D.PAIR_SUM, "pairHead": D.PAIR_HEAD, "note": D.NOTE, "recs": recs(),
     }
 
@@ -154,32 +164,55 @@ def axes_html(code):
     return f'<ul class="taxes">{"".join(rows)}</ul>'
 
 
+def detail_top(code):
+    """このタイプはこんな子（hero のすぐ下）"""
+    return '<h2>このタイプは こんな子</h2>' + "".join(f'<p>{esc(x)}</p>' for x in X.DETAIL[code]["about"])
+
+
+def suits_html(code):
+    d = X.DETAIL[code]
+    play = "".join(f'<li><b>{esc(n)}</b><span>{esc(r)}</span></li>' for n, r in d["play"])
+    return (f'<h2>向いていること</h2><h3 class="th3">遊び</h3><ul class="tplay">{play}</ul>'
+            f'<h3 class="th3">学び方</h3><ul class="tlist">{"".join(f"<li>{esc(x)}</li>" for x in d["learn"])}</ul>'
+            f'<h3 class="th3">過ごしやすい環境</h3><ul class="tlist">{"".join(f"<li>{esc(x)}</li>" for x in d["env"])}</ul>')
+
+
+def cases_html(code):
+    items = "".join(f'<details class="tcase"><summary>{esc(sc)}</summary><p class="tcase-w"><b>この子の場合</b>{esc(why)}</p>'
+                    f'<p class="tcase-d"><b>やってみること</b>{esc(do)}</p></details>' for sc, why, do in X.DETAIL[code]["cases"])
+    return f'<h2>こんなとき、どうする？</h2><div class="tcases">{items}</div>'
+
+
+def watch_html(code):
+    return f'<h2>見守りたいポイント</h2><ul class="tlist">{"".join(f"<li>{esc(x)}</li>" for x in X.DETAIL[code]["watch"])}</ul>'
+
+
 def letters_sections(code):
-    sc = "".join(f'<li><b>{esc(D.LETTERS[x]["scene"][0])}</b>{esc(D.LETTERS[x]["scene"][1])}</li>' for x in code)
     say = "".join(f'<li><s>「{esc(D.LETTERS[x]["say"][0])}」</s><span>→「{esc(D.LETTERS[x]["say"][1])}」</span></li>' for x in code)
     ln = []
     for x in code:
         txt, url, lab = D.LETTERS[x]["learn"]
         ln.append(f'<li>{esc(txt)}{f" → <a href=\"{url}\">{esc(lab)}</a>" if url else ""}</li>')
-    return (f'<h2>こんなとき、こうすると楽に</h2><ul class="tlist">{sc}</ul>'
-            f'<h2>声かけの言いかえ</h2><ul class="tsay">{say}</ul>'
-            f'<h2>学び方のヒント</h2><ul class="tlist">{"".join(ln)}</ul>')
+    return (f'<h2>声かけの言いかえ</h2><ul class="tsay">{say}</ul>'
+            f'<h2>練習のしかたのヒント</h2><ul class="tlist">{"".join(ln)}</ul>')
 
 
 def type_page(code):
     t, g = D.TYPES[code], group_of(code)
     path = f"/type/{code.lower()}.html"
+    ages = "".join(f'<li><b>{esc(n)}</b>{esc(x)}</li>' for n, x in zip(X.STAGE_NAME, X.DETAIL[code]["ages"]))
     mates = "".join(f'<li><a href="/type/{c.lower()}.html"><span class="mini {g[2]}">{animal(D.TYPES[c]["animal"])}</span>{c} {esc(D.TYPES[c]["name"])}</a></li>'
                     for c in sorted(D.TYPES) if c[:2] == code[:2] and c != code)
-    body = (hero(code) + axes_html(code)
+    body = (hero(code) + detail_top(code) + axes_html(code)
             + f'<h2>このタイプの強み</h2><ul class="tlist">{"".join(f"<li>{esc(s)}</li>" for s in t["strengths"])}</ul>'
-            + letters_sections(code)
-            + f'<h2>相性のよい遊び</h2><ul class="tlist">{"".join(f"<li>{esc(s)}</li>" for s in t["plays"])}</ul>'
+            + suits_html(code)
+            + f'<h2>年齢ごとのポイント</h2><ul class="tages">{ages}</ul>'
+            + cases_html(code) + watch_html(code) + letters_sections(code)
             + f'<p class="tstart"><a class="tbtn" href="/type/shindan.html">診断してみる（約5分）</a></p>'
             + f'<h2>同じ「{esc(g[1])}」のタイプ</h2><ul class="tmates">{mates}</ul>'
             + f'<p class="tnote">{esc(D.NOTE)}</p><p class="small"><a href="/type/">こども16タイプ診断のトップへ</a></p>')
     title = f'{code}「{t["name"]}」（{t["ja"]}）タイプの子の関わり方｜こども16タイプ診断'
-    desc = f'こども16タイプ診断の{code}「{t["name"]}」タイプ。{t["catch"]}。強み・関わり方のコツ・声かけの言いかえ・学び方のヒント。'
+    desc = f'こども16タイプ診断の{code}「{t["name"]}」タイプ。{t["catch"]}。向いている遊び・学び方、年齢ごとのポイント、こんなときの関わり方、声かけの言いかえ。'
     crumbs = [("ホーム", "/"), ("こども16タイプ診断", "/type/"), (f"{code} {t['name']}", path)]
     write(path, bt.page(title, desc, path, body, crumbs, robots=ROBOTS, og=og(code), head=HEAD))
 

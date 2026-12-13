@@ -160,7 +160,8 @@
       const mid = p >= 45 && p <= 55;
       return `<li><p class="tbar-h"><span>${h(x.name)}</span><b>${mid ? 'どちらの面もある' : `${h(big[1])} ${v}%`}</b></p>`
         + `<div class="tbar" role="img" aria-label="${h(x.l[1])} ${p}%・${h(x.r[1])} ${100 - p}%"><span style="width:${p}%"></span></div>`
-        + `<p class="tbar-e"><span>${x.l[0]} ${h(x.l[1])}</span><span>${h(x.r[1])} ${x.r[0]}</span></p></li>`;
+        + `<p class="tbar-e"><span>${x.l[0]} ${h(x.l[1])}</span><span>${h(x.r[1])} ${x.r[0]}</span></p>`
+        + `<p class="tbar-d">${h(mid ? D.bal[a] : D.deg[big[0]][v >= 75 ? 0 : 1])}</p></li>`;
     }).join('') + '</ul>';
   }
   const ul = items => `<ul class="tlist">${items.map(s => `<li>${s}</li>`).join('')}</ul>`;
@@ -199,11 +200,18 @@
     if (prev && D.types[prev.code]) {
       html += `<p class="tprev">${prev.code === code ? `前回（${mdOf(prev.date)}）と同じタイプです。` : `前回（${mdOf(prev.date)}）は ${h(prev.code)}「${h(D.types[prev.code].name)}」でした。成長とともに変わることがあります。`}</p>`;
     }
+    const d = t.d, st = D.stage[e.age];
+    html += '<h2>このタイプは こんな子</h2>' + d.about.map(x => `<p>${h(x)}</p>`).join('');
     html += '<h2>4つのものさし</h2>' + bars(e.pct);
     html += '<h2>このタイプの強み</h2>' + ul(t.strengths.map(h));
-    html += '<h2>こんなとき、こうすると楽に</h2>' + ul(L.map(x => `<b>${h(x.scene[0])}</b>${h(x.scene[1])}`));
+    html += '<h2>向いていること</h2><h3 class="th3">遊び</h3><ul class="tplay">' + d.play.map(([n, r]) => `<li><b>${h(n)}</b><span>${h(r)}</span></li>`).join('') + '</ul>'
+      + '<h3 class="th3">学び方</h3>' + ul(d.learn.map(h)) + '<h3 class="th3">過ごしやすい環境</h3>' + ul(d.env.map(h));
+    if (st !== undefined) html += `<div class="tcard tnow"><p class="tnow-h">いまの時期のポイント（${h(ageName(e.age))}）</p><p>${h(d.ages[st])}</p></div>`;
+    html += '<h2>こんなとき、どうする？</h2><div class="tcases">' + d.cases.map(([sc, why, dd]) =>
+      `<details class="tcase"><summary>${h(sc)}</summary><p class="tcase-w"><b>この子の場合</b>${h(why)}</p><p class="tcase-d"><b>やってみること</b>${h(dd)}</p></details>`).join('') + '</div>';
+    html += '<h2>見守りたいポイント</h2>' + ul(d.watch.map(h));
     html += '<h2>声かけの言いかえ</h2><ul class="tsay">' + L.map(x => `<li><s>「${h(x.say[0])}」</s><span>→「${h(x.say[1])}」</span></li>`).join('') + '</ul>';
-    html += '<h2>学び方のヒント</h2>' + ul(L.map(x => h(x.learn[0]) + (x.learn[1] ? ` → <a href="${x.learn[1]}">${h(x.learn[2])}</a>` : '')));
+    html += '<h2>練習のしかたのヒント</h2>' + ul(L.map(x => h(x.learn[0]) + (x.learn[1] ? ` → <a href="${x.learn[1]}">${h(x.learn[2])}</a>` : '')));
     const tips = D.life.map(l => (l.key in (e.life || {}) ? l.a[e.life[l.key]][1] : '')).filter(Boolean);
     if (tips.length) html += '<h2>生活のヒント</h2>' + ul(tips.map(h));
     const likes = D.likes.filter(l => (e.likes || []).includes(l.key));
@@ -213,7 +221,6 @@
       likes.forEach(l => ((D.recs[e.age] || {})[l.key] || []).forEach(([n, u]) => { if (!seen.has(u) && rec.length < 3) { seen.add(u); rec.push([n, u]); } }));
       if (rec.length) html += `<h2>おすすめの練習（${h(ageName(e.age))}）</h2><ul class="trecs">` + rec.map(([n, u]) => `<li><a href="${u}">${h(n)}</a></li>`).join('') + '</ul>';
     }
-    html += '<h2>相性のよい遊び</h2>' + ul(t.plays.map(h));
     const par = store.get(PAR, null);
     html += '<div class="tcard tpairbox"><h2>親子の相性</h2>' + (par && D.types[par.code]
       ? `<p>おうちの方は ${h(par.code)}（${h(D.types[par.code].ja)}）タイプです。</p><p><button class="tbtn" data-act="pair">親子の相性を見る</button></p>`
