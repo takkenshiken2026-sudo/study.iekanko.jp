@@ -554,6 +554,63 @@ def pastexam_html(pq):
     return h
 
 
+WD = "月火水木金土日"
+
+
+def jdate(s):
+    import datetime
+    d = datetime.date.fromisoformat(s)
+    return f"{d.year}年{d.month}月{d.day}日（{WD[d.weekday()]}）"
+
+
+def quick_facts(m, e, y):
+    """学校ページの上の「早見表」：偏差値・倍率・授業料・試験日・募集人数・最寄り駅。
+    検索で知りたいことに、ページを開いてすぐ答えるため（2026-12-13 SEO）。
+    返り値：(HTML, タイトルに入れる言葉, 説明文に入れる文)"""
+    code = m["school_code"]
+    items, words, desc = [], [], []
+    sm = hs_summary(code)
+    if sm:
+        items.append(("偏差値の目安", f"{sm['med']}", f"民間{sm['n']}件の中央値", "#hensachi"))
+        words.append("偏差値"); desc.append(f"偏差値の目安{sm['med']}")
+    rp = res_primary(code)
+    if rp:
+        r, v, basis = rp
+        items.append(("倍率", f"{v:.1f}倍", f"{r['entry_year']}年度" + ("（志願者数から）" if basis == "志願者" else ""), "#kekka"))
+        words.append("倍率"); desc.append(f"倍率{v:.1f}倍（{r['entry_year']}年度）")
+    if m["establishment"] in ("国立", "公立"):
+        items.append(("授業料", "なし", f"{m['establishment']}の小学校", "#gakuhi"))
+    else:
+        pr = fee_primary(code)
+        if pr:
+            fee = f'{int(pr["tuition_year"]) / 10000:.1f}万円'.replace(".0万", "万")
+            items.append(("授業料（年額）", fee, "入学金などは別", "#gakuhi"))
+            words.append("学費"); desc.append(f"授業料 年{fee}")
+    ds = sorted(r["value"] for r in fact(code, "exam_date") if r["value"])
+    if y:
+        cyc = [d for d in ds if f"{int(y) - 1}-04-01" <= d <= f"{y}-03-31"]
+        ds = cyc or ds
+    if ds:
+        more = f"ほか{len(set(ds)) - 1}日" if len(set(ds)) > 1 else ""
+        items.append(("試験日", jdate(ds[0]), (f"{y}年度入学の入試・" if y else "") + (more or "この1日"), "#gaiyo"))
+        words.append("試験日"); desc.append(f"試験日{int(ds[0][5:7])}月{int(ds[0][8:10])}日" + ("〜" if more else ""))
+    if e and e.get("capacity"):
+        items.append(("募集人数", short(clean("capacity", e["capacity"]), 18), "", "#gaiyo"))
+    st = fact(code, "station")
+    if st:
+        s0 = min(st, key=lambda r: int(r["seq"] or 9))
+        d = int(s0["num"]) if s0.get("num") else None
+        dist = "" if d is None else (f"直線で約{round(d / 50) * 50}m" if d < 1000 else f"直線で約{d / 1000:.1f}km")
+        items.append(("最寄り駅", s0["value"].split("（")[0], dist, "#basho"))
+    if not items:
+        return "", words, desc
+    h = ('<section class="quick-facts" aria-label="早見表"><h2>' + esc(m["name"]) + 'の早見表</h2><dl>'
+         + "".join(f'<div><dt>{esc(k)}</dt><dd><a href="{a}"><b>{esc(v)}</b></a>' + (f'<small>{esc(n)}</small>' if n else "") + '</dd></div>'
+                   for k, v, n, a in items)
+         + '</dl><p class="small">数字の出典と くわしい内容は、下の それぞれの項目にあります。</p></section>')
+    return h, words, desc
+
+
 def school_page(m, e, img, crumbs, pq=None):
     name = m["name"]
     y = year_of(e)
@@ -565,6 +622,8 @@ def school_page(m, e, img, crumbs, pq=None):
     ds = sorted(r["value"] for r in fact(m["school_code"], "exam_date") if r["value"])
     if ds and y:
         body += f'<p class="exam-status" data-first="{ds[0]}" data-last="{ds[-1]}" data-y="{y}" hidden></p>'
+    qf_html, qf_words, qf_desc = quick_facts(m, e, y)
+    body += qf_html
     st = (e or {}).get("research_status", "未調査")
     if st in STATUS_NOTE:
         body += f'<p class="status-note">{esc(STATUS_NOTE[st])}</p>'
@@ -598,7 +657,10 @@ def school_page(m, e, img, crumbs, pq=None):
             src.append(("募集要項・公式資料", u))
     # あわせて見る（ほかの学校とくらべるページへ。2026-12-13 追加）
     j = next(i for i, (_, a, b) in enumerate(REGIONS) if a <= int(m["pref_code"]) <= b)
-    rel = [(f"/shogaku/calendar/#r{j}", f"併願カレンダー（{REGIONS[j][0]}の試験日）"), ("/shogaku/sagasu/", "条件で探す・比べる")]
+    rel = [(f"/shogaku/calendar/#r{j}", f"併願カレンダー（{REGIONS[j][0]}の試験日）"), ("/shogaku/sagasu/", "条件で探す・比べる"),
+           ("/shogaku/joken/", "条件別の学校一覧")]
+    if hs_summary(m["school_code"]) and sum(1 for x in MASTER.values() if x["pref_code"] == m["pref_code"] and hs_summary(x["school_code"])) >= JOKEN_MIN:
+        rel.append((f"/shogaku/hensachi/{SLUG[m['pref_code']]}/", f"{PNAME[m['pref_code']]}の偏差値ランキング"))
     if m["establishment"] == "私立":
         rel.append(("/shogaku/gakuhi/", "学費一覧"))
     rel += [("/shogaku/bairitsu/", "倍率一覧")] + ([("/shogaku/taisaku/", "受験対策ガイド（練習問題つき）")] if TAISAKU_PUBLIC else [])
@@ -618,6 +680,19 @@ def school_page(m, e, img, crumbs, pq=None):
                 f'試験日{short(e["exam_dates"], 30)}' if e.get("exam_dates") else ""]
         desc += "、".join(b for b in bits if b) + "。公式の募集要項をもとに掲載。"
     # 同じ名前の学校があるので、都道府県名も入れる（例：明星小学校 東京都・大分県）
+    # 見出しに学校名と、早見表からとべる印（id）をつける（「○○小学校 学費」などの検索に合うように）
+    for a, b in (('<h2>場所と最寄り駅</h2>', '<h2 id="basho">場所と最寄り駅</h2>'),
+                 ('<h2>学費</h2>', f'<h2 id="gakuhi">{esc(name)}の学費</h2>'),
+                 ('<h2>入試結果（志願者数・倍率）</h2>', f'<h2 id="kekka">{esc(name)}の倍率・入試結果</h2>'),
+                 ('<h2>偏差値（民間の推定値）</h2>', f'<h2 id="hensachi">{esc(name)}の偏差値（民間の推定値）</h2>'),
+                 ('<h3>試験で行うこと</h3>', '<h3 id="shiken">試験で行うこと（考査の内容）</h3>')):
+        body = body.replace(a, b, 1)
+    body = re.sub(r'<h2>([^<]*入試の概要)</h2>', lambda mm: f'<h2 id="gaiyo">{esc(name)}の{mm[1]}</h2>', body, count=1)
+    # 早見表のリンク先が無いときはリンクを外す
+    body = re.sub(r'<a href="#(\w+)">(<b>[^<]*</b>)</a>', lambda mm: mm[0] if f'id="{mm[1]}"' in body else mm[2], body)
+    if qf_desc:
+        desc = (f'{name}（{PNAME[m["pref_code"]]}・{m["establishment"]}）の' + "、".join(qf_desc)
+                + "。募集人数・試験の内容・最寄り駅も、公式の募集要項などの出典つきでまとめています。")
     # 構造化データ（学校）：検索エンジンに「どの学校のページか」を伝える
     sd = {"@context": "https://schema.org", "@type": "ElementarySchool", "name": name,
           "address": {"@type": "PostalAddress", "addressRegion": PNAME[m["pref_code"]], "streetAddress": m["address"], "addressCountry": "JP"}}
@@ -627,7 +702,12 @@ def school_page(m, e, img, crumbs, pq=None):
     if ll:
         sd["geo"] = {"@type": "GeoCoordinates", "latitude": round(ll[0], 6), "longitude": round(ll[1], 6)}
     sd_tag = f'<script type="application/ld+json">{json.dumps(sd, ensure_ascii=False)}</script>\n'
-    return page(f"{name}（{PNAME[m['pref_code']]}）の入試情報・{y + '年度' if y else '小学校受験'}｜まなびナビ", desc, crumbs[-1][1], body, crumbs,
+    # タイトル：検索される言葉（偏差値・倍率・学費・試験日）のうち、このページにデータがあるものだけ入れる
+    if qf_words:
+        title = f"{name}（{PNAME[m['pref_code']]}）の{'・'.join(qf_words)}" + (f"【{y}年度入試】" if y else "") + "｜まなびナビ"
+    else:
+        title = f"{name}（{PNAME[m['pref_code']]}）の入試情報・{y + '年度' if y else '小学校受験'}｜まなびナビ"
+    return page(title, desc, crumbs[-1][1], body, crumbs,
                 (MAP_HEAD if ll else "") + sd_tag)
 
 
@@ -666,7 +746,10 @@ def pref_links(pc, by_pref):
     h = '<h2>あわせて見る</h2><ul class="rel">'
     h += f'<li><a href="/shogaku/sagasu/?area={int(pc)}-{int(pc)}">{esc(PNAME[pc])}の学校を、授業料・試験の内容などで しぼりこむ</a></li>'
     h += f'<li><a href="/shogaku/calendar/#r{j}">併願カレンダー（{esc(reg)}の試験日）</a></li>'
+    if sum(1 for m in by_pref[pc] if hs_summary(m["school_code"])) >= JOKEN_MIN:
+        h += f'<li><a href="/shogaku/hensachi/{SLUG[pc]}/">{esc(PNAME[pc])}の偏差値ランキング</a></li>'
     h += '<li><a href="/shogaku/hensachi/">偏差値ランキング</a>・<a href="/shogaku/gakuhi/">学費一覧</a>・<a href="/shogaku/bairitsu/">倍率一覧</a></li>'
+    h += '<li><a href="/shogaku/joken/">条件別の学校一覧（ペーパーなし・面接なし・国立・女子校・給食など）</a></li>'
     if TAISAKU_PUBLIC:
         h += '<li><a href="/shogaku/taisaku/">受験対策ガイド（練習問題つき）</a></li>'
     h += "</ul>"
@@ -674,6 +757,145 @@ def pref_links(pc, by_pref):
         h += (f'<h2>{esc(reg)}のほかの都道府県</h2><ul class="pref-list">'
               + "".join(f'<li><a href="/shogaku/{SLUG[c]}/">{esc(PNAME[c])}</a><span class="count">{len(by_pref[c])}校</span></li>' for c in near) + "</ul>")
     return h
+
+
+# ---------- 条件別の学校一覧（/shogaku/joken/）と、都道府県別の偏差値ランキング（2026-12-13 SEO） ----------
+JOKEN_MIN = 5  # この数より少ない条件のページは作らない（中身の薄いページを増やさない）
+
+
+def yen_man(v):
+    return "—" if v is None else ("なし" if v == 0 else f"{v / 10000:.1f}万円".replace(".0万", "万"))
+
+
+def dist_txt(d):
+    return "—" if d is None else (f"約{round(d / 50) * 50}m" if d < 1000 else f"約{d / 1000:.1f}km")
+
+
+def school_table(rows, extra=None):
+    """rows：schools.json の形の dict。extra：(見出し, 関数) で1列ふやす"""
+    h = ('<div class="table-scroll"><table class="list rank jk"><thead><tr><th>学校名</th><th>都道府県</th><th>偏差値目安</th><th>授業料（年額）</th>'
+         + (f"<th>{esc(extra[0])}</th>" if extra else "") + "</tr></thead><tbody>")
+    for s in rows:
+        pn = PNAME["%02d" % s["p"]]
+        h += (f'<tr><td><a href="{s["u"]}">{esc(s["n"])}</a> <span class="small">{esc(s["e"])}</span></td>'
+              f'<td data-label="都道府県">{esc(pn)}</td>'
+              f'<td data-label="偏差値目安">{s["h"] if s["h"] is not None else "—"}</td><td data-label="授業料（年額）">{yen_man(s["f"])}</td>'
+              + (f'<td data-label="{esc(extra[0])}">{esc(extra[1](s))}</td>' if extra else "") + "</tr>")
+    return h + "</tbody></table></div>"
+
+
+def grouped(rows, extra=None, key=None):
+    """地方ごとに分けた表（15校以上のとき）。key：地方の中の並べ方"""
+    key = key or (lambda s: (s["p"], s["n"]))
+    if len(rows) < 15:
+        return school_table(sorted(rows, key=key), extra)
+    h = ""
+    for reg, a, b in REGIONS:
+        part = sorted((s for s in rows if a <= s["p"] <= b), key=key)
+        if part:
+            h += f"<h2>{reg}（{len(part)}校）</h2>" + school_table(part, extra)
+    return h
+
+
+JOKEN = [
+    # (slug, 名前, 条件, 説明, 追加の列)
+    ("kokuritsu", "国立小学校", lambda s: s["e"] == "国立",
+     "国立大学の附属小学校です。授業料はかからず、多くの学校で「通学区域（住所の条件）」があり、抽選をする学校もあります。", ("試験日", lambda s: "・".join(f"{int(d[:2])}/{int(d[3:])}" for d in s["d"][:3]) or "—")),
+    ("paper-nashi", "ペーパーテストがない小学校", lambda s: s["k"].get("paper") == 0,
+     "学校の公式資料や民間サイトの記載で、入試にペーパーテスト（紙の問題）が「ない」とわかった学校です。行動観察・個別テスト・面接などで選考します。", ("試験で行うこと", lambda s: kinds_txt(s))),
+    ("mensetsu-nashi", "面接がない小学校", lambda s: s["k"].get("interview") == 0,
+     "入試に面接（保護者面接・親子面接など）が「ない」とわかった学校です。", ("試験で行うこと", lambda s: kinds_txt(s))),
+    ("joshi", "女子校の小学校", lambda s: s["g"] == "女子校",
+     "女子だけを募集している小学校です。", ("宗教・教育の背景", lambda s: s["rel"] or "—")),
+    ("christ", "キリスト教系の小学校", lambda s: s["rel"].startswith("キリスト教"),
+     "学校の公式サイトで、キリスト教（カトリック・プロテスタントなど）の教えにもとづく教育をしていると書かれている学校です。宗教の授業や礼拝がある学校が多いですが、家庭が信者であることを条件にしない学校がほとんどです。", ("宗派", lambda s: s["rel"].replace("キリスト教", "").strip("（）") or "—")),
+    ("bukkyo", "仏教系の小学校", lambda s: s["rel"] == "仏教",
+     "学校の公式サイトで、仏教の教えにもとづく教育をしていると書かれている学校です。", None),
+    ("kyushoku", "給食がある私立小学校", lambda s: s["e"] == "私立" and s["l"].startswith("給食"),
+     "学校の公式サイトで、昼食に給食（お弁当との組み合わせをふくむ）があると書かれている私立小学校です。", ("昼食", lambda s: s["l"])),
+    ("obento", "お弁当の小学校", lambda s: s["l"] == "お弁当",
+     "学校の公式サイトで、昼食はお弁当（家庭から持っていく）と書かれている学校です。", None),
+    ("bus", "スクールバスがある小学校", lambda s: s["b"] == 1,
+     "学校の公式サイトで、スクールバスがあると書かれている学校です。走る地域・乗れる学年は学校ごとにちがいます。", ("最寄り駅", lambda s: f'{s["st"]}駅（{dist_txt(s["sd"])}）' if s["st"] else "—")),
+    ("eki-chika", "駅から近い小学校（直線500m以内）", lambda s: s["sd"] is not None and s["sd"] <= 500,
+     "学校の位置から、いちばん近い駅までの直線距離が500m以内の学校です（道のりではありません。国土数値情報から計算）。", ("最寄り駅", lambda s: f'{s["st"]}駅（{dist_txt(s["sd"])}）')),
+]
+KN = {"paper": "ペーパー", "behavior": "行動観察", "exercise": "運動", "individual": "個別テスト", "interview": "面接"}
+
+
+def kinds_txt(s):
+    return "・".join(v for k, v in KN.items() if s["k"].get(k) == 1) or "—"
+
+
+def joken_pages(data, top):
+    jdir = os.path.join(OUT, "joken"); os.makedirs(jdir)
+    made = []
+    for slug, name, cond, lead, extra in JOKEN:
+        rows = [s for s in data if cond(s)]
+        if len(rows) < JOKEN_MIN:
+            continue
+        made.append((slug, name, len(rows)))
+    others = lambda me: ('<h2>ほかの条件で探す</h2><ul class="rel">' + "".join(
+        f'<li><a href="/shogaku/joken/{s}/">{esc(n)}</a>（{c}校）</li>' for s, n, c in made if s != me)
+        + '<li><a href="/shogaku/sagasu/">条件を組み合わせて探す・比べる</a></li></ul>')
+    for slug, name, cond, lead, extra in JOKEN:
+        rows = [s for s in data if cond(s)]
+        if len(rows) < JOKEN_MIN:
+            continue
+        path = f"/shogaku/joken/{slug}/"
+        regs = "・".join(f"{reg}{n}校" for reg, a, b in REGIONS for n in [sum(1 for s in rows if a <= s["p"] <= b)] if n)
+        body = (f"<h1>{esc(name)}の一覧（全国{len(rows)}校）</h1><p class=\"lead\">{esc(lead)}</p>"
+                f'<p>地方別：{esc(regs)}</p>'
+                '<p class="small">当サイトの学校データ（学校の公式サイト・募集要項など）から選んでいます。内容は年度によって変わることがあるので、'
+                '出願の前に各校の最新の募集要項を確認してください。学校名を押すと、出典つきのくわしい情報を見られます。</p>'
+                + grouped(rows, extra) + others(slug))
+        os.makedirs(os.path.join(jdir, slug))
+        open(os.path.join(jdir, slug, "index.html"), "w", encoding="utf-8").write(page(
+            f"{name}の一覧（全国{len(rows)}校）｜小学校受験｜まなびナビ",
+            f"{name}を全国から{len(rows)}校まとめました（{regs}）。偏差値の目安・授業料・試験日などを出典つきで比べられます。",
+            path, region_jump(body), top + [("条件別の学校一覧", "/shogaku/joken/"), (name, path)]))
+    body = ('<h1>条件別の小学校一覧</h1><p class="lead">試験の内容・学校の特色など、よく調べられる条件ごとに、全国の国立・私立小学校をまとめました。</p>'
+            '<ul class="linkrows plain">' + "".join(f'<li><a href="/shogaku/joken/{s}/"><b>{esc(n)}</b> <span class="small">{c}校</span></a></li>' for s, n, c in made)
+            + '</ul><p>条件を組み合わせたいときは <a href="/shogaku/sagasu/">条件で探す・比べる</a>、地域ごとの偏差値は <a href="/shogaku/hensachi/">偏差値ランキング</a> をどうぞ。</p>')
+    open(os.path.join(jdir, "index.html"), "w", encoding="utf-8").write(page(
+        "条件別の小学校一覧（ペーパーなし・面接なし・国立・女子校・給食など）｜小学校受験｜まなびナビ",
+        "ペーパーテストがない・面接がない・国立・女子校・キリスト教系・給食・スクールバスなど、条件ごとに全国の小学校を一覧にしました。",
+        "/shogaku/joken/", body, top + [("条件別の学校一覧", "/shogaku/joken/")]))
+    return made
+
+
+def hensachi_pref_pages(rk, hdir, top):
+    """都道府県別の偏差値ランキング（その県に偏差値のわかる学校が JOKEN_MIN 校以上あるとき）"""
+    made = []
+    for pc, roma, pn in PREF:
+        part = [x for x in rk if x[1]["pref_code"] == pc]
+        if len(part) < JOKEN_MIN:
+            continue
+        slug = SLUG[pc]
+        path = f"/shogaku/hensachi/{slug}/"
+        body = (f'<h1>{esc(pn)}の小学校受験 偏差値ランキング（{len(part)}校）</h1>'
+                f'<p class="lead">{esc(pn)}の国立・私立小学校の偏差値の目安です。小学校受験の偏差値は学校や公的機関は公表しておらず、'
+                '民間サイトが系列中学の偏差値などをもとに推定したものです。当サイトでは複数の出典の数値を集め、その中央値を「目安」としています。'
+                '偏差値は学校の良し悪しを表すものではありません。</p>'
+                '<div class="table-scroll"><table class="list hsrank"><thead><tr><th>順位</th><th>学校名</th><th>設置</th><th>目安</th><th>出典による幅</th></tr></thead><tbody>')
+        prev, rank = None, 0
+        for i, (sm, m) in enumerate(part, 1):
+            if sm["med"] != prev:
+                rank, prev = i, sm["med"]
+            body += (f'<tr><td data-label="順位">{rank}</td><td><a href="/shogaku/{slug}/{m["school_code"].lower()}.html">{esc(m["name"])}</a></td>'
+                     f'<td data-label="設置">{esc(m["establishment"])}</td><td data-label="目安"><strong>{sm["med"]}</strong></td>'
+                     f'<td data-label="出典による幅">{(str(sm["lo"]) + "～" + str(sm["hi"])) if sm["lo"] != sm["hi"] else sm["lo"]}（{sm["n"]}件）</td></tr>')
+        body += ('</tbody></table></div>'
+                 f'<p class="small">出典ごとの数値と算出の考え方は、各校のページで確認できます。偏差値の載っていない学校（系列中学がない学校など）はふくみません。</p>'
+                 f'<h2>あわせて見る</h2><ul class="rel"><li><a href="/shogaku/{slug}/">{esc(pn)}の小学校受験 学校一覧</a></li>'
+                 '<li><a href="/shogaku/hensachi/">全国の偏差値ランキング（地方別）</a></li><li><a href="/shogaku/joken/">条件別の学校一覧</a></li></ul>')
+        os.makedirs(os.path.join(hdir, slug))
+        open(os.path.join(hdir, slug, "index.html"), "w", encoding="utf-8").write(page(
+            f"{pn}の小学校受験 偏差値ランキング（{len(part)}校）｜まなびナビ",
+            f"{pn}の国立・私立小学校{len(part)}校の偏差値の目安をランキングにしました。複数の民間サイトの推定値の中央値で、出典ごとの数値も確認できます。",
+            path, body, top + [("偏差値ランキング", "/shogaku/hensachi/"), (pn, path)]))
+        made.append((pc, slug, pn, len(part)))
+    return made
 
 
 VER_RE = re.compile(r'(/assets/[\w./-]+\.(?:css|js))(?:\?v=\w+)?"')
@@ -804,6 +1026,8 @@ def main():
         body += f'<h2>{rname}</h2><ul class="pref-list">{"".join(items)}</ul>'
     body += ('<h2>偏差値について</h2><p>小学校受験の偏差値は公式には公表されていません。民間サイトの推定値を集めた'
              '<a href="/shogaku/hensachi/">偏差値ランキング（全国・地域別）</a>をご覧ください。</p>')
+    body += ('<h2>条件別の学校一覧</h2><p>ペーパーテストがない・面接がない・国立・女子校・キリスト教系・給食・スクールバスなど、よく調べられる条件ごとの'
+             '<a href="/shogaku/joken/">条件別の小学校一覧</a>があります。</p>')
     body += ('<h2>条件で探す・地図で探す</h2><p>地域・授業料・試験の内容・駅からの距離などで絞り込める<a href="/shogaku/sagasu/">条件で探す・比べる</a>と、'
              '<a href="/shogaku/chizu/">地図から探す</a>があります。</p>')
     if TAISAKU_PUBLIC:
@@ -871,6 +1095,9 @@ def main():
                      f'<td data-label="都道府県">{esc(PNAME[m["pref_code"]])}</td><td data-label="目安"><strong>{sm["med"]}</strong></td>'
                      f'<td data-label="出典による幅">{(str(sm["lo"]) + "～" + str(sm["hi"])) if sm["lo"] != sm["hi"] else sm["lo"]}（{sm["n"]}件）</td></tr>')
         body += '</tbody></table></div>'
+    hs_prefs = hensachi_pref_pages(rk, hdir, top)
+    body += ('<h2>都道府県別の偏差値ランキング</h2><ul class="pref-list">' + "".join(
+        f'<li><a href="/shogaku/hensachi/{s}/">{esc(n)}</a><span class="count">{c}校</span></li>' for _, s, n, c in hs_prefs) + '</ul>')
     srcs = sorted({(r["source"].split("（")[0], r["source_url"] if not r["source"].startswith("ウカル子") else "https://ukaruco.jp/") for v in HS.values() for r in v})
     body += ('<h2>出典</h2><ul class="sources">' + "".join(
         f'<li><a href="{esc(u)}" rel="nofollow noopener" target="_blank">{esc(n)}</a></li>' for n, u in dict(srcs).items()) +
@@ -982,6 +1209,7 @@ def main():
             k=kinds, b=1 if pr.get("bus") else 0, l=pr["lunch"]["value"] if pr.get("lunch") else "",
             rel=pr["religion"]["value"] if pr.get("religion") else "",
             d=sorted({r["value"][5:] for r in fact(c, "exam_date")})))
+    joken = joken_pages(data, top)  # 条件別の学校一覧
     json.dump(dict(pref={int(k): v for k, v in PNAME.items()}, regions=REGIONS, schools=data),
               open(os.path.join(sdir, "schools.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     opts = "".join(f'<option value="{a}-{b}">{esc(r)}</option>' for r, a, b in REGIONS)
