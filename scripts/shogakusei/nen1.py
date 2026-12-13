@@ -14,6 +14,7 @@ from common import uniq_problems, text_in, numeral_in, dot_rows, clock  # noqa: 
 from sai6 import fun  # noqa: E402
 from nen1_more import (_katachi_namae, _utsushi, _tsukuru, _ichi, _nagai, _ikutsubun, _kasa, _hirosa,  # noqa: E402
                        _kaki, _joshi, _bun, _kanji_bun, BUN_KANJI, YOMU, ORIGIN)
+import nen1_extra as X  # noqa: E402  いろいろな形の問題（2026-12-13 追加）
 
 POS = ["いちばん左", "左から2番目", "左から3番目", "いちばん右"]
 POS2 = ["左", "右"]
@@ -420,6 +421,9 @@ for _w in [k for k, _, _ in BUN_KANJI] + list(YOMI) + list(E_KANJI.values()) + l
     _check(_w)
 
 
+assert X.KANJI1 == KANJI1
+
+
 SUBJECT = {k: "算数" for k in ("keisan", "kuriagari", "kazu100", "tokei", "katachi", "nagasa")} | {k: "国語" for k in ("hiragana", "katakana", "kanji", "yomu")}
 
 # セットの一覧ページの「おうちの方へ」（家庭での見方・声かけ）
@@ -450,27 +454,29 @@ NOTES = {
 def _sets():
     def make(seed, plan):
         return lambda: uniq_problems(random.Random(seed), plan)
+    def kuri_shikaku(r):
+        return X._shikaku(r, True)
     return [
-        ("keisan", "たしざん・ひきざん", "10までのたしざん・ひきざん、10といくつ、ぶんしょうだい",
-         make("1nen-keisan", [_tasu] * 5 + [_hiku] * 5 + [_juu] * 5 + [_bunsho] * 5)),
-        ("kuriagari", "くりあがり・くりさがり", "9＋4、13−8 など。10のわくの絵で、10をつくって考える",
-         make("1nen-kuriagari", [_kuriagari] * 10 + [_kurisagari] * 10)),
-        ("kazu100", "100までのかず", "10のまとまりで数える・かずのならび・どちらがおおきい",
-         make("1nen-kazu100", [_taba] * 7 + [_narabi] * 7 + [_ookii] * 6)),
-        ("tokei", "とけい（なんじなんぷん）", "1ぷんきざみの時刻を読む・○じ○ふんのとけいを選ぶ",
-         make("1nen-tokei", [_yomu] * 12 + [_dono] * 8)),
-        ("katachi", "かたち", "はこ・つつ・ボールのかたち、かたちをうつす・つくる、ばしょをあらわすことば",
-         make("1nen-katachi", [_katachi_namae] * 6 + [_utsushi] * 5 + [_tsukuru] * 4 + [_ichi] * 5)),
-        ("nagasa", "ながさ・かさ・ひろさ", "ますのかずでくらべる・いくつぶんながい・コップなんばいぶん",
-         make("1nen-nagasa", [_nagai] * 6 + [_ikutsubun] * 5 + [_kasa] * 5 + [_hirosa] * 4)),
-        ("hiragana", "ひらがなのかきかた", "小さい「っ」「ゃ」・のばす音の書き方、「は・へ・を」のつかいかた",
-         make("1nen-hiragana", [_kaki] * 8 + [_joshi] * 12)),
-        ("katakana", "かたかな", "かたかなで書く（シとツ・ソとンなど）・かたかなを読む・絵とかたかな",
-         make("1nen-katakana", [_kaku] * 8 + [_yomi] * 8 + [_kata_e] * 4)),
-        ("kanji", "かんじ（1年生の80字）", "かんじを読む・文の中のかんじ・かずのかんじ・絵とかんじ",
-         make("1nen-kanji", [_kanji_yomi] * 6 + [_kanji_bun] * 6 + [_kanji_kazu] * 4 + [_kanji_e] * 4)),
-        ("yomu", "ぶんをよむ", "みじかい文を読んで、だれが・なにを・どこで・いくつ を答える",
-         make("1nen-yomu", [_bun] * 20)),
+        ("keisan", "たしざん・ひきざん", "10までのたしざん・ひきざん、0の計算、□をもとめる、3つのかず、ぶんしょうだい",
+         make("1nen-keisan2", [_tasu] * 3 + [_hiku] * 3 + [X._zero] * 2 + [_juu] * 3 + [X._shikaku] * 2 + [X._onaji_kotae] * 2 + [X._mitsu] * 2 + [_bunsho] * 3)),
+        ("kuriagari", "くりあがり・くりさがり", "10をつくる、9＋4・13−8、□をもとめる、こたえからしき、ぶんしょうだい",
+         make("1nen-kuriagari2", [X._tsukuru10] * 3 + [_kuriagari] * 5 + [_kurisagari] * 5 + [kuri_shikaku] * 2 + [X._kotae_kara] * 2 + [X._kuri_bunsho] * 3)),
+        ("kazu100", "100までのかず", "10のまとまり・くらい・おかね・かずのならび・かずのせん・どちらがおおきい",
+         make("1nen-kazu100-2", [_taba] * 4 + [X._kurai] * 3 + [X._okane] * 3 + [_narabi] * 3 + [X._kazu_sen] * 3 + [X._ookii_kazu] * 2 + [_ookii] * 2)),
+        ("tokei", "とけい（なんじなんぷん）", "なんじ・なんじはん、ながいはりのばしょ、なんじなんぷん、せいかつの時刻、はやいじゅん",
+         make("1nen-tokei2", [X._choudo] * 3 + [X._nagai_hari] * 3 + [_yomu] * 6 + [_dono] * 4 + [X._seikatsu] * 2 + [X._hayai] * 2)),
+        ("katachi", "かたち", "はこ・つつ・ボールのかたちととくちょう、うつす・つくる、ばしょ・まえからなんばんめ",
+         make("1nen-katachi2", [_katachi_namae] * 4 + [X._tokucho] * 3 + [_utsushi] * 4 + [_tsukuru] * 3 + [_ichi] * 3 + [X._maekara] * 3)),
+        ("nagasa", "ながさ・かさ・ひろさ", "ますのかずでくらべる・ながいじゅん・まがったせん・いくつぶん・かさ・ひろさ",
+         make("1nen-nagasa2", [_nagai] * 4 + [X._nagai_jun] * 3 + [X._magatta] * 3 + [_ikutsubun] * 4 + [_kasa] * 3 + [_hirosa] * 3)),
+        ("hiragana", "ひらがなのかきかた", "小さい「っ」「ゃゅょ」・のばす音、「は・へ・を」、「。」と「、」のつけかた",
+         make("1nen-hiragana2", [_kaki] * 5 + [X._nobasu] * 4 + [X._nejire] * 4 + [_joshi] * 5 + [X._maru] * 2)),
+        ("katakana", "かたかな", "かたかなで書く・にているかたかな・ひらがなとかたかな・かたかなを読む・絵とかたかな",
+         make("1nen-katakana2", [_kaku] * 5 + [X._niteru_kata] * 4 + [X._kata_pair] * 4 + [_yomi] * 4 + [_kata_e] * 3)),
+        ("kanji", "かんじ（1年生の80字）", "かんじを読む・えらぶ、文の中のかんじ、かずのかんじ、はんたいのかんじ、ようびのかんじ",
+         make("1nen-kanji2", [_kanji_yomi] * 4 + [X._kanji_erabu] * 4 + [_kanji_bun] * 4 + [_kanji_kazu] * 3 + [X._hantai_kanji] * 2 + [X._youbi] * 2 + [_kanji_e])),
+        ("yomu", "ぶんをよむ", "みじかい文を読んで、だれが・なにを・どこで・いくつ、おはなしのじゅんばん、だれのことば",
+         make("1nen-yomu2", [_bun] * 14 + [X._junban] * 3 + [X._dareno] * 3)),
     ]
 
 
