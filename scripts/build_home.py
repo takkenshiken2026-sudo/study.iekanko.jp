@@ -35,7 +35,7 @@ def build():
     rows = [("/chikara/", "check", "pink", "ちからだめし", "1歳〜小学1年生。いろいろな分野を少しずつ解いて、できたところ・練習したいところを見つける")]
     import build_type
     if build_type.PUBLIC:  # 公開したらトップに入口を出す
-        rows.append(("/type/", "heart", "orange", "こども16タイプ診断", "2歳〜小学1年生。おうちの方が答えて、お子さんのタイプと関わり方のコツ・親子の相性がわかる"))
+        rows.append(("/type/", "heart", "orange", "子ども版16タイプ性格診断", "2歳〜小学1年生。おうちの方が答えて、お子さんのタイプと関わり方のコツ・親子の相性がわかる"))
     chikara = link_rows(rows)
     body = f"""<section class="hero hero-s">
     <h1>子どもの「学ぶ」と「受験」を、<br>ひとつの場所で。</h1>

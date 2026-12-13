@@ -1,5 +1,5 @@
-"""こども16タイプ診断（/type/）を作る。データは scripts/type/data.py、動物の絵は scripts/type/animals.py。
-- /type/                 説明・はじめる・16タイプの一覧・出典
+"""子ども版16タイプ性格診断（/type/）を作る。データは scripts/type/data.py、動物の絵は scripts/type/animals.py。
+- /type/                 説明・始める・16タイプの一覧・出典
 - /type/shindan.html     診断の画面（assets/type.js が動かす。データはページ内の JSON。noindex）
 - /type/{コード}.html     タイプごとの解説（16ページ）
 年齢別・小学生の学習を作ったあとに呼ぶ（おすすめの練習にセットの一覧を使うため）。
@@ -70,7 +70,7 @@ def check():
         for f in ("name", "ja", "catch"):
             assert t[f], (k, f)
         assert len(t["strengths"]) == 3, k
-    assert sorted(X.DETAIL) == sorted(codes), "くわしい解説が16タイプそろっていない"
+    assert sorted(X.DETAIL) == sorted(codes), "詳しい解説が16タイプそろっていない"
     for k, d in X.DETAIL.items():
         need = {"about": 2, "play": 4, "learn": 3, "env": 3, "ages": 3, "cases": 5, "watch": 3}
         for f, n in need.items():
@@ -117,7 +117,7 @@ def group_of(code):
 
 
 def recs():
-    """年齢 → すきなこと → おすすめの練習 [(名前, URL)]（その年齢のセットのうち、すきなことの「ちから」に当たるもの）"""
+    """年齢 → 好きなこと → おすすめの練習 [(名前, URL)]（その年齢のセットのうち、好きなことの「ちから」に当たるもの）"""
     import build_youji as by
     import build_shogakusei as bs
     import build_chikara as bc
@@ -166,7 +166,7 @@ def axes_html(code):
 
 def detail_top(code):
     """このタイプはこんな子（hero のすぐ下）"""
-    return '<h2>このタイプは こんな子</h2>' + "".join(f'<p>{esc(x)}</p>' for x in X.DETAIL[code]["about"])
+    return '<h2>このタイプはこんな子</h2>' + "".join(f'<p>{esc(x)}</p>' for x in X.DETAIL[code]["about"])
 
 
 def suits_html(code):
@@ -210,10 +210,10 @@ def type_page(code):
             + cases_html(code) + watch_html(code) + letters_sections(code)
             + f'<p class="tstart"><a class="tbtn" href="/type/shindan.html">診断してみる（約5分）</a></p>'
             + f'<h2>同じ「{esc(g[1])}」のタイプ</h2><ul class="tmates">{mates}</ul>'
-            + f'<p class="tnote">{esc(D.NOTE)}</p><p class="small"><a href="/type/">こども16タイプ診断のトップへ</a></p>')
-    title = f'{code}「{t["name"]}」（{t["ja"]}）タイプの子の関わり方｜こども16タイプ診断'
-    desc = f'こども16タイプ診断の{code}「{t["name"]}」タイプ。{t["catch"]}。向いている遊び・学び方、年齢ごとのポイント、こんなときの関わり方、声かけの言いかえ。'
-    crumbs = [("ホーム", "/"), ("こども16タイプ診断", "/type/"), (f"{code} {t['name']}", path)]
+            + f'<p class="tnote">{esc(D.NOTE)}</p><p class="small"><a href="/type/">子ども版16タイプ性格診断のトップへ</a></p>')
+    title = f'{code}「{t["name"]}」（{t["ja"]}）タイプの子の関わり方｜子ども版16タイプ性格診断'
+    desc = f'子ども版16タイプ性格診断の{code}「{t["name"]}」タイプ。{t["catch"]}。向いている遊び・学び方、年齢ごとのポイント、こんなときの関わり方、声かけの言いかえ。'
+    crumbs = [("ホーム", "/"), ("子ども版16タイプ性格診断", "/type/"), (f"{code} {t['name']}", path)]
     write(path, bt.page(title, desc, path, body, crumbs, robots=ROBOTS, og=og(code), head=HEAD))
 
 
@@ -225,19 +225,19 @@ def pair_page(par, ch):
     for a, (_, name, l, r, _) in enumerate(D.AXES):
         pc, cc = par[a], ch[a]
         nm = (lambda x: l[1] if x == l[0] else r[1])
-        rows.append(f'<li class="{"eq" if pc == cc else "ne"}"><p class="tpair-h"><span>{esc(name)}</span><b>{"にている" if pc == cc else "ちがう"}</b></p>'
+        rows.append(f'<li class="{"eq" if pc == cc else "ne"}"><p class="tpair-h"><span>{esc(name)}</span><b>{"似ている" if pc == cc else "違う"}</b></p>'
                     f'<p class="tpair-l">おうちの方 <b>{pc} {esc(nm(pc))}</b>　お子さん <b>{cc} {esc(nm(cc))}</b></p><p>{esc(D.PAIR[a][pc + cc])}</p></li>')
     body = (f'<h1>親子の相性：{par}（{esc(tp["ja"])}）× {ch}（{esc(tc["ja"])}）</h1>'
             f'<div class="tduo">{hero(par, "p", True, "おうちの方")}{hero(ch, "p", True, "お子さん")}</div>'
-            f'<div class="tcard tsum"><p class="tsum-n">{esc(D.PAIR_HEAD[n])}（にているところ {n} / 4）</p><p>{esc(D.PAIR_SUM[n])}</p></div>'
-            f'<h2>ものさしごとの にている・ちがう</h2><ul class="tpairs">{"".join(rows)}</ul>'
+            f'<div class="tcard tsum"><p class="tsum-n">{esc(D.PAIR_HEAD[n])}（似ているところ {n} / 4）</p><p>{esc(D.PAIR_SUM[n])}</p></div>'
+            f'<h2>ものさしごとの似ている・違う</h2><ul class="tpairs">{"".join(rows)}</ul>'
             f'<p class="tstart"><a class="tbtn" href="/type/shindan.html">うちの親子も診断してみる（約5分）</a></p>'
             f'<ul class="tlist"><li><a href="/type/{par.lower()}.html">{par}「{esc(tp["name"])}」タイプの解説</a></li>'
             f'<li><a href="/type/{ch.lower()}.html">{ch}「{esc(tc["name"])}」タイプの解説</a></li></ul>'
-            f'<p class="tnote">{esc(D.NOTE)}</p><p class="small"><a href="/type/">こども16タイプ診断のトップへ</a></p>')
-    title = f'親子の相性 {par}×{ch}（{tp["ja"]}×{tc["ja"]}）｜こども16タイプ診断｜まなびナビ'
-    desc = f'こども16タイプ診断の親子の相性。おうちの方 {par}（{tp["ja"]}）× お子さん {ch}（{tc["ja"]}）は「{D.PAIR_HEAD[n]}」。にているところ・ちがうところと関わり方のコツ。'
-    crumbs = [("ホーム", "/"), ("こども16タイプ診断", "/type/"), (f"親子の相性 {par}×{ch}", path)]
+            f'<p class="tnote">{esc(D.NOTE)}</p><p class="small"><a href="/type/">子ども版16タイプ性格診断のトップへ</a></p>')
+    title = f'親子の相性 {par}×{ch}（{tp["ja"]}×{tc["ja"]}）｜子ども版16タイプ性格診断｜まなびナビ'
+    desc = f'子ども版16タイプ性格診断の親子の相性。おうちの方 {par}（{tp["ja"]}）× お子さん {ch}（{tc["ja"]}）は「{D.PAIR_HEAD[n]}」。似ているところ・違うところと関わり方のコツ。'
+    crumbs = [("ホーム", "/"), ("子ども版16タイプ性格診断", "/type/"), (f"親子の相性 {par}×{ch}", path)]
     write(path, bt.page(title, desc, path, body, crumbs, robots="noindex,follow", og=pair_og(par, ch), head=HEAD))
 
 
@@ -251,35 +251,35 @@ def index_page():
     axes = "".join(f'<tr><th>{esc(n)}</th><td><b>{l[0]}</b> {esc(l[1])}（{esc(l[2])}）</td><td><b>{r[0]}</b> {esc(r[1])}（{esc(r[2])}）</td></tr>'
                    for _, n, l, r, _ in D.AXES)
     src = "".join(f'<li><a href="{u}" rel="noopener">{esc(n)}</a>（{d} 確認）</li>' for n, u, d in SOURCES)
-    body = f"""<h1>こども16タイプ診断</h1>
+    body = f"""<h1>子ども版16タイプ性格診断</h1>
 <p class="lead">おうちの方が、お子さんの毎日の様子について32の文に答えると、16のタイプのどれに近いかと、そのタイプに合う関わり方・声かけ・学び方のヒントがわかります。対象は2歳〜小学1年生、約5分です。おうちの方も答えると、親子の相性も見られます。</p>
-<p class="tstart"><a class="tbtn" href="/type/shindan.html">診断をはじめる</a><a class="tbtn sub" href="/type/shindan.html#oya">おうちの方の診断（相性を見る）</a></p>
+<p class="tstart"><a class="tbtn" href="/type/shindan.html">診断を始める</a><a class="tbtn sub" href="/type/shindan.html#oya">おうちの方の診断（相性を見る）</a></p>
 <h2>16のタイプ</h2>
 {"".join(groups)}
 <h2>4つのものさし</h2>
-<p>タイプは4つのものさしで決まります。どちらが良いということはありません。それぞれの はしの文字を4つ並べたものが、タイプのコードです（例：GYKH）。</p>
+<p>タイプは4つのものさしで決まります。どちらが良いということはありません。それぞれのはしの文字を4つ並べたものが、タイプのコードです（例：GYKH）。</p>
 <div class="table-scroll"><table class="list"><thead><tr><th>ものさし</th><th>かたほう</th><th>もうかたほう</th></tr></thead><tbody>{axes}</tbody></table></div>
-<p>4つのものさしは、子どもの「気質」（生まれつきの反応のしかた）の研究で使われてきた考え方を参考にしています。アメリカで1950年代はじめに始まった Thomas と Chess らの研究（ニューヨーク縦断研究）は、子どもの気質を9つの面から見ました。この診断では、そのうち「活動の量」「はじめてのものへの反応と慣れやすさ」「続ける力と気の散りやすさ」「反応の強さ」を、おうちの方が答えやすい形にしています。</p>
+<p>4つのものさしは、子どもの「気質」（生まれつきの反応のしかた）の研究で使われてきた考え方を参考にしています。アメリカで1950年代初めに始まった Thomas と Chess らの研究（ニューヨーク縦断研究）は、子どもの気質を9つの面から見ました。この診断では、そのうち「活動の量」「初めてのものへの反応と慣れやすさ」「続ける力と気の散りやすさ」「反応の強さ」を、おうちの方が答えやすい形にしています。</p>
 <h2>この診断について</h2>
 <ul class="tlist"><li>医療の診断や、発達・能力の検査ではありません。気になることがあるときは、市区町村の子育て相談や、かかりつけの小児科に相談してください。</li>
-<li>タイプに良い・悪いはありません。ほかの子とくらべるものでもありません。</li>
-<li>結果は今の様子の「かたむき」です。半年ほどたつと変わることもあります。</li>
+<li>タイプに良い・悪いはありません。他の子と比べるものでもありません。</li>
+<li>結果は今の様子の「傾向」です。半年ほどたつと変わることもあります。</li>
 <li>答えと結果は、この端末（ブラウザ）の中だけに保存し、どこにも送りません。名前や誕生日は聞きません。</li>
-<li>大人向けに流行している性格診断とは別のもので、ものさしもタイプも、このサイトが独自に作っています。</li></ul>
+<li>大人向けの性格診断（MBTI® など）とは別のもので、関係もありません。ものさしもタイプも、このサイトが子ども向けに独自に作っています。</li></ul>
 <h2>出典</h2><ul class="sources">{src}</ul>"""
-    desc = "おうちの方が答える、2歳〜小学1年生の子どものタイプ診断。16のタイプと、関わり方・声かけ・学び方のヒント、親子の相性がわかります。"
-    write("/type/", bt.page("こども16タイプ診断｜2歳〜小学1年生の子どものタイプと関わり方｜まなびナビ", desc, "/type/", body,
-                            [("ホーム", "/"), ("こども16タイプ診断", "/type/")], robots=ROBOTS, og=og(), head=HEAD))
+    desc = "おうちの方が答える、2歳〜小学1年生の子ども版16タイプ性格診断。16のタイプと、関わり方・声かけ・学び方のヒント、親子の相性がわかります。"
+    write("/type/", bt.page("子ども版16タイプ性格診断｜2歳〜小学1年生の性格タイプと関わり方｜まなびナビ", desc, "/type/", body,
+                            [("ホーム", "/"), ("子ども版16タイプ性格診断", "/type/")], robots=ROBOTS, og=og(), head=HEAD))
 
 
 def app_page():
     js = json.dumps(app_data(), ensure_ascii=False, sort_keys=True, separators=(",", ":")).replace("</", "<\\/")
-    body = f"""<h1 class="tapp-h">こども16タイプ診断</h1>
+    body = f"""<h1 class="tapp-h">子ども版16タイプ性格診断</h1>
 <div id="type-app" class="tapp"><noscript><p>この診断は JavaScript を使います。ブラウザの設定で JavaScript を有効にしてください。</p></noscript></div>
 <script type="application/json" id="type-data">{js}</script>
 <p class="tnote">{esc(D.NOTE)}</p>"""
-    write("/type/shindan.html", bt.page("診断する｜こども16タイプ診断｜まなびナビ", "こども16タイプ診断の質問と結果のページです。", "/type/shindan.html", body,
-                                         [("ホーム", "/"), ("こども16タイプ診断", "/type/"), ("診断する", "/type/shindan.html")],
+    write("/type/shindan.html", bt.page("診断する｜子ども版16タイプ性格診断｜まなびナビ", "子ども版16タイプ性格診断の質問と結果のページです。", "/type/shindan.html", body,
+                                         [("ホーム", "/"), ("子ども版16タイプ性格診断", "/type/"), ("診断する", "/type/shindan.html")],
                                          robots="noindex,follow", og=og(), head=HEAD))
 
 
@@ -296,7 +296,7 @@ def build():
         for ch in sorted(D.TYPES):
             pair_page(par, ch)
     lo, hi = min(cnt.values()), max(cnt.values())
-    print(f"こども16タイプ診断 {len(WRITTEN)}ページ（{ROBOTS}）・でたらめな答えのタイプ分布 {lo / 100:.1f}〜{hi / 100:.1f}%")
+    print(f"子ども版16タイプ性格診断 {len(WRITTEN)}ページ（{ROBOTS}）・でたらめな答えのタイプ分布 {lo / 100:.1f}〜{hi / 100:.1f}%")
     return WRITTEN
 
 

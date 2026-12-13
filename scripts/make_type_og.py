@@ -1,4 +1,4 @@
-"""こども16タイプ診断の SNS 用画像（1200×630 の PNG）を作る。
+"""子ども版16タイプ性格診断の SNS 用画像（1200×630 の PNG）を作る。
 - assets/type-og/{コード小文字}.png  タイプごと（16枚）。結果のシェアと、タイプのページの og:image に使う
 - assets/type-og/index.png          入口・診断の画面の og:image
 - assets/type-og/pair/{親}-{子}.png  親子の相性（256枚）。相性のシェアと /type/pair/ のページの og:image に使う
@@ -80,7 +80,7 @@ def card(code, fonts):
     name = "<br>".join(esc(p) for p in t["name"].split(" ", 1))
     return f"""<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><style>{fonts}{BASE}</style></head>
 <body style="--gc:{gc};--gs:{gs}"><div class="pic">{animal(t["animal"], "a")}</div>
-<div class="info"><p class="brand">こども16タイプ診断</p><p class="code">{code}</p><p class="grp">{esc(g[1])}</p>
+<div class="info"><p class="brand">子ども版16タイプ性格診断</p><p class="code">{code}</p><p class="grp">{esc(g[1])}</p>
 <p class="name">{name}</p><p class="ja">{esc(t["ja"])}タイプ</p><ul class="letters">{letter_name(code)}</ul></div>
 <div class="foot"><span>2歳〜小学1年生・おうちの方が答える</span><b>まなび<span>ナビ</span></b></div></body></html>"""
 
@@ -98,7 +98,7 @@ body{{background:#fbf8f2}}
 .t p{{font-size:32px;margin-top:22px;line-height:1.5;color:#4a4a4a;font-weight:500}}
 .foot{{left:600px}}
 </style></head><body><ul class="grid">{minis}</ul>
-<div class="t"><h1>こども<span>16</span><br>タイプ診断</h1><p>うちの子は どの動物タイプ？<br>関わり方・声かけのヒントと<br>親子の相性がわかる</p></div>
+<div class="t"><h1>子ども版<br><span>16</span>タイプ<br>性格診断</h1><p>うちの子はどの動物タイプ？<br>関わり方・声かけのヒントと<br>親子の相性がわかる</p></div>
 <div class="foot"><span>2歳〜小学1年生・約5分</span><b>まなび<span style="color:#1a8f5a">ナビ</span></b></div></body></html>"""
 
 
@@ -141,9 +141,9 @@ body{{background:#fbf8f2}}
 .pills .eq{{background:#1a8f5a;color:#fff}}
 .pills .ne{{background:#fff;color:#7a52c7;box-shadow:inset 0 0 0 2px #cdb9ef}}
 </style></head><body>
-<div class="top"><p class="brand">こども16タイプ診断・親子の相性</p><p class="logo">まなび<span>ナビ</span></p></div>
+<div class="top"><p class="brand">子ども版16タイプ性格診断・親子の相性</p><p class="logo">まなび<span>ナビ</span></p></div>
 {side(par, "おうちの方", "l")}{side(ch, "お子さん", "r")}
-<div class="mid"><p class="x">×</p><p class="lab">にているところ</p><p class="n">{n}<small> / 4</small></p><p class="hd">{head}</p></div>
+<div class="mid"><p class="x">×</p><p class="lab">似ているところ</p><p class="n">{n}<small> / 4</small></p><p class="hd">{head}</p></div>
 <ul class="pills">{"".join(pills)}</ul></body></html>"""
 
 

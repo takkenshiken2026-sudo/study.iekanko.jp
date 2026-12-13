@@ -1,4 +1,4 @@
-/* こども16タイプ診断（/type/shindan.html）。データはページ内の JSON（scripts/build_type.py が作る）。
+/* 子ども版16タイプ性格診断（/type/shindan.html）。データはページ内の JSON（scripts/build_type.py が作る）。
    記録はこの端末だけ：localStorage manabi-type（子どもの結果、新しい順に8回）・manabi-type-parent（おうちの方の結果）・
    sessionStorage manabi-type-run（答えている途中）。計算は scripts/type/data.py の score() と同じ式。 */
 (() => {
@@ -58,12 +58,12 @@
     }
   }
 
-  /* ---------- はじめの画面 ---------- */
+  /* ---------- 最初の画面 ---------- */
   function start() {
     view = null;
     const log = store.get(LOG, { log: [] }).log || [], par = store.get(PAR, null);
-    let html = '<div class="tcard tstartbox"><p>おうちの方が、お子さんの毎日の様子について答えます。<b>32の文</b>に、5つの丸から近いものをえらぶだけ。約5分です。</p>'
-      + '<p><button class="tbtn" data-act="new-child">お子さんの診断をはじめる</button></p>'
+    let html = '<div class="tcard tstartbox"><p>おうちの方が、お子さんの毎日の様子について答えます。<b>32の文</b>に、5つの丸から近いものを選ぶだけ。約5分です。</p>'
+      + '<p><button class="tbtn" data-act="new-child">お子さんの診断を始める</button></p>'
       + '<p><button class="tbtn sub" data-act="new-oya">おうちの方の診断（16の文・約2分）</button></p>';
     if (log.length) html += `<p class="tsmall">この端末の記録：<button class="tlink" data-act="show-last">前回の結果（${h(log[0].code)}・${mdOf(log[0].date)}）を見る</button></p>`;
     if (par) html += `<p class="tsmall">おうちの方：${h(par.code)}（${h(D.types[par.code].ja)}）${log.length ? ' ・ <button class="tlink" data-act="pair">親子の相性を見る</button>' : ''}</p>`;
@@ -79,7 +79,7 @@
     return `<div class="tprog" aria-hidden="true"><span style="width:${pct}%"></span></div><p class="tstep">${who}　${i + 1} / ${steps.length}</p>`;
   }
   function navBtns(ok, last) {
-    return `<div class="tnav"><button class="tbtn sub" data-act="back">まえへ</button><button class="tbtn" data-act="next"${ok ? '' : ' disabled'}>${last ? '結果を見る' : 'つぎへ'}</button></div>`;
+    return `<div class="tnav"><button class="tbtn sub" data-act="back">前へ</button><button class="tbtn" data-act="next"${ok ? '' : ' disabled'}>${last ? '結果を見る' : '次へ'}</button></div>`;
   }
   function qItem(q) {
     const cur = S.ans[q.id];
@@ -103,17 +103,17 @@
         + D.ages.map(([k, n]) => `<button class="tchoice${S.age === k ? ' on' : ''}" data-act="age" data-v="${k}">${h(n)}</button>`).join('') + '</div>'
         + navBtns(!!S.age, false);
     } else if (st === 'life') {
-      body = '<h2 class="tq-h">生活のようす</h2><p class="tlead">タイプには使いません。結果の「生活のヒント」に使います。</p>'
+      body = '<h2 class="tq-h">生活の様子</h2><p class="tlead">タイプには使いません。結果の「生活のヒント」に使います。</p>'
         + D.life.map(l => `<div class="tlife"><p class="tqt">${h(l.q)}</p><div class="tchoices">`
           + l.a.map((a, j) => `<button class="tchoice${S.life[l.key] === j ? ' on' : ''}" data-act="life" data-k="${l.key}" data-v="${j}">${h(a[0])}</button>`).join('') + '</div></div>').join('')
         + navBtns(D.life.every(l => l.key in S.life), false);
     } else if (st === 'likes') {
-      body = '<h2 class="tq-h">お子さんの すきなこと</h2><p class="tlead">3〜5枚えらんでください（1枚でもかまいません）。おすすめの遊びと練習に使います。</p><div class="tlikes">'
+      body = '<h2 class="tq-h">お子さんの好きなこと</h2><p class="tlead">3〜5枚選んでください（1枚でもかまいません）。おすすめの遊びと練習に使います。</p><div class="tlikes">'
         + D.likes.map(l => `<button class="tlike${S.likes.includes(l.key) ? ' on' : ''}" data-act="like" data-v="${l.key}" aria-pressed="${S.likes.includes(l.key)}">${l.icon}<span>${h(l.name)}</span></button>`).join('') + '</div>'
         + navBtns(S.likes.length > 0, last);
     } else {
       const list = pageQs(st);
-      body = `<p class="tlead">${S.mode === 'oya' ? 'おうちの方ご自身について、' : ''}この1か月くらいの様子で、いちばん近いものをえらんでください。</p><ol class="tqs">${list.map(qItem).join('')}</ol>`
+      body = `<p class="tlead">${S.mode === 'oya' ? 'おうちの方ご自身について、' : ''}この1か月くらいの様子で、一番近いものを選んでください。</p><ol class="tqs">${list.map(qItem).join('')}</ol>`
         + navBtns(allDone(list), last);
     }
     render(progress() + `<div class="tcard">${body}</div>`, top);
@@ -126,7 +126,7 @@
   function more(axes) {
     const list = qsOf(S.mode).filter(q => axes.includes(q.axis) && S.ans[q.id] === null);
     const names = axes.map(a => D.axes[a].name).join('・');
-    render(`<div class="tcard"><h2 class="tq-h">もう少しだけ答えてください</h2><p class="tlead">「${h(names)}」の文に「わからない」が多く、このままでは結果が出せません。だいたいでかまわないので、近いものをえらんでください。</p>`
+    render(`<div class="tcard"><h2 class="tq-h">もう少しだけ答えてください</h2><p class="tlead">「${h(names)}」の文に「わからない」が多く、このままでは結果が出せません。だいたいでかまわないので、近いものを選んでください。</p>`
       + `<ol class="tqs">${list.map(qItem).join('')}</ol><div class="tnav"><button class="tbtn" data-act="finish"${lacking(S.mode).length ? ' disabled' : ''}>結果を見る</button></div></div>`);
   }
 
@@ -181,8 +181,8 @@
     let s = '<div class="tsharebox">';
     if (img) s += `<p class="tshare-h">結果をシェア</p><img class="togimg" src="${img}" width="1200" height="630" alt="${h(alt)}" loading="lazy">`;
     s += '<div class="tshare">';
-    if (navigator.share) s += `<button class="tbtn" data-act="share" data-img="${h(img)}" data-text="${h(text)}" data-url="${h(url)}">${img ? '画像つきで シェア' : 'シェアする'}</button>`;
-    s += `<a class="tbtn sub" href="${x}" target="_blank" rel="noopener">X に ポスト</a><a class="tbtn sub" href="${line}" target="_blank" rel="noopener">LINE で 送る</a>`;
+    if (navigator.share) s += `<button class="tbtn" data-act="share" data-img="${h(img)}" data-text="${h(text)}" data-url="${h(url)}">${img ? '画像つきでシェア' : 'シェアする'}</button>`;
+    s += `<a class="tbtn sub" href="${x}" target="_blank" rel="noopener">X にポスト</a><a class="tbtn sub" href="${line}" target="_blank" rel="noopener">LINE で送る</a>`;
     if (img) s += `<a class="tbtn sub" href="${img}" download="${h(file)}">画像を保存</a>`;
     s += '</div>';
     if (img) s += '<p class="tshare-n">X や LINE に貼ると、リンクにこの画像が付いて表示されます。インスタグラムなどには「画像を保存」してから投稿できます。画像にお子さんの名前などは入りません。</p>';
@@ -202,12 +202,12 @@
       html += `<p class="tprev">${prev.code === code ? `前回（${mdOf(prev.date)}）と同じタイプです。` : `前回（${mdOf(prev.date)}）は ${h(prev.code)}「${h(D.types[prev.code].name)}」でした。成長とともに変わることがあります。`}</p>`;
     }
     const d = t.d, st = D.stage[e.age];
-    html += '<h2>このタイプは こんな子</h2>' + d.about.map(x => `<p>${h(x)}</p>`).join('');
+    html += '<h2>このタイプはこんな子</h2>' + d.about.map(x => `<p>${h(x)}</p>`).join('');
     html += '<h2>4つのものさし</h2>' + bars(e.pct);
     html += '<h2>このタイプの強み</h2>' + ul(t.strengths.map(h));
     html += '<h2>向いていること</h2><h3 class="th3">遊び</h3><ul class="tplay">' + d.play.map(([n, r]) => `<li><b>${h(n)}</b><span>${h(r)}</span></li>`).join('') + '</ul>'
       + '<h3 class="th3">学び方</h3>' + ul(d.learn.map(h)) + '<h3 class="th3">過ごしやすい環境</h3>' + ul(d.env.map(h));
-    if (st !== undefined) html += `<div class="tcard tnow"><p class="tnow-h">いまの時期のポイント（${h(ageName(e.age))}）</p><p>${h(d.ages[st])}</p></div>`;
+    if (st !== undefined) html += `<div class="tcard tnow"><p class="tnow-h">今の時期のポイント（${h(ageName(e.age))}）</p><p>${h(d.ages[st])}</p></div>`;
     html += '<h2>こんなとき、どうする？</h2><div class="tcases">' + d.cases.map(([sc, why, dd]) =>
       `<details class="tcase"><summary>${h(sc)}</summary><p class="tcase-w"><b>この子の場合</b>${h(why)}</p><p class="tcase-d"><b>やってみること</b>${h(dd)}</p></details>`).join('') + '</div>';
     html += '<h2>見守りたいポイント</h2>' + ul(d.watch.map(h));
@@ -217,7 +217,7 @@
     if (tips.length) html += '<h2>生活のヒント</h2>' + ul(tips.map(h));
     const likes = D.likes.filter(l => (e.likes || []).includes(l.key));
     if (likes.length) {
-      html += '<h2>すきなことマップ</h2><ul class="tlikemap">' + likes.map(l => `<li>${l.icon}<b>${h(l.name)}</b><span>${h(l.play)}</span></li>`).join('') + '</ul>';
+      html += '<h2>好きなことマップ</h2><ul class="tlikemap">' + likes.map(l => `<li>${l.icon}<b>${h(l.name)}</b><span>${h(l.play)}</span></li>`).join('') + '</ul>';
       const seen = new Set(), rec = [];
       likes.forEach(l => ((D.recs[e.age] || {})[l.key] || []).forEach(([n, u]) => { if (!seen.has(u) && rec.length < 3) { seen.add(u); rec.push([n, u]); } }));
       if (rec.length) html += `<h2>おすすめの練習（${h(ageName(e.age))}）</h2><ul class="trecs">` + rec.map(([n, u]) => `<li><a href="${u}">${h(n)}</a></li>`).join('') + '</ul>';
@@ -225,13 +225,13 @@
     const par = store.get(PAR, null);
     html += '<div class="tcard tpairbox"><h2>親子の相性</h2>' + (par && D.types[par.code]
       ? `<p>おうちの方は ${h(par.code)}（${h(D.types[par.code].ja)}）タイプです。</p><p><button class="tbtn" data-act="pair">親子の相性を見る</button></p>`
-      : '<p>おうちの方も自分のことを16の文で答えると、親子の にているところ・ちがうところと、関わり方のコツがわかります（約2分）。</p><p><button class="tbtn" data-act="new-oya">おうちの方も答える</button></p>') + '</div>';
+      : '<p>おうちの方も自分のことを16の文で答えると、親子の似ているところ・違うところと、関わり方のコツがわかります（約2分）。</p><p><button class="tbtn" data-act="new-oya">おうちの方も答える</button></p>') + '</div>';
     const url = `${SITE}/type/${code.toLowerCase()}.html`;
     html += `<p class="tmore"><a href="/type/${code.toLowerCase()}.html">${code}タイプの解説ページ</a></p>`;
     const img = `${D.og}${code.toLowerCase()}.png`;
-    html += shareBtns(`うちの子は ${code}「${t.name}」（${t.ja}）タイプでした #こども16タイプ診断`, url, img,
+    html += shareBtns(`うちの子は ${code}「${t.name}」（${t.ja}）タイプでした #子ども版16タイプ性格診断`, url, img,
       `kodomo16-${code.toLowerCase()}.png`, `${code}タイプのシェア用画像`);
-    html += '<div class="tnav end"><button class="tbtn sub" data-act="new-child">もういちど診断する</button><button class="tlink" data-act="clear">この端末の記録を消す</button></div>';
+    html += '<div class="tnav end"><button class="tbtn sub" data-act="new-child">もう一度診断する</button><button class="tlink" data-act="clear">この端末の記録を消す</button></div>';
     render(html);
     prefetch(img);
   }
@@ -241,7 +241,7 @@
     if (!par || !D.types[par.code]) return start();
     view = { kind: 'parent' };
     render(heroHtml(par.code, 'おうちの方のタイプ') + '<h2>4つのものさし</h2>' + bars(par.pct)
-      + '<div class="tcard tpairbox"><p>お子さんの診断をすると、親子の相性がわかります。</p><p><button class="tbtn" data-act="new-child">お子さんの診断をはじめる</button></p></div>'
+      + '<div class="tcard tpairbox"><p>お子さんの診断をすると、親子の相性がわかります。</p><p><button class="tbtn" data-act="new-child">お子さんの診断を始める</button></p></div>'
       + '<div class="tnav end"><button class="tlink" data-act="new-oya">おうちの方の診断をやりなおす</button></div>');
   }
 
@@ -257,15 +257,15 @@
       const pc = par.code[a], cc = ch.code[a], eq = pc === cc;
       if (eq) same += 1;
       const nm = c => (c === x.l[0] ? x.l[1] : x.r[1]);
-      return `<li class="${eq ? 'eq' : 'ne'}"><p class="tpair-h"><span>${h(x.name)}</span><b>${eq ? 'にている' : 'ちがう'}</b></p>`
+      return `<li class="${eq ? 'eq' : 'ne'}"><p class="tpair-h"><span>${h(x.name)}</span><b>${eq ? '似ている' : '違う'}</b></p>`
         + `<p class="tpair-l">おうちの方 <b>${pc} ${h(nm(pc))}</b>　お子さん <b>${cc} ${h(nm(cc))}</b></p><p>${h(D.pair[a][pc + cc])}</p></li>`;
     }).join('');
     const tp = D.types[par.code], tc = D.types[ch.code];
     const key = `${par.code.toLowerCase()}-${ch.code.toLowerCase()}`, img = `${D.og}pair/${key}.png`;
     render('<div class="tduo">' + heroHtml(par.code, 'おうちの方') + heroHtml(ch.code, 'お子さん') + '</div>'
-      + `<div class="tcard tsum"><p class="tsum-n">${h(D.pairHead[same])}（にているところ ${same} / 4）</p><p>${h(D.pairSum[same])}</p></div>`
-      + `<h2>ものさしごとの にている・ちがう</h2><ul class="tpairs">${rows}</ul>`
-      + shareBtns(`わが家は ${par.code} ${tp.ja}（親）× ${ch.code} ${tc.ja}（子）「${D.pairHead[same]}」でした #こども16タイプ診断`,
+      + `<div class="tcard tsum"><p class="tsum-n">${h(D.pairHead[same])}（似ているところ ${same} / 4）</p><p>${h(D.pairSum[same])}</p></div>`
+      + `<h2>ものさしごとの似ている・違う</h2><ul class="tpairs">${rows}</ul>`
+      + shareBtns(`わが家は ${par.code} ${tp.ja}（親）× ${ch.code} ${tc.ja}（子）「${D.pairHead[same]}」でした #子ども版16タイプ性格診断`,
         `${SITE}/type/pair/${key}.html`, img, `kodomo16-oyako-${key}.png`, `親子の相性 ${par.code}×${ch.code} のシェア用画像`)
       + `<div class="tnav end"><button class="tbtn sub" data-act="back-result">お子さんの結果にもどる</button><button class="tlink" data-act="new-oya">おうちの方の診断をやりなおす</button></div>`);
     prefetch(img);
@@ -296,7 +296,7 @@
       return;
     }
     if (act === 'clear') {
-      if (window.confirm('この端末にある、こども16タイプ診断の記録（お子さん・おうちの方）をすべて消します。よろしいですか？')) { store.del(LOG); store.del(PAR); ss.del(RUN); S = null; start(); }
+      if (window.confirm('この端末にある、子ども版16タイプ性格診断の記録（お子さん・おうちの方）をすべて消します。よろしいですか？')) { store.del(LOG); store.del(PAR); ss.del(RUN); S = null; start(); }
       return;
     }
     if (!S) return;
@@ -332,7 +332,7 @@
     }
   });
 
-  // はじめ：#oya ならおうちの方の診断。答えている途中なら続きから。それ以外は はじめの画面
+  // はじめ：#oya ならおうちの方の診断。答えている途中なら続きから。それ以外は最初の画面
   if (location.hash === '#oya' && !(S && S.mode === 'oya')) begin('oya');
   else if (S && S.mode) { if (S.more) { const l = lacking(S.mode); if (l.length) more(l); else finish(); } else step(); }
   else start();
