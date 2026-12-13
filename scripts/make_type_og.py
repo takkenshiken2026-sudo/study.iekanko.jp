@@ -98,7 +98,7 @@ body{{background:#fbf8f2}}
 .t p{{font-size:32px;margin-top:22px;line-height:1.5;color:#4a4a4a;font-weight:500}}
 .foot{{left:600px}}
 </style></head><body><ul class="grid">{minis}</ul>
-<div class="t"><h1>子ども版<br><span>16</span>タイプ<br>性格診断</h1><p>うちの子はどの動物タイプ？<br>関わり方・声かけのヒントと<br>親子の相性がわかる</p></div>
+<div class="t"><h1>子ども版<br><span>16</span>タイプ<br>性格診断</h1><p>うちの子はどの動物タイプ？<br>関わり方・声かけのヒントと<br>親子の相性が分かる</p></div>
 <div class="foot"><span>2歳〜小学1年生・約5分</span><b>まなび<span style="color:#1a8f5a">ナビ</span></b></div></body></html>"""
 
 

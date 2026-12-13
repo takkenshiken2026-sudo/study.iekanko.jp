@@ -86,8 +86,8 @@
     const dots = D.scale.map(([v, lab]) => `<button class="tdot d${Math.abs(v)}${cur === v ? ' on' : ''}" data-act="ans" data-id="${q.id}" data-v="${v}" role="radio" aria-checked="${cur === v}" aria-label="${h(lab)}"></button>`).join('');
     return `<li class="tq${q.id in S.ans ? ' done' : ''}" id="tq-${q.id}"><p class="tqt">${h(q.text)}</p>`
       + `<div class="tscale" role="radiogroup" aria-label="${h(q.text)}">${dots}</div>`
-      + '<div class="tends"><span>あてはまる</span><span>あてはまらない</span></div>'
-      + `<button class="tdk${q.id in S.ans && S.ans[q.id] === null ? ' on' : ''}" data-act="ans" data-id="${q.id}" data-v="dk">わからない</button></li>`;
+      + '<div class="tends"><span>当てはまる</span><span>当てはまらない</span></div>'
+      + `<button class="tdk${q.id in S.ans && S.ans[q.id] === null ? ' on' : ''}" data-act="ans" data-id="${q.id}" data-v="dk">分からない</button></li>`;
   }
   function pageQs(n) { return qsOf(S.mode).slice(n * PER, n * PER + PER); }
   function allDone(list) { return list.every(q => q.id in S.ans); }
@@ -108,7 +108,7 @@
           + l.a.map((a, j) => `<button class="tchoice${S.life[l.key] === j ? ' on' : ''}" data-act="life" data-k="${l.key}" data-v="${j}">${h(a[0])}</button>`).join('') + '</div></div>').join('')
         + navBtns(D.life.every(l => l.key in S.life), false);
     } else if (st === 'likes') {
-      body = '<h2 class="tq-h">お子さんの好きなこと</h2><p class="tlead">3〜5枚選んでください（1枚でもかまいません）。おすすめの遊びと練習に使います。</p><div class="tlikes">'
+      body = '<h2 class="tq-h">お子さんの好きなこと</h2><p class="tlead">3〜5枚選んでください（1枚でも構いません）。おすすめの遊びと練習に使います。</p><div class="tlikes">'
         + D.likes.map(l => `<button class="tlike${S.likes.includes(l.key) ? ' on' : ''}" data-act="like" data-v="${l.key}" aria-pressed="${S.likes.includes(l.key)}">${l.icon}<span>${h(l.name)}</span></button>`).join('') + '</div>'
         + navBtns(S.likes.length > 0, last);
     } else {
@@ -126,7 +126,7 @@
   function more(axes) {
     const list = qsOf(S.mode).filter(q => axes.includes(q.axis) && S.ans[q.id] === null);
     const names = axes.map(a => D.axes[a].name).join('・');
-    render(`<div class="tcard"><h2 class="tq-h">もう少しだけ答えてください</h2><p class="tlead">「${h(names)}」の文に「わからない」が多く、このままでは結果が出せません。だいたいでかまわないので、近いものを選んでください。</p>`
+    render(`<div class="tcard"><h2 class="tq-h">もう少しだけ答えてください</h2><p class="tlead">「${h(names)}」の文に「分からない」が多く、このままでは結果が出せません。大体で構わないので、近いものを選んでください。</p>`
       + `<ol class="tqs">${list.map(qItem).join('')}</ol><div class="tnav"><button class="tbtn" data-act="finish"${lacking(S.mode).length ? ' disabled' : ''}>結果を見る</button></div></div>`);
   }
 
@@ -225,7 +225,7 @@
     const par = store.get(PAR, null);
     html += '<div class="tcard tpairbox"><h2>親子の相性</h2>' + (par && D.types[par.code]
       ? `<p>おうちの方は ${h(par.code)}（${h(D.types[par.code].ja)}）タイプです。</p><p><button class="tbtn" data-act="pair">親子の相性を見る</button></p>`
-      : '<p>おうちの方も自分のことを16の文で答えると、親子の似ているところ・違うところと、関わり方のコツがわかります（約2分）。</p><p><button class="tbtn" data-act="new-oya">おうちの方も答える</button></p>') + '</div>';
+      : '<p>おうちの方も自分のことを16の文で答えると、親子の似ているところ・違うところと、関わり方のコツが分かります（約2分）。</p><p><button class="tbtn" data-act="new-oya">おうちの方も答える</button></p>') + '</div>';
     const url = `${SITE}/type/${code.toLowerCase()}.html`;
     html += `<p class="tmore"><a href="/type/${code.toLowerCase()}.html">${code}タイプの解説ページ</a></p>`;
     const img = `${D.og}${code.toLowerCase()}.png`;
@@ -241,7 +241,7 @@
     if (!par || !D.types[par.code]) return start();
     view = { kind: 'parent' };
     render(heroHtml(par.code, 'おうちの方のタイプ') + '<h2>4つのものさし</h2>' + bars(par.pct)
-      + '<div class="tcard tpairbox"><p>お子さんの診断をすると、親子の相性がわかります。</p><p><button class="tbtn" data-act="new-child">お子さんの診断を始める</button></p></div>'
+      + '<div class="tcard tpairbox"><p>お子さんの診断をすると、親子の相性が分かります。</p><p><button class="tbtn" data-act="new-child">お子さんの診断を始める</button></p></div>'
       + '<div class="tnav end"><button class="tlink" data-act="new-oya">おうちの方の診断をやりなおす</button></div>');
   }
 
@@ -267,7 +267,7 @@
       + `<h2>ものさしごとの似ている・違う</h2><ul class="tpairs">${rows}</ul>`
       + shareBtns(`わが家は ${par.code} ${tp.ja}（親）× ${ch.code} ${tc.ja}（子）「${D.pairHead[same]}」でした #子ども版16タイプ性格診断`,
         `${SITE}/type/pair/${key}.html`, img, `kodomo16-oyako-${key}.png`, `親子の相性 ${par.code}×${ch.code} のシェア用画像`)
-      + `<div class="tnav end"><button class="tbtn sub" data-act="back-result">お子さんの結果にもどる</button><button class="tlink" data-act="new-oya">おうちの方の診断をやりなおす</button></div>`);
+      + `<div class="tnav end"><button class="tbtn sub" data-act="back-result">お子さんの結果に戻る</button><button class="tlink" data-act="new-oya">おうちの方の診断をやりなおす</button></div>`);
     prefetch(img);
   }
 
