@@ -165,16 +165,177 @@ def _han(rng):
                 svg=svg(body, 340), answer=f"{POS[opts.index((h, 'はん'))]}（{h}じはん。みじかいはりは{h}と{h + 1}のあいだ）", kind="choice", key=opts.index((h, "はん")))
 
 
+# ==================== 2026-12-13 追加：いろいろな形の問題 ====================
+NITERU_MOJI = [["さ", "き", "ち"], ["ぬ", "め", "の"], ["わ", "ね", "れ"], ["は", "ほ", "ま"], ["る", "ろ", "ら"],
+               ["い", "こ", "り"], ["あ", "お", "め"], ["た", "な", "に"], ["く", "へ", "し"], ["う", "つ", "ら"]]
+ALL_MOJI = sorted({c for v in EASY.values() for c in v})
+
+
+def _niteru_moji(rng):
+    g = rng.choice(NITERU_MOJI)
+    ch = rng.choice(g)
+    opts = g[:] + [rng.choice([c for c in ALL_MOJI if c not in g])]
+    rng.shuffle(opts)
+    body = choices(20, opts, size=125, draw=text_in)
+    return dict(type="にている もじ", read=f"「{ch}」の 字は どれですか。にている 字に 気を つけて、○を つけましょう。",
+                svg=svg(body, 160), answer=f"{POS[opts.index(ch)]}（{ch}）", kind="choice", key=opts.index(ch))
+
+
+def _moji_sagashi(rng):
+    ch = rng.choice(ALL_MOJI)
+    has = [v for v in EASY.values() if ch in v]
+    hasnt = [v for v in EASY.values() if ch not in v and len(v) <= 4]
+    if not has or len(hasnt) < 3:
+        raise ValueError
+    t = rng.choice([v for v in has if len(v) <= 4] or has)
+    opts = [t] + rng.sample(hasnt, 3)
+    rng.shuffle(opts)
+    body = choices(20, opts, size=125, draw=text_in)
+    return dict(type="もじさがし", read=f"「{ch}」の 字が 入っている ことばは どれですか。字を 読んで、○を つけましょう。",
+                svg=svg(body, 160), answer=f"{POS[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
+
+
+def _moji_kazu(rng):
+    from draw import answer_boxes
+    t = rng.choice([w for w in EASY if 2 <= len(EASY[w]) <= 5])
+    body = area(225, 10, 150, 150) + use(t, 245, 25, 110) + answer_boxes(185, n=6, size=60)
+    return dict(type="もじの かず", read=f"上の絵の 名前を ひらがなで 書くと、なん文字に なりますか。その数だけ ○を つけましょう。",
+                svg=svg(body, 255), answer=f"{len(EASY[t])}こ（{EASY[t]}）", kind="count", key=len(EASY[t]))
+
+
+def _narabekae(rng):
+    t = rng.choice([w for w in EASY if len(EASY[w]) == 3 and len(set(EASY[w])) == 3])
+    chars = list(EASY[t])
+    while "".join(chars) == EASY[t]:
+        rng.shuffle(chars)
+    pool = [w for w in EASY if w != t]
+    opts = [t] + rng.sample(pool, 3)
+    rng.shuffle(opts)
+    body = area(120, 8, 360, 120)
+    for i, c in enumerate(chars):
+        body += f'<rect x="{150 + i * 105}" y="22" width="90" height="90" rx="10" fill="#fff6dd" stroke="#c9a14a" stroke-width="3"/>' + text_in(c, 150 + i * 105, 22, 90)
+    body += choices(150, opts, size=120, draw=icon_in)
+    return dict(type="もじを ならべかえ", name=t, read="上の 字を ならべかえると、どの絵の 名前に なりますか。○を つけましょう。",
+                svg=svg(body, 285), answer=f"{POS[opts.index(t)]}（{EASY[t]}）", kind="choice", key=opts.index(t))
+
+
+def _han_dono(rng):
+    h = rng.randint(1, 10)
+    opts = [(h, 30), (h + 1, 30), (h, 0), (h + 1, 0)]
+    rng.shuffle(opts)
+    body = choices(15, opts, size=130, draw=lambda o, x, y, s: clock(o[0], o[1], x + 5, y + 5, s - 10))
+    return dict(type="はんの とけい", read=f"{h}じはんの とけいは、どれですか。○を つけましょう。",
+                svg=svg(body, 160), answer=f"{POS[opts.index((h, 30))]}（みじかいはりが{h}と{h + 1}のあいだ、ながいはりが6）", kind="choice", key=opts.index((h, 30)))
+
+
+SEIKATSU_JI = [("あさごはんを たべます", [(7, 0), (7, 30)]), ("ようちえんに いきます", [(8, 30), (9, 0)]), ("おひるごはんを たべます", [(12, 0)]),
+               ("おやつを たべます", [(3, 0), (3, 30)]), ("ゆうごはんを たべます", [(6, 0), (6, 30), (7, 0)]), ("ねます", [(8, 0), (8, 30), (9, 0)])]
+
+
+def _seikatsu_ji(rng):
+    what, times = rng.choice(SEIKATSU_JI)
+    h, m = rng.choice(times)
+    cand = [(h, m), (h % 12 + 1, m), (h, 30 - m), ((h - 2) % 12 + 1, m)]
+    opts = []
+    for c in cand:
+        if c not in opts:
+            opts.append(c)
+    rng.shuffle(opts)
+    word = f"{h}じ{'はん' if m else ''}"
+    body = choices(15, opts, size=130, draw=lambda o, x, y, s: clock(o[0], o[1], x + 5, y + 5, s - 10))
+    return dict(type="せいかつの じかん", read=f"{word}に {what}。{word}の とけいは どれですか。○を つけましょう。",
+                svg=svg(body, 160), answer=f"{POS[opts.index((h, m))]}（{word}）", kind="choice", key=opts.index((h, m)))
+
+
+def _ichijikan(rng):
+    h = rng.randint(1, 10)
+    ans = h + 1
+    opts = [ans, h, h + 2, h - 1 if h > 1 else 12]
+    rng.shuffle(opts)
+    body = area(210, 8, 180, 180) + clock(h, 0, 220, 18, 160)
+    body += choices(205, opts, size=110, draw=lambda v, x, y, s: text_in(f"{v}じ", x, y, s))
+    return dict(type="1じかん あと", read="いまの とけいです。1じかん たつと、なんじに なりますか。○を つけましょう。",
+                svg=svg(body, 330), answer=f"{POS[opts.index(ans)]}（{h}じの 1じかん あとは {ans}じ）", kind="choice", key=opts.index(ans))
+
+
+def _hayai(rng):
+    h = rng.randint(6, 9)
+    ts = rng.sample([(h, 0), (h, 30), (h + 1, 0), (h + 1, 30)], 3)
+    early = rng.random() < .6
+    t = min(ts) if early else max(ts)
+    body = choices(15, ts, size=160, draw=lambda o, x, y, s: clock(o[0], o[1], x + 5, y + 5, s - 10))
+    w = "いちばん はやい（さきに くる）" if early else "いちばん おそい（あとに くる）"
+    return dict(type="じかんの じゅんばん", read=f"あさの じかんです。{w} じかんの とけいは どれですか。○を つけましょう。",
+                svg=svg(body, 190), answer=f"{['いちばん左', 'まんなか', 'いちばん右'][ts.index(t)]}（{t[0]}じ{'はん' if t[1] else ''}）", kind="choice", key=ts.index(t))
+
+
+def _tsugi(rng):
+    n = rng.randint(2, 9)
+    nxt = rng.random() < .6
+    ans = n + 1 if nxt else n - 1
+    opts = [ans] + rng.sample([v for v in range(1, 11) if v != ans and abs(v - n) <= 3], 3)
+    rng.shuffle(opts)
+    body = area(240, 10, 120, 120) + numeral_in(n, 240, 10, 120) + choices(150, opts, size=100, draw=numeral_in)
+    w = "つぎ（1つ おおきい）" if nxt else "まえ（1つ ちいさい）"
+    return dict(type="つぎの かず", read=f"{n}の {w}の かずは どれですか。○を つけましょう。",
+                svg=svg(body, 265), answer=f"{POS[opts.index(ans)]}（{ans}）", kind="choice", key=opts.index(ans))
+
+
+def _ookii_suuji(rng):
+    opts = rng.sample(range(1, 11), 4)
+    big = rng.random() < .6
+    t = max(opts) if big else min(opts)
+    body = choices(20, opts, size=120, draw=numeral_in)
+    w = "いちばん おおきい" if big else "いちばん ちいさい"
+    return dict(type="おおきい すうじ", read=f"{w} かずの すうじは どれですか。○を つけましょう。",
+                svg=svg(body, 155), answer=f"{POS[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
+
+
+def _tobi(rng):
+    start = rng.choice([1, 2])
+    seq = [start + 2 * i for i in range(5)]
+    hole = rng.randrange(2, 5)
+    ans = seq[hole]
+    opts = [ans] + rng.sample([v for v in (ans - 1, ans + 1, ans + 2, ans - 2) if 1 <= v <= 10 and v != ans], 3)
+    rng.shuffle(opts)
+    c, gap = 90, 14
+    x0 = (W - (5 * c + 4 * gap)) / 2
+    body = area(20, 10, W - 40, 120)
+    for i, v in enumerate(seq):
+        x = x0 + i * (c + gap)
+        body += f'<rect x="{x}" y="25" width="{c}" height="{c}" rx="8" fill="#fff" stroke="#9a9488" stroke-width="2"/>'
+        body += (numeral_in(v, x, 25, c) if i != hole else f'<text x="{x + c / 2}" y="86" font-size="40" text-anchor="middle" fill="#e5484d" font-weight="700">？</text>')
+    body += choices(150, opts, size=100, draw=numeral_in)
+    return dict(type="とびとびの かず", read="すうじが、2つずつ ふえて ならんでいます。？に 入る すうじは どれですか。○を つけましょう。",
+                svg=svg(body, 265), answer=f"{POS[opts.index(ans)]}（{ans}。{'・'.join(map(str, seq))}）", kind="choice", key=opts.index(ans))
+
+
+def _onaji_ni(rng):
+    name = rng.choice(COUNTABLE)
+    a = rng.randint(4, 9)
+    b = rng.randint(1, a - 1)
+    body = area(20, 10, W - 40, 80) + area(20, 100, W - 40, 80)
+    sz = min(56, (W - 70) / a)
+    body += "".join(use(name, 30 + i * sz, 18, sz - 4) for i in range(a)) + "".join(use(name, 30 + i * sz, 108, sz - 4) for i in range(b))
+    ans = a - b
+    opts = [ans] + rng.sample([v for v in range(1, 9) if v != ans], 3)
+    rng.shuffle(opts)
+    body += choices(200, opts, size=100, draw=numeral_in)
+    return dict(type="おなじに するには", read=f"したの {name}を、うえと おなじ かずに します。あと いくつ あれば よいですか。すうじに ○を つけましょう。",
+                svg=svg(body, 315), answer=f"{POS[opts.index(ans)]}（{ans}。うえ{a}こ、した{b}こ）", kind="choice", key=opts.index(ans))
+
+
 def _sets():
     def make(seed, plan):
         return lambda: uniq_problems(random.Random(seed), plan)
+    # 1セット20問の中に、ちがう形の問題を7〜8種類。やさしい順に並べる（2026-12-13）
     return [
-        ("hiragana", "ひらがな", "絵の名前を読む・はじめの字・ぬけている字・おわりの字",
-         make("nencho-hiragana", [_read] * 6 + [_head_char] * 5 + [_missing] * 5 + [_tail_char] * 4)),
-        ("tokei", "とけい", "なんじ・なんじはん・○じのとけいをえらぶ",
-         make("nencho-tokei", [_nanji] * 8 + [_dono] * 6 + [_han] * 6)),
-        ("suuji", "すうじ", "すうじと同じ数・かぞえてすうじをえらぶ・すうじのならび・あといくつで10",
-         make("nencho-suuji", [_num_to_dots] * 5 + [_dots_to_num] * 5 + [_num_seq] * 5 + [_ato10] * 5)),
+        ("hiragana", "ひらがな", "絵の名前を読む・はじめの字・おわりの字・ぬけている字・にている字・字さがし・なん文字・字をならべかえ",
+         make("nencho-hiragana2", [_read] * 3 + [_head_char] * 3 + [_tail_char] * 3 + [_niteru_moji] * 3 + [_missing] * 3 + [_moji_sagashi] * 2 + [_moji_kazu] * 1 + [_narabekae] * 2)),
+        ("tokei", "とけい", "なんじ・なんじはん・○じ／○じはんの とけいをえらぶ・せいかつの じかん・1じかん あと・じかんの じゅんばん",
+         make("nencho-tokei2", [_nanji] * 4 + [_dono] * 3 + [_han] * 3 + [_han_dono] * 3 + [_seikatsu_ji] * 3 + [_ichijikan] * 2 + [_hayai] * 2)),
+        ("suuji", "すうじ", "すうじと同じ数・かぞえてすうじ・つぎ／まえの かず・いちばん おおきい すうじ・すうじのならび・2つずつ・おなじに するには・あといくつで10",
+         make("nencho-suuji2", [_num_to_dots] * 3 + [_dots_to_num] * 3 + [_tsugi] * 3 + [_ookii_suuji] * 3 + [_num_seq] * 2 + [_tobi] * 2 + [_onaji_ni] * 2 + [_ato10] * 2)),
     ]
 
 
