@@ -464,6 +464,25 @@
     opts.forEach((g, i) => tapable(g, opts.length === 2 ? ['ひだり', 'みぎ'][i] : i === 0 ? 'いちばん ひだり' : i === opts.length - 1 ? 'いちばん みぎ' : `ひだりから ${i + 1}ばんめ`));
     svg.querySelectorAll('rect.box').forEach((b, i) => tapable(b, `しかく ${i + 1}`));
     svg.querySelectorAll('rect.cell').forEach(b => tapable(b, `うえから ${+b.dataset.r + 1}だんめ、ひだりから ${+b.dataset.c + 1}ばんめの マス`));
+    // えらぶ絵・文：細い線や1行の文は、押せるところが うすくなる。となりの えらぶところとの すき間の半分まで、見えない押せる場所を広げる
+    if (kind === 'choice' && opts.length) {
+      const vb = svg.viewBox.baseVal, PAD = 44;
+      const bb = opts.map(g => { const r = g.querySelector('rect'); return r ? { x: +r.getAttribute('x'), y: +r.getAttribute('y'), w: +r.getAttribute('width'), h: +r.getAttribute('height') } : null; });
+      opts.forEach((g, i) => {
+        const a = bb[i]; if (!a) return;
+        let l = Math.min(PAD, a.x - vb.x), r = Math.min(PAD, vb.x + vb.width - a.x - a.w), u = Math.min(PAD, a.y - vb.y), d = Math.min(PAD, vb.y + vb.height - a.y - a.h);
+        bb.forEach((b, j) => {
+          if (!b || j === i) return;
+          const ovX = b.x < a.x + a.w && a.x < b.x + b.w, ovY = b.y < a.y + a.h && a.y < b.y + b.h;
+          if (ovX && b.y >= a.y + a.h) d = Math.min(d, (b.y - a.y - a.h) / 2);
+          if (ovX && b.y + b.h <= a.y) u = Math.min(u, (a.y - b.y - b.h) / 2);
+          if (ovY && b.x >= a.x + a.w) r = Math.min(r, (b.x - a.x - a.w) / 2);
+          if (ovY && b.x + b.w <= a.x) l = Math.min(l, (a.x - b.x - b.w) / 2);
+        });
+        l = Math.max(0, l); r = Math.max(0, r); u = Math.max(0, u); d = Math.max(0, d);
+        g.appendChild(el('rect', { class: 'hitpad', x: a.x - l, y: a.y - u, width: a.w + l + r, height: a.h + u + d }));
+      });
+    }
     if (kind === 'choice') {
       svg.querySelectorAll('g.opt').forEach(g => g.addEventListener('click', () => {
         if (locked) return;
@@ -529,9 +548,13 @@
     if (kind === 'dots') {
       const layer = svg.querySelector('g.drawn');
       const segKey = (a, b) => [a, b].map(d => d.dataset.r + ',' + d.dataset.c).sort().join('-');
-      svg.querySelectorAll('circle.dot').forEach(d => {
-        // 指で押しやすいよう、見えない大きめの円を重ねる
-        const hit = el('circle', { class: 'hit', cx: d.getAttribute('cx'), cy: d.getAttribute('cy'), r: 18 });
+      // 指で押しやすいよう、見えない円を重ねる（となりの点との あいだの半分近くまで）。見える点も少し大きくする
+      const dots = [...svg.querySelectorAll('circle.dot')], cs = dots.map(d => [+d.getAttribute('cx'), +d.getAttribute('cy')]);
+      let md = 1e9; cs.forEach((p, i) => cs.forEach((q, j) => { if (j > i) md = Math.min(md, Math.hypot(p[0] - q[0], p[1] - q[1])); }));
+      const hr = md < 1e9 ? Math.max(18, md * .47) : 18;
+      if (one && md < 1e9) dots.forEach(d => { if (+d.getAttribute('r') < md * .11) d.setAttribute('r', (md * .11).toFixed(1)); });
+      dots.forEach(d => {
+        const hit = el('circle', { class: 'hit', cx: d.getAttribute('cx'), cy: d.getAttribute('cy'), r: hr.toFixed(1) });
         d.after(hit);
         tapable(hit, `てん（うえから ${+d.dataset.r + 1}だんめ、ひだりから ${+d.dataset.c + 1}ばんめ）`);
         hit.addEventListener('click', () => {

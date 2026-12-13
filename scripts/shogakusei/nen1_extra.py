@@ -485,11 +485,12 @@ def _maru(rng):
     ok, ws = rng.choice(MARU)
     o = [ok] + rng.sample(ws, 2)
     rng.shuffle(o)
-    body = "".join(f'<g class="opt" data-i="{i}"><rect x="40" y="{10 + i * 70}" width="520" height="60" rx="8" fill="#fff" stroke="#9a9488" stroke-width="2"/>'
-                   f'<text x="300" y="{50 + i * 70}" font-size="24" text-anchor="middle" fill="#333">{t}</text></g>' for i, t in enumerate(o))
+    # スマホでも押しやすく読みやすいよう、行を高く・字を大きく
+    body = "".join(f'<g class="opt" data-i="{i}"><rect x="20" y="{10 + i * 98}" width="560" height="86" rx="10" fill="#fff" stroke="#9a9488" stroke-width="2"/>'
+                   f'<text x="300" y="{64 + i * 98}" font-size="32" text-anchor="middle" fill="#333">{t}</text></g>' for i, t in enumerate(o))
     return dict(explain=f"正しいのは「{ok}」です。文のおわりには「。」（まる）、文のとちゅうの区切りには「、」（てん）をつけます。話したことばは「　」（かぎ）でかこみます。",
                 type="まると てん", read="「。」（まる）や「、」（てん）の つけかたが ただしいのは どれですか。○をつけましょう。",
-                svg=svg(body, 225), answer=f"{['うえ', 'まんなか', 'した'][o.index(ok)]}（{ok}）", kind="choice", key=o.index(ok))
+                svg=svg(body, 306), answer=f"{['うえ', 'まんなか', 'した'][o.index(ok)]}（{ok}）", kind="choice", key=o.index(ok))
 
 
 # ==================== かたかな ====================

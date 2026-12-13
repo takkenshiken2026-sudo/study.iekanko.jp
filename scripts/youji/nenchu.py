@@ -92,14 +92,14 @@ def _long(rng):
     long_ = rng.random() < .5
     t = lens.index(max(lens) if long_ else min(lens))
     cols = ["#e5484d", "#0090ff", "#46a758", "#f76b15"]
-    body = area(20, 10, W - 40, 230)
+    body = area(20, 10, W - 40, 350)
     for i, L in enumerate(lens):
-        y = 45 + i * 55
-        body += f'<g class="opt" data-i="{i}"><rect x="30" y="{y - 24}" width="540" height="48" rx="8" fill="transparent"/>'
+        y = 55 + i * 87  # スマホでも1本ずつ押しやすいよう、ひもの間を広くとる
+        body += f'<g class="opt" data-i="{i}"><rect x="30" y="{y - 40}" width="540" height="80" rx="8" fill="transparent"/>'
         body += f'<path d="M60 {y} L{60 + L} {y}" stroke="{cols[i]}" stroke-width="10" stroke-linecap="round"/></g>'
     w = "ながい" if long_ else "みじかい"
     return dict(type="ながさ", read=f"いちばん{w}ひもはどれですか。そのひもに○をつけましょう。",
-                svg=svg(body, 250), answer=f"上から{t + 1}番目", kind="choice", key=t)
+                svg=svg(body, 370), answer=f"上から{t + 1}番目", kind="choice", key=t)
 
 
 EASY = {k: v for k, v in YOMI.items() if not any(c in v for c in "ゃゅょっー")}

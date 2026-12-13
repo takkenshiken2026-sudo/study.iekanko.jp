@@ -109,7 +109,7 @@ a.start svg.ic{width:1.3em;height:1.3em}
 body:has(.drill.single)>header,body:has(.drill.single)>footer,main:has(.drill.single)>.crumbs{display:none}
 .drill.single{--warm:#fff1d6;--accent:#f59e0b;padding-bottom:4px}
 .qtop{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;margin:0 -4px;padding:10px 4px 8px;background:var(--bg)}
-.qtop .quit{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#ece8dd;color:#5c574d;font-size:1.6rem;line-height:1;text-decoration:none}
+.qtop .quit{flex:none;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#ece8dd;color:#5c574d;font-size:1.6rem;line-height:1;text-decoration:none}
 .qtop .quit svg{width:22px;height:22px}
 .qtop .bar{flex:1;display:flex;gap:3px;min-width:0}
 .qtop .bar a{flex:1;display:flex;align-items:center;height:28px;min-width:0}
@@ -154,7 +154,7 @@ h1.qh1{font-size:.82rem;font-weight:600;margin:2px 0 10px;color:#8a8577;line-hei
 .drill.single .ctrl button.clear{order:1}
 .drill.single .ctrl button.check{order:2;flex:1 1 170px;max-width:260px;min-width:0;padding:.75em 1em;font-size:1.2rem;font-weight:800;border-radius:999px;box-shadow:0 4px 0 #137046}
 .drill.single .ctrl button.check:active{transform:translateY(3px);box-shadow:0 1px 0 #137046}
-.drill.single .ctrl button.clear{order:1;display:inline-flex;align-items:center;gap:6px;padding:.6em 1.1em;font-size:.95rem;color:#5c574d}
+.drill.single .ctrl button.clear{order:1;display:inline-flex;align-items:center;gap:6px;padding:.6em 1.1em;font-size:.95rem;color:#5c574d;min-height:52px}
 .drill.single .ctrl button.clear svg{width:18px;height:18px}
 .drill.single .fb{order:-1;flex-basis:100%;min-height:1.7em;line-height:1.4;text-align:center;font-size:1.3rem;font-weight:800}
 .drill.single .fb.ok,.drill.single .fb.ng{animation:fbpop .35s ease-out}
@@ -333,3 +333,8 @@ p.pats small{color:#7a756b;font-size:.78rem}
 @keyframes cbon{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.cbox.on::after,.cbox.shake{animation:none}}
 @media print{.cboxes{display:none}}
+/* えらぶ絵・文の まわりの見えない押せる場所（taisaku.js） */
+svg.fig rect.hitpad{fill:transparent;stroke:none;pointer-events:all}
+@media print{svg.fig rect.hitpad{display:none}}
+/* 小さいスマホ（〜374px）：1もんずつの画面は左右の余白を少しせまくして、絵を大きく */
+@media (max-width:374px){main.wrap:has(.drill.single){padding-left:10px;padding-right:10px}}
