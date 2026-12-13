@@ -5,7 +5,10 @@ SETS: [(slug, 名前, 説明, problems())]。乱数の種を固定。
 import random
 from draw import svg, area, scatter, answer_boxes, choices, icon_in, unique_problems, W, double
 from icons import use, COUNTABLE, YOMI
-from ichi import _direction, _copy  # 位置の問題（受験対策ガイドと共通の作り方）
+from ichi import _direction, _copy, _heya, _route, _diff  # 位置の問題（受験対策ガイドと共通の作り方。乱数の種がちがうので問題は別）
+import gengo
+import zukei
+import suiri
 from common import uniq_problems, shape, silhouette, SIL, dot_box, half_pic
 
 POS = ["いちばん左", "左から2番目", "左から3番目", "いちばん右"]
@@ -193,8 +196,8 @@ CHISHIKI = [
     (S_, "雪がふる寒い日に、外でつくって遊ぶものはどれですか。", ["すいか", "ふね", "はな", "ゆきだるま"], 3),
     (T, "絵をかくときに使うものはどれですか。", ["えんぴつ", "コップ", "くつ", "かさ"], 0),
     (T, "足にはいて、歩くときに使うものはどれですか。", ["ぼうし", "てぶくろ", "くつ", "ほん"], 2),
-    (D, "「ワンワン」となく動物はどれですか。", ["ねこ", "いぬ", "くま", "うさぎ"], 1),
-    (D, "「ニャー」となく動物はどれですか。", ["いぬ", "とり", "うさぎ", "ねこ"], 3),
+    (S_, "秋になると、赤や黄色にかわる葉っぱはどれですか。", ["はな", "もみじ", "ほし", "かさ"], 1),
+    (T, "紙を切るときに使うものはどれですか。", ["えんぴつ", "コップ", "はさみ", "ほん"], 2),
     (D, "長い耳で、ぴょんぴょんはねる動物はどれですか。", ["くま", "うさぎ", "いぬ", "ねこ"], 1),
     (D, "空をとぶ生き物はどれですか。", ["さかな", "いぬ", "とり", "うさぎ"], 2),
     (F, "黄色くて細長い果物はどれですか。", ["りんご", "ぶどう", "いちご", "バナナ"], 3),
@@ -235,19 +238,101 @@ def _nanbanme5(rng):
                 svg=svg(body, 152), answer=f"{names[t]}（{side}から{k}ばんめ）", kind="choice", key=t)
 
 
+# ==================== 2026-12-13 追加：いろいろな形の問題 ====================
+def _junban(rng):
+    """●が1つずつふえる（へる）ならび。？の箱はいくつ？"""
+    up = rng.random() < .6
+    start = rng.randint(1, 4) if up else rng.randint(5, 8)
+    seq = [start + i if up else start - i for i in range(4)]
+    hole = rng.randint(1, 3)
+    body = area(10, 10, W - 20, 150)
+    for i, v in enumerate(seq):
+        x = 25 + i * 145
+        body += f'<rect x="{x}" y="25" width="130" height="120" rx="8" fill="#fff" stroke="#9a9488" stroke-width="2"/>'
+        body += (dot_box(rng, v, x, 25, 125) if i != hole else f'<text x="{x + 65}" y="105" font-size="64" text-anchor="middle" fill="#e5484d" font-weight="800">？</text>')
+    body += answer_boxes(182, n=8, size=54)
+    w = "1つずつ ふえて" if up else "1つずつ へって"
+    return dict(type="かずの じゅんばん", read=f"●が {w} います。？の はこには ●が いくつ 入るかな。その数だけ 下の四角に ○を つけましょう。",
+                svg=svg(body, 248), answer=f"{seq[hole]}こ（{'・'.join(map(str, seq))}）", kind="count", key=seq[hole])
+
+
+def _ikutsu_ooi(rng):
+    a, b = rng.sample(COUNTABLE, 2)
+    nb = rng.randint(2, 5)
+    na = nb + rng.randint(1, 3)
+    body = area(20, 10, W - 40, 90) + area(20, 110, W - 40, 90)
+    body += "".join(use(a, 32 + i * 68, 22, 62) for i in range(na)) + "".join(use(b, 32 + i * 68, 122, 62) for i in range(nb))
+    body += answer_boxes(225, n=8, size=54)
+    return dict(type="いくつ おおい", read=f"{a}は {b}より いくつ おおいかな。うえと したを ひとつずつ くらべて、あまった数だけ ○を つけましょう。",
+                svg=svg(body, 290), answer=f"{na - nb}こ（{a}{na}こ、{b}{nb}こ）", kind="count", key=na - nb)
+
+
+def _heru(rng):
+    name = rng.choice(["りんご", "みかん", "いちご", "おにぎり", "ぶどう"])
+    n = rng.randint(4, 8)
+    k = rng.randint(1, 3)
+    body = area(20, 10, W - 40, 210) + "".join(use(name, x, y, 56) for x, y in scatter(rng, n, 30, 20, W - 60, 190, 56))
+    body += answer_boxes(240, n=8, size=54)
+    return dict(type="へると いくつ", read=f"{name}が {n}こ あります。{k}こ たべると、のこりは いくつかな。その数だけ 下の四角に ○を つけましょう。",
+                svg=svg(body, 306), answer=f"{n - k}こ（{n}こから{k}こ たべる）", kind="count", key=n - k)
+
+
+def _wakeru(rng):
+    name = rng.choice(["いちご", "みかん", "ボール", "はな"])
+    each = rng.randint(2, 4)
+    n = each * 2
+    body = area(20, 10, W - 40, 150) + "".join(use(name, x, y, 54) for x, y in scatter(rng, n, 30, 20, W - 60, 130, 54))
+    body += use("うさぎ", 150, 170, 80) + use("くま", 370, 170, 80) + answer_boxes(272, n=8, size=54)
+    return dict(type="おなじ かずずつ", read=f"{name}を うさぎさんと くまさんで、おなじ かずずつ わけます。ひとり いくつに なるかな。その数だけ ○を つけましょう。",
+                svg=svg(body, 336), answer=f"{each}こ（{n}こを ふたりで わける）", kind="count", key=each)
+
+
+def _tsumiki_count(rng):
+    """つみきの かず（2Dで つみあげた四角を かぞえる）"""
+    cols = rng.randint(2, 4)
+    hs = [rng.randint(1, 3) for _ in range(cols)]
+    if sum(hs) > 8 or sum(hs) < 3:
+        raise ValueError
+    s = 52
+    x0 = (W - cols * s) / 2
+    body = area(20, 10, W - 40, 200)
+    for c, h in enumerate(hs):
+        for r in range(h):
+            body += f'<rect x="{x0 + c * s:.1f}" y="{190 - (r + 1) * s:.1f}" width="{s}" height="{s}" fill="#ffd27a" stroke="#333" stroke-width="3"/>'
+    body += answer_boxes(232, n=8, size=54)
+    return dict(type="つみきを かぞえる", read="つみきは ぜんぶで いくつ あるかな。その数だけ 下の四角に ○を つけましょう。",
+                svg=svg(body, 298), answer=f"{sum(hs)}こ", kind="count", key=sum(hs))
+
+
+def _ue_nanbanme(rng):
+    """たてに4つ ならんだ絵の、うえ（した）から なんばんめ"""
+    names = rng.sample(["りんご", "くるま", "いぬ", "ほし", "かさ", "ねこ", "ボール", "はな", "さかな", "くつ"], 4)
+    side = rng.choice(["うえ", "した"])
+    k = rng.randint(1, 4)
+    idx = k - 1 if side == "うえ" else 4 - k
+    t = names[idx]
+    body = area(230, 6, 140, 420) + "".join(use(n, 255, 14 + i * 104, 90) for i, n in enumerate(names))
+    opts = names[:]
+    rng.shuffle(opts)
+    body += choices(446, opts, size=115, draw=icon_in)
+    return dict(type="うえから なんばんめ", read=f"{side}から {k}ばんめに あるものは どれかな。下から えらんで ○を つけましょう。",
+                svg=svg(body, 575), answer=f"{POS[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
+
+
 def _sets():
     def make(seed, plan):
         return lambda: uniq_problems(random.Random(seed), plan)
+    # 1セット20問の中に、ちがう形の問題を6〜9種類。やさしい順に並べる（2026-12-13）
     return [
-        ("kazu", "かず", "8までかぞえる・おおい すくない・ひとつずつ組にする・おなじかず・あといくつ",
-         make("nenchu-kazu", [_count] * 4 + [_more] * 4 + [_pair] * 4 + [_same_num] * 4 + [_ato5] * 4)),
-        ("katachi", "かたち・ながさ", "かげえ・半分の絵・かたちをかぞえる・ながい みじかい",
-         make("nenchu-katachi", [_kage] * 5 + [_half] * 5 + [_count_shape] * 5 + [_long] * 5)),
-        ("kotoba", "ことば", "はじめのおと・おわりのおと・おとのかず・なかまはずれ",
-         make("nenchu-kotoba", [_head] * 5 + [_tail] * 5 + [_sounds] * 5 + [_odd] * 5)),
-        ("ichi", "いち・じゅんばん", "なんばんめ・となりにあるもの・おなじ ばしょに しるし",
-         make("nenchu-ichi", [_nanbanme5] * 7 + [_direction] * 7 + [lambda r: _copy(r, 3, 2)] * 6)),
-        ("chishiki", "ちしき", "動物・道具・たべもの・自然・くらべる（おもい・大きい・はやい・ながい）", _chishiki),
+        ("kazu", "かず", "8までかぞえる・おおい すくない・ひとつずつ組にする・おなじかず・あといくつ・かずの じゅんばん・いくつ おおい・へると いくつ・おなじ かずずつ わける",
+         make("nenchu-kazu2", [_count] * 3 + [_more] * 2 + [_pair] * 2 + [_same_num] * 2 + [_ato5] * 2 + [_junban] * 3 + [_ikutsu_ooi] * 2 + [_heru] * 2 + [_wakeru] * 2)),
+        ("katachi", "かたち・ながさ", "かげえ・半分の絵・おなじかたち・かたちをかぞえる・つみきを かぞえる・ながい みじかい・かさなり",
+         make("nenchu-katachi2", [_kage] * 3 + [_half] * 3 + [zukei._same] * 3 + [_count_shape] * 3 + [_tsumiki_count] * 3 + [_long] * 3 + [zukei._layer] * 2)),
+        ("kotoba", "ことば", "はじめのおと・おわりのおと・おとのかず・音さがし・なかまはずれ・しりとり・いちばん長い名前",
+         make("nenchu-kotoba2", [_head] * 3 + [_tail] * 3 + [_sounds] * 3 + [gengo._find] * 3 + [_odd] * 3 + [gengo._shiritori] * 3 + [gengo._longest] * 2)),
+        ("ichi", "いち・じゅんばん", "なんばんめ（よこ・たて）・となりにあるもの・どこにいる・みちじゅん・まちがいさがし・おなじ ばしょに しるし",
+         make("nenchu-ichi2", [_nanbanme5] * 4 + [_ue_nanbanme] * 3 + [_direction] * 3 + [_heya] * 3 + [lambda r: _route(r, 1)] * 2 + [lambda r: _diff(r, 3, 1)] * 2 + [lambda r: _copy(r, 3, 2)] * 3)),
+        ("chishiki", "ちしき", "動物・道具・たべもの・自然・季節・くらべる（おもい・大きい・はやい・ながい）", _chishiki),
     ]
 
 
