@@ -62,7 +62,7 @@ def build():
 <meta name="description" content="{DESC}">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://study.iekanko.jp/">
-<link rel="stylesheet" href="/assets/style.css">
+{icons.head_links()}{icons.og_tags(TITLE, DESC, "/")}<link rel="stylesheet" href="/assets/style.css">
 <script src="/assets/taisaku.js" defer></script>
 </head>
 <body>
@@ -70,7 +70,7 @@ def build():
 <main class="wrap">
   {body}
 </main>
-<footer><div class="wrap">運営：<a href="https://iekanko.jp/">くらしの制度ナビ（iekanko.jp）</a></div></footer>
+{icons.footer()}
 </body>
 </html>
 """

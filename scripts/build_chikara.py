@@ -192,7 +192,9 @@ def test_pages(age, label, rng, base, uses, k, pat):
             '<p>本物の知能検査（IQテスト）について知りたいとき、発達のことで相談したいときは、'
             '<a href="/chikara/chinou-kensa.html">知能検査（IQテスト）とは</a>をごらんください。</p></section>'
             '<p class="noprint"><a href="/chikara/">ちからだめしの年齢をえらぶページにもどる</a></p>')
-    write(path, bt.page(f"{label}の ちからだめし {pl}（{names}）｜まなびナビ",
+    nar = len(names.split("、"))  # タイトルが長くなりすぎないよう、分野が多いときは数だけ
+    tname = f"（{names}）" if len(names) <= 22 else f"（{nar}分野）"
+    write(path, bt.page(f"{label}の ちからだめし {pl}{tname}｜まなびナビ",
                         f"{label}（{rng}）向けの ちからだめし{pl}。{flow}、全{len(ps)}問。おわると、6段階のステップと、段階・ちから・分野ごとのグラフが出ます。",
                         path, body, crumbs, robots=ROBOTS, og=OG))
     before = len(bt.WRITTEN)

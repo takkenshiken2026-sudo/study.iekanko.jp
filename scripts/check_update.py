@@ -117,6 +117,14 @@ for p in tp + yp + sp + cp + ty:
     for w in ('合格できる', '必ず合格', '必勝', '絶対に受か', '合格保証', '確実に合格'):
         if w in t: fail.append(f'使わない表現「{w}」: {p}')
     if p.endswith('index.html') and '<h2>出典</h2>' not in t: fail.append(f'出典がない: {p}')
+# サイトについてのページ・全ページのフッター・1問ページの noindex（2026-12-13 全体チェックで追加）
+for need in ('about/index.html', 'privacy/index.html', '404.html', 'favicon.ico', 'manifest.webmanifest', 'assets/og-site.png'):
+    if not os.path.exists(need): fail.append(f'ファイルがない: {need}')
+allp = [p for p in glob.glob('**/*.html', recursive=True) if not p.startswith(('scripts/', 'data/'))]
+nofoot = [p for p in allp if '/privacy/' not in open(p, encoding='utf-8').read()]
+if nofoot: fail.append(f'フッター（プライバシーポリシーへのリンク）がないページ {len(nofoot)}: {nofoot[:3]}')
+single_idx = [p for p in allp if 'class="drill single"' in (t := open(p, encoding='utf-8').read()) and 'content="noindex' not in t[:3000]]
+if single_idx: fail.append(f'1問だけのページが検索に出る設定 {len(single_idx)}: {single_idx[:3]}')
 r = subprocess.run([sys.executable, 'scripts/check_links.py'], capture_output=True, text=True)
 info.append('リンク確認: ' + r.stdout.strip().splitlines()[-1])
 if r.returncode: fail.append('サイト内のリンク切れ・画像切れがある')

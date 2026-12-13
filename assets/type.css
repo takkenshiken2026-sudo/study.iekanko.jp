@@ -1,8 +1,8 @@
 /* こども16タイプ診断（/type/）。カードはミニマル、横の線は使わない */
-.g-tanken{--gc:#fff0dc;--gs:#d9730d}
-.g-hakken{--gc:#e3f4ea;--gs:#1a8f5a}
-.g-nobinobi{--gc:#fff5c8;--gs:#a87a00}
-.g-jikkuri{--gc:#e3eefb;--gs:#2f6fce}
+.g-tanken{--gc:#fff0dc;--gs:#a85405}
+.g-hakken{--gc:#e3f4ea;--gs:#157a4c}
+.g-nobinobi{--gc:#fff5c8;--gs:#8a6400}
+.g-jikkuri{--gc:#e3eefb;--gs:#2a62b8}
 
 .tbtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:0;border-radius:999px;background:var(--main);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
 .tbtn.sub{background:#f1efe8;color:var(--ink)}

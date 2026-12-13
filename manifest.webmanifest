@@ -1,0 +1,28 @@
+{
+ "name": "まなびナビ",
+ "short_name": "まなびナビ",
+ "description": "1歳〜小学生の学習ページと、全国の小学校受験の情報",
+ "start_url": "/",
+ "scope": "/",
+ "display": "minimal-ui",
+ "lang": "ja",
+ "background_color": "#fbfaf6",
+ "theme_color": "#157a4c",
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}

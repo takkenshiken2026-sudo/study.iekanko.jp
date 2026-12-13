@@ -103,8 +103,8 @@ def page(title, desc, path, body, crumbs, head=""):
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="{ROBOTS}">
 <link rel="canonical" href="{SITE}{path}">
-<link rel="stylesheet" href="/assets/style.css">
-{head}<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+{icons.head_links()}{icons.og_tags(title, desc, path)}<link rel="stylesheet" href="/assets/style.css">
+{HEAD}{head}<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
 {icons.header_nav()}
@@ -112,7 +112,7 @@ def page(title, desc, path, body, crumbs, head=""):
 <nav class="crumbs">{nav}</nav>
 {body}
 </main>
-<footer><div class="wrap">運営：<a href="https://iekanko.jp/">くらしの制度ナビ（iekanko.jp）</a></div></footer>
+{icons.footer()}
 </body>
 </html>
 """
@@ -137,6 +137,8 @@ def hs_summary(code):
             "hi": max(int(r["value_max"]) for r in rows), "n": len(rows)}
 
 
+# 入試の終了・期間中・あと何日の表示（見る人の日付で判定する。assets/shogaku.js）
+HEAD = '<script src="/assets/shogaku.js" defer></script>\n'
 MAP_HEAD = '<link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">\n<script src="/assets/vendor/leaflet/leaflet.js" defer></script>\n<script src="/assets/map.js" defer></script>\n'
 
 
@@ -534,6 +536,9 @@ def school_page(m, e, img, crumbs, pq=None):
     body += f'<p class="lead">{esc(PNAME[m["pref_code"]])}の{esc(est)}小学校。'
     body += (f'{esc(reiwa(y))}入学（{int(y) - 1}年に実施する入試）の情報を、学校の公式情報をもとにまとめています。</p>'
              if y else "公式情報をもとにまとめています。</p>")
+    ds = sorted(r["value"] for r in fact(m["school_code"], "exam_date") if r["value"])
+    if ds and y:
+        body += f'<p class="exam-status" data-first="{ds[0]}" data-last="{ds[-1]}" data-y="{y}" hidden></p>'
     st = (e or {}).get("research_status", "未調査")
     if st in STATUS_NOTE:
         body += f'<p class="status-note">{esc(STATUS_NOTE[st])}</p>'
@@ -579,13 +584,16 @@ def school_page(m, e, img, crumbs, pq=None):
         bits = [f'募集人数{short(e["capacity"], 20)}' if e.get("capacity") else "",
                 f'試験日{short(e["exam_dates"], 30)}' if e.get("exam_dates") else ""]
         desc += "、".join(b for b in bits if b) + "。公式の募集要項をもとに掲載。"
-    return page(f"{name}の入試情報（{reiwa(y) or '小学校受験'}）｜まなびナビ", desc, crumbs[-1][1], body, crumbs,
+    # 同じ名前の学校があるので、都道府県名も入れる（例：明星小学校 東京都・大分県）
+    return page(f"{name}（{PNAME[m['pref_code']]}）の入試情報・{y + '年度' if y else '小学校受験'}｜まなびナビ", desc, crumbs[-1][1], body, crumbs,
                 MAP_HEAD if latlon(m["school_code"]) else "")
 
 
 def main():
     master = read("schools_master.csv")
     exam = {r["school_code"]: r for r in read("schools_exam.csv")}
+    from collections import Counter
+    EY = int(Counter(year_of(r) for r in exam.values() if year_of(r)).most_common(1)[0][0])  # いちばん多い入学年度
     imgs = {r["school_code"]: r for r in read("school_images.csv")}
     pqs = {r["school_code"]: r for r in read("school_pastexam.csv")}
     global HS, PROF, FEES, RES, FACTS, MASTER
@@ -767,7 +775,7 @@ def main():
     rr = [(res_primary(c), mm[c]) for c in RES if c in mm and res_primary(c)]
     body = ('<h1>小学校受験の倍率一覧（志願者数・合格者数）</h1>'
             f'<p class="lead">志願者数・合格者数がわかった{len(rr)}校の倍率を、地域ごとに高い順に並べています。'
-            '各校の最新の入試（多くは2027年度入学＝2026年秋の入試）の数値です。</p>'
+            f'各校の最新の入試（多くは{EY}年度入学＝{EY - 1}年秋の入試）の数値です。</p>'
             '<p class="small">倍率は受験者数÷合格者数です（※は受験者数が公表されていないため志願者数÷合格者数）。'
             '数値の多くは民間サイト（お受験じょうほう）が学校の発表や取材をもとにまとめたものです。'
             '志願者数・合格者数を公表していない学校は載っていません（雙葉・白百合・青山学院など）。</p>')
@@ -812,7 +820,7 @@ def main():
             dt = datetime.date.fromisoformat(ds)
             sch = sorted(byd[ds], key=lambda x: (x["pref_code"], x["name"]))
             n_cal += 1
-            body += (f'<tr><td>{dt.month}月{dt.day}日（{WD[dt.weekday()]}）<br><span class="small">{dt.year}年</span></td>'
+            body += (f'<tr data-date="{ds}"><td>{dt.month}月{dt.day}日（{WD[dt.weekday()]}）<br><span class="small">{dt.year}年</span></td>'
                      f'<td data-label="学校">' + "、".join(f'{link(x)}<span class="small">（{esc(PNAME[x["pref_code"]])}）</span>' for x in sch) + '</td></tr>')
         body += '</tbody></table></div>'
     open(os.path.join(cdir, "index.html"), "w", encoding="utf-8").write(page(
@@ -902,11 +910,14 @@ def main():
     build_type.build()
     import build_home
     build_home.build()
+    import build_pages
+    build_pages.build()  # 運営者情報・プライバシーポリシー・404
     build_taisaku.review_pages()  # やりなおし（全部の練習の問題の種類がそろってから）
     # サイトマップ（トップ＋shogaku・youji・shogakusei 以下の全ページ。noindex のページは入れない）
     locs = ["/"] + sorted(
         "/" + os.path.relpath(os.path.join(d, f), ROOT).replace(os.sep, "/").replace("index.html", "")
-        for top in (OUT, os.path.join(ROOT, "youji"), os.path.join(ROOT, "shogakusei"), os.path.join(ROOT, "chikara"), os.path.join(ROOT, "type")) for d, _, fs in os.walk(top) for f in fs if f.endswith(".html")
+        for top in (OUT, os.path.join(ROOT, "youji"), os.path.join(ROOT, "shogakusei"), os.path.join(ROOT, "chikara"), os.path.join(ROOT, "type"),
+                    os.path.join(ROOT, "about"), os.path.join(ROOT, "privacy")) for d, _, fs in os.walk(top) for f in fs if f.endswith(".html")
         and 'content="noindex' not in open(os.path.join(d, f), encoding="utf-8").read(2000))
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as fp:
         fp.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')

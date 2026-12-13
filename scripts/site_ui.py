@@ -136,6 +136,38 @@ def chikara_link(age, label):
             f'<span class="st"><b>{esc(label)}の ちからだめし</b><small>いろいろな分野を少しずつ。できたところと、練習したいところがわかります</small></span></a></li></ul>')
 
 
+SITE_URL = "https://study.iekanko.jp"
+DEFAULT_OG = "/assets/og-site.png"  # og:image を個別に持たないページの共通画像（scripts/make_site_images.py で作る）
+
+
+def head_links():
+    """全ページの head に入れる：アイコン・ホーム画面用・テーマ色"""
+    return ('<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">\n'
+            '<link rel="apple-touch-icon" href="/assets/icon-180.png">\n<link rel="manifest" href="/manifest.webmanifest">\n'
+            '<meta name="theme-color" content="#157a4c">\n')
+
+
+def og_tags(title, desc, path, image=None):
+    """SNS（X・LINE など）でリンクを貼ったときのカード。image が無いページは共通画像"""
+    import html as _h
+    t, d = _h.escape(title), _h.escape(desc)
+    return (f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="まなびナビ">\n'
+            f'<meta property="og:title" content="{t}">\n<meta property="og:description" content="{d}">\n'
+            f'<meta property="og:url" content="{SITE_URL}{path}">\n<meta property="og:image" content="{SITE_URL}{image or DEFAULT_OG}">\n'
+            '<meta name="twitter:card" content="summary_large_image">\n')
+
+
+FORM_URL = "https://forms.gle/H3ASWfUnQ44E2LTX6"  # お問い合わせ・誤りの報告（運営元 くらしの制度ナビ と共通のフォーム）
+
+
+def footer():
+    """全ページ共通のフッター"""
+    return ('<footer><div class="wrap"><nav class="fnav" aria-label="サイトについて">'
+            '<a href="/about/">運営者情報・編集方針</a><a href="/privacy/">プライバシーポリシー</a>'
+            f'<a href="{FORM_URL}" rel="noopener" target="_blank">お問い合わせ・誤りの報告</a></nav>'
+            '<p>運営：<a href="https://iekanko.jp/">くらしの制度ナビ（iekanko.jp）</a></p></div></footer>')
+
+
 def header_nav():
     items = [("/youji/", "star", "年齢別"), ("/shogakusei/", "pencil", "小学生"),
              ("/shogaku/taisaku/", "book", "受験対策"), ("/shogaku/", "school", "学校さがし")]

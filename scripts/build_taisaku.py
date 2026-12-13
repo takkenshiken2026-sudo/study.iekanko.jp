@@ -29,6 +29,7 @@ SITE = "https://study.iekanko.jp"
 OUT = os.path.join(ROOT, "shogaku", "taisaku")
 DATA = os.path.join(ROOT, "data", "taisaku")
 ROBOTS = "index,follow"  # 2026-12-11 公開（ユーザーの指示）
+SINGLE_ROBOTS = "noindex,follow"  # 1問ずつのページ（2026-12-13 全体チェックの結果で決定）
 LEVELS = {1: "はじめ", 2: "ふつう", 3: "ちょうせん"}
 NG_WORDS = ["合格できる", "必ず合格", "必勝", "絶対に受か", "合格保証", "確実に合格"]
 QUOTE_MAX = 120  # 引用1つあたりの上限（文字）。引用は短く、出典を付ける
@@ -49,7 +50,7 @@ def page(title, desc, path, body, crumbs, robots=None, og=None, head=""):
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="{robots or ROBOTS}">
 <link rel="canonical" href="{SITE}{path}">
-{og_tags(title, desc, path, og)}<link rel="stylesheet" href="/assets/style.css">
+{icons.head_links()}{og_tags(title, desc, path, og)}<link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/taisaku.css">
 <script src="/assets/taisaku.js" defer></script>
 {head}<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
@@ -60,21 +61,15 @@ def page(title, desc, path, body, crumbs, robots=None, og=None, head=""):
 <nav class="crumbs">{nav}</nav>
 {body}
 </main>
-<footer><div class="wrap">運営：<a href="https://iekanko.jp/">くらしの制度ナビ（iekanko.jp）</a></div></footer>
+{icons.footer()}
 </body>
 </html>
 """
 
 
 def og_tags(title, desc, path, image):
-    """SNS（X など）でリンクを貼ったときのカード。image（/assets/… の画像）を渡したページだけに付ける"""
-    if not image:
-        return ""
-    t, d = esc(title), esc(desc)
-    return (f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="まなびナビ">\n'
-            f'<meta property="og:title" content="{t}">\n<meta property="og:description" content="{d}">\n'
-            f'<meta property="og:url" content="{SITE}{path}">\n<meta property="og:image" content="{SITE}{image}">\n'
-            '<meta name="twitter:card" content="summary_large_image">\n')
+    """SNS でリンクを貼ったときのカード（画像が無いページはサイト共通の画像）"""
+    return icons.og_tags(title, desc, path, image)
 
 
 # ---------- 小さなマークダウン ----------
@@ -238,7 +233,8 @@ def problem_pages(hub, ps, age, crumbs, h1, title, desc, back, robots=None, pre=
                 + (f'<p class="kangae"><b>考え方</b>{esc(p["explain"])}</p>' if p.get("explain") else "")
                 + f'<p>{esc(tips.tip(p["type"], p))}</p></div></details>'
                 f'<p class="noprint"><a href="{hub}">{esc(back)}</a></p>')
-        write(path, page(title(n, p), desc(n, p), path, body, crumbs + [(f"もんだい{n}", path)], robots=robots))
+        # 1問だけのページは検索に出さない（内容が少なく、ちからだめしは練習と同じ問題のため）。検索にはセットの一覧ページを出す
+        write(path, page(title(n, p), desc(n, p), path, body, crumbs + [(f"もんだい{n}", path)], robots=SINGLE_ROBOTS))
 
 
 def review_pages():
@@ -426,7 +422,14 @@ def group_of(m):
     return ""
 
 
-ENTRY_YEAR = 2027  # 集計の対象にする入学年度（データを翌年度分に更新したら変える）
+def entry_year():
+    """集計の対象にする入学年度。schools_exam.csv でいちばん多い入学年度（データを翌年度分に更新すると自動で変わる）"""
+    from collections import Counter
+    ys = Counter(r["entry_year"][:4] for r in _csv("schools_exam.csv") if re.match(r"20\d\d", r["entry_year"]))
+    return int(ys.most_common(1)[0][0])
+
+
+ENTRY_YEAR = entry_year()
 GROUPS = ["首都圏の私立", "関西の私立", "そのほかの地域の私立", "国立"]
 
 

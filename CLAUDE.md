@@ -21,6 +21,16 @@
 - **アイコンと共通の部品は `scripts/site_ui.py`**（自作の線画SVG。`scripts/taisaku/icons.py`（問題の絵）とは別物なので名前をまちがえない）。全ページのヘッダーのメニュー（年齢別・小学生・受験対策・学校さがし）、年齢・学年のページの「もんだいを えらぶ」（行を押すと1問目から、右の「いちらん」で全問・印刷のページ）、年齢をえらぶ部分（トップと年齢別の学習のトップは `age_picker`：上の丸い年齢ボタンでえらび、その年齢の練習だけを年齢の色で出す。えらんだ年齢は localStorage `manabi-age` に覚える。JS が無いときは全年齢がたてに並ぶ。学年が1つだけの小学生のトップは `age_rows`）。年齢ボタンと年齢ページの見出しのしるし（`age_badge`）は、年齢ごとの子どもの絵（`scripts/kids_art.py`、自作のSVG。1さい＝赤ちゃん、3〜5さい＝幼稚園の黄色い帽子、1ねん＝通学帽とランドセル）。学年を足したら `KIDS` に絵も足す、対策ガイドの一覧の行頭アイコン（`GUIDE_ICON`）。新しいセット・ページを足したら `SET_ICON`・`GUIDE_ICON` にも書く。アイコンを新しく描いたら、線の範囲が 24×24 のまん中に来ているか測る（ずれたら `NUDGE` に寄せる量を書く。文字のアイコンは `GLYPH_NUDGE`）。対策ガイドのトップの「分野からえらぶ」は `data/taisaku/index.md` の `{{quick}}` で、「## 分野別のガイド」の行から自動で作る。未完成の新セクションは `noindex` で作り、ユーザーの指示で公開する。
 - `sitemap.xml` は `scripts/build_shogaku.py` が生成する（新セクションを足したらそこに含める）。
 
+## サイト共通の部品（2026-12-13 全体チェックで追加）
+- **フッター**は `site_ui.footer()`（運営者情報・編集方針／プライバシーポリシー／お問い合わせ・誤りの報告／運営元）。3つのページの型（`build_taisaku.page`・`build_shogaku.page`・`build_home`）がこれを使う。お問い合わせは運営元 iekanko.jp と共通の Google フォーム `site_ui.FORM_URL`（個人のメールアドレスは載せない）。
+- **head** には `site_ui.head_links()`（favicon・icon.svg・apple-touch-icon・manifest・theme-color）と `site_ui.og_tags()`（og:image が無いページは `assets/og-site.png`）。
+- `/about/`（運営者情報・編集方針・誤りの報告・免責）・`/privacy/`（端末内の保存だけ・送信しない・Cookie/解析/広告なし・外部サービス）・`/404.html` は `scripts/build_pages.py`（build_shogaku から呼ぶ）。**アクセス解析や広告を入れるときは、先に /privacy/ を書きかえる。**
+- アイコン（`favicon.ico`・`assets/icon*.png`・`icon.svg`）と共通の SNS 画像 `assets/og-site.png` は `python3 scripts/make_site_images.py`（ふだんの build では作らない）。`manifest.webmanifest` は手で書いたファイル（display: minimal-ui）。
+- 基本の色 `--main` は `#157a4c`（白地でコントラスト比5.4。以前の #1a8f5a は4.1で基準に足りなかった）。文字に使う色は白・背景色に対して4.5以上にする。
+- 小学校受験：学校ページの `<p class="exam-status" data-first data-last data-y>` と、併願カレンダーの `<tr data-date>` を `assets/shogaku.js` が**見ている人の今日の日付**で判定して「終了しました／期間中／あと○日」を出す（終わった日はカレンダーの各地域の下にまとめる）。日付は `school_facts.csv` の `exam_date`。ページの作り直しを待たずに表示が変わる。
+- 学校ページのタイトルは「学校名（都道府県）の入試情報・○年度」（同じ名前の学校があるため）。ちからだめしのパターンのタイトルは、分野名が長いときは「（9分野）」のように数だけ。
+- check_update は、about・privacy・404・favicon・manifest・og-site があること、全ページにフッターがあること、1問ページが noindex であることも確かめる。
+
 ## ユーザーの好み
 - 説明は日本語で、わかりやすく書く（専門用語や内部の言葉を避け、何をしたか・結果・注意点を平易に）。
 - サブエージェントは、ユーザーに頼まれない限り使わない。
@@ -78,7 +88,7 @@ python3 scripts/check_update.py       # 公開前チェック（PASS/HOLD/FAIL�
 - 文章：`data/taisaku/*.md`（冒頭に title/description/heading、`---` の後が本文、末尾に `sources:`）。
   お話：`data/taisaku/ohanashi.json`、チェック表：`data/taisaku/seikatsu.json`（生活）・`undou.json`（運動）。
   本文中の `{{名前}}` は build が差し込む表・一覧（試験の柱、面接の形、分野の中身の集計、試験の月の表、試験の形ごとの学校一覧など）。
-  学校データから毎回集計するので、データを更新すれば数字も変わる。試験の月の表は `ENTRY_YEAR`（入学年度）を見るので、翌年度のデータに切り替えたら変える。
+  学校データから毎回集計するので、データを更新すれば数字も変わる。試験の月の表は `ENTRY_YEAR`（入学年度）を見る。`ENTRY_YEAR` は schools_exam.csv でいちばん多い入学年度から自動で決まる（翌年度のデータに更新すれば自動で切りかわる）。
 - 練習問題：`scripts/taisaku/` の `kazu.py`・`zukei.py`・`joshiki.py`・`gengo.py`・`suiri.py`・`ichi.py` が乱数の種を固定して自動生成（答えもプログラムで計算。常識は手書きの30問）。絵は `icons.py` の自作SVG。
 - ルール（ユーザーと決めたこと）：
   - 過去問・市販問題集・塾の教材の問題は転載しない。練習問題・お話はすべて自作。
@@ -93,7 +103,7 @@ python3 scripts/check_update.py       # 公開前チェック（PASS/HOLD/FAIL�
   - 年長・対策ガイド：読み上げ0.9
 - 練習は**各セット20問**。PLAN に種類ごとの数を直接書く（合計20）。常識・年中ちしきは手書き。
   - 種類を増やすとき：問題を作る関数を足して PLAN に入れ、`scripts/taisaku/tips.py` に考え方を書く。答えが絵から**考えて1つに決まる**ことを必ず確かめる（例：パズルは左右対称にして、反対がわから考えられるようにした）。
-- **1問ずつ別のURL**（SEOのため。2026-12-11 ユーザーの指示）：一覧 `…/kazu.html`・`…/renshu-1.html` の下に `…/kazu/3.html`・`…/renshu-1/3.html`。
+- **1問ずつ別のURL**（2026-12-11 ユーザーの指示。**2026-12-13 の全体チェックで、1問ずつのページは `noindex,follow` に変更**（本文が200〜300字と少なく、ちからだめしは練習と同じ問題で同じ中身のページが多いため。`build_taisaku.SINGLE_ROBOTS`。URL はそのまま、検索にはセットの一覧ページを出す。check_update が確認））：一覧 `…/kazu.html`・`…/renshu-1.html` の下に `…/kazu/3.html`・`…/renshu-1/3.html`。
   - 作るのは `build_taisaku.problem_pages()`（年齢別の学習も共通）。各ページに「こたえと考え方（保護者の方へ）」：説明文は `scripts/taisaku/tips.py`（問題の種類ごと。新しい種類を足したらここにも書く）。
     説明文は同じ種類の全問で使い回すので、**特定のもの（「くつ」など）を、その問題のことのように書かない**（2026-12-12、1歳の「どっちかな」で問題は「ボール」なのに説明が「くつ」だった）。名前を入れたいときは問題に `name` を持たせて `tips.NAMED` に `{n}` で書く。絵（●）を使わない数字だけの問題は `tips.NUM_ONLY`（`read` に ● が無いとき）。
   - 一覧ページは全問を並べたまま（印刷用）＋「1もんずつ とく」と番号リンク。
@@ -155,7 +165,7 @@ python3 scripts/check_update.py       # 公開前チェック（PASS/HOLD/FAIL�
   taisaku.js の `makeRun` が段階・分野ごとに決まった数をえらび、sessionStorage `manabi-rrun` に入れて `?r=1` つきで1問目を開く。`?r` があり今回の並びにあるページでは
   `rewriteForRun` がバー・まえへ／つぎへ・見出しの番号を書きかえ、ちからだめしの年齢の設定で解き、最後は ちからだめしの結果画面になる（練習の進み具合 `manabi-progress` には入れない）。
 - 結果画面の「Xに ポストする」（x.com/intent/post。年齢とステップだけ。名前は入れない）と、使える端末では「ほかのアプリで シェア」（navigator.share）。
-  リンクを貼ったときのカード画像は `assets/og-chikara.png`（1200×630。kids_art の子どもの絵を並べた HTML を Playwright で撮ったもの）。og タグは `bt.page(og=...)` で ちからだめしの一覧・年齢のページ・解説ページだけに付く。
+  リンクを貼ったときのカード画像は `assets/og-chikara.png`（1200×630。kids_art の子どもの絵を並べた HTML を Playwright で撮ったもの）。og タグは全ページに付く（`bt.page(og=...)` で画像を指定したページはその画像、ほかはサイト共通の `assets/og-site.png`）。
 - トップ（年齢をえらぶ の下）と、各年齢・学年のページ（`site_ui.chikara_link`）から案内。check_update はページ数 ≥404 を確かめる。
 
 ## やりなおし（復習、/yarinaoshi.html、2026-12-13 作成・同日公開）
