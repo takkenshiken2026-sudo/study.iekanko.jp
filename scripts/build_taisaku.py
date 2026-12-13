@@ -285,8 +285,8 @@ def renshu_pages(area, label, mod, crumbs):
                 f'<p class="lead">{esc(types)}　全{len(ps)}問。問題文は保護者の方が読み上げてください。</p>' + start_html(path, len(ps)) + PRINT_NOTE +
                 '<div class="drill" data-age="taisaku">' + "".join(problem_html(i + 1, p) for i, p in enumerate(ps)) + "</div>" + answers_html([p["answer"] for p in ps]) +
                 f'<p class="noprint"><a href="/shogaku/taisaku/{area}/">{label}のガイドにもどる</a></p>')
-        write(path, page(f"{label}の練習問題（{LEVELS[lv]}）｜小学校受験の対策｜まなびナビ",
-                         f"小学校受験の{label}の練習問題（{LEVELS[lv]}・{types}）。自作の問題{len(ps)}問、印刷用・答えつき。",
+        write(path, page(f"小学校受験 {label}の練習問題（{LEVELS[lv]}）無料プリント{len(ps)}問｜答えつき｜まなびナビ",
+                         f"小学校受験のペーパー対策、{label}の無料プリント{len(ps)}問（{LEVELS[lv]}：{types}）。A4で印刷でき、答えつき。画面でも解けます。まなびナビの自作問題。",
                          path, body, crumbs + [(f"練習問題（{LEVELS[lv]}）", path)]))
         hub_cr = crumbs + [(f"練習問題（{LEVELS[lv]}）", path)]
         problem_pages(path, ps, "taisaku", hub_cr,

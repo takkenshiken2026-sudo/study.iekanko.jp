@@ -180,6 +180,7 @@ FORM_URL = "https://forms.gle/H3ASWfUnQ44E2LTX6"  # お問い合わせ・誤り�
 def footer():
     """全ページ共通のフッター"""
     return ('<footer><div class="wrap"><nav class="fnav" aria-label="サイトについて">'
+            '<a href="/print/">無料プリント一覧</a><a href="/shogaku/joken/">条件別の小学校一覧</a>'
             '<a href="/about/">運営者情報・編集方針</a><a href="/privacy/">プライバシーポリシー</a>'
             f'<a href="{FORM_URL}" rel="noopener" target="_blank">お問い合わせ・誤りの報告</a></nav>'
             '<p>運営：<a href="https://iekanko.jp/">くらしの制度ナビ（iekanko.jp）</a></p></div></footer>')

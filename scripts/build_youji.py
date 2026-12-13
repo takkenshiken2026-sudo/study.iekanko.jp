@@ -66,7 +66,9 @@ def practice_pages(age, label, mod, crumbs, base="/youji", rng_text=None, robots
                 + (f'<section class="setnote noprint"><h2>おうちの方へ</h2>' + "".join(f"<p>{esc(t)}</p>" for t in mod.NOTES[slug]) + '</section>' if getattr(mod, "NOTES", None) else "")
                 + f'<p class="noprint"><a href="{base}/{age}/">{label}のページにもどる</a></p>')
         rt = getattr(mod, "SUBJECT", {}).get(slug, rng_text)  # 小学生は教科（算数・国語）を出す
-        put(path, bt.page(f"{label}の「{name}」（{desc}）｜まなびナビ", f"{label}（{rt}）向けの「{name}」の練習。{desc}。画面で解けて、印刷もできます（答えつき）。",
+        # 「年中 かず プリント 無料」のような検索に合わせる（2026-12-13 SEO）
+        put(path, bt.page(f"{label}の「{name}」無料プリント{len(ps)}問｜印刷・答えつき・画面でも解ける｜まなびナビ",
+                          f"{label}（{rt}）向け「{name}」の無料プリント・ドリル{len(ps)}問。{desc}。A4で印刷でき、答えつき。スマホ・タブレットの画面でもそのまま解けます。",
                             path, body, crumbs + [(name, path)], robots=robots))
         WRITTEN_BEFORE = len(bt.WRITTEN)
         bt.problem_pages(path, ps, age, crumbs + [(name, path)],

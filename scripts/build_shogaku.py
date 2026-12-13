@@ -1275,6 +1275,8 @@ def main():
     build_type.build()
     import build_home
     build_home.build()
+    import build_print
+    build_print.build()  # テーマ別の無料プリント（/print/）
     import build_pages
     build_pages.build()  # 運営者情報・プライバシーポリシー・404
     build_taisaku.review_pages()  # やりなおし（全部の練習の問題の種類がそろってから）
@@ -1282,7 +1284,7 @@ def main():
     locs = ["/"] + sorted(
         "/" + os.path.relpath(os.path.join(d, f), ROOT).replace(os.sep, "/").replace("index.html", "")
         for top in (OUT, os.path.join(ROOT, "youji"), os.path.join(ROOT, "shogakusei"), os.path.join(ROOT, "chikara"), os.path.join(ROOT, "type"),
-                    os.path.join(ROOT, "about"), os.path.join(ROOT, "privacy")) for d, _, fs in os.walk(top) for f in fs if f.endswith(".html")
+                    os.path.join(ROOT, "about"), os.path.join(ROOT, "privacy"), os.path.join(ROOT, "print")) for d, _, fs in os.walk(top) for f in fs if f.endswith(".html")
         and 'content="noindex' not in open(os.path.join(d, f), encoding="utf-8").read(2000))
     stamp_assets()
     lm = lastmods(locs)
