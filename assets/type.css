@@ -112,6 +112,10 @@
 .tpairbox h2{margin-top:0}
 .tmore{margin:18px 0 6px}
 .tshare{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.tsharebox{margin:22px 0 8px}
+.tshare-h{font-weight:800;margin:0 0 8px}
+.togimg{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.tshare-n{font-size:.82rem;color:#6b6b6b;margin:4px 0 0;line-height:1.7}
 .tsum-n{font-size:1.3rem;font-weight:800;margin:0 0 4px;color:var(--main)}
 .tpairs{list-style:none;padding:0;display:grid;gap:10px}
 .tpairs li{background:var(--card);border-radius:16px;padding:12px 14px}
@@ -121,4 +125,4 @@
 .tpairs .eq .tpair-h b{color:var(--main)}
 .tpairs .ne .tpair-h b{color:#7a52c7}
 .tpair-l{font-size:.9rem}
-@media print{.tshare,.tnav,.tpairbox{display:none}}
+@media print{.tsharebox,.tshare,.tnav,.tpairbox{display:none}}

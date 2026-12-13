@@ -20,11 +20,16 @@ import data as D  # noqa: E402
 from animals import animal, ANIMALS  # noqa: E402
 
 esc = bt.esc
-ROBOTS = "noindex,follow"  # 未公開（ユーザーの指示で公開するときに index,follow にする）
+ROBOTS = "index,follow"  # 2026-12-13 ユーザーの指示で公開
 PUBLIC = ROBOTS.startswith("index")
 OUT = os.path.join(ROOT, "type")
 HEAD = '<link rel="stylesheet" href="/assets/type.css">\n<script src="/assets/type.js" defer></script>\n'
 WRITTEN = []
+OG_DIR = "/assets/type-og/"  # SNS 用画像（scripts/make_type_og.py で作る。build では作らない）
+
+
+def og(code=None):
+    return f"{OG_DIR}{code.lower() if code else 'index'}.png"
 SOURCES = [("Temperament（Wikipedia 英語版）", "https://en.wikipedia.org/wiki/Temperament", "2026-12-13")]
 NG = ["障害", "障がい", "平均", "ふつうは", "普通は", "偏差値", "IQ", "合格", "劣", "悪い子", "ダメ"]
 
@@ -75,6 +80,8 @@ def check():
         cnt[c] = cnt.get(c, 0) + 1
     bad = {c: n for c, n in cnt.items() if not 300 <= n <= 1000}
     assert not bad and len(cnt) == 16, f"タイプのかたより {bad}"
+    miss = [og(c) for c in [None] + sorted(D.TYPES) if not os.path.exists(os.path.join(ROOT, og(c).lstrip("/")))]
+    assert not miss, f"SNS 用画像が無い（python3 scripts/make_type_og.py で作る）: {miss}"
     return cnt
 
 
@@ -108,7 +115,7 @@ def app_data():
         "groups": [{"head": h, "name": n, "cls": c, "catch": t} for h, n, c, t in D.GROUPS],
         "types": {k: {"name": t["name"], "ja": t["ja"], "catch": t["catch"], "strengths": t["strengths"], "plays": t["plays"],
                       "svg": animal(t["animal"])} for k, t in sorted(D.TYPES.items())},
-        "letters": D.LETTERS, "pair": D.PAIR, "pairSum": D.PAIR_SUM, "note": D.NOTE, "recs": recs(),
+        "og": OG_DIR, "letters": D.LETTERS, "pair": D.PAIR, "pairSum": D.PAIR_SUM, "note": D.NOTE, "recs": recs(),
     }
 
 
@@ -155,7 +162,7 @@ def type_page(code):
     title = f'{code}「{t["name"]}」（{t["ja"]}）タイプの子の関わり方｜こども16タイプ診断'
     desc = f'こども16タイプ診断の{code}「{t["name"]}」タイプ。{t["catch"]}。強み・関わり方のコツ・声かけの言いかえ・学び方のヒント。'
     crumbs = [("ホーム", "/"), ("こども16タイプ診断", "/type/"), (f"{code} {t['name']}", path)]
-    write(path, bt.page(title, desc, path, body, crumbs, robots=ROBOTS, head=HEAD))
+    write(path, bt.page(title, desc, path, body, crumbs, robots=ROBOTS, og=og(code), head=HEAD))
 
 
 def index_page():
@@ -186,7 +193,7 @@ def index_page():
 <h2>出典</h2><ul class="sources">{src}</ul>"""
     desc = "おうちの方が答える、2歳〜小学1年生の子どものタイプ診断。16のタイプと、関わり方・声かけ・学び方のヒント、親子の相性がわかります。"
     write("/type/", bt.page("こども16タイプ診断｜2歳〜小学1年生の子どものタイプと関わり方｜まなびナビ", desc, "/type/", body,
-                            [("ホーム", "/"), ("こども16タイプ診断", "/type/")], robots=ROBOTS, head=HEAD))
+                            [("ホーム", "/"), ("こども16タイプ診断", "/type/")], robots=ROBOTS, og=og(), head=HEAD))
 
 
 def app_page():
@@ -197,7 +204,7 @@ def app_page():
 <p class="tnote">{esc(D.NOTE)}</p>"""
     write("/type/shindan.html", bt.page("診断する｜こども16タイプ診断｜まなびナビ", "こども16タイプ診断の質問と結果のページです。", "/type/shindan.html", body,
                                          [("ホーム", "/"), ("こども16タイプ診断", "/type/"), ("診断する", "/type/shindan.html")],
-                                         robots="noindex,follow", head=HEAD))
+                                         robots="noindex,follow", og=og(), head=HEAD))
 
 
 def build():

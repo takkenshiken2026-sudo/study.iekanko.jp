@@ -164,10 +164,28 @@
     }).join('') + '</ul>';
   }
   const ul = items => `<ul class="tlist">${items.map(s => `<li>${s}</li>`).join('')}</ul>`;
-  function shareBtns(text, url) {
+  /* シェア：X・LINE はリンクに画像（og:image）が付く。対応する端末では画像ファイルそのものを共有できる */
+  const files = {};
+  function prefetch(img) {
+    if (!img || files[img] || !navigator.canShare || !window.File) return;
+    fetch(img).then(r => r.blob()).then(bl => {
+      const f = new File([bl], img.split('/').pop(), { type: 'image/png' });
+      if (navigator.canShare({ files: [f] })) files[img] = f;
+    }).catch(() => {});
+  }
+  function shareBtns(text, url, code) {
+    const img = code ? `${D.og}${code.toLowerCase()}.png` : '';
     const x = `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
-    return `<div class="tshare"><a class="tbtn sub" href="${x}" target="_blank" rel="noopener">X に ポスト</a>`
-      + (navigator.share ? `<button class="tbtn sub" data-act="share" data-text="${h(text)}" data-url="${h(url)}">ほかのアプリで シェア</button>` : '') + '</div>';
+    const line = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(url)}`;
+    let s = '<div class="tsharebox">';
+    if (img) s += `<p class="tshare-h">結果をシェア</p><img class="togimg" src="${img}" width="1200" height="630" alt="${h(code)}タイプのシェア用画像" loading="lazy">`;
+    s += '<div class="tshare">';
+    if (navigator.share) s += `<button class="tbtn" data-act="share" data-img="${h(img)}" data-text="${h(text)}" data-url="${h(url)}">${img ? '画像つきで シェア' : 'シェアする'}</button>`;
+    s += `<a class="tbtn sub" href="${x}" target="_blank" rel="noopener">X に ポスト</a><a class="tbtn sub" href="${line}" target="_blank" rel="noopener">LINE で 送る</a>`;
+    if (img) s += `<a class="tbtn sub" href="${img}" download="kodomo16-${code.toLowerCase()}.png">画像を保存</a>`;
+    s += '</div>';
+    if (img) s += '<p class="tshare-n">X や LINE に貼ると、リンクにこの画像が付いて表示されます。インスタグラムなどには「画像を保存」してから投稿できます。画像にお子さんの名前などは入りません。</p>';
+    return s + '</div>';
   }
 
   function result(idx) {
@@ -202,9 +220,10 @@
       : '<p>おうちの方も自分のことを16の文で答えると、親子の にているところ・ちがうところと、関わり方のコツがわかります（約2分）。</p><p><button class="tbtn" data-act="new-oya">おうちの方も答える</button></p>') + '</div>';
     const url = `${SITE}/type/${code.toLowerCase()}.html`;
     html += `<p class="tmore"><a href="/type/${code.toLowerCase()}.html">${code}タイプの解説ページ</a></p>`;
-    html += shareBtns(`うちの子は ${code}「${t.name}」（${t.ja}）タイプでした #こども16タイプ診断`, url);
+    html += shareBtns(`うちの子は ${code}「${t.name}」（${t.ja}）タイプでした #こども16タイプ診断`, url, code);
     html += '<div class="tnav end"><button class="tbtn sub" data-act="new-child">もういちど診断する</button><button class="tlink" data-act="clear">この端末の記録を消す</button></div>';
     render(html);
+    prefetch(`${D.og}${code.toLowerCase()}.png`);
   }
 
   function parentOnly() {
@@ -257,7 +276,11 @@
     if (act === 'show-last') return result(0);
     if (act === 'pair') return pair();
     if (act === 'back-result') return result(view ? view.idx : 0);
-    if (act === 'share') { navigator.share({ text: b.dataset.text, url: b.dataset.url }).catch(() => {}); return; }
+    if (act === 'share') {
+      const d = b.dataset, f = d.img && files[d.img];
+      (f ? navigator.share({ files: [f], text: `${d.text}\n${d.url}` }) : navigator.share({ text: d.text, url: d.url })).catch(() => {});
+      return;
+    }
     if (act === 'clear') {
       if (window.confirm('この端末にある、こども16タイプ診断の記録（お子さん・おうちの方）をすべて消します。よろしいですか？')) { store.del(LOG); store.del(PAR); ss.del(RUN); S = null; start(); }
       return;

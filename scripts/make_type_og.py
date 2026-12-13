@@ -1,0 +1,139 @@
+"""こども16タイプ診断の SNS 用画像（1200×630 の PNG）を作る。
+- assets/type-og/{コード小文字}.png  タイプごと（16枚）。結果のシェアと、タイプのページの og:image に使う
+- assets/type-og/index.png          入口・診断の画面の og:image
+
+ふだんの build（build_shogaku.py）では作らない。タイプ名・動物の絵・キャッチを変えたときだけ手で実行する:
+    python3 scripts/make_type_og.py
+Playwright（Node.js 版・Chromium）で HTML を撮る。書体は M PLUS Rounded 1c（SIL OFL）。リポジトリには入れず、
+環境変数 TYPE_OG_FONTS のフォルダ、なければ ~/.cache/manabi-fonts に置く（無ければ Google Fonts の GitHub から取る）。
+"""
+import base64
+import os
+import subprocess
+import sys
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+sys.path.insert(0, os.path.join(ROOT, "scripts", "type"))
+import data as D  # noqa: E402
+from animals import animal  # noqa: E402
+
+OUT = os.path.join(ROOT, "assets", "type-og")
+FONT_DIR = os.environ.get("TYPE_OG_FONTS") or os.path.expanduser("~/.cache/manabi-fonts")
+FONT_URL = "https://raw.githubusercontent.com/google/fonts/main/ofl/mplusrounded1c/"
+FONTS = {500: "MPLUSRounded1c-Medium.ttf", 700: "MPLUSRounded1c-Bold.ttf", 800: "MPLUSRounded1c-ExtraBold.ttf"}
+COLORS = {"g-tanken": ("#fff0dc", "#d9730d"), "g-hakken": ("#e3f4ea", "#1a8f5a"),
+          "g-nobinobi": ("#fff5c8", "#a87a00"), "g-jikkuri": ("#e3eefb", "#2f6fce")}  # type.css と同じ色
+
+
+def esc(s):
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def font_css():
+    os.makedirs(FONT_DIR, exist_ok=True)
+    css = []
+    for w, name in FONTS.items():
+        p = os.path.join(FONT_DIR, name)
+        if not os.path.exists(p):
+            urllib.request.urlretrieve(FONT_URL + name, p)
+        b64 = base64.b64encode(open(p, "rb").read()).decode()
+        css.append(f"@font-face{{font-family:R;font-weight:{w};src:url(data:font/ttf;base64,{b64})}}")
+    return "".join(css)
+
+
+BASE = """*{box-sizing:border-box;margin:0}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{font-family:R,sans-serif;color:#2b2b2b;background:var(--gc);position:relative;font-weight:700}
+.pic{position:absolute;left:64px;top:105px;width:420px;height:420px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.pic svg{width:360px;height:360px;display:block}
+.info{position:absolute;left:530px;right:56px;top:58px}
+.brand{display:inline-block;background:#fff;border-radius:999px;padding:8px 22px;font-size:26px;color:var(--gs)}
+.code{font-size:96px;font-weight:800;letter-spacing:.08em;color:var(--gs);line-height:1.05;margin-top:14px}
+.grp{display:inline-block;font-size:26px;color:var(--gs);background:#fff;border-radius:999px;padding:4px 18px;margin-top:4px}
+.name{font-size:56px;font-weight:800;line-height:1.22;margin-top:14px}
+.ja{font-size:28px;color:#6b6b6b;margin-top:6px;font-weight:500}
+.foot{position:absolute;left:530px;right:56px;bottom:36px;display:flex;justify-content:space-between;align-items:flex-end;font-size:24px;color:#6b6b6b;font-weight:500}
+.foot b{color:#2b2b2b;font-weight:800;font-size:28px}
+.foot b span{color:var(--gs)}
+.letters{display:flex;gap:8px;margin-top:18px;padding:0}
+.letters li{list-style:none;background:#fff;border-radius:12px;padding:4px 12px;font-size:22px;white-space:nowrap}
+.letters li i{font-style:normal;color:var(--gs);font-weight:800;margin-right:6px}
+"""
+
+
+def letter_name(code):
+    out = []
+    for a, (_, _, l, r, _) in enumerate(D.AXES):
+        x = l if code[a] == l[0] else r
+        out.append(f"<li><i>{x[0]}</i>{esc(x[1])}</li>")
+    return "".join(out)
+
+
+def card(code, fonts):
+    t = D.TYPES[code]
+    g = next(g for g in D.GROUPS if g[0] == code[:2])
+    gc, gs = COLORS[g[2]]
+    name = "<br>".join(esc(p) for p in t["name"].split(" ", 1))
+    return f"""<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><style>{fonts}{BASE}</style></head>
+<body style="--gc:{gc};--gs:{gs}"><div class="pic">{animal(t["animal"], "a")}</div>
+<div class="info"><p class="brand">こども16タイプ診断</p><p class="code">{code}</p><p class="grp">{esc(g[1])}</p>
+<p class="name">{name}</p><p class="ja">{esc(t["ja"])}タイプ</p><ul class="letters">{letter_name(code)}</ul></div>
+<div class="foot"><span>2歳〜小学1年生・おうちの方が答える</span><b>まなび<span>ナビ</span></b></div></body></html>"""
+
+
+def index_card(fonts):
+    order = ["GYKH", "GMWH", "OYWH", "OMWA", "GYWA", "GMKH", "OYKA", "OMKA"]
+    minis = "".join(f'<li style="background:{COLORS[next(g for g in D.GROUPS if g[0] == c[:2])[2]][0]}">{animal(D.TYPES[c]["animal"], "a")}</li>' for c in order)
+    return f"""<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><style>{fonts}{BASE}
+body{{background:#fbf8f2}}
+.grid{{position:absolute;left:56px;top:85px;width:500px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}}
+.grid{{padding:0}} .grid li{{list-style:none;width:110px;height:110px;border-radius:50%;display:flex;align-items:center;justify-content:center}}
+.grid svg{{width:90px;height:90px}}
+.t{{position:absolute;left:600px;right:56px;top:120px}}
+.t h1{{font-size:76px;font-weight:800;line-height:1.2}} .t h1 span{{color:#1a8f5a}}
+.t p{{font-size:32px;margin-top:22px;line-height:1.5;color:#4a4a4a;font-weight:500}}
+.foot{{left:600px}}
+</style></head><body><ul class="grid">{minis}</ul>
+<div class="t"><h1>こども<span>16</span><br>タイプ診断</h1><p>うちの子は どの動物タイプ？<br>関わり方・声かけのヒントと<br>親子の相性がわかる</p></div>
+<div class="foot"><span>2歳〜小学1年生・約5分</span><b>まなび<span style="color:#1a8f5a">ナビ</span></b></div></body></html>"""
+
+
+SHOT = """const { chromium } = require('playwright');
+(async () => {
+  const [dir, ...names] = process.argv.slice(1);
+  const b = await chromium.launch();
+  const pg = await b.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+  for (const n of names) {
+    await pg.goto('file://' + dir + '/' + n + '.html');
+    await pg.evaluate(() => document.fonts.ready);
+    await pg.screenshot({ path: dir + '/' + n + '.png' });
+  }
+  await b.close();
+})();
+"""
+
+
+def main():
+    import shutil
+    import tempfile
+    os.makedirs(OUT, exist_ok=True)
+    fonts = font_css()
+    jobs = [(c.lower(), card(c, fonts)) for c in sorted(D.TYPES)] + [("index", index_card(fonts))]
+    tmp = tempfile.mkdtemp()
+    for name, html in jobs:
+        with open(os.path.join(tmp, name + ".html"), "w", encoding="utf-8") as fp:
+            fp.write(html)
+    # Playwright は Node.js 版を使う（require('playwright') が使える環境で実行する）
+    subprocess.run(["node", "-e", SHOT, tmp] + [n for n, _ in jobs], check=True)
+    from PIL import Image
+    for name, _ in jobs:  # 色数をへらして軽くする（見た目はほぼ同じ）
+        Image.open(os.path.join(tmp, name + ".png")).convert("RGB").quantize(
+            colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(os.path.join(OUT, name + ".png"), optimize=True)
+    shutil.rmtree(tmp)
+    print(f"{len(jobs)}枚 → {os.path.relpath(OUT, ROOT)}/")
+
+
+if __name__ == "__main__":
+    main()
