@@ -4,9 +4,9 @@ WHO の指針（2019）は2歳の画面の時間を1日1時間以内（少ない
 """
 import random
 from draw import svg, choices, icon_in, color_in
-from draw import area
+from draw import area, W
 from icons import use
-from common import uniq_problems, shape, COLOR_OF, silhouette, SIL
+from common import uniq_problems, shape, COLOR_OF, silhouette, SIL, peek
 
 COUNT = 10
 LEAD = "1回に2〜3問で十分です。保護者の方が一緒に見て、話しかけながら使ってください。"
@@ -115,22 +115,188 @@ def _kage(rng):
                 svg=svg(body, 330), answer=f"{POS3[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
 
 
+# ---------- いろ：いろと かたちを あわせて ----------
+FILL = {"あか": "#e5484d", "あお": "#0090ff", "きいろ": "#ffd60a", "みどり": "#46a758"}
+IRO_YOMI = {"あか": "あかい", "あお": "あおい", "きいろ": "きいろい", "みどり": "みどりの"}
+
+
+def _iro_katachi(rng):
+    """「あかい さんかくは どれ？」色と形の2つを聞く。ほかの2つは、色か形のどちらかだけが同じ"""
+    c, k = rng.choice(list(FILL)), rng.choice(["まる", "さんかく", "しかく"])
+    c2 = rng.choice([x for x in FILL if x != c])
+    k2 = rng.choice([x for x in ["まる", "さんかく", "しかく"] if x != k])
+    opts = [(c, k), (c2, k), (c, k2)]
+    rng.shuffle(opts)
+    body = choices(10, opts, size=160, draw=lambda o, x, y, sz: shape(o[1], x + sz * .1, y + sz * .1, sz * .8, FILL[o[0]]))
+    i = opts.index((c, k))
+    return dict(type="いろと かたち", read=f"{IRO_YOMI[c]} {k}は どれ？ ゆびで さわってね。",
+                svg=svg(body, 180), answer=f"{POS3[i]}（{IRO_YOMI[c]}{k}）", kind="choice", key=i)
+
+
+# ---------- おおきい・ちいさい：ながさ・3つの大きさ ----------
+def _nagai(rng):
+    a, b = rng.sample([180, 300, 460], 2)
+    long_ = rng.random() < .5
+    t = (0 if a > b else 1) if long_ else (0 if a < b else 1)
+    cols = rng.sample(["#e5484d", "#0090ff", "#46a758", "#f76b15"], 2)
+    body = area(20, 10, W - 40, 180)
+    for i, L in enumerate((a, b)):
+        y = 60 + i * 80
+        body += f'<g class="opt" data-i="{i}"><rect x="30" y="{y - 32}" width="540" height="64" rx="8" fill="transparent"/>'
+        body += f'<path d="M60 {y} L{60 + L} {y}" stroke="{cols[i]}" stroke-width="16" stroke-linecap="round"/></g>'
+    w = "ながい" if long_ else "みじかい"
+    return dict(type="ながい・みじかい", read=f"{w} ひもは どっち？ ゆびで さわってね。",
+                svg=svg(body, 200), answer=f"{'うえ' if t == 0 else 'した'}（{w}ひも）", kind="choice", key=t)
+
+
+def _ichiban(rng):
+    name = rng.choice(NAMES)
+    big = rng.random() < .5
+    sizes = [150, 105, 60]
+    rng.shuffle(sizes)
+    body = choices(10, sizes, size=160, draw=lambda sz2, x, y, sz: icon_in(name, x + (sz - sz2) / 2, y + (sz - sz2) - 4, sz2, pad=.04))
+    word = "いちばん おおきい" if big else "いちばん ちいさい"
+    k = sizes.index(max(sizes) if big else min(sizes))
+    return dict(type="いちばん おおきい・ちいさい", read=f"{word} {name}は どれ？ ゆびで さわってね。",
+                svg=svg(body, 180), answer=f"{POS3[k]}（{word}{name}）", kind="choice", key=k)
+
+
+# ---------- なまえ・かたち：まるい もの・つかう もの ----------
+MARUI, KAKUI = ["ボール", "たいよう", "みかん", "すいか", "ふうせん"], ["ほん", "くつ", "かさ", "コップ", "でんしゃ", "バナナ", "えんぴつ"]
+
+
+def _marui(rng):
+    t = rng.choice(MARUI)
+    opts = [t] + rng.sample(KAKUI, 2)
+    rng.shuffle(opts)
+    body = choices(10, opts, size=160, draw=icon_in)
+    return dict(type="まるい もの", read="まるい ものは どれ？ ゆびで さわってね。",
+                svg=svg(body, 180), answer=f"{POS3[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
+
+
+TSUKAU = [("かさ", "あめの ひに さすのは どれ？"), ("コップ", "おみずを のむときに つかうのは どれ？"),
+          ("えんぴつ", "えを かくときに つかうのは どれ？"), ("はさみ", "かみを きるときに つかうのは どれ？"),
+          ("くつ", "あしに はくのは どれ？"), ("てぶくろ", "さむいとき、てに はめるのは どれ？")]
+
+
+def _tsukau(rng):
+    t, read = rng.choice(TSUKAU)
+    opts = [t] + rng.sample([n for n, _ in TSUKAU if n != t] + ["りんご", "いぬ", "ボール"], 2)
+    rng.shuffle(opts)
+    body = choices(10, opts, size=160, draw=icon_in)
+    return dict(type="つかう もの", read=f"{read} ゆびで さわってね。",
+                svg=svg(body, 180), answer=f"{POS3[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
+
+
+# ---------- なかま：みにつける もの・なかまはずれ・どこに いる ----------
+def _mini(rng):
+    t = rng.choice(GROUPS["きるもの・はくもの"])
+    opts = [t] + [rng.choice(GROUPS[g]) for g in rng.sample(["たべもの", "どうぶつ", "のりもの"], 2)]
+    rng.shuffle(opts)
+    body = choices(10, opts, size=160, draw=icon_in)
+    return dict(type="みにつける もの", read="からだに つける もの（きる・はく・かぶる）は どれ？ ゆびで さわってね。",
+                svg=svg(body, 180), answer=f"{POS3[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
+
+
+def _doko(rng):
+    if rng.random() < .5:
+        t, read = rng.choice(["とり", "ひこうき", "ちょうちょ"]), "おそらを とぶのは どれ？"
+        pool = ["いぬ", "ねこ", "くま", "くるま", "でんしゃ", "さかな"]
+    else:
+        t, read = rng.choice(["さかな", "ふね"]), "おみずの なかや うみに いるのは どれ？"
+        pool = ["いぬ", "ねこ", "うさぎ", "くるま", "でんしゃ", "とり"]
+    opts = [t] + rng.sample(pool, 2)
+    rng.shuffle(opts)
+    body = choices(10, opts, size=160, draw=icon_in)
+    return dict(type="どこに いるかな", read=f"{read} ゆびで さわってね。",
+                svg=svg(body, 180), answer=f"{POS3[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
+
+
+def _hazure(rng):
+    g, h = rng.sample(["たべもの", "どうぶつ", "のりもの"], 2)
+    a, b = rng.sample(GROUPS[g], 2)
+    t = rng.choice(GROUPS[h])
+    opts = [a, b, t]
+    rng.shuffle(opts)
+    body = choices(10, opts, size=160, draw=icon_in)
+    return dict(type="なかまはずれ", name=t, read=f"{a}と {b}は {g}の なかま。なかまじゃ ないのは どれ？",
+                svg=svg(body, 180), answer=f"{POS3[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
+
+
+# ---------- ひとつ・ふたつ：たくさん・おなじ かず ----------
+def _pic_many(name, n, x, y, s):
+    """n 個（1〜5）の絵を枠の中に並べる"""
+    pos = {1: [(.5, .5)], 2: [(.3, .5), (.7, .5)], 3: [(.3, .32), (.7, .32), (.5, .72)],
+           4: [(.3, .3), (.7, .3), (.3, .72), (.7, .72)], 5: [(.25, .28), (.75, .28), (.5, .5), (.25, .74), (.75, .74)]}[n]
+    h = s * (.55 if n == 1 else .4 if n <= 2 else .34)
+    return "".join(use(name, x + s * px - h / 2, y + s * py - h / 2, h) for px, py in pos)
+
+
+def _takusan(rng):
+    name = rng.choice(["りんご", "いちご", "みかん", "ボール", "さかな", "はな", "ほし"])
+    a, b = rng.choice([(1, 3), (1, 4), (2, 5), (1, 5)])
+    ns = [a, b]
+    rng.shuffle(ns)
+    body = choices(10, ns, size=200, draw=lambda n, x, y, s: _pic_many(name, n, x, y, s))
+    k = ns.index(b)
+    return dict(type="たくさん", read=f"{name}が たくさん あるのは どっち？ ゆびで さわってね。",
+                svg=svg(body, 220), answer=f"{POS2[k]}（{b}こ）", kind="choice", key=k)
+
+
+def _onaji_kazu(rng):
+    a, b = rng.sample(["りんご", "いちご", "ボール", "さかな", "はな", "ほし", "くつ"], 2)
+    n = rng.choice([1, 2, 3])
+    ns = [n, rng.choice([x for x in (1, 2, 3) if x != n])]
+    rng.shuffle(ns)
+    body = area(225, 6, 150, 150) + _pic_many(a, n, 225, 6, 150)
+    body += choices(176, ns, size=180, draw=lambda m, x, y, s: _pic_many(b, m, x, y, s))
+    k = ns.index(n)
+    return dict(type="おなじ かず", read=f"うえの {a}と おなじ かずの {b}は どっち？ いっしょに かぞえてみよう。",
+                svg=svg(body, 366), answer=f"{POS2[k]}（{n}こ）", kind="choice", key=k)
+
+
+# ---------- かげ：えから かげ・かくれんぼ ----------
+KAGE = ["りんご", "バナナ", "いぬ", "ねこ", "うさぎ", "くるま", "ひこうき", "かさ", "ぼうし", "くつ", "さかな", "とり", "ほし", "コップ"]
+
+
+def _kage_rev(rng):
+    t = rng.choice(KAGE)
+    opts = [t] + rng.sample([x for x in KAGE if x != t], 2)
+    rng.shuffle(opts)
+    body = SIL + area(230, 8, 140, 140) + use(t, 245, 20, 110) + choices(170, opts, size=150, draw=lambda n, x, y, s: silhouette(icon_in(n, x, y, s)))
+    return dict(type="えと かげ", name=t, read=f"{t}の かげは どれかな？ ゆびで さわってね。",
+                svg=svg(body, 330), answer=f"{POS3[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
+
+
+PEEK = ["いぬ", "ねこ", "うさぎ", "くま", "とり", "りんご", "バナナ", "いちご", "ボール", "ぼうし", "でんしゃ", "くるま", "はな", "たいよう"]
+
+
+def _kakure(rng):
+    t = rng.choice(PEEK)
+    opts = [t] + rng.sample([x for x in PEEK if x != t], 2)
+    rng.shuffle(opts)
+    body = choices(10, opts, size=170, draw=peek)
+    return dict(type="かくれんぼ", name=t, read=f"くさむらに かくれているよ。{t}は どれ？ ゆびで さわってね。",
+                svg=svg(body, 190), answer=f"{POS3[opts.index(t)]}（{t}）", kind="choice", key=opts.index(t))
+
+
 def _sets():
     def make(seed, plan):
         return lambda: uniq_problems(random.Random(seed), plan)
+    # 1セットの中で、聞き方や遊び方を3通りほどにして、やさしい順に並べる
     return [
-        ("iro", "いろ", "あか・あお・きいろ・みどり。同じ色のまるや、あかい・きいろいものを選ぶ",
-         make("2sai-iro", [_iro_maru] * 5 + [_iro_mono] * 5)),
-        ("ookisa", "おおきい・ちいさい", "同じ絵の、大きいほう・小さいほうを選ぶ",
-         make("2sai-ookisa", [_ookii] * COUNT)),
-        ("namae", "なまえ・かたち", "名前を聞いて3つの絵から選ぶ・まる・しかく・さんかく",
-         make("2sai-namae", [_namae] * 6 + [_katachi] * 4)),
-        ("nakama", "なかま", "「たべものは どれ？」「のりものは どれ？」3つの絵から選ぶ",
-         make("2sai-nakama", [_nakama] * COUNT)),
-        ("kazu", "ひとつ・ふたつ", "絵が1つ・2つのうち、言われた数のほうを選ぶ",
-         make("2sai-kazu", [_ikutsu] * COUNT)),
-        ("kage", "かげ", "黒いかげを見て、どの絵のかげかを3つから選ぶ",
-         make("2sai-kage", [_kage] * COUNT)),
+        ("iro", "いろ", "あか・あお・きいろ・みどりの まる・あかい もの・「あかい さんかく」のように いろと かたちを あわせて",
+         make("2sai-iro2", [_iro_maru] * 3 + [_iro_mono] * 3 + [_iro_katachi] * 4)),
+        ("ookisa", "おおきい・ちいさい", "おおきい・ちいさい・ながい・みじかい・3つの中で いちばん おおきい／ちいさい",
+         make("2sai-ookisa2", [_ookii] * 4 + [_nagai] * 3 + [_ichiban] * 3)),
+        ("namae", "なまえ・かたち", "名前・まる・しかく・さんかく・まるい もの・あめの ひに つかう ものなど",
+         make("2sai-namae2", [_namae] * 3 + [_katachi] * 3 + [_marui] * 2 + [_tsukau] * 2)),
+        ("nakama", "なかま", "たべもの・どうぶつ・のりもの・みにつける もの・おそらや うみに いるもの・なかまはずれ",
+         make("2sai-nakama2", [_nakama] * 4 + [_mini] * 2 + [_doko] * 2 + [_hazure] * 2)),
+        ("kazu", "ひとつ・ふたつ", "ひとつ・ふたつ・たくさん あるのは どっち・うえと おなじ かず",
+         make("2sai-kazu2", [_ikutsu] * 4 + [_takusan] * 3 + [_onaji_kazu] * 3)),
+        ("kage", "かげ", "かげから え・えから かげ・くさむらに かくれた え",
+         make("2sai-kage2", [_kage] * 4 + [_kage_rev] * 3 + [_kakure] * 3)),
     ]
 
 

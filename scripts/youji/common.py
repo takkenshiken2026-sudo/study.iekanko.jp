@@ -111,3 +111,31 @@ def clock(h, m, x, y, size):
     out.append(f'<path d="M{cx:.1f} {cy:.1f} L{cx + r * .8 * math.cos(ma):.1f} {cy + r * .8 * math.sin(ma):.1f}" stroke="#e5484d" stroke-width="{r * .05:.1f}" stroke-linecap="round"/>')
     out.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r * .06:.1f}" fill="#333"/>')
     return "".join(out)
+
+
+# ---- 1歳・2歳の「いろいろな形の問題」で使う部品 ----
+def peek(name, x, y, size):
+    """くさむらから上のほうだけが見える絵（かくれんぼ）。左上 (x, y)・一辺 size"""
+    from icons import use
+    top = y + size * .68
+    bush = (f'<path d="M{x + 4:.1f} {y + size - 4:.1f} L{x + 4:.1f} {top + 14:.1f}'
+            + "".join(f' Q{x + size * (k + .5) / 5:.1f} {top - 14:.1f} {x + size * (k + 1) / 5 - (4 if k == 4 else 0):.1f} {top + 10:.1f}' for k in range(5))
+            + f' L{x + size - 4:.1f} {y + size - 4:.1f} Z" fill="#7cc36a" stroke="#3f8f3a" stroke-width="3" stroke-linejoin="round"/>')
+    return use(name, x + size * .1, y + size * .02, size * .8) + bush
+
+
+def mirror(name, x, y, size, pad=.16):
+    """左右を反転した絵"""
+    from icons import use
+    inner = use(name, x + size * pad, y + size * pad, size * (1 - 2 * pad))
+    return f'<g transform="matrix(-1 0 0 1 {2 * x + size:.1f} 0)">{inner}</g>'
+
+
+def scene(char, x, y, size, mark=""):
+    """場面の上に出す登場人物（くまさん・うさぎさん）。mark は頭の上の小さな印（ハート・はてな）"""
+    from icons import use
+    out = f'<rect x="{x:.1f}" y="{y:.1f}" width="{size:.1f}" height="{size:.1f}" rx="{size * .2:.1f}" fill="#fff3d6"/>' + use(char, x + size * .1, y + size * .12, size * .8)
+    if mark == "heart":
+        hx, hy = x + size * .9, y + size * .12
+        out += f'<path d="M{hx:.1f} {hy + 10:.1f} C{hx - 16:.1f} {hy - 2:.1f} {hx - 8:.1f} {hy - 14:.1f} {hx:.1f} {hy - 5:.1f} C{hx + 8:.1f} {hy - 14:.1f} {hx + 16:.1f} {hy - 2:.1f} {hx:.1f} {hy + 10:.1f}Z" fill="#ff6b8a"/>'
+    return out
