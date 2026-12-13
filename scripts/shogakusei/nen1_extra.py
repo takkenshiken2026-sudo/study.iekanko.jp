@@ -126,7 +126,7 @@ def _onaji_kotae(rng):
         y = rng.randint(1, 9)
         if x + y <= 10 and x + y != ans:
             wrongs.add(f"{x}＋{y}")
-    o = [right] + list(wrongs)
+    o = [right] + sorted(wrongs)
     rng.shuffle(o)
     body = big(f"{base} と こたえが おなじ しきは？", 60, 34) + choices(100, o, size=118, draw=shiki_in)
     return dict(explain=f"{base}＝{ans}です。こたえが{ans}になる しきをさがすと、{right}＝{ans}です。たす数とたされる数がかわっても、こたえが同じになることがあります。",
@@ -190,7 +190,7 @@ def _kotae_kara(rng):
             y = rng.randint(x - 9, 9)
             if x - y != ans:
                 wrongs.add(f"{x}−{y}")
-    o = [right] + list(wrongs)
+    o = [right] + sorted(wrongs)
     rng.shuffle(o)
     body = big(f"こたえが {ans} に なる しきは？", 60, 38) + choices(100, o, size=118, draw=shiki_in)
     return dict(explain=ex + "ほかの しきも1つずつ計算して、たしかめましょう。", type="こたえから しき",

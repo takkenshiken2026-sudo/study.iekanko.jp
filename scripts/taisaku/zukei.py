@@ -296,9 +296,39 @@ def _mirror_dots(rng, n=4, k=4):
                 kind="dots", key=[[list(a), list(b)] for a, b in mir])
 
 
+
+def _odd(rng, turn=False):
+    """4つの うち 1つだけ ちがう かたち。turn=True では、まわした かたちの 中に うらがえした かたちが 1つ"""
+    n = 3
+    t = _asym(rng, n, 4)
+    if not turn:
+        cells = sorted(t)
+        while True:  # 1マスだけ ずらした かたち
+            rm = rng.choice(cells)
+            ad = rng.choice([c for c in all_cells(n) if c not in t])
+            odd = frozenset(set(t) - {rm} | {ad})
+            if shape_key(odd) != shape_key(t):
+                break
+        same = [t, t, t]
+        why = "1マスだけ、黒いところの場所がちがいます。1つずつ、マスの位置を上の段から見くらべましょう。"
+    else:
+        same = [t, rot(t, n), rot(rot(t, n), n), rot(rot(rot(t, n), n), n)]
+        rng.shuffle(same)
+        same = same[:3]
+        odd = flip_lr(rng.choice(same), n)
+        why = "ほかの3つは、同じ形をまわしたものです。ちがう1つは、うらがえした（かがみにうつした）形なので、どうまわしても重なりません。"
+    opts = same + [odd]
+    rng.shuffle(opts)
+    k = opts.index(odd)
+    body = choices(15, opts, size=125, draw=lambda o, x, y, s: grid(o, x + 10, y + 10, s - 20, n, "fill"))
+    read = ("4つの うち、1つだけ ちがう 形が あります。どれですか。○をつけましょう。" if not turn else
+            "4つの うち 3つは、同じ形を まわしたものです。1つだけ ちがう 形は どれですか。○をつけましょう。")
+    return dict(type="ひとつだけ ちがう", read=read, svg=svg(body, 155), answer=f"{POS[k]}", kind="choice", key=k,
+                explain=why)
+
 PLAN = {
-    1: [_same] * 7 + [_count_shapes] * 7 + [_layer] * 6,
-    2: [_rotate] * 5 + [_mirror] * 5 + [_dot_copy] * 5 + [_piece] * 5,
+    1: [_same] * 5 + [_odd] * 5 + [_count_shapes] * 5 + [_layer] * 5,
+    2: [_rotate] * 4 + [_mirror] * 4 + [lambda r: _odd(r, True)] * 4 + [_dot_copy] * 4 + [_piece] * 4,
     3: [_overlay] * 4 + [lambda r: _rotate(r, 2)] * 4 + [lambda r: _dot_copy(r, 5, 7)] * 4 + [_fold] * 4 + [_mirror_dots] * 4,
 }
 

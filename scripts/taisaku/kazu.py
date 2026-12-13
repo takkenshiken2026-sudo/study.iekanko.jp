@@ -8,6 +8,8 @@ import random
 from draw import svg, area, scatter, answer_boxes, choices, icon_in, label, W, unique_problems, double
 from icons import use, COUNTABLE
 
+import extra as X  # noqa: E402  いろいろな形の問題（2026-12-13 追加）
+
 POS = ["いちばん左", "左から2番目", "左から3番目", "いちばん右"]
 
 
@@ -191,9 +193,9 @@ def _make10(rng):
 
 
 PLAN = {
-    1: [_count] * 5 + [_compare] * 5 + [_same] * 5 + [_most] * 5,
-    2: [_mixed] * 4 + [_diff] * 4 + [_add] * 4 + [_ten] * 4 + [_make10] * 4,
-    3: [_share] * 5 + [_remain] * 5 + [_change] * 5 + [_each] * 5,
+    1: [_count] * 4 + [_compare] * 4 + [_same] * 4 + [X._taiou] * 4 + [_most] * 4,
+    2: [_mixed] * 3 + [_diff] * 3 + [_add] * 3 + [X._dice] * 4 + [_ten] * 3 + [_make10] * 4,
+    3: [_share] * 4 + [_remain] * 4 + [X._kakureta] * 4 + [_change] * 4 + [_each] * 4,
 }
 
 

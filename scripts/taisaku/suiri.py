@@ -8,6 +8,8 @@ import random
 from draw import svg, choices, icon_in, area, answer_boxes, unique_problems, W, double
 from icons import use
 
+import extra as X  # noqa: E402  いろいろな形の問題（2026-12-13 追加）
+
 POS = ["いちばん左", "左から2番目", "左から3番目", "いちばん右"]
 ITEMS = ["りんご", "みかん", "ぶどう", "いちご", "ボール", "ほし", "はな", "さかな", "ふうせん", "コップ"]
 FRUITS = ["りんご", "みかん", "ぶどう", "いちご", "バナナ", "トマト"]
@@ -189,10 +191,10 @@ def _numseq(rng, hard=False):
 
 
 PLAN = {
-    1: [lambda r: _series(r, "AB")] * 4 + [lambda r: _series(r, "ABC")] * 4 + [lambda r: _weigh(r, 2)] * 6 + [_numseq] * 6,
-    2: [lambda r: _series(r, r.choice(["AAB", "ABB"]))] * 4 + [lambda r: _weigh(r, 3)] * 5 + [_blackbox] * 5 + [_wheel] * 6,
-    3: [lambda r: _series(r, r.choice(["ABBC", "AABB", "ABCC"]))] * 3 + [lambda r: _weigh(r, 4)] * 3 + [lambda r: _blackbox(r, True)] * 4
-       + [lambda r: _wheel(r, rng_k(r))] * 3 + [lambda r: _numseq(r, True)] * 3 + [_swap] * 4,
+    1: [lambda r: _series(r, "AB")] * 4 + [lambda r: _series(r, "ABC")] * 4 + [lambda r: _weigh(r, 2)] * 4 + [X._mizu] * 4 + [_numseq] * 4,
+    2: [lambda r: _series(r, r.choice(["AAB", "ABB"]))] * 4 + [lambda r: _weigh(r, 3)] * 4 + [lambda r: X._mizu(r, True)] * 4 + [_blackbox] * 4 + [_wheel] * 4,
+    3: [lambda r: _series(r, r.choice(["ABBC", "AABB", "ABCC"]))] * 3 + [lambda r: _weigh(r, 4)] * 3 + [X._seikurabe] * 3 + [lambda r: _blackbox(r, True)] * 3
+       + [lambda r: _wheel(r, rng_k(r))] * 3 + [lambda r: _numseq(r, True)] * 2 + [_swap] * 3,
 }
 
 

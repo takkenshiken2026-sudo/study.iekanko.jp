@@ -7,6 +7,8 @@ problems(level) → [{"type", "read", "svg", "answer", "kind", "key"}]
 import random
 from draw import svg, choices, icon_in, icon_grid, tap_cells, grid, area, unique_problems, W, double
 
+import extra as X  # noqa: E402  いろいろな形の問題（2026-12-13 追加）
+
 POS = ["いちばん左", "左から2番目", "左から3番目", "いちばん右"]
 POOL = ["りんご", "みかん", "ぶどう", "バナナ", "いちご", "ボール", "かさ", "ぼうし", "コップ", "くつ", "ほし",
         "さかな", "ふうせん", "くるま", "うさぎ", "くま", "ねこ", "いぬ", "とり", "はさみ", "ふね"]
@@ -155,9 +157,9 @@ def _route(rng, steps=2):
 
 
 PLAN = {
-    1: [_direction] * 5 + [lambda r: _diff(r, 3, 1)] * 5 + [_nanbanme] * 5 + [_heya] * 5,
+    1: [_direction] * 4 + [lambda r: _diff(r, 3, 1)] * 4 + [_nanbanme] * 4 + [X._sugoroku] * 4 + [_heya] * 4,
     2: [lambda r: _copy(r, 4, 4)] * 4 + [_coord] * 4 + [lambda r: _diff(r, 4, 1)] * 4 + [_rot_pos] * 4 + [_route] * 4,
-    3: [lambda r: _copy(r, 5, 6)] * 5 + [lambda r: _direction(r, True)] * 5 + [lambda r: _diff(r, 4, 2)] * 5 + [lambda r: _rot_pos(r, 2)] * 5,
+    3: [lambda r: _copy(r, 5, 6)] * 4 + [lambda r: _direction(r, True)] * 4 + [X._mukai] * 4 + [lambda r: _diff(r, 4, 2)] * 4 + [lambda r: _rot_pos(r, 2)] * 4,
 }
 
 

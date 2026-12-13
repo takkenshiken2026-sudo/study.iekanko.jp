@@ -8,6 +8,8 @@ import random
 from draw import svg, choices, icon_in, answer_boxes, area, W, double, _try
 from icons import YOMI, use
 
+import extra as X  # noqa: E402  いろいろな形の問題（2026-12-13 追加）
+
 POS = ["いちばん左", "左から2番目", "左から3番目", "いちばん右"]
 # 絵を見て名前が1つに決まりにくいもの（はな＝チューリップ、もみじ＝はっぱ、かき＝トマトに見える 等）も使わない
 UNCLEAR = {"はな", "もみじ", "かき", "ほん"}
@@ -165,9 +167,9 @@ def _nth(rng):
 
 
 PLAN = {
-    1: [lambda r: _count(r, 2, 3)] * 7 + [_head] * 7 + [_find] * 6,
-    2: [_shiritori] * 4 + [_tail] * 4 + [lambda r: _count(r, 3, 5)] * 4 + [_same_len] * 4 + [_nth] * 4,
-    3: [_between] * 6 + [_longest] * 5 + [_shiritori] * 4 + [_same_len] * 5,
+    1: [lambda r: _count(r, 2, 3)] * 5 + [_head] * 5 + [_find] * 5 + [X._oto] * 5,
+    2: [_shiritori] * 3 + [_tail] * 3 + [lambda r: _count(r, 3, 5)] * 3 + [_same_len] * 3 + [_nth] * 4 + [X._ugoki] * 4,
+    3: [_between] * 4 + [_longest] * 4 + [X._onkazu] * 4 + [_shiritori] * 4 + [_same_len] * 4,
 }
 
 
