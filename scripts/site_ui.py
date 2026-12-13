@@ -145,9 +145,21 @@ SITE_URL = "https://study.iekanko.jp"
 DEFAULT_OG = "/assets/og-site.png"  # og:image を個別に持たないページの共通画像（scripts/make_site_images.py で作る）
 
 
+# Google アナリティクス（GA4）の測定ID。運営元 iekanko.jp と同じプロパティ（2026-12-13 ユーザーの指示で導入）。
+# 空文字にすると全ページから外れる。入れる・外すときは /privacy/（scripts/build_pages.py）も直す
+GA_ID = "G-9TB0TXT8X0"
+
+
+def ga_tag():
+    if not GA_ID:
+        return ""
+    return (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>\n'
+            f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>\n")
+
+
 def head_links():
-    """全ページの head に入れる：アイコン・ホーム画面用・テーマ色"""
-    return ('<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">\n'
+    """全ページの head に入れる：アクセス解析・アイコン・ホーム画面用・テーマ色"""
+    return ga_tag() + ('<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">\n'
             '<link rel="apple-touch-icon" href="/assets/icon-180.png">\n<link rel="manifest" href="/manifest.webmanifest">\n'
             '<meta name="theme-color" content="#157a4c">\n')
 

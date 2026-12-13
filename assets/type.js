@@ -194,6 +194,7 @@
     const e = log[idx];
     if (!e || !D.types[e.code]) return start();
     view = { kind: 'result', idx };
+    if (window.gtag) gtag('event', 'type_result');  // アクセス解析：結果を見た回数だけ（タイプや答えは送らない）
     const t = D.types[e.code], code = e.code, prev = log[idx + 1];
     const L = [...code].map(c => D.letters[c]);
     let html = `<p class="tstep">${h(ageName(e.age))}・${mdOf(e.date)}の結果</p>` + heroHtml(code, 'お子さんのタイプ');
@@ -250,6 +251,7 @@
     const ch = log[idx];
     if (!par || !ch || !D.types[par.code] || !D.types[ch.code]) return start();
     view = { kind: 'pair', idx };
+    if (window.gtag) gtag('event', 'type_pair');  // アクセス解析：相性を見た回数だけ
     let same = 0;
     const rows = D.axes.map((x, a) => {
       const pc = par.code[a], cc = ch.code[a], eq = pc === cc;

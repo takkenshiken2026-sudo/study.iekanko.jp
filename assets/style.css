@@ -30,6 +30,8 @@ footer p{margin:8px 0 0}
 .school-photo img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;border-radius:10px;background:#eee}
 .school-credit{margin:6px 0 32px;font-size:.8rem;color:var(--muted)}
 .school-credit a{color:inherit}
+.school-photo figcaption{margin:6px 0 4px;font-size:.8rem;color:var(--muted)}.school-photo figcaption a{color:inherit}
+.school-photo+p.lead{margin-top:24px}
 /* 小学校受験ページ（表は線ではなく背景色で区切る） */
 .crumbs{font-size:.8rem;color:var(--muted);margin:16px 0 0}
 .crumbs a{color:var(--muted)}

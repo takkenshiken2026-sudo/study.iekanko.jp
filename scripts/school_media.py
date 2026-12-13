@@ -60,16 +60,19 @@ def school_header_html(row, name):
     if emblem:
         out += emblem_tag(emblem, name)
     out += f'<h1>{esc(name)}</h1></div>'
+    credit = row.get("credit") or f"{name} 公式サイト"
+    when = f"（{esc(row['checked_on'])} 確認）" if row.get("checked_on") else ""
+
+    def src(page):
+        return f'<a href="{esc(page)}" rel="nofollow noopener" target="_blank">{esc(credit)}</a>' if page else esc(credit)
     if photo:
         alt = row.get("photo_alt") or f"{name}の風景"
         # 大きさを書いておくと、読みこみ中に下の文字がずれない。ページの上の写真なので lazy にはしない（2026-12-13）
         wh = _size(photo)
         dim = f' width="{wh[0]}" height="{wh[1]}"' if wh else ""
-        out += f'<figure class="school-photo"><img src="{photo}" alt="{esc(alt)}"{dim} decoding="async"></figure>'
-    if emblem or photo:
-        what = "・".join(x for x, ok in (("校章", emblem), ("写真", photo)) if ok)
-        page = row.get("photo_page") if photo else row.get("emblem_page")
-        credit = row.get("credit") or f"{name} 公式サイト"
-        out += (f'<p class="school-credit">{what}の出典：'
-                f'<a href="{esc(page or "")}" rel="nofollow noopener" target="_blank">{esc(credit)}</a></p>')
+        # 引用であることと出典（学校名・掲載ページ・確認日）を写真のすぐ下に書く（2026-12-13 ユーザーと決定）
+        out += (f'<figure class="school-photo"><img src="{photo}" alt="{esc(alt)}"{dim} decoding="async">'
+                f'<figcaption>写真：{src(row.get("photo_page") or row.get("official_url", ""))}より引用{when}</figcaption></figure>')
+    if emblem:
+        out += f'<p class="school-credit">校章：{src(row.get("emblem_page"))}より引用{when}</p>'
     return out

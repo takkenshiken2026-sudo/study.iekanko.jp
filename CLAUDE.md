@@ -25,6 +25,8 @@
 - **フッター**は `site_ui.footer()`（運営者情報・編集方針／プライバシーポリシー／お問い合わせ・誤りの報告／運営元）。3つのページの型（`build_taisaku.page`・`build_shogaku.page`・`build_home`）がこれを使う。お問い合わせは運営元 iekanko.jp と共通の Google フォーム `site_ui.FORM_URL`（個人のメールアドレスは載せない）。
 - **head** には `site_ui.head_links()`（favicon・icon.svg・apple-touch-icon・manifest・theme-color）と `site_ui.og_tags()`（og:image が無いページは `assets/og-site.png`）。
 - `/about/`（運営者情報・編集方針・誤りの報告・免責）・`/privacy/`（端末内の保存だけ・送信しない・Cookie/解析/広告なし・外部サービス）・`/404.html` は `scripts/build_pages.py`（build_shogaku から呼ぶ）。**アクセス解析や広告を入れるときは、先に /privacy/ を書きかえる。**
+- **アクセス解析**（2026-12-13 ユーザーの指示で導入）：Google アナリティクス GA4、測定ID `G-9TB0TXT8X0`（運営元 iekanko.jp と同じプロパティ。レポートでは「ホスト名」で study.iekanko.jp を分けて見る）。`site_ui.GA_ID`／`ga_tag()` を `head_links()` から全ページに出す。送るイベントは `practice_complete`・`chikara_complete`（`set_path` だけ）、`type_result`・`type_pair`（回数だけ）。**答え・点数・診断のタイプなどは送らない**（/privacy/ にそう書いてある）。
+- **学校の写真・校章**（2026-12-13 ユーザーと決定）：子どもが写っている公式写真も、出典をはっきり書けば載せてよい。写真のすぐ下に「写真：○○ 公式サイト（掲載ページへのリンク）より引用（確認日）」、校章も同じ形。サイトに「無断転載禁止」と書いてある学校（`use_status=不可`、9校）は載せない。
 - アイコン（`favicon.ico`・`assets/icon*.png`・`icon.svg`）と共通の SNS 画像 `assets/og-site.png` は `python3 scripts/make_site_images.py`（ふだんの build では作らない）。`manifest.webmanifest` は手で書いたファイル（display: minimal-ui）。
 - 基本の色 `--main` は `#157a4c`（白地でコントラスト比5.4。以前の #1a8f5a は4.1で基準に足りなかった）。文字に使う色は白・背景色に対して4.5以上にする。
 - 小学校受験：学校ページの `<p class="exam-status" data-first data-last data-y>` と、併願カレンダーの `<tr data-date>` を `assets/shogaku.js` が**見ている人の今日の日付**で判定して「終了しました／期間中／あと○日」を出す（終わった日はカレンダーの各地域の下にまとめる）。日付は `school_facts.csv` の `exam_date`。ページの作り直しを待たずに表示が変わる。

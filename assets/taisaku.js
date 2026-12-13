@@ -620,6 +620,8 @@
       }
       const nRev = Object.keys(revLoad().items).length;
       if (nRev) { const rv = h('a', 'back', `まちがえた問題の やりなおし（${nRev}もん）`); rv.href = '/yarinaoshi.html'; done.appendChild(rv); }
+      // アクセス解析：どのセットを最後まで解いたか（答えや点数は送らない）
+      if (window.gtag) gtag('event', CHECK ? 'chikara_complete' : 'practice_complete', { set_path: RMODE ? 'random' : SET });
       window.scrollTo(0, 0);
       SFX.done();
       setTimeout(() => speak(msg, null, 1), store.get(SND, true) ? 900 : 0);
