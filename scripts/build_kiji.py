@@ -412,10 +412,49 @@ def towa_money():
             '国立の受験料は検定料の中央値。施設費・給食費・寄付金などは入っていません（当サイトの学校データ。学校の公式資料などから集めたもの）。</p>')
 
 
+# ---------- 私立小学校の学費は6年間でいくら（gakuhi-6nen） ----------
+def _private_fees():
+    """私立小学校ごとの (地域, 授業料の年額, 入学金)。公式の値があれば公式を使う"""
+    ms = T.master()
+    by = {}
+    for r in T._csv("school_fees.csv"):
+        by.setdefault(r["school_code"], []).append(r)
+    out = []
+    for code, rs in by.items():
+        m = ms.get(code)
+        if not m or m["establishment"] != "私立":
+            continue
+        r = next((x for x in sorted(rs, key=lambda x: x["source_type"] != "公式") if x["tuition_year"]), None)
+        if r:
+            out.append((T.group_of(m), int(r["tuition_year"]), int(r["entrance_fee"] or 0)))
+    return out
+
+
+def gakuhi_region():
+    fs = _private_fees()
+    yen = lambda n: f"{round(n / 10000, 1):g}万円"
+    rows = ""
+    for g in [x for x in T.GROUPS if x != "国立"] + ["全国"]:
+        v = [x for x in fs if x[0] == g or g == "全国"]
+        if not v:
+            continue
+        six = sorted(e + 6 * t for _, t, e in v)
+        rows += (f'<tr><td>{esc(g.replace("の私立", "") if g != "全国" else "全国")}<span class="small">（{len(v)}校）</span></td>'
+                 f'<td>{yen(_median([t for _, t, _ in v]))}</td><td>{yen(_median([e for _, _, e in v if e]))}</td>'
+                 f'<td><strong>{yen(_median(six))}</strong><span class="small">（{yen(six[len(six) // 4])}〜{yen(six[len(six) * 3 // 4])}）</span></td></tr>')
+    return ('<div class="table-scroll"><table class="list guide"><thead><tr><th>地域</th><th>授業料（1年）</th>'
+            '<th>入学金</th><th>入学金＋授業料6年分</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>'
+            '<p class="small">金額はどれも中央値（真ん中の学校の金額）。かっこの中は、半分の学校が入る範囲です。施設費・寄付金・給食費・通学費などは入っていません。'
+            '授業料が月額で書かれている学校は12か月分にしました（当サイトの学校データ。学校の公式資料などから集めたもの）。'
+            '首都圏＝東京・神奈川・埼玉・千葉、関西＝大阪・京都・兵庫・奈良・和歌山・滋賀。</p>')
+
+
 HOOKS = {
     "kokuritsu-chusen": {"summary": chusen_summary, "calendar": chusen_calendar,
                          **{f"list_{k}": _list(k) for k in ("post", "pre", "both", "cond", "mix", "none", "unknown")}},
     "goukaku-happyo": {"methods": happyo_methods, "months": happyo_months, "calendar": happyo_calendar},
+    "gakuhi-6nen": {"region": gakuhi_region},
     "shogaku-juken-towa": {"counts": towa_counts, "hashira": T.hashira, "months": lambda: T.month_table("exam"), "money": towa_money},
 }
 
@@ -427,6 +466,7 @@ RELATED = [
     ("hoketsu", "小学校受験の補欠とは？繰り上げ合格の連絡はいつまで・どう来るか", "国立"),
     ("hoketsu", "小学校受験の補欠とは？繰り上げ合格の連絡はいつまで・どう来るか", "私立"),
     ("hoketsu", "小学校受験の補欠とは？繰り上げ合格の連絡はいつまで・どう来るか", "公立"),
+    ("gakuhi-6nen", "私立小学校の学費は6年間でいくら？国の調査の平均と内訳", "私立"),
     *[("shogaku-juken-towa", "小学校受験とは？受ける学校・試験の中身・時期・費用の全体像", e) for e in ("国立", "私立", "公立")],
     *[("goukaku-happyo", "小学校受験の合格発表はいつ？方法と、発表のあとの手続き", e) for e in ("国立", "私立", "公立")],
 ]

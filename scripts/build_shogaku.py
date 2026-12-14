@@ -1141,7 +1141,10 @@ def main():
             '国立・公立の小学校は授業料がかかりません。</p>'
             '<p class="small">出典は、自治体の公表資料（千葉県）、学校の公式サイト・募集要項を優先しています。'
             '授業料が月額で示されている場合は12か月分に換算しました。施設費・給食費・寄付金などは含みません。'
-            '学校ページで内訳と出典を確認できます。</p>')
+            '学校ページで内訳と出典を確認できます。</p>'
+            + ('<p>授業料のほかにかかるお金と、国の調査での6年間の平均は'
+               '<a href="/shogaku/kiji/gakuhi-6nen/">私立小学校の学費は6年間でいくら？</a>にまとめています。</p>'
+               if build_kiji.is_public("gakuhi-6nen") else ""))
     for reg, a, b in REGIONS:
         part = sorted((x for x in fr if a <= int(x[1]["pref_code"]) <= b), key=lambda x: (int(x[0]["tuition_year"]), x[1]["name"]))
         if not part:
@@ -1289,7 +1292,6 @@ def main():
     # 対策ガイド（/shogaku/taisaku/）も作る（上で shogaku/ を作り直したため）
     import build_taisaku
     build_taisaku.build()
-    import build_kiji
     build_kiji.build()  # 記事（/shogaku/kiji/。下書きは noindex でサイトマップに入らない）
     import build_youji
     build_youji.build()
