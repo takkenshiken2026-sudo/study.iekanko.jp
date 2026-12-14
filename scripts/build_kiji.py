@@ -20,7 +20,7 @@ import build_taisaku as T  # noqa: E402
 DATA = os.path.join(ROOT, "data", "kiji")
 OUT = os.path.join(ROOT, "shogaku", "kiji")
 TOP = [("ホーム", "/"), ("小学校受験", "/shogaku/"), ("記事", "/shogaku/kiji/")]
-HEAD = '<script src="/assets/shogaku.js" defer></script>\n'  # 日付の表（tr[data-date]）で、終わった日をたたむ
+HEAD = '<link rel="stylesheet" href="/assets/kiji.css">\n<script src="/assets/shogaku.js" defer></script>\n'  # 日付の表（tr[data-date]）で、終わった日をたたむ
 WEEK = "月火水木金土日"
 esc = T.esc
 
@@ -561,26 +561,103 @@ def ymd(s):
     return f"{int(s[:4])}年{int(s[5:7])}月{int(s[8:10])}日"
 
 
-def article(name, m):
+# ---------- 記事の見た目（種類の色・サムネ・目次） ----------
+CATS = {  # 種類 → (サムネの地の濃い色, 白地で使う文字の色)。文字の色は白地でコントラスト比4.5以上
+    "入試のしくみ": ("#1f4a3a", "#1d6b47"),
+    "学費・お金": ("#5b3a1f", "#8a4b12"),
+    "日程・発表": ("#21385a", "#2a5592"),
+    "学校のニュース": ("#40315c", "#5e4391"),
+}
+
+
+PALE = {"入試のしくみ": "#e6f0ea", "学費・お金": "#f6ece0", "日程・発表": "#e6edf6", "学校のニュース": "#eee9f4"}
+
+
+def cat_colors(cat):
+    return CATS.get(cat, ("#2b3a33", "#3d5a40"))
+
+
+def thumb(name):
+    """サムネ画像のパス（scripts/make_kiji_thumbs.py で作る。無ければ None）"""
+    return f"/assets/kiji/{name}.png" if os.path.exists(os.path.join(ROOT, "assets", "kiji", name + ".png")) else None
+
+
+def short_paras(body):
+    """1行を1つの段落にする（続けて書いた行がつながって、長い文の固まりにならないように）"""
+    out, prev = [], ""
+    for l in body.strip().splitlines():
+        plain = lambda x: x.strip() and not re.match(r"(#{2,3} |- |\||> |\{\{)", x)
+        if plain(l) and plain(prev):
+            out.append("")
+        out.append(l)
+        prev = l
+    return "\n".join(out)
+
+
+def cat_chip(m):
+    return f'<span class="kcat" style="--kink:{cat_colors(m.get("cat", ""))[1]}">{esc(m["cat"])}</span>' if m.get("cat") else ""
+
+
+def kiji_rows(items, cls="krows"):
+    """サムネつきの記事の並び（記事一覧・記事の終わりの「ほかの記事」）"""
+    lis = ""
+    for n, m in items:
+        t = thumb(n)
+        img = (f'<img src="{t}" alt="" width="1200" height="630" loading="lazy">' if t else
+               f'<span class="knoimg" style="background:#fff"></span>')
+        lis += (f'<li><a href="/shogaku/kiji/{n}/"><span class="kimg">{img}</span><span class="ktx">{cat_chip(m)}'
+                f'<b>{esc(m["heading"])}</b><small>{esc(m["description"])}</small></span></a></li>')
+    return f'<ul class="{cls}">{lis}</ul>'
+
+
+def article(name, m, others):
     path = f"/shogaku/kiji/{name}/"
     dates = (f'公開 {ymd(m["published"])}・' if m.get("published") else "") + f'更新 {ymd(m["updated"])}'
-    body = (f'<h1>{esc(m["heading"])}</h1><p class="small">{dates}</p>'
-            + T.md(m["body"], HOOKS.get(name, {})) + T.sources_html(m["sources"])
+    html = T.md(short_paras(m["body"]), HOOKS.get(name, {}))
+    # 見出し（h2）に番号の id をつけ、目次を作る。最初の h2 より前はリード文
+    heads = []
+
+    def h2(mt):
+        heads.append(mt.group(1))
+        return f'<h2 id="k{len(heads)}"><span class="kno">{len(heads):02d}</span>{mt.group(1)}</h2>'
+    html = re.sub(r"<h2>(.*?)</h2>", h2, html)
+    lead, sep, rest = html.partition('<h2 id="k1">')
+    toc = ""
+    if len(heads) >= 3:
+        toc = ('<nav class="ktoc" aria-label="目次"><p>目次</p><ol>'
+               + "".join(f'<li><a href="#k{i + 1}">{re.sub(r"<[^>]+>", "", h)}</a></li>' for i, h in enumerate(heads)) + "</ol></nav>")
+    t = thumb(name)
+    h, _, sub = m["heading"].partition("｜")  # 「｜」の後ろは小さな副題にする
+    h1 = esc(h) + (f'<span class="ksub">{esc(sub)}</span>' if sub else "")
+    n_src = sum(1 for _, u in m["sources"] if u.startswith("http"))
+    about = ('<dl class="kabout">'
+             f'<div><dt>もとにした資料</dt><dd>学校の募集要項・国の資料など{n_src}件（記事の終わりに一覧）'
+             + ("と、当サイトの学校データ" if any(u.startswith("/") for _, u in m["sources"]) else "") + '</dd></div>'
+             f'<div><dt>確認した日</dt><dd>{ymd(m["updated"])}</dd></div>'
+             '<div><dt>作成</dt><dd>まなびナビ（運営：くらしの制度ナビ 運営事務局）・<a href="/about/">編集方針</a></dd></div></dl>')
+    body = ('<article class="kiji"><div class="khead">' + cat_chip(m)
+            + f'<h1>{h1}</h1><p class="kdate">{dates}</p>'
+            + (f'<img class="kthumb" src="{t}" alt="" width="1200" height="630">' if t else "") + about
+            + f'</div><div class="klead">{lead}</div>{toc}{sep}{rest}'
+            + (f'<h2 class="kmore">ほかの記事</h2>{kiji_rows(others, "krows small-rows")}' if others else "")
+            + f'<div class="ksrc">{T.sources_html(m["sources"])}'
             + '<p class="small">学校の情報は、各校の募集要項など公式資料をもとに当サイトがまとめたものです。'
-              '日程や条件は変わることがあるため、出願の前に必ず学校の最新の募集要項で確かめてください。</p>')
+              '日程や条件は変わることがあるため、出願の前に必ず学校の最新の募集要項で確かめてください。</p></div></article>')
     robots = "index,follow" if m["public"] else "noindex,follow"
     T.write(path, T.page(m["title"] + "｜まなびナビ", m["description"], path, body,
-                         TOP + [(m["heading"], path)], robots=robots, head=HEAD))
+                         TOP + [(m["heading"], path)], robots=robots, head=HEAD, og=t))
+
+
+def _newest(items):
+    return sorted(items, key=lambda x: (x[1].get("published") or x[1]["updated"], x[0]), reverse=True)
 
 
 def index(items):
-    pub = [(n, m) for n, m in items if m["public"]]
-    lis = "".join(f'<li><a href="/shogaku/kiji/{n}/">{esc(m["heading"])}</a><br><span class="small">{esc(m["description"])}</span></li>'
-                  for n, m in sorted(pub, key=lambda x: x[1]["updated"], reverse=True))
-    body = ('<h1>小学校受験の記事</h1><p>学校の募集要項など公式の情報をもとに、小学校受験の日程・しくみ・準備をまとめた記事です。</p>'
-            + (f'<ul class="kiji">{lis}</ul>' if lis else '<p>記事は準備中です。</p>'))
+    pub = _newest([(n, m) for n, m in items if m["public"]])
+    body = ('<div class="kiji kindex"><h1>小学校受験の記事</h1><p>学校の募集要項など公式の情報をもとに、小学校受験の日程・しくみ・準備をまとめた記事です。</p>'
+            + (kiji_rows(pub) if pub else '<p>記事は準備中です。</p>') + "</div>")
     T.write("/shogaku/kiji/", T.page("小学校受験の記事｜まなびナビ", "小学校受験の日程・しくみ・準備を、学校の公式情報をもとにまとめた記事の一覧です。",
-                                     "/shogaku/kiji/", body, TOP, robots="index,follow" if pub else "noindex,follow"))
+                                     "/shogaku/kiji/", body, TOP, robots="index,follow" if pub else "noindex,follow", head=HEAD))
 
 
 def build():
@@ -588,8 +665,10 @@ def build():
         shutil.rmtree(OUT)
     names = sorted(f[:-3] for f in os.listdir(DATA) if f.endswith(".md"))
     items = [(n, read(n)) for n in names]
+    pub = _newest([(n, m) for n, m in items if m["public"]])
     for n, m in items:
-        article(n, m)
+        same = [x for x in pub if x[0] != n and x[1].get("cat") == m.get("cat")]
+        article(n, m, (same + [x for x in pub if x[0] != n and x not in same])[:4])
     index(items)
     print(f"記事 {len(items)}本（公開 {sum(m['public'] for _, m in items)}本）")
 

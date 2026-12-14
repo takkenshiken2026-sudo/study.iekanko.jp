@@ -1,0 +1,86 @@
+/* 記事（/shogaku/kiji/）。新聞・資料のような落ち着いた組み方：見出しは明朝、色は少なく、角は小さく。
+   線は使わず（サイトのルール）、文字の大きさ・太さ・余白と、うすい灰色の地で区切る */
+.crumbs:has(+ .kiji){max-width:720px;margin-left:auto;margin-right:auto}
+.kiji{max-width:720px;margin:0 auto 64px}
+.kiji h1,.kiji h2,.kiji blockquote p:first-child{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",serif}
+.kcat{display:inline-block;font-size:.8rem;font-weight:700;color:var(--kink);letter-spacing:.08em}
+.khead{margin:26px 0 0}
+.kiji h1{word-break:auto-phrase;text-wrap:balance;font-size:clamp(1.45rem,4.8vw,2.2rem);font-weight:700;line-height:1.5;letter-spacing:.02em;margin:6px 0 8px}
+.kiji h1 .ksub{display:block;font-size:.58em;font-weight:600;color:#4f4a43;margin-top:8px;letter-spacing:.04em}
+.kdate{font-size:.8rem;color:var(--muted);margin:0 0 18px}
+.kthumb{display:block;width:100%;height:auto;border-radius:3px;margin:0 0 14px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.kabout{margin:0 0 32px;padding:12px 16px;background:#f0eee8;border-radius:3px;font-size:.8rem;line-height:1.7;color:#47433c}
+.kabout div{display:flex;gap:12px;padding:2px 0}
+.kabout dt{flex:none;width:7.5em;font-weight:700;color:#2b2b2b}
+.kabout dd{margin:0}
+.kabout a{color:inherit}
+
+/* 本文 */
+.kiji p,.kiji li{font-size:1.02rem;line-height:1.95}
+.kiji p{margin:0 0 1.15em}
+.klead p{font-size:1.08rem}
+.kiji p.small,.kiji .small li{font-size:.82rem;line-height:1.7}
+.kiji strong{font-weight:700;color:#1f1f1f}
+.kiji h2{font-size:1.7rem;font-weight:700;line-height:1.5;letter-spacing:.02em;color:#1f1f1f;margin:3.2em 0 .9em}
+.kiji h2 .kno{display:block;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;font-size:.78rem;font-weight:800;letter-spacing:.12em;color:var(--main);margin-bottom:2px}
+.kiji h3{font-size:1.18rem;font-weight:700;line-height:1.55;margin:2.2em 0 .6em;color:#1f1f1f}
+.kiji ul{padding-left:1.3em}
+.kiji ul li{margin:.55em 0}
+.kiji li::marker{color:#8a857a}
+.kiji blockquote{background:#f0eee8;border-radius:3px;padding:16px 20px 8px;margin:1.4em 0}
+.kiji blockquote p:first-child{font-size:1.02rem;line-height:1.9}
+
+/* 表 */
+.kiji table.list thead th{background:#157a4c;color:#fff;font-weight:700;font-size:.84rem}
+.kiji table.list thead th .small{color:#d3e2da}
+.kiji table.list td{line-height:1.7}
+.kiji .table-scroll{margin:1.2em 0 .4em}
+.kiji .table-scroll+p.small{margin-top:.4em}
+
+/* 目次 */
+.ktoc{background:#f0eee8;border-radius:3px;padding:16px 22px 12px;margin:30px 0 8px}
+.ktoc p{margin:0 0 4px;font-weight:700;font-size:.9rem;letter-spacing:.08em}
+.ktoc ol{margin:0;padding-left:2.2em;list-style:decimal-leading-zero}
+.ktoc li{margin:.25em 0;font-size:.95rem;line-height:1.7}
+.ktoc li::marker{color:var(--main);font-weight:700;font-size:.85em}
+.ktoc a{color:var(--ink);text-decoration:none}
+.ktoc a:hover{color:var(--main);text-decoration:underline}
+
+/* 出典 */
+.ksrc{background:#f0eee8;border-radius:3px;padding:6px 22px 12px;margin-top:48px}
+.kiji .ksrc h2{font-family:inherit;margin:16px 0 6px;font-size:1rem}
+.ksrc ul{padding-left:1.2em}
+.ksrc li{margin:.25em 0}
+.ksrc .sources li{font-size:.82rem;line-height:1.6}
+
+/* サムネつきの記事の並び（記事一覧・ほかの記事） */
+.kiji h2.kmore{font-size:1.2rem;margin:3.2em 0 .4em}
+.krows{list-style:none;padding:0!important;margin:12px 0}
+.krows li{margin:0!important}
+.krows a{display:flex;gap:20px;align-items:center;padding:14px 0;text-decoration:none;color:var(--ink)}
+.krows a:hover b{color:var(--main);text-decoration:underline}
+.kimg{flex:none;width:220px}
+.kimg img,.knoimg{display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.ktx{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.ktx b{font-size:1.08rem;line-height:1.55;font-weight:700}
+.ktx small{color:var(--muted);font-size:.84rem;line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.small-rows .kimg{width:150px}
+.small-rows .ktx b{font-size:.98rem}
+.small-rows .ktx small{display:none}
+.kindex h1{margin-top:24px}
+
+@media (max-width:600px){
+  .kiji p,.kiji li{font-size:1rem;line-height:1.9}
+  .klead p{font-size:1.04rem}
+  .kiji h2{font-size:1.42rem;margin-top:2.8em}
+  .kiji h3{font-size:1.06rem}
+  .kabout{padding:10px 14px}
+  .kabout div{gap:8px}
+  .kabout dt{width:7.2em}
+  .krows a{gap:14px;padding:12px 0}
+  .kimg,.small-rows .kimg{width:120px}
+  .ktx b{font-size:.98rem}
+  .kindex .ktx small{display:none}
+  .ktoc{padding:14px 16px 10px}
+}
+@media print{.ktoc,.kmore,.krows{display:none}}
