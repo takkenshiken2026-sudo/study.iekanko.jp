@@ -450,11 +450,66 @@ def gakuhi_region():
             '首都圏＝東京・神奈川・埼玉・千葉、関西＝大阪・京都・兵庫・奈良・和歌山・滋賀。</p>')
 
 
+# ---------- 国立と私立の小学校の違い（kokuritsu-shiritsu） ----------
+def _exam_fee(r):
+    m = FEEW.search(r["fees"])
+    return int(m.group(1).replace(",", "")) if m else None
+
+
+def hikaku():
+    """私立と国立を、学校データの数で比べる表"""
+    ms, act = T.master(), _active()
+    rows = {"私立": [], "国立": []}
+    for r in T._csv("schools_exam.csv"):
+        e = ms.get(r["school_code"], {}).get("establishment")
+        if r["school_code"] in act and e in rows:
+            rows[e].append(r)
+    facts = {}
+    for f in T._csv("school_facts.csv"):
+        if f["school_code"] in act and f["field"] in ("exam_interview", "exam_paper", "exam_behavior"):
+            facts.setdefault((ms[f["school_code"]]["establishment"], f["field"]), {})[f["school_code"]] = f["value"]
+    _, g = _groups()
+    nat_lot = sum(len(g[k]) for k in KIND_LABEL)
+    pri_lot = sum(1 for r in rows["私立"] if r["lottery"].startswith("あり") or "応募多数" in r["lottery"])
+    area = lambda rs: sum(1 for r in rs if r["eligibility_area"].strip() and not re.match(r"(なし|特になし|記載なし)", r["eligibility_area"]))
+    coed = lambda rs: sum(1 for r in rs if r["coed"].startswith("共学"))
+    fee = {e: [x for x in map(_exam_fee, rs) if x] for e, rs in rows.items()}
+    fs = _private_fees()
+    yen = lambda n: f"{n:,}円"
+    n = {e: len(rs) for e, rs in rows.items()}
+
+    def has(e, fld):
+        v = facts.get((e, fld), {})
+        return f'{sum(1 for x in v.values() if x == "有")}校<span class="small">（{len(v)}校中）</span>'
+
+    body = [
+        ("学校の数", f"{n['私立']}校", f"{n['国立']}校"),
+        ("男女", f"共学が{coed(rows['私立'])}校。男子校・女子校もある", f"{coed(rows['国立'])}校すべて共学" if coed(rows["国立"]) == n["国立"] else f"共学が{coed(rows['国立'])}校"),
+        ("住む地域の条件", "決めていない学校が多い。通学時間の目安を書く学校はある",
+         f"<strong>{area(rows['国立'])}校</strong>が通学区域を決めている"),
+        ("抽選", f"ほとんどない<span class=\"small\">（応募が多いときに抽選する{pri_lot}校）</span>",
+         f"<strong>{nat_lot}校</strong>が抽選あり<span class=\"small\">（人数が多いときだけの学校をふくむ）</span>"),
+        ("面接", has("私立", "exam_interview"), has("国立", "exam_interview")),
+        ("ペーパーテスト", has("私立", "exam_paper"), has("国立", "exam_paper")),
+        ("行動観察", has("私立", "exam_behavior"), has("国立", "exam_behavior")),
+        ("受験料（1回・中央値）", f"{yen(_median(fee['私立']))}", f"{yen(_median(fee['国立']))}"),
+        ("入学金（中央値）", f"{yen(_median([x for _, _, x in fs if x]))}", "—"),
+        ("授業料（1年・中央値）", f"{yen(_median([t for _, t, _ in fs]))}", "かからない"),
+    ]
+    b = "".join(f'<tr><td>{k}</td><td>{a}</td><td>{c}</td></tr>' for k, a, c in body)
+    return ('<div class="table-scroll"><table class="list guide"><thead><tr><th>項目</th><th>私立</th><th>国立</th></tr></thead>'
+            f'<tbody>{b}</tbody></table></div>'
+            f'<p class="small">{T.ENTRY_YEAR}年4月入学の児童を募集した全国の学校の、募集要項など公式資料から当サイトが集めたデータ（募集を停止した学校などは除く）。'
+            '面接・ペーパーテスト・行動観察は、試験で行うかどうかが分かった学校のうち、行う学校の数です（かっこの中が分かった学校の数）。'
+            f'受験料は分かった私立{len(fee["私立"])}校・国立{len(fee["国立"])}校、入学金・授業料は学費が分かった私立{len(fs)}校の中央値（真ん中の学校の金額）。</p>')
+
+
 HOOKS = {
     "kokuritsu-chusen": {"summary": chusen_summary, "calendar": chusen_calendar,
                          **{f"list_{k}": _list(k) for k in ("post", "pre", "both", "cond", "mix", "none", "unknown")}},
     "goukaku-happyo": {"methods": happyo_methods, "months": happyo_months, "calendar": happyo_calendar},
     "gakuhi-6nen": {"region": gakuhi_region},
+    "kokuritsu-shiritsu": {"hikaku": hikaku, "months": lambda: T.month_table("exam")},
     "shogaku-juken-towa": {"counts": towa_counts, "hashira": T.hashira, "months": lambda: T.month_table("exam"), "money": towa_money},
 }
 
@@ -468,6 +523,7 @@ RELATED = [
     ("hoketsu", "小学校受験の補欠とは？繰り上げ合格の連絡はいつまで・どう来るか", "公立"),
     ("gakuhi-6nen", "私立小学校の学費は6年間でいくら？国の調査の平均と内訳", "私立"),
     *[("shogaku-juken-towa", "小学校受験とは？受ける学校・試験の中身・時期・費用の全体像", e) for e in ("国立", "私立", "公立")],
+    *[("kokuritsu-shiritsu", "国立小学校と私立小学校の違い｜入試・費用・通学・入学後", e) for e in ("国立", "私立")],
     *[("goukaku-happyo", "小学校受験の合格発表はいつ？方法と、発表のあとの手続き", e) for e in ("国立", "私立", "公立")],
 ]
 
