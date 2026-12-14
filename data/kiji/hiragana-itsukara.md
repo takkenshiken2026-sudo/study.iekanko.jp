@@ -71,6 +71,8 @@ thumb_sub: 国の決まりで見る、入学前と小学1年生の学び
 
 どれも印刷して使えて、画面の上でも解けます。
 
+書くときの鉛筆の持ち方は[鉛筆の持ち方はいつから？](/shogaku/kiji/enpitsu-mochikata/)、同じ1年生で習う時計は[時計の読み方はいつ習う？](/shogaku/kiji/tokei-yomikata/)にまとめています。
+
 sources:
 - 文部科学省「幼稚園教育要領」（平成29年告示） | https://www.mext.go.jp/content/1384661_3_2.pdf
 - 文部科学省「小学校学習指導要領」（平成29年告示） | https://www.mext.go.jp/content/1413522_001.pdf

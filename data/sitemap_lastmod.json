@@ -888,15 +888,23 @@
 "2026-12-14"
 ],
 "/shogaku/kiji/": [
-"deaa44eaa4f8",
+"21a56f29c82b",
 "2026-12-14"
 ],
 "/shogaku/kiji/afterschool/": [
-"da926c0d590c",
+"40b1c65486b7",
+"2026-12-14"
+],
+"/shogaku/kiji/enpitsu-mochikata/": [
+"8f9e572e2581",
 "2026-12-14"
 ],
 "/shogaku/kiji/gakuhi-6nen/": [
-"1cc2b55562e3",
+"18862fea5e6f",
+"2026-12-14"
+],
+"/shogaku/kiji/gansho-kakikata/": [
+"7c784390a861",
 "2026-12-14"
 ],
 "/shogaku/kiji/goukaku-happyo/": [
@@ -904,7 +912,7 @@
 "2026-12-14"
 ],
 "/shogaku/kiji/hiragana-itsukara/": [
-"f4bb1c13be74",
+"0c0da8680476",
 "2026-12-14"
 ],
 "/shogaku/kiji/hoketsu/": [
@@ -912,19 +920,19 @@
 "2026-12-14"
 ],
 "/shogaku/kiji/juken-hiyou/": [
-"4f97e13c4fd8",
+"80fcf4202665",
 "2026-12-14"
 ],
 "/shogaku/kiji/kaichi-yokohama/": [
-"7da1dc8f5830",
+"07590d8cdf3d",
 "2026-12-14"
 ],
 "/shogaku/kiji/kisetsu-gyoji/": [
-"b82fce727deb",
+"6750917d1584",
 "2026-12-14"
 ],
 "/shogaku/kiji/kisetsu-ikimono/": [
-"0872d9d79dae",
+"2ea24e904e40",
 "2026-12-14"
 ],
 "/shogaku/kiji/kokuritsu-chusen/": [
@@ -932,27 +940,31 @@
 "2026-12-14"
 ],
 "/shogaku/kiji/kokuritsu-shiritsu/": [
-"8a10c3cb91a4",
+"278a3ae40f68",
 "2026-12-14"
 ],
 "/shogaku/kiji/seifuku/": [
-"fcf9fac92e33",
+"161172d2beba",
 "2026-12-14"
 ],
 "/shogaku/kiji/setsumeikai/": [
-"41e16e264a08",
+"073354d2bd12",
 "2026-12-14"
 ],
 "/shogaku/kiji/shogaku-juken-towa/": [
-"4c21d3d7dd02",
+"b56bb0dc3667",
+"2026-12-14"
+],
+"/shogaku/kiji/tokei-yomikata/": [
+"e33e3c60e375",
 "2026-12-14"
 ],
 "/shogaku/kiji/tokyo-kokuritsu/": [
-"637352e9987e",
+"91ed27ea1bd5",
 "2026-12-14"
 ],
 "/shogaku/kiji/tomobataraki/": [
-"7f401b5a04f0",
+"beb7729ee620",
 "2026-12-14"
 ],
 "/shogaku/kochi/": [
@@ -1652,8 +1664,8 @@
 "2026-12-13"
 ],
 "/shogaku/taisaku/shutsugan/": [
-"37a1330baafd",
-"2026-12-13"
+"483f142539ef",
+"2026-12-14"
 ],
 "/shogaku/taisaku/suiri/": [
 "2af200b799ce",
@@ -2068,8 +2080,8 @@
 "2026-12-13"
 ],
 "/shogakusei/1nen/": [
-"ae283436b987",
-"2026-12-13"
+"47373a8bf28b",
+"2026-12-14"
 ],
 "/shogakusei/1nen/hiragana.html": [
 "0400e30cc28f",
@@ -2252,7 +2264,7 @@
 "2026-12-13"
 ],
 "/youji/nencho/": [
-"161b3d7d68e5",
+"fd8e9d6ec666",
 "2026-12-14"
 ],
 "/youji/nencho/hiragana.html": [
