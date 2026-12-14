@@ -348,10 +348,75 @@ def happyo_calendar():
             '「この日までに通知」は、その日までに届くように知らせる学校です。発表の時刻や見られる期間は学校ごとに違うので、学校のページと募集要項で確かめてください。</p>')
 
 
+# ---------- 小学校受験とは（shogaku-juken-towa） ----------
+def _active():
+    return {r["school_code"] for r in T._csv("schools_exam.csv") if r["research_status"] not in ("掲載終了", "募集停止")}
+
+
+def towa_counts():
+    ms, act = T.master(), _active()
+    c = {}
+    for code, m in ms.items():
+        if code in act:
+            k = (m["establishment"], int(m["pref_code"]) in KANTO)
+            c[k] = c.get(k, 0) + 1
+    rows = ""
+    for e in ("私立", "国立", "公立"):
+        a, b = c.get((e, True), 0), c.get((e, False), 0)
+        if a + b:
+            rows += f"<tr><td>{e}</td><td>{a or '—'}</td><td>{b or '—'}</td><td>{a + b}校</td></tr>"
+    tot = sum(c.values())
+    return ('<div class="table-scroll"><table class="list guide"><thead><tr><th>学校の種類</th><th>1都6県</th><th>ほかの道府県</th><th>合計</th></tr></thead>'
+            f'<tbody>{rows}<tr><td>合計</td><td>{sum(v for (e, k), v in c.items() if k)}</td><td>{sum(v for (e, k), v in c.items() if not k)}</td><td>{tot}校</td></tr></tbody></table></div>'
+            f'<p class="small">{T.ENTRY_YEAR}年4月入学の児童を募集した学校の数（当サイトの学校データ。募集を停止した学校などは除く）。1都6県は東京・神奈川・埼玉・千葉・茨城・栃木・群馬。</p>')
+
+
+FEEW = re.compile(r"(?:受験料|検定料|考査料|選考料|調査料|手数料)[^0-9０-９]{0,12}([0-9,]{4,7})円")
+
+
+def _median(v):
+    v = sorted(v)
+    n = len(v)
+    return v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) // 2
+
+
+def towa_money():
+    ms, act = T.master(), _active()
+    exam = {"私立": [], "国立": []}
+    for r in T._csv("schools_exam.csv"):
+        m = FEEW.search(r["fees"])
+        e = ms.get(r["school_code"], {}).get("establishment")
+        if m and r["school_code"] in act and e in exam:
+            exam[e].append(int(m.group(1).replace(",", "")))
+    by = {}
+    for r in T._csv("school_fees.csv"):
+        by.setdefault(r["school_code"], []).append(r)
+    tu, en = [], []
+    for code, rs in by.items():
+        if ms.get(code, {}).get("establishment") != "私立":
+            continue
+        r = next((x for x in sorted(rs, key=lambda x: x["source_type"] != "公式") if x["tuition_year"]), None)
+        if r:
+            tu.append(int(r["tuition_year"]))
+            if r["entrance_fee"]:
+                en.append(int(r["entrance_fee"]))
+    yen = lambda n: f"{n:,}円"
+    tq = sorted(tu)
+    rows = (f'<tr><td>受験料（1回）</td><td>{yen(_median(exam["私立"]))}<span class="small">（{len(exam["私立"])}校）</span></td>'
+            f'<td>{yen(_median(exam["国立"]))}<span class="small">（{len(exam["国立"])}校）</span></td></tr>'
+            f'<tr><td>入学金</td><td>{yen(_median(en))}<span class="small">（{len(en)}校）</span></td><td>—</td></tr>'
+            f'<tr><td>授業料（1年）</td><td>{yen(_median(tu))}<span class="small">（{len(tu)}校）</span></td><td>かからない</td></tr>')
+    return ('<div class="table-scroll"><table class="list guide"><thead><tr><th>費用</th><th>私立（中央値）</th><th>国立</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>'
+            f'<p class="small">私立の金額は、学費が分かった学校の中央値（真ん中の学校の金額）。授業料は、半分の学校が年{yen(tq[len(tq) // 4])}〜{yen(tq[len(tq) * 3 // 4])}の間に入ります。'
+            '国立の受験料は検定料の中央値。施設費・給食費・寄付金などは入っていません（当サイトの学校データ。学校の公式資料などから集めたもの）。</p>')
+
+
 HOOKS = {
     "kokuritsu-chusen": {"summary": chusen_summary, "calendar": chusen_calendar,
                          **{f"list_{k}": _list(k) for k in ("post", "pre", "both", "cond", "mix", "none", "unknown")}},
     "goukaku-happyo": {"methods": happyo_methods, "months": happyo_months, "calendar": happyo_calendar},
+    "shogaku-juken-towa": {"counts": towa_counts, "hashira": T.hashira, "months": lambda: T.month_table("exam"), "money": towa_money},
 }
 
 
@@ -362,6 +427,7 @@ RELATED = [
     ("hoketsu", "小学校受験の補欠とは？繰り上げ合格の連絡はいつまで・どう来るか", "国立"),
     ("hoketsu", "小学校受験の補欠とは？繰り上げ合格の連絡はいつまで・どう来るか", "私立"),
     ("hoketsu", "小学校受験の補欠とは？繰り上げ合格の連絡はいつまで・どう来るか", "公立"),
+    *[("shogaku-juken-towa", "小学校受験とは？受ける学校・試験の中身・時期・費用の全体像", e) for e in ("国立", "私立", "公立")],
     *[("goukaku-happyo", "小学校受験の合格発表はいつ？方法と、発表のあとの手続き", e) for e in ("国立", "私立", "公立")],
 ]
 
