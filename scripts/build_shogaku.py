@@ -626,6 +626,12 @@ def quick_facts(m, e, y):
     return h, words, desc
 
 
+# 校名が変わる学校：(新しい校名, いつから, 説明の記事)。タイトルと冒頭に新しい校名も出す（新しい名前で検索する人のため）
+NEW_NAME = {
+    "B114310000011": ("開智横浜国際小学校", "2027年4月1日", "/shogaku/kiji/kaichi-yokohama/"),
+}
+
+
 def school_page(m, e, img, crumbs, pq=None):
     name = m["name"]
     y = year_of(e)
@@ -634,6 +640,10 @@ def school_page(m, e, img, crumbs, pq=None):
     body += f'<p class="lead">{esc(PNAME[m["pref_code"]])}の{esc(est)}小学校。'
     body += (f'{esc(reiwa(y))}入学（{int(y) - 1}年に実施する入試）の情報を、学校の公式情報をもとにまとめています。</p>'
              if y else "公式情報をもとにまとめています。</p>")
+    if m["school_code"] in NEW_NAME:
+        nn, since, art = NEW_NAME[m["school_code"]]
+        more = (f'くわしくは<a href="{art}">記事</a>にまとめています。' if build_kiji.is_public(art.strip("/").split("/")[-1]) else "")
+        body += f'<p><strong>{esc(since)}から、校名が「{esc(nn)}」に変わります。</strong>{more}</p>'
     ds = sorted(r["value"] for r in fact(m["school_code"], "exam_date") if r["value"])
     if ds and y:
         body += f'<p class="exam-status" data-first="{ds[0]}" data-last="{ds[-1]}" data-y="{y}" hidden></p>'
@@ -679,7 +689,7 @@ def school_page(m, e, img, crumbs, pq=None):
     if m["establishment"] == "私立":
         rel.append(("/shogaku/gakuhi/", "学費一覧"))
     rel += [("/shogaku/bairitsu/", "倍率一覧")] + ([("/shogaku/taisaku/", "受験対策ガイド（練習問題つき）")] if TAISAKU_PUBLIC else [])
-    rel += build_kiji.links_for(m["establishment"])  # 公開した記事（国立なら抽選の日程の記事など）
+    rel += build_kiji.links_for(m["establishment"], m["school_code"])  # 公開した記事（国立なら抽選の日程の記事など）
     body += ('<h2>あわせて見る</h2><ul class="rel">' + "".join(f'<li><a href="{u}">{esc(n)}</a></li>' for u, n in rel) + "</ul>")
     body += '<h2>出典・確認日</h2>'
     if src:
@@ -720,7 +730,8 @@ def school_page(m, e, img, crumbs, pq=None):
     sd_tag = f'<script type="application/ld+json">{json.dumps(sd, ensure_ascii=False)}</script>\n'
     # タイトル：検索される言葉（偏差値・倍率・学費・試験日）のうち、このページにデータがあるものだけ入れる
     if qf_words:
-        title = f"{name}（{PNAME[m['pref_code']]}）の{'・'.join(qf_words)}" + (f"【{y}年度入試】" if y else "") + "｜まなびナビ"
+        tname = f"{name}（{NEW_NAME[m['school_code']][0]}）" if m["school_code"] in NEW_NAME else f"{name}（{PNAME[m['pref_code']]}）"
+        title = f"{tname}の{'・'.join(qf_words)}" + (f"【{y}年度入試】" if y else "") + "｜まなびナビ"
     else:
         title = f"{name}（{PNAME[m['pref_code']]}）の入試情報・{y + '年度' if y else '小学校受験'}｜まなびナビ"
     return page(title, desc, crumbs[-1][1], body, crumbs,

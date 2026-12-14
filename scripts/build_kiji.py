@@ -371,8 +371,16 @@ def is_public(name):
     return "status: 公開" in head
 
 
-def links_for(establishment):
-    return [(f"/shogaku/kiji/{n}/", label) for n, label, est in RELATED if est == establishment and is_public(n)]
+# 特定の学校のページだけに出す案内（学校コード → [(記事, 案内の文字)]）
+RELATED_SCHOOL = {
+    **{c: [("kaichi-yokohama", "開智横浜国際小学校（旧・聖ヨゼフ学園小学校）の入試・学費")]
+       for c in ("B114310000011", "B111311000012", "B108323500017", "B111320800015")},
+}
+
+
+def links_for(establishment, code=None):
+    out = [(f"/shogaku/kiji/{n}/", label) for n, label in RELATED_SCHOOL.get(code, []) if is_public(n)]
+    return out + [(f"/shogaku/kiji/{n}/", label) for n, label, est in RELATED if est == establishment and is_public(n)]
 
 
 # ---------- 記事のページ ----------
