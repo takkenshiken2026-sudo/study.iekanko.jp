@@ -450,6 +450,37 @@ def gakuhi_region():
             '首都圏＝東京・神奈川・埼玉・千葉、関西＝大阪・京都・兵庫・奈良・和歌山・滋賀。</p>')
 
 
+# ---------- 小学校受験の費用（juken-hiyou） ----------
+def hiyou_table():
+    """地域ごとの受験料（1回）と入学金。受験料は募集要項、入学金は公式の資料の値だけを使う"""
+    ms, act = T.master(), _active()
+    fee, ent = {}, {}
+    for r in T._csv("schools_exam.csv"):
+        m, f = ms.get(r["school_code"]), _exam_fee(r)
+        if m and f and r["school_code"] in act:
+            fee.setdefault(T.group_of(m), {})[r["school_code"]] = f
+    for r in T._csv("school_fees.csv"):
+        m = ms.get(r["school_code"])
+        if m and m["establishment"] == "私立" and r["source_type"] == "公式" and r["entrance_fee"]:
+            ent.setdefault(T.group_of(m), {}).setdefault(r["school_code"], int(r["entrance_fee"]))
+    yen = lambda n: f"{n:,}円"
+
+    def cell(d):
+        v = sorted(d.values())
+        if not v:
+            return "—"
+        rng = f"{yen(v[len(v) // 4])}〜{yen(v[len(v) * 3 // 4])}"
+        return (f'<strong>{yen(_median(v))}</strong><span class="small">（{len(v)}校。'
+                f'{"ほとんどの学校が同じ" if v[len(v) // 4] == v[len(v) * 3 // 4] else "半分の学校が " + rng}）</span>')
+    rows = "".join(f'<tr><td>{esc(g)}</td><td>{cell(fee.get(g, {}))}</td><td>{cell(ent.get(g, {})) if g != "国立" else "—"}</td></tr>'
+                   for g in T.GROUPS)
+    return ('<div class="table-scroll"><table class="list guide"><thead><tr><th>学校</th><th>受験料（1回）</th>'
+            '<th>入学金</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>'
+            '<p class="small">金額は中央値（真ん中の学校の金額）。受験料は2027年度の募集要項、入学金は学校の公式資料に書かれた金額だけで集計しました（当サイトの学校データ）。'
+            '首都圏＝東京・神奈川・埼玉・千葉、関西＝大阪・京都・兵庫・奈良・和歌山・滋賀。</p>')
+
+
 # ---------- 国立と私立の小学校の違い（kokuritsu-shiritsu） ----------
 def _exam_fee(r):
     m = FEEW.search(r["fees"])
@@ -596,6 +627,7 @@ HOOKS = {
     "seifuku": {"counts": seifuku_counts, "list": seifuku_list},
     "afterschool": {"counts": after_counts, "list": after_list},
     "tokyo-kokuritsu": {"table": tokyo_national},
+    "juken-hiyou": {"table": hiyou_table},
     "kokuritsu-shiritsu": {"hikaku": hikaku, "months": lambda: T.month_table("exam")},
     "shogaku-juken-towa": {"counts": towa_counts, "hashira": T.hashira, "months": lambda: T.month_table("exam"), "money": towa_money},
 }
@@ -657,6 +689,7 @@ CATS = {  # 種類 → (サムネの地の濃い色, 白地で使う文字の色
     "日程・発表": ("#21385a", "#2a5592"),
     "学校のニュース": ("#40315c", "#5e4391"),
     "学校生活": ("#1f4650", "#16606e"),
+    "季節と常識": ("#4a3f1c", "#7a5a12"),
 }
 
 
@@ -721,8 +754,8 @@ def article(name, m, others):
     h1 = esc(h) + (f'<span class="ksub">{esc(sub)}</span>' if sub else "")
     n_src = sum(1 for _, u in m["sources"] if u.startswith("http"))
     about = ('<dl class="kabout">'
-             f'<div><dt>もとにした資料</dt><dd>学校の募集要項・国の資料など{n_src}件（記事の終わりに一覧）'
-             + ("と、当サイトの学校データ" if any(u.startswith("/") for _, u in m["sources"]) else "") + '</dd></div>'
+             f'<div><dt>もとにした資料</dt><dd>{esc(m.get("src_kind") or "学校の募集要項・国の資料など")}{n_src}件（記事の終わりに一覧）'
+             + ("と、当サイトの学校データ" if any("学校データ" in t for t, _ in m["sources"]) else "") + '</dd></div>'
              f'<div><dt>確認した日</dt><dd>{ymd(m["updated"])}</dd></div>'
              '<div><dt>作成</dt><dd>まなびナビ（運営：くらしの制度ナビ 運営事務局）・<a href="/about/">編集方針</a></dd></div></dl>')
     body = ('<article class="kiji"><div class="khead">' + cat_chip(m)
