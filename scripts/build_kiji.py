@@ -504,11 +504,98 @@ def hikaku():
             f'受験料は分かった私立{len(fee["私立"])}校・国立{len(fee["国立"])}校、入学金・授業料は学費が分かった私立{len(fs)}校の中央値（真ん中の学校の金額）。</p>')
 
 
+# ---------- 首都圏の私立小学校の学校生活（seifuku・afterschool） ----------
+SHUTOKEN = ("東京", "神奈川", "埼玉", "千葉")
+
+
+def _profile(field):
+    """首都圏で募集している私立小学校と、学校生活のデータ（school_profile.csv。学校の公式サイトから集めたもの）"""
+    ms, act = T.master(), _active()
+    schools = {c: m for c, m in ms.items() if m["establishment"] == "私立" and m["pref"] in SHUTOKEN and c in act}
+    val = {r["school_code"]: r["value"] for r in T._csv("school_profile.csv") if r["field"] == field and r["school_code"] in schools}
+    return schools, val
+
+
+def _by_pref_list(schools, codes):
+    url = T.school_url()
+    out = ""
+    for p in SHUTOKEN:
+        cs = sorted((c for c in codes if schools[c]["pref"] == p), key=lambda c: schools[c]["school_code"])
+        if cs:
+            names = "、".join(f'<a href="{url[c]}">{esc(schools[c]["name"])}</a>' if c in url else esc(schools[c]["name"]) for c in cs)
+            out += f'<h3>{p}（{len(cs)}校）</h3><p>{names}</p>'
+    return out
+
+
+def _count_table(schools, groups, head):
+    rows = ""
+    for label, codes in groups:
+        cells = "".join(f"<td>{sum(1 for c in codes if schools[c]['pref'] == p) or '—'}</td>" for p in SHUTOKEN)
+        rows += f"<tr><td>{label}</td>{cells}<td>{len(codes)}校</td></tr>"
+    tot = "".join(f"<td>{sum(1 for m in schools.values() if m['pref'] == p)}</td>" for p in SHUTOKEN)
+    return ('<div class="table-scroll"><table class="list guide"><thead><tr><th>' + head + '</th>'
+            + "".join(f"<th>{p}</th>" for p in SHUTOKEN) + '<th>合計</th></tr></thead>'
+            f'<tbody>{rows}<tr><td>募集している私立小学校</td>{tot}<td>{len(schools)}校</td></tr></tbody></table></div>')
+
+
+def seifuku_counts():
+    schools, val = _profile("uniform")
+    yes = [c for c, v in val.items() if v == "あり"]
+    no = [c for c, v in val.items() if v.startswith("なし")]
+    part = [c for c, v in val.items() if c not in yes and c not in no]
+    unk = [c for c in schools if c not in val]
+    return (_count_table(schools, [("制服がある", yes), ("制服がない（私服）", no), ("男子だけ制服がある", part), ("公式サイトでは分からない", unk)], "制服")
+            + '<p class="small">2027年4月入学の児童を募集した首都圏（東京・神奈川・埼玉・千葉）の私立小学校。学校の公式サイトの記載から当サイトが集めたデータ（2026年12月に確認）。</p>')
+
+
+def seifuku_list():
+    schools, val = _profile("uniform")
+    return _by_pref_list(schools, [c for c, v in val.items() if v == "あり"])
+
+
+def after_counts():
+    schools, val = _profile("afterschool")
+    yes = [c for c, v in val.items() if v == "あり"]
+    out = [c for c, v in val.items() if v != "あり"]
+    unk = [c for c in schools if c not in val]
+    return (_count_table(schools, [("学校の中にアフタースクール・学童がある", yes), ("学校の外の施設を案内している", out),
+                                   ("公式サイトでは見つからなかった", unk)], "放課後")
+            + '<p class="small">2027年4月入学の児童を募集した首都圏（東京・神奈川・埼玉・千葉）の私立小学校。学校の公式サイトの記載から当サイトが集めたデータ（2026年12月に確認）。'
+              '「見つからなかった」学校にも、放課後の預かりがある場合があります。</p>')
+
+
+def after_list():
+    schools, val = _profile("afterschool")
+    return _by_pref_list(schools, [c for c, v in val.items() if v == "あり"])
+
+
+# ---------- 東京の国立小学校（tokyo-kokuritsu） ----------
+def tokyo_national():
+    ms, url = T.master(), T.school_url()
+    rows = ""
+    for r in T._csv("schools_exam.csv"):
+        m = ms.get(r["school_code"])
+        if not m or m["establishment"] != "国立" or m["pref"] != "東京":
+            continue
+        name = f'<a href="{url[r["school_code"]]}">{esc(m["name"])}</a>' if r["school_code"] in url else esc(m["name"])
+        city = re.sub(r"^東京都", "", m["address"])
+        city = re.match(r"(.+?[区市])", city).group(1) if re.match(r"(.+?[区市])", city) else city
+        lot = "あり" if r["lottery"].startswith("あり") else ("募集要項に記載" if not r["lottery"] else esc(r["lottery"]))
+        rows += (f'<tr><td>{name}<br><span class="small">{esc(city)}</span></td><td>{esc(r["capacity"].replace("第1学年 ", "")) or "募集要項に記載"}</td>'
+                 f'<td>{lot}</td></tr>')
+    return ('<div class="table-scroll"><table class="list guide"><thead><tr><th>学校（場所）</th><th>募集人員</th><th>抽選</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>'
+            '<p class="small">2027年4月入学の募集要項など、各校の公式資料から当サイトが集めたデータ。お茶の水女子大学附属小学校は、募集人員を募集要項（ミライコンパスで購入）にだけ書いています。</p>')
+
+
 HOOKS = {
     "kokuritsu-chusen": {"summary": chusen_summary, "calendar": chusen_calendar,
                          **{f"list_{k}": _list(k) for k in ("post", "pre", "both", "cond", "mix", "none", "unknown")}},
     "goukaku-happyo": {"methods": happyo_methods, "months": happyo_months, "calendar": happyo_calendar},
     "gakuhi-6nen": {"region": gakuhi_region},
+    "seifuku": {"counts": seifuku_counts, "list": seifuku_list},
+    "afterschool": {"counts": after_counts, "list": after_list},
+    "tokyo-kokuritsu": {"table": tokyo_national},
     "kokuritsu-shiritsu": {"hikaku": hikaku, "months": lambda: T.month_table("exam")},
     "shogaku-juken-towa": {"counts": towa_counts, "hashira": T.hashira, "months": lambda: T.month_table("exam"), "money": towa_money},
 }
@@ -537,6 +624,8 @@ def is_public(name):
 RELATED_SCHOOL = {
     **{c: [("kaichi-yokohama", "開智横浜国際小学校（旧・聖ヨゼフ学園小学校）の入試・学費")]
        for c in ("B114310000011", "B111311000012", "B108323500017", "B111320800015")},
+    **{c: [("tokyo-kokuritsu", "東京の国立小学校6校の一覧｜入試の流れ・通学区域・日程")]
+       for c in ("B113110000052", "B113110000034", "B113110000016", "B113110000025", "B113110000043", "B113110000061")},
 }
 
 
@@ -567,6 +656,7 @@ CATS = {  # 種類 → (サムネの地の濃い色, 白地で使う文字の色
     "学費・お金": ("#5b3a1f", "#8a4b12"),
     "日程・発表": ("#21385a", "#2a5592"),
     "学校のニュース": ("#40315c", "#5e4391"),
+    "学校生活": ("#1f4650", "#16606e"),
 }
 
 

@@ -144,7 +144,7 @@
 "2026-12-13"
 ],
 "/shogaku/aichi/b123110000014.html": [
-"561bed4635fd",
+"1eea1adf8233",
 "2026-12-14"
 ],
 "/shogaku/aichi/b123110000023.html": [
@@ -200,7 +200,7 @@
 "2026-12-14"
 ],
 "/shogaku/chiba/b112310000013.html": [
-"5508f1a61816",
+"ec4b6964ff93",
 "2026-12-14"
 ],
 "/shogaku/chiba/b112310000022.html": [
@@ -536,11 +536,11 @@
 "2026-12-14"
 ],
 "/shogaku/hokkaido/b101342800011.html": [
-"548c3ce79337",
+"75f84daa1344",
 "2026-12-14"
 ],
 "/shogaku/hokkaido/b101357100105.html": [
-"1e7ef8237115",
+"2c131eb75bbc",
 "2026-12-14"
 ],
 "/shogaku/hokkaido/c201110000017.html": [
@@ -768,7 +768,7 @@
 "2026-12-14"
 ],
 "/shogaku/kanagawa/b114310000048.html": [
-"ba6bbbcc9540",
+"6529bc502d8e",
 "2026-12-14"
 ],
 "/shogaku/kanagawa/b114310000057.html": [
@@ -840,7 +840,7 @@
 "2026-12-14"
 ],
 "/shogaku/kanagawa/b114320500015.html": [
-"ca4cf9943a27",
+"43f5e1b23628",
 "2026-12-14"
 ],
 "/shogaku/kanagawa/b114320500024.html": [
@@ -888,35 +888,47 @@
 "2026-12-14"
 ],
 "/shogaku/kiji/": [
-"bd723fd2b06a",
+"f8c66d97787d",
+"2026-12-14"
+],
+"/shogaku/kiji/afterschool/": [
+"029e18d448d8",
 "2026-12-14"
 ],
 "/shogaku/kiji/gakuhi-6nen/": [
-"f60eff6338b8",
+"0e30f32c55cb",
 "2026-12-14"
 ],
 "/shogaku/kiji/goukaku-happyo/": [
-"c6efa810f3c5",
+"4bdaecd0aada",
 "2026-12-14"
 ],
 "/shogaku/kiji/hoketsu/": [
-"1d7d58c937d1",
+"9f336fb1e237",
 "2026-12-14"
 ],
 "/shogaku/kiji/kaichi-yokohama/": [
-"a42e7ba40e90",
+"5a8a288cdebd",
 "2026-12-14"
 ],
 "/shogaku/kiji/kokuritsu-chusen/": [
-"b5aa704ed78a",
+"758c49bfb3d7",
 "2026-12-14"
 ],
 "/shogaku/kiji/kokuritsu-shiritsu/": [
-"bf6c1a110af4",
+"698c4a922679",
+"2026-12-14"
+],
+"/shogaku/kiji/seifuku/": [
+"94244ee62312",
 "2026-12-14"
 ],
 "/shogaku/kiji/shogaku-juken-towa/": [
-"e9dc8bfe3ca5",
+"b79098a887cd",
+"2026-12-14"
+],
+"/shogaku/kiji/tokyo-kokuritsu/": [
+"1fa23e479d4c",
 "2026-12-14"
 ],
 "/shogaku/kochi/": [
@@ -1108,7 +1120,7 @@
 "2026-12-14"
 ],
 "/shogaku/nagano/c220332100013.html": [
-"6c84c977e46a",
+"e65bcd6c7931",
 "2026-12-14"
 ],
 "/shogaku/nagasaki/": [
@@ -1692,27 +1704,27 @@
 "2026-12-13"
 ],
 "/shogaku/tokyo/b113110000016.html": [
-"43b347abd2b4",
+"b30c8b144739",
 "2026-12-14"
 ],
 "/shogaku/tokyo/b113110000025.html": [
-"78a0d468eba0",
+"12e4e8ae4ad7",
 "2026-12-14"
 ],
 "/shogaku/tokyo/b113110000034.html": [
-"271cbb637649",
+"e3e506d30377",
 "2026-12-14"
 ],
 "/shogaku/tokyo/b113110000043.html": [
-"15c890de6a41",
+"e959b269623e",
 "2026-12-14"
 ],
 "/shogaku/tokyo/b113110000052.html": [
-"3509a10074c9",
+"e633b21b7e5d",
 "2026-12-14"
 ],
 "/shogaku/tokyo/b113110000061.html": [
-"d44708b146d3",
+"285e89e065fa",
 "2026-12-14"
 ],
 "/shogaku/tokyo/b113299900018.html": [
@@ -1816,7 +1828,7 @@
 "2026-12-14"
 ],
 "/shogaku/tokyo/b113311400025.html": [
-"3ce2dd04b430",
+"e203c38149b5",
 "2026-12-14"
 ],
 "/shogaku/tokyo/b113311500015.html": [
@@ -1864,7 +1876,7 @@
 "2026-12-14"
 ],
 "/shogaku/tokyo/b113320300036.html": [
-"595c966a07a4",
+"49621ffaf8ca",
 "2026-12-14"
 ],
 "/shogaku/tokyo/b113320400017.html": [
@@ -1880,7 +1892,7 @@
 "2026-12-14"
 ],
 "/shogaku/tokyo/b113320700014.html": [
-"351e824c6ff7",
+"748654f7caac",
 "2026-12-14"
 ],
 "/shogaku/tokyo/b113320800013.html": [
