@@ -888,7 +888,7 @@
 "2026-12-14"
 ],
 "/shogaku/kiji/": [
-"21a56f29c82b",
+"25f076c3db88",
 "2026-12-14"
 ],
 "/shogaku/kiji/afterschool/": [
@@ -896,7 +896,7 @@
 "2026-12-14"
 ],
 "/shogaku/kiji/enpitsu-mochikata/": [
-"8f9e572e2581",
+"13b986de450a",
 "2026-12-14"
 ],
 "/shogaku/kiji/gakuhi-6nen/": [
@@ -904,7 +904,11 @@
 "2026-12-14"
 ],
 "/shogaku/kiji/gansho-kakikata/": [
-"7c784390a861",
+"473530956f9e",
+"2026-12-14"
+],
+"/shogaku/kiji/gansho-shashin/": [
+"d1756bc0a2b8",
 "2026-12-14"
 ],
 "/shogaku/kiji/goukaku-happyo/": [
@@ -912,7 +916,7 @@
 "2026-12-14"
 ],
 "/shogaku/kiji/hiragana-itsukara/": [
-"0c0da8680476",
+"bbee5eff7563",
 "2026-12-14"
 ],
 "/shogaku/kiji/hoketsu/": [
@@ -925,6 +929,10 @@
 ],
 "/shogaku/kiji/kaichi-yokohama/": [
 "07590d8cdf3d",
+"2026-12-14"
+],
+"/shogaku/kiji/kazu-oshiekata/": [
+"f4b763805e73",
 "2026-12-14"
 ],
 "/shogaku/kiji/kisetsu-gyoji/": [
@@ -940,7 +948,7 @@
 "2026-12-14"
 ],
 "/shogaku/kiji/kokuritsu-shiritsu/": [
-"278a3ae40f68",
+"786c30ea192b",
 "2026-12-14"
 ],
 "/shogaku/kiji/seifuku/": [
@@ -948,19 +956,23 @@
 "2026-12-14"
 ],
 "/shogaku/kiji/setsumeikai/": [
-"073354d2bd12",
+"190871210dfc",
+"2026-12-14"
+],
+"/shogaku/kiji/shiken-mochimono/": [
+"f5e7b3324c90",
 "2026-12-14"
 ],
 "/shogaku/kiji/shogaku-juken-towa/": [
-"b56bb0dc3667",
+"6d8f83b18758",
 "2026-12-14"
 ],
 "/shogaku/kiji/tokei-yomikata/": [
-"e33e3c60e375",
+"97ef61acc7a9",
 "2026-12-14"
 ],
 "/shogaku/kiji/tokyo-kokuritsu/": [
-"91ed27ea1bd5",
+"1663b9d8e57b",
 "2026-12-14"
 ],
 "/shogaku/kiji/tomobataraki/": [
@@ -1664,7 +1676,7 @@
 "2026-12-13"
 ],
 "/shogaku/taisaku/shutsugan/": [
-"483f142539ef",
+"906025e20251",
 "2026-12-14"
 ],
 "/shogaku/taisaku/suiri/": [
@@ -2080,7 +2092,7 @@
 "2026-12-13"
 ],
 "/shogakusei/1nen/": [
-"47373a8bf28b",
+"36e4f68ed0ff",
 "2026-12-14"
 ],
 "/shogakusei/1nen/hiragana.html": [
@@ -2264,7 +2276,7 @@
 "2026-12-13"
 ],
 "/youji/nencho/": [
-"fd8e9d6ec666",
+"5092d14776c6",
 "2026-12-14"
 ],
 "/youji/nencho/hiragana.html": [
