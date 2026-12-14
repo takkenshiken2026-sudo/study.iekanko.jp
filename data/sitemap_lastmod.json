@@ -888,7 +888,7 @@
 "2026-12-14"
 ],
 "/shogaku/kiji/": [
-"0a337da1d290",
+"deaa44eaa4f8",
 "2026-12-14"
 ],
 "/shogaku/kiji/afterschool/": [
@@ -903,6 +903,10 @@
 "428bfb03c93b",
 "2026-12-14"
 ],
+"/shogaku/kiji/hiragana-itsukara/": [
+"f4bb1c13be74",
+"2026-12-14"
+],
 "/shogaku/kiji/hoketsu/": [
 "a25d6d801191",
 "2026-12-14"
@@ -912,11 +916,15 @@
 "2026-12-14"
 ],
 "/shogaku/kiji/kaichi-yokohama/": [
-"e460888f241f",
+"7da1dc8f5830",
 "2026-12-14"
 ],
 "/shogaku/kiji/kisetsu-gyoji/": [
-"5f6b6d8dde4b",
+"b82fce727deb",
+"2026-12-14"
+],
+"/shogaku/kiji/kisetsu-ikimono/": [
+"0872d9d79dae",
 "2026-12-14"
 ],
 "/shogaku/kiji/kokuritsu-chusen/": [
@@ -924,19 +932,23 @@
 "2026-12-14"
 ],
 "/shogaku/kiji/kokuritsu-shiritsu/": [
-"999dd8ad12dc",
+"8a10c3cb91a4",
 "2026-12-14"
 ],
 "/shogaku/kiji/seifuku/": [
 "fcf9fac92e33",
 "2026-12-14"
 ],
+"/shogaku/kiji/setsumeikai/": [
+"41e16e264a08",
+"2026-12-14"
+],
 "/shogaku/kiji/shogaku-juken-towa/": [
-"c75ab9d6cc1b",
+"4c21d3d7dd02",
 "2026-12-14"
 ],
 "/shogaku/kiji/tokyo-kokuritsu/": [
-"68c5695ac893",
+"637352e9987e",
 "2026-12-14"
 ],
 "/shogaku/kiji/tomobataraki/": [
@@ -1496,7 +1508,7 @@
 "2026-12-13"
 ],
 "/shogaku/taisaku/joshiki/": [
-"486341068266",
+"4a7bbde34421",
 "2026-12-14"
 ],
 "/shogaku/taisaku/joshiki/renshu-1.html": [
@@ -2240,8 +2252,8 @@
 "2026-12-13"
 ],
 "/youji/nencho/": [
-"a62b59176bdc",
-"2026-12-13"
+"161b3d7d68e5",
+"2026-12-14"
 ],
 "/youji/nencho/hiragana.html": [
 "815319fd17eb",
