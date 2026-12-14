@@ -35,7 +35,10 @@
     const sep = document.createElement('tr');
     sep.className = 'cal-sep';
     // 終わった試験日は、はじめは たたんでおく（スマホで一覧が長くなりすぎないように）。ボタンで ひらく
-    const head = past.length === all ? 'この地域の試験日は、すべて終わりました' : '終わった試験日';
+    // 記事の表は <table class="cal" data-word="発表の日"> のように、何の日かを書き分ける
+    const word = tb.closest('table').dataset.word;
+    const head = word ? (past.length === all ? `${word}は、すべて終わりました` : `終わった${word}`)
+      : (past.length === all ? 'この地域の試験日は、すべて終わりました' : '終わった試験日');
     sep.innerHTML = `<td colspan="2"><button type="button" aria-expanded="false">${head}（${past.length}日）を見る</button></td>`;
     tb.appendChild(sep);
     past.forEach(tr => { tr.classList.add('past'); tr.hidden = true; tb.appendChild(tr); });

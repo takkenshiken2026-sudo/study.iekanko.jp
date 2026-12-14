@@ -193,7 +193,7 @@ def chusen_calendar():
         cells = "、".join(_school_link(ms, url, r, "・" + KIND_LABEL[k]) for r, k in sorted(by[d], key=lambda x: ms[x[0]["school_code"]]["pref_code"]))
         body += (f'<tr data-date="{d}"><td>{mo}月{da}日（{w}）<br><span class="small">{y}年</span></td>'
                  f'<td data-label="学校">{cells}</td></tr>')
-    html = ('<div class="table-scroll"><table class="list cal"><thead><tr><th>抽選の日</th><th>抽選がある学校（抽選の形）</th></tr></thead>'
+    html = ('<div class="table-scroll"><table class="list cal" data-word="抽選の日"><thead><tr><th>抽選の日</th><th>抽選がある学校（抽選の形）</th></tr></thead>'
             f'<tbody>{body}</tbody></table></div>')
     if nodate:
         items = "、".join(_school_link(ms, url, r) + ("：2027年度は行わないと公表" if "実施せず" in r["lottery"] else "") for r, k in nodate)
@@ -224,9 +224,134 @@ def _list(key):
     return f
 
 
+# ---------- 小学校受験の合格発表（goukaku-happyo） ----------
+# schools_exam.csv の合格発表の欄を「回ごと」に分け、それぞれの最初の日付を発表の日とする
+RSPLIT = re.compile(r"[／;；]|[・、](?=\s*(?:[A-ZＡ-Ｚ](?:[\s:：]|日程)|第|\d次|[一二三]次|前期|後期|最終|一般|専願|[ⅠⅡⅢ]))")
+RSKIP = re.compile(r"手続|推定|説明会|確約|認定証")  # 発表ではない日・推定の日は使わない
+METHODS = (("Web", re.compile(r"Web|WEB|web|ウェブ|インターネット|ネット|mirai|マイページ|合否(?:照会|確認|サイト|システム)|サイト|HP|ホームページ|メール|オンライン|システム")),
+           ("郵送", re.compile(r"郵送|速達|郵便|送付|発送")),
+           ("掲示", re.compile(r"掲示(?!なし|板による発表はありません|はありません)|貼り出")),
+           ("学校で受け取る", re.compile(r"窓口|手渡|来校|受け取|交付|個別照会")))
+
+
+def _methods(t):
+    return [k for k, rx in METHODS if rx.search(t)]
+
+
+def result_rounds(r):
+    """[(日付, 回の名前, 方法のリスト, 「まで」か)]"""
+    e = _year_of(r)
+    out = []
+    for seg in RSPLIT.split(r["result_date"]):
+        if RSKIP.search(seg) or ("抽" in seg and not re.search(r"合格|発表|通過", seg)):
+            continue
+        m = DATE.search(seg)
+        ds = _dates(m.group(0), e) if m else []
+        if not ds:
+            continue
+        label = re.sub(r"[\s:：]+$", "", seg[:m.start()]).strip(" ・、:：")
+        if len(label) > 8 or re.search(r"[（(）)。]", label):
+            label = ""
+        until = seg[m.end():m.end() + 2].startswith("まで")
+        out.append((ds[0], label, _methods(seg) or _methods(r["result_date"]), until))
+    return out
+
+
+def _happyo_rows():
+    ms = T.master()
+    rows = [r for r in T._csv("schools_exam.csv")
+            if r["research_status"] not in ("掲載終了", "募集停止") and _year_of(r) == T.ENTRY_YEAR and r["school_code"] in ms]
+    return ms, rows
+
+
+def happyo_methods():
+    ms, rows = _happyo_rows()
+    c = {}
+    known = 0
+    for r in rows:
+        ks = _methods(r["result_date"])
+        if not ks:
+            continue
+        known += 1
+        for k in ks:
+            c[k] = c.get(k, 0) + 1
+    both = sum(1 for r in rows if {"Web", "郵送"} <= set(_methods(r["result_date"])) or {"Web", "掲示"} <= set(_methods(r["result_date"])))
+    b = "".join(f"<tr><td>{esc(k)}</td><td>{c.get(k, 0)}校</td></tr>" for k, _ in METHODS)
+    return ('<div class="table-scroll"><table class="list guide"><thead><tr><th>発表の方法</th><th>学校の数</th></tr></thead>'
+            f'<tbody>{b}</tbody></table></div>'
+            f'<p class="small">2027年4月入学の募集要項などで発表の方法が分かった{known}校の集計（当サイトの学校データ）。'
+            f'Webと郵送、Webと掲示のように2つの方法で知らせる学校が{both}校あり、それぞれに数えています。'
+            '「学校で受け取る」は、学校の窓口で結果を渡す・個別に問い合わせる学校です。</p>')
+
+
+KANTO = range(8, 15)  # 茨城〜神奈川（1都6県）
+
+
+def happyo_months():
+    """その学校の最初の合格発表が何月か（私立・国立、1都6県とそのほか）"""
+    ms, rows = _happyo_rows()
+    cols = [("私立", True), ("私立", False), ("国立", True), ("国立", False)]
+    c, months = {}, set()
+    for r in rows:
+        rs = result_rounds(r)
+        if not rs:
+            continue
+        m = ms[r["school_code"]]
+        key = (m["establishment"], int(m["pref_code"]) in KANTO)
+        if key not in cols:
+            continue
+        mo = min(d for d, *_ in rs)[:7]
+        months.add(mo)
+        c[(key, mo)] = c.get((key, mo), 0) + 1
+    head = "".join(f"<th>{e}<br><span class=\"small\">{'1都6県' if k else 'ほかの道府県'}</span></th>" for e, k in cols)
+    body = ""
+    for mo in sorted(months):
+        cells = "".join(f"<td>{c.get((k, mo), 0) or '—'}</td>" for k in cols)
+        body += f"<tr><td>{int(mo[:4])}年{int(mo[5:])}月</td>{cells}</tr>"
+    tot = "".join(f"<td>{sum(v for (k2, _), v in c.items() if k2 == k)}校</td>" for k in cols)
+    return ('<div class="table-scroll"><table class="list guide"><thead><tr><th>月</th>' + head + '</tr></thead>'
+            f'<tbody>{body}<tr><td>合計</td>{tot}</tr></tbody></table></div>'
+            '<p class="small">数字は学校の数。発表が何回もある学校は、いちばん早い発表の月で数えています。'
+            '発表の日が募集要項などから分かった学校だけの集計です（当サイトの学校データ）。</p>')
+
+
+def happyo_calendar():
+    ms, rows = _happyo_rows()
+    url = T.school_url()
+    by = {}
+    for r in rows:
+        seen = {}
+        for d, label, meth, until in result_rounds(r):
+            if d in seen:  # 同じ日に2回の発表（第一次と第二次など）は1つにまとめる
+                _, l0, m0, u0 = seen[d]
+                seen[d] = (r, "・".join(x for x in (l0, label) if x), m0 + [x for x in meth if x not in m0], u0 or until)
+            else:
+                seen[d] = (r, label, meth, until)
+        for d, v in seen.items():
+            by.setdefault(d, []).append(v)
+    body = ""
+    for d in sorted(by):
+        y, mo, da = int(d[:4]), int(d[5:7]), int(d[8:])
+        w = WEEK[datetime.date(y, mo, da).weekday()]
+        items = []
+        for r, label, meth, until in sorted(by[d], key=lambda x: (ms[x[0]["school_code"]]["pref_code"], ms[x[0]["school_code"]]["name"])):
+            m = ms[r["school_code"]]
+            note = "・".join([m["establishment"]] + ([label] if label else []) + meth)
+            name = esc(m["name"])
+            a = f'<a href="{url[r["school_code"]]}">{name}</a>' if r["school_code"] in url else name
+            items.append(a + f'<span class="small">（{esc(m["pref"])}・{esc(note)}{"・この日までに通知" if until else ""}）</span>')
+        body += (f'<tr data-date="{d}"><td>{mo}月{da}日（{w}）<br><span class="small">{y}年</span></td>'
+                 f'<td data-label="学校">{"、".join(items)}</td></tr>')
+    return ('<div class="table-scroll"><table class="list cal" data-word="発表の日"><thead><tr><th>発表の日</th><th>学校（都道府県・種類・回・方法）</th></tr></thead>'
+            f'<tbody>{body}</tbody></table></div>'
+            '<p class="small">2027年4月入学の募集要項など公式資料から当サイトが集めた日付です。第一次・第二次のように途中の選考の結果の発表も入れています。'
+            '「この日までに通知」は、その日までに届くように知らせる学校です。発表の時刻や見られる期間は学校ごとに違うので、学校のページと募集要項で確かめてください。</p>')
+
+
 HOOKS = {
     "kokuritsu-chusen": {"summary": chusen_summary, "calendar": chusen_calendar,
                          **{f"list_{k}": _list(k) for k in ("post", "pre", "both", "cond", "mix", "none", "unknown")}},
+    "goukaku-happyo": {"methods": happyo_methods, "months": happyo_months, "calendar": happyo_calendar},
 }
 
 
@@ -237,6 +362,7 @@ RELATED = [
     ("hoketsu", "小学校受験の補欠とは？繰り上げ合格の連絡はいつまで・どう来るか", "国立"),
     ("hoketsu", "小学校受験の補欠とは？繰り上げ合格の連絡はいつまで・どう来るか", "私立"),
     ("hoketsu", "小学校受験の補欠とは？繰り上げ合格の連絡はいつまで・どう来るか", "公立"),
+    *[("goukaku-happyo", "小学校受験の合格発表はいつ？方法と、発表のあとの手続き", e) for e in ("国立", "私立", "公立")],
 ]
 
 
