@@ -111,6 +111,15 @@ python3 scripts/check_update.py       # 公開前チェック（PASS/HOLD/FAIL�
 - 公式の募集要項（`schools_exam.csv`）の年度の更新は自動では行わない（人が読む作業）。月次タスクでは、入学年度が古い学校を最大30校まで公式サイトで確認して更新する。
 - 詳しくは `scripts/collect/README.md` の「月1回の自動更新」。
 
+## 記事（/shogaku/kiji/、2026-12-14 作成）
+- SEO 記事の置き場所。文章は `data/kiji/{slug}.md`（対策ガイドと同じ小さなマークダウン。冒頭に title/description/heading/**status**/published/updated、末尾に sources:）。生成は `scripts/build_kiji.py`（build_shogaku の最後、対策ガイドの次に呼ばれる）。
+- `status: 下書き` は noindex（サイトマップ・記事一覧に出ない。URL では見られる）。**ユーザーの指示で `status: 公開`** にし、`published` を書く。
+- 本文の `{{名前}}` は build_kiji.py の `HOOKS[slug]` が学校データから作る表・一覧（データを直せば記事も変わる）。日付の表は `table.list.cal` ＋ `tr[data-date]` にすると shogaku.js が終わった日をたたむ。
+- 公開した記事への案内：`build_kiji.RELATED`（学校の種類ごと）→ 学校ページの「あわせて見る」に出る。関係する対策ガイドの md からもリンクする。
+- 進め方（1本ずつ）：①検索候補で読者の疑問を書き出す ②公式資料と学校データで材料をそろえ、**記事で名前を出す学校は公式資料を開いて確かめる**（データの誤りはその場で直す）③書く（冒頭に結論と数字。他社サイトの名前は出さない・合格を約束する言葉は使わない）④build・check_links・check_update・PC/スマホのスクリーンショット ⑤下書きでユーザー確認 ⑥公開 ⑦2〜4週間後に Search Console で見直し。年度ものは次の募集要項が出たら書き直す。
+- 記事の計画（優先順・公開カレンダー・戦略）は、ユーザーと作った設計書（Claude Docs「まなびナビ SEO記事 設計書」）にある。
+- 公開済み：`kokuritsu-chusen`（国立小学校の抽選の日程と方法、2026-12-14）。抽選の形は文から自動で決め、誤る学校だけ `KIND_FIX` に手で書く（毎年見直す）。
+
 ## 受験対策ガイド（/shogaku/taisaku/、2026-12-11 作成・同日公開）
 - 生成：`build_shogaku.py` の最後に `scripts/build_taisaku.py` が呼ばれる（単独でも実行可）。`noindex` のページは sitemap に入れない。
   2026-12-11 にユーザーの指示で公開（`ROBOTS = index,follow`、sitemap に入る）。

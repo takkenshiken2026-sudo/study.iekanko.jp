@@ -14,6 +14,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from school_media import school_header_html  # noqa: E402
 import school_media  # noqa: E402
 import site_ui as icons  # noqa: E402
+import build_kiji  # noqa: E402  公開した記事への案内（学校ページの「あわせて見る」）
 
 OUT = os.path.join(ROOT, "shogaku")
 SITE = "https://study.iekanko.jp"
@@ -678,6 +679,7 @@ def school_page(m, e, img, crumbs, pq=None):
     if m["establishment"] == "私立":
         rel.append(("/shogaku/gakuhi/", "学費一覧"))
     rel += [("/shogaku/bairitsu/", "倍率一覧")] + ([("/shogaku/taisaku/", "受験対策ガイド（練習問題つき）")] if TAISAKU_PUBLIC else [])
+    rel += build_kiji.links_for(m["establishment"])  # 公開した記事（国立なら抽選の日程の記事など）
     body += ('<h2>あわせて見る</h2><ul class="rel">' + "".join(f'<li><a href="{u}">{esc(n)}</a></li>' for u, n in rel) + "</ul>")
     body += '<h2>出典・確認日</h2>'
     if src:
@@ -1276,6 +1278,8 @@ def main():
     # 対策ガイド（/shogaku/taisaku/）も作る（上で shogaku/ を作り直したため）
     import build_taisaku
     build_taisaku.build()
+    import build_kiji
+    build_kiji.build()  # 記事（/shogaku/kiji/。下書きは noindex でサイトマップに入らない）
     import build_youji
     build_youji.build()
     import build_shogakusei
