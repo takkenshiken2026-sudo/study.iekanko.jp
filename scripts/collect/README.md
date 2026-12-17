@@ -17,6 +17,15 @@ bash scripts/collect/run_crawl.sh /tmp/work/in.json /tmp/work/txt profile 8
 - 1校あたり最大14〜16ページ。公式サイトと同じドメイン内のリンクだけをたどります。
 - ブラウザが落ちても `run_crawl.sh` が続きから再開します。
 
+## 軽い巡回（ブラウザなし・おすすめ）
+
+```bash
+python3 scripts/collect/fastcrawl.py /tmp/work/in.json /tmp/work/fast 24 35            # 入試結果・学校概要・沿革・行事のページを優先
+MODE=profile python3 scripts/collect/fastcrawl.py /tmp/work/in.json /tmp/work/prof 24 30 # 給食・制服・バス・学童などを優先
+```
+- 出力は sitecrawl.js と同じ形（`<code>.json` に `{code, pages:[{url,title,text,pdfs}]}`）なので、下の extract.py にそのまま渡せる。
+- 全校で約10分（24並列、1サイトは0.3秒間隔）。JavaScript で本文を作るサイトは中身が取れない。
+
 ## 学校生活・教育の特色 → `data/school_profile.csv`
 
 ```bash

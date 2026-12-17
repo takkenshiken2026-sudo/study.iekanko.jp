@@ -72,11 +72,11 @@
 | `school_images.csv` ＋ `assets/schools/` | 校章・写真（出典URLつき） | 学校公式サイト |
 | `school_pastexam.csv` | 過去問の公開状況 | 学校公式 |
 | `school_hensachi.csv` | 偏差値（民間の推定値、273校・571行） | 民間サイト6つ（サイトには名前を出さない） |
-| `school_profile.csv` | 学校生活・教育の特色（244校・744項目） | 学校公式サイトから自動抽出＋目視確認 |
+| `school_profile.csv` | 学校生活・教育の特色（270校・848項目） | 学校公式サイトから自動抽出＋目視確認 |
 | `school_enrollment.csv` | 児童数・学級数の出典表（県の学校便覧など公的資料＋学校公式の要覧。人が確かめた値） | 県の公的資料＞学校公式 |
 | `school_fees.csv` | 学費（私立221校の授業料・入学金ほか） | 千葉県＞学校公式＞民間（お受験じょうほう） |
-| `school_results.csv` | 志願者数・受験者数・合格者数（約110校） | 主に民間（お受験じょうほう）、都立は東京都教委 |
-| `school_facts.csv` | 位置322・最寄り駅・航空写真322・試験の中身約190・試験日279・創立年126・行事175・学級数62・児童数70・自由利用の写真41 ほか（1行1項目） | 国土数値情報・国土地理院・公式・Wikidata・Wikimedia Commons ほか（列と決め方は data/README.md） |
+| `school_results.csv` | 志願者数・受験者数・合格者数（113校） | 主に民間（お受験じょうほう）、公式は都立（東京都教委）・大阪教育大附属天王寺・和歌山大附属・新潟大附属新潟（`scripts/collect/fees/offres.json`） |
+| `school_facts.csv` | 位置322・最寄り駅・航空写真322・試験の中身約190・試験日279・創立年161・行事198・学級数72・児童数72・自由利用の写真41 ほか（1行1項目） | 国土数値情報・国土地理院・公式・Wikidata・Wikimedia Commons ほか（列と決め方は data/README.md） |
 
 - **他社の情報サイト（お受験じょうほう）の名前・リンクはサイトに出さない**（ユーザー方針 2026-12）。`build_shogaku.py` の `hide_src()` が読みこみ時に表示用の出典を空にする（`data/*.csv` の source 列には残す＝どこから取ったかの記録）。その値の出典欄は「参考値」、本文に「民間サイトの数値」などとも書かない。偏差値も同じ方針で、他社サイト（ウカル子・お受験プリント・総合教育研究所・みんなの中学校情報・ガッコの評判・レジグリ）の名前・リンクは出さず、中央値（目安）と幅・件数だけを出す（表の見出しは「偏差値（目安）」「推定値の幅」）。出典として名前を書いてよいのは、学校と公的機関（国・自治体・国土地理院など）と、ライセンスで表示が必要な Wikimedia Commons の写真。
 
@@ -102,6 +102,9 @@ python3 scripts/check_update.py       # 公開前チェック（PASS/HOLD/FAIL�
 - 地図は Leaflet（`assets/vendor/leaflet/`、BSD-2）＋地理院タイル（淡色地図）。グラフ（倍率の推移）は build がSVGで直接書く。
 
 ## データの再調査
+- **軽い巡回（2026-12-17〜）**：`python3 scripts/collect/fastcrawl.py in.json 出力dir 24 35`（ブラウザを使わず requests で取る。全校が約10分。Chrome の sitecrawl.js は CPU を使い切って1時間以上かかる）。`MODE=profile` で学校生活（給食・制服・バスなど）のページを優先。JS で中身を作るサイトは取れないので、そこだけ sitecrawl.js を使う。
+- 自動抽出（profile/extract.py・basics/to_facts.py）の結果は**そのまま上書きしない**。今ある行（人が確認済み）は残し、新しく見つかった学校・項目だけを、根拠の文を1件ずつ見てから足す（否定の文「スクールバスはありません」、学童疎開、幼稚園・中学のページ、遠足のお弁当などの誤りが多い）。
+- お受験じょうほうの取り直しも `assemble.py` で全部を書き直さない（手で足した公式の行や古い年度が消える）。新しい年度の行だけを足す。
 - 偏差値・学校生活・学費・入試結果：`scripts/collect/README.md`
 - 校章・写真：`scripts/image_collect/README.md`（＋`scripts/fetch_school_images.py`）
 - 過去問：`scripts/pastexam_collect/README.md`
