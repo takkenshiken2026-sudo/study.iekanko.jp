@@ -619,7 +619,85 @@ def tokyo_national():
             '<p class="small">2027年4月入学の募集要項など、各校の公式資料から当サイトが集めたデータ。お茶の水女子大学附属小学校は、募集人員を募集要項（ミライコンパスで購入）にだけ書いています。</p>')
 
 
+# ---------- 関西の小学校受験（kansai） ----------
+KANSAI = ("大阪", "京都", "兵庫", "奈良", "和歌山", "滋賀")
+KANSAI_FROM = "2026-12-17"  # 「これから受けられる入試」の基準日（記事の公開日。毎年の見直しで書き換える）
+
+
+def _kansai():
+    ms, act, url = T.master(), _active(), T.school_url()
+    dates = {}
+    for r in T._csv("school_facts.csv"):
+        if r["field"] == "exam_date" and re.fullmatch(r"20\d\d-\d\d-\d\d", r["value"]):
+            dates.setdefault(r["school_code"], set()).add(r["value"])
+    out = []
+    for r in T._csv("schools_exam.csv"):
+        m = ms.get(r["school_code"])
+        if not m or m["pref"] not in KANSAI or r["school_code"] not in act:
+            continue
+        link = (f'<a href="{url[r["school_code"]]}">{esc(m["name"])}</a>' if r["school_code"] in url else esc(m["name"]))
+        out.append((m, r, link, sorted(dates.get(r["school_code"], ()))))
+    out.sort(key=lambda x: (KANSAI.index(x[0]["pref"]), x[0]["establishment"] != "国立", x[3][:1] or ["9"]))
+    return out
+
+
+def _md(d):
+    return f"{int(d[5:7])}月{int(d[8:10])}日"
+
+
+def kansai_counts():
+    rows = ""
+    tot = [0, 0]
+    for p in KANSAI:
+        s = [x for x in _kansai() if x[0]["pref"] == p]
+        a = sum(x[0]["establishment"] == "私立" for x in s)
+        b = sum(x[0]["establishment"] == "国立" for x in s)
+        tot[0] += a
+        tot[1] += b
+        rows += f"<tr><td>{p}</td><td>{a}校</td><td>{b}校</td></tr>"
+    rows += f"<tr><td><strong>合計</strong></td><td><strong>{tot[0]}校</strong></td><td><strong>{tot[1]}校</strong></td></tr>"
+    return ('<div class="table-scroll"><table class="list guide"><thead><tr><th>府県</th><th>私立</th><th>国立</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>'
+            '<p class="small">当サイトの学校データで、2027年4月入学の募集を確かめた学校（募集停止・掲載終了の学校は除く）。'
+            '国立は、附属の義務教育学校の前期課程などを含みます。</p>')
+
+
+def kansai_upcoming():
+    rows = ""
+    for m, r, link, ds in _kansai():
+        up = [d for d in ds if d >= KANSAI_FROM]
+        if not up:
+            continue
+        rows += (f'<tr><td>{link}<br><span class="small">{esc(m["pref"])}・{esc(m["establishment"])}</span></td>'
+                 f'<td>{"・".join(_md(d) for d in up)}</td><td class="small">{esc(r["application_period"]) or "募集要項に記載"}</td></tr>')
+    return ('<div class="table-scroll"><table class="list guide"><thead><tr><th>学校</th><th>試験・面接などの日</th>'
+            '<th>出願の期間（データの書き方のまま）</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>'
+            f'<p class="small">{ymd(KANSAI_FROM)}より後に、試験・面接・抽選などの日がある学校（2027年4月入学）。'
+            '出願がすでに締め切られている回もあります。必ず学校の募集要項で確かめてください。</p>')
+
+
+def kansai_list():
+    out = ""
+    for p in KANSAI:
+        rows = ""
+        for m, r, link, ds in [x for x in _kansai() if x[0]["pref"] == p]:
+            fee = _exam_fee(r)
+            rows += (f'<tr><td>{link}<br><span class="small">{esc(m["establishment"])}</span></td>'
+                     f'<td>{_md(ds[0]) if ds else "—"}</td><td>{len(ds) if ds else "—"}</td>'
+                     f'<td>{f"{fee:,}円" if fee else "—"}</td></tr>')
+        if rows:
+            out += (f'<h3>{p}</h3><div class="table-scroll"><table class="list guide"><thead><tr><th>学校</th>'
+                    '<th>最初の日</th><th>日の数</th><th>受験料</th></tr></thead>'
+                    f'<tbody>{rows}</tbody></table></div>')
+    return out + ('<p class="small">「最初の日」は、2027年4月入学の試験・面接・抽選などのうち、いちばん早い日。'
+                  '「日の数」は、データにある試験・面接などの日の数（回や面接の日を含む）。受験料は1回分。'
+                  '「—」はデータにないもの。当サイトの学校データ（各校の募集要項など）から。</p>')
+
+
 HOOKS = {
+    "kansai": {"counts": kansai_counts, "upcoming": kansai_upcoming, "list": kansai_list,
+               "months": lambda: T.month_table("exam")},
     "kokuritsu-chusen": {"summary": chusen_summary, "calendar": chusen_calendar,
                          **{f"list_{k}": _list(k) for k in ("post", "pre", "both", "cond", "mix", "none", "unknown")}},
     "goukaku-happyo": {"methods": happyo_methods, "months": happyo_months, "calendar": happyo_calendar},

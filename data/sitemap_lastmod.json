@@ -888,20 +888,24 @@
 "2026-12-14"
 ],
 "/shogaku/kiji/": [
-"25f076c3db88",
-"2026-12-14"
+"d74a8869c97c",
+"2026-12-17"
 ],
 "/shogaku/kiji/afterschool/": [
-"40b1c65486b7",
-"2026-12-14"
+"5e79e9b3d53b",
+"2026-12-17"
+],
+"/shogaku/kiji/eigo/": [
+"c3c77a229be8",
+"2026-12-17"
 ],
 "/shogaku/kiji/enpitsu-mochikata/": [
-"13b986de450a",
-"2026-12-14"
+"0bceab0a3feb",
+"2026-12-17"
 ],
 "/shogaku/kiji/gakuhi-6nen/": [
-"18862fea5e6f",
-"2026-12-14"
+"259757107daa",
+"2026-12-17"
 ],
 "/shogaku/kiji/gansho-kakikata/": [
 "473530956f9e",
@@ -912,48 +916,52 @@
 "2026-12-14"
 ],
 "/shogaku/kiji/goukaku-happyo/": [
-"428bfb03c93b",
-"2026-12-14"
+"729a69cc172f",
+"2026-12-17"
 ],
 "/shogaku/kiji/hiragana-itsukara/": [
-"bbee5eff7563",
-"2026-12-14"
+"621e96eac405",
+"2026-12-17"
 ],
 "/shogaku/kiji/hoketsu/": [
-"a25d6d801191",
-"2026-12-14"
+"fff13fb44c08",
+"2026-12-17"
 ],
 "/shogaku/kiji/juken-hiyou/": [
-"80fcf4202665",
-"2026-12-14"
+"cfb8b77d863a",
+"2026-12-17"
 ],
 "/shogaku/kiji/kaichi-yokohama/": [
-"07590d8cdf3d",
-"2026-12-14"
+"60da0656aaec",
+"2026-12-17"
+],
+"/shogaku/kiji/kansai/": [
+"2ea72294b050",
+"2026-12-17"
 ],
 "/shogaku/kiji/kazu-oshiekata/": [
-"f4b763805e73",
-"2026-12-14"
+"32cec08f2ee7",
+"2026-12-17"
 ],
 "/shogaku/kiji/kisetsu-gyoji/": [
-"6750917d1584",
-"2026-12-14"
+"d8b10ec2a2ae",
+"2026-12-17"
 ],
 "/shogaku/kiji/kisetsu-ikimono/": [
-"2ea24e904e40",
-"2026-12-14"
+"c8e12faedda7",
+"2026-12-17"
 ],
 "/shogaku/kiji/kokuritsu-chusen/": [
-"2536abecc10d",
-"2026-12-14"
+"9f663ca53f5d",
+"2026-12-17"
 ],
 "/shogaku/kiji/kokuritsu-shiritsu/": [
-"786c30ea192b",
-"2026-12-14"
+"671f32e96852",
+"2026-12-17"
 ],
 "/shogaku/kiji/seifuku/": [
-"161172d2beba",
-"2026-12-14"
+"60222c7fe72c",
+"2026-12-17"
 ],
 "/shogaku/kiji/setsumeikai/": [
 "190871210dfc",
@@ -964,20 +972,20 @@
 "2026-12-14"
 ],
 "/shogaku/kiji/shogaku-juken-towa/": [
-"6d8f83b18758",
-"2026-12-14"
+"01e406de3627",
+"2026-12-17"
 ],
 "/shogaku/kiji/tokei-yomikata/": [
-"97ef61acc7a9",
-"2026-12-14"
+"d07ff69b7845",
+"2026-12-17"
 ],
 "/shogaku/kiji/tokyo-kokuritsu/": [
 "1663b9d8e57b",
 "2026-12-14"
 ],
 "/shogaku/kiji/tomobataraki/": [
-"beb7729ee620",
-"2026-12-14"
+"30baf3fd3798",
+"2026-12-17"
 ],
 "/shogaku/kochi/": [
 "186c08d72b24",
