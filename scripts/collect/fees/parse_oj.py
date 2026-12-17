@@ -26,6 +26,7 @@ for f in sorted(glob.glob('oj/*.html')):
             # 回ごと（[第1回]…）・コースごと（学び：…）に分かれた表は、男子・女子・合計それぞれを合計する
             if re.search(r'\d次|最終',seg): continue          # 1次・2次は段階（足すと二重計上）なので読まない
             seg=re.sub(r'\([^)]*\)',' ',seg)                    # （　）内は内訳（内部進学者・専願/併願など）なので除く
+            seg=re.sub(r'\[([^\]\[\s]+)(?=\s)',r'[\1]',seg)    # 「[第1回 117」のように ] が抜けた見出しを補う（数字を見出しごと消さないように）
             toks=[x.replace(',','') for x in re.sub(r'\[[^\]]+\]|\S+?[：:](?=[\d.-])',' ',seg).split()]
             if all(x=='-' for x in toks): continue
             if len(toks)>3 and toks[0]=='-' and toks[1]!='-' and (len(toks)-1)%2==0:
