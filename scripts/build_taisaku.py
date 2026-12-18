@@ -261,6 +261,30 @@ def review_pages():
 AREAS = (("kazu", "数量"), ("zukei", "図形"), ("joshiki", "常識"), ("gengo", "言語"), ("suiri", "推理"), ("ichi", "位置・観察"))
 
 
+# 「もんだいを えらぶ」の段階の色と、分野・段階ごとの1問目（対策ガイドのトップの「すぐに練習する」に使う。2026-12-18）
+LV_COLOR = {1: "green", 2: "orange", 3: "red"}
+FIRST = {}  # (分野, 段階) → (1問目のURL, 一覧のURL or None)
+PICK_NOTE = ('<p class="small picknote">行を押すと、1もんめから すぐに始まります。右の「いちらん」は、全部の問題を並べたページ（印刷・答えつき）です。</p>')
+
+
+def story_rows(key, label, items, unit, lst_label):
+    """お話の記憶・見る記憶：items = [(段階, id, 題名, 質問の数, 一覧のURL)]。段階ごとの行（下の一覧用）と、段階の代表の行（上の「もんだいを えらぶ」用）を作る"""
+    ic = icons.GUIDE_ICON[key][0]
+    groups, top = [], []
+    for lv in (1, 2, 3):
+        its = [x for x in items if x[0] == lv]
+        if not its:
+            continue
+        rows = [dict(ic=(ic, LV_COLOR[lv]), name=f"「{t}」", desc=f"しつもん{q}もん", n="", start=f"{hub[:-5]}/1.html", hub=hub,
+                     lst=hub, lst_label=lst_label, lst_title=f"{lst_label}（印刷・答えつき）") for _, _, t, q, hub in its]
+        groups.append(f'<h3>{LEVELS[lv]}（{len(its)}{unit}）</h3>' + icons.pick_list(rows))
+        _, _, t, q, hub = its[0]
+        FIRST[(key, lv)] = (f"{hub[:-5]}/1.html", hub)
+        top.append(dict(ic=(ic, LV_COLOR[lv]), name=f"{LEVELS[lv]}（{len(its)}{unit}）", desc=f"1つめの「{t}」から始まります",
+                        n="", start=f"{hub[:-5]}/1.html", hub=hub, lst="#renshu-list", lst_label="ぜんぶ", lst_title=f"{LEVELS[lv]}の{label}をぜんぶ見る"))
+    return "".join(groups), icons.pick_list(top)
+
+
 def renshu_next(area, lv):
     """受験対策の練習の、つぎのセット：同じ分野の つぎの段階 → 3の次は、つぎの分野の「はじめ」"""
     if lv < 3:
@@ -296,8 +320,11 @@ def renshu_pages(area, label, mod, crumbs):
                       title=lambda n, p, lv=lv: f"{label}の練習問題（{LEVELS[lv]}）もんだい{n}「{p['type']}」｜小学校受験の対策｜まなびナビ",
                       desc=lambda n, p, lv=lv: f"{short(p['read'])} 小学校受験の{label}の練習問題（{LEVELS[lv]}）の{n}問目。画面で解けて、こたえと考え方つき（自作問題）。",
                       back=f"{label}の練習問題（{LEVELS[lv]}）全{len(ps)}問の一覧・印刷にもどる", nxt=renshu_next(area, lv))
-        links.append(f'<li><a href="{path}">練習問題（{LEVELS[lv]}）</a>：{esc(types)}　{len(ps)}問</li>')
-    return '<ul class="renshu">' + "".join(links) + "</ul>"
+        start = f"{path[:-5]}/1.html"
+        FIRST[(area, lv)] = (start, path)
+        links.append(dict(ic=(icons.GUIDE_ICON[area][0], LV_COLOR[lv]), name=f"{LEVELS[lv]}（{len(ps)}もん）", desc=types, n="",
+                          start=start, hub=path, lst=path, lst_title=f"全{len(ps)}問の一覧（印刷・答えつき）"))
+    return icons.pick_list(links)
 
 
 def ohanashi_pages(crumbs):
@@ -339,10 +366,9 @@ def ohanashi_pages(crumbs):
                       desc=lambda n, p, s=s: f"{short(p['read'])} 自作のお話「{s['title']}」の{n}問目。画面で答えられて、こたえと考え方つき。",
                       back=f"「{s['title']}」（お話と全{len(ps)}問・印刷）にもどる",
                       pre=lambda n, p, story=story, again=again: story if n == 1 else again)
-        links.append((s["level"], f'<li><a href="{path}">「{esc(s["title"])}」</a><span class="small">（質問{len(s["questions"])}問）</span></li>'))
+        links.append((s["level"], s["id"], s["title"], len(s["questions"]), path))
     # 段階ごとにまとめて並べる（URLの番号は、前からあるお話のURLを変えないために、作った順のまま）
-    return "".join(f'<h3>{LEVELS[lv]}（{sum(1 for l, _ in links if l == lv)}話）</h3><ul class="renshu">' + "".join(h for l, h in links if l == lv) + "</ul>"
-                   for lv in (1, 2, 3))
+    return story_rows("ohanashi", "お話の記憶", links, "話", "お話・印刷")
 
 
 def mioboe_pages(crumbs):
@@ -372,9 +398,8 @@ def mioboe_pages(crumbs):
                       desc=lambda n, p, s=s: f"{short(p['read'])} 見る記憶の練習「{s['title']}」の{n}問目。画面で答えられて、こたえと考え方つき。",
                       back=f"「{s['title']}」（絵と全{len(ps)}問・印刷）にもどる",
                       pre=lambda n, p, pic=pic, again=again: pic if n == 1 else again)
-        links.append((s["level"], f'<li><a href="{path}">「{esc(s["title"])}」</a><span class="small">（絵{s["n"]}×{s["n"]}マス・質問{len(ps)}問）</span></li>'))
-    return "".join(f'<h3>{LEVELS[lv]}（{sum(1 for l, _ in links if l == lv)}まい）</h3><ul class="renshu">' + "".join(h for l, h in links if l == lv) + "</ul>"
-                   for lv in (1, 2, 3))
+        links.append((s["level"], s["id"], s["title"], len(ps), path))
+    return story_rows("mioboe", "見る記憶", links, "まい", "絵・印刷")
 
 
 def unpitsu_pages(crumbs):
@@ -393,8 +418,10 @@ def unpitsu_pages(crumbs):
         write(path, page(f"運筆シート（{lv}）無料プリント｜小学校受験の線をなぞる練習｜まなびナビ",
                          f"小学校受験の運筆の練習用シート（{lv}）。{sh['title']}の線が6本。A4で印刷して鉛筆でなぞります。まなびナビの自作。",
                          path, body, crumbs + [(f"シート（{lv}）", path)]))
-        links.append(f'<li><a href="{path}">運筆シート（{lv}）</a>：{esc(sh["title"].split("：", 1)[1])}　6本</li>')
-    return '<ul class="renshu">' + "".join(links) + "</ul>"
+        FIRST[("unpitsu", sh["level"])] = (path, None)
+        links.append(dict(ic=("ruler", LV_COLOR[sh["level"]]), name=f"{lv}（6本）", desc=sh["title"].split("：", 1)[1] + "（印刷して使います）",
+                          n="", start=path))
+    return icons.pick_list(links)
 
 
 def checklist(name="seikatsu"):
@@ -767,6 +794,27 @@ def nittei_table():
             '書き方によって数えもれがあるため、志望校の日程は必ず募集要項で確かめてください。</p>')
 
 
+# ---------- 対策ガイドのトップの「すぐに練習する」（2026-12-18） ----------
+SUGU = [("ohanashi", "お話の記憶"), ("kazu", "数量"), ("zukei", "図形"), ("joshiki", "常識"), ("gengo", "言語"), ("suiri", "推理"),
+        ("ichi", "位置・観察"), ("mioboe", "見る記憶"), ("unpitsu", "運筆")]
+
+
+def sugu():
+    """分野ごとに「はじめ・ふつう・ちょうせん」のボタン。押すとその段階の1問目（運筆は印刷用シート）がすぐ開く"""
+    rows = []
+    for key, label in SUGU:
+        ic, color = icons.GUIDE_ICON[key]
+        btns = ""
+        for lv in (1, 2, 3):
+            start, hub = FIRST[(key, lv)]
+            data = f' data-start data-hub="{hub}"' if hub else ""
+            btns += f'<a class="lv lv{lv}" href="{start}"{data}>{icons.icon("play")}{LEVELS[lv]}</a>'
+        rows.append(f'<li><a class="sg-name" href="/shogaku/taisaku/{key}/"><span class="sic sm c-{color}">{icons.icon(ic)}</span>{esc(label)}</a>'
+                    f'<span class="sg-lv">{btns}</span></li>')
+    return ('<ul class="sugu">' + "".join(rows) + '</ul>'
+            '<p class="small">ボタンを押すと、その段階の1もんめがすぐに開きます（運筆は印刷用のシート）。分野の名前を押すと、その分野のガイドが開きます。</p>')
+
+
 # ---------- 出力 ----------
 WRITTEN = []
 
@@ -784,24 +832,42 @@ def write(path, text):
 
 
 def quick_nav(body):
-    """対策ガイドのトップの上のほうに置く「分野からえらぶ」。md の「## 分野別のガイド」の行から作る（二重に書かない）"""
+    """対策ガイドのトップの上のほうに置く「分野のガイドを読む」。md の「## 分野別のガイド」の行から作る（二重に書かない）"""
     sec = body.split("## 分野別のガイド", 1)[1].split("\n## ", 1)[0]
     chips = []
     for name, k in re.findall(r"^- \[([^\]]+)\]\(/shogaku/taisaku/([a-z]+)/\)", sec, re.M):
         ic, color = icons.GUIDE_ICON[k]
         label = name.replace("のチェック表", "")
         chips.append(f'<a href="/shogaku/taisaku/{k}/"><span class="sic sm c-{color}">{icons.icon(ic)}</span>{esc(label)}</a>')
-    return ('<nav class="quick" aria-label="分野からえらぶ"><h2 class="ih2">' + icons.icon("search") + '分野からえらぶ</h2>'
+    return ('<nav class="quick" aria-label="分野のガイドを読む"><h2 class="ih2">' + icons.icon("book") + '分野のガイドを読む</h2>'
             '<div class="chips flat">' + "".join(chips) + '</div></nav>')
 
 
-def guide(name, path, crumbs, hooks):
+def pick_box(top):
+    if "いちらん" in top:
+        note = PICK_NOTE
+    elif "ぜんぶ" in top:
+        note = '<p class="small picknote">行を押すと、1つめから すぐに始まります。右の「ぜんぶ」を押すと、このページの下にある一覧へ移ります。</p>'
+    else:
+        note = '<p class="small picknote">行を押すと、印刷用のシートが開きます。</p>'
+    return ('<section class="pickbox noprint" id="pick"><h2 class="ih2">' + icons.icon("play") + 'もんだいを えらぶ</h2>' + note + top + '</section>')
+
+
+def guide(name, path, crumbs, hooks, top=None):
+    """top：ページの上（はじめの説明のすぐ下）に置く「もんだいを えらぶ」（2026-12-18 ユーザーの指示「問題までの遷移がややこしい」）"""
     m = read_md(name)
+    if "renshu" in hooks:
+        r = hooks["renshu"]
+        hooks = {**hooks, "renshu": lambda r=r: f'<div id="renshu-list">{r()}</div>'}
     if "{{quick}}" in m["body"]:
         hooks = {**hooks, "quick": lambda: quick_nav(m["body"])}
     if not m["sources"]:
         raise SystemExit(f"{name}.md に出典がありません")
-    body = f'<h1>{esc(m["heading"])}</h1>' + md(m["body"], hooks) + roadmap.nav(path, roadmap.public) + sources_html(m["sources"])
+    main = md(m["body"], hooks)
+    if top:
+        i = main.find("<h2")
+        main = (main[:i] + pick_box(top) + main[i:]) if i >= 0 else pick_box(top) + main
+    body = f'<h1>{esc(m["heading"])}</h1>' + main + roadmap.nav(path, roadmap.public) + sources_html(m["sources"])
     body += '<p class="small">練習問題・お話・チェック表は、まなびナビが独自に作成したものです（過去の入試問題や市販の問題集の転載ではありません）。'
     body += '分野の分け方や家庭での練習方法は一般的な考え方で、合否を約束するものではありません。</p>'
     write(path, page(m["title"] + "｜まなびナビ", m["description"], path, body, crumbs))
@@ -850,24 +916,26 @@ def build():
         shutil.rmtree(OUT)
     WRITTEN.clear()
     top = [("ホーム", "/"), ("小学校受験", "/shogaku/"), ("対策ガイド", "/shogaku/taisaku/")]
-    guide("index", "/shogaku/taisaku/", top, {"hashira": hashira, "steps": lambda: roadmap.overview(roadmap.public)})
     for area, label, mod in (("kazu", "数量", kazu), ("zukei", "図形", zukei), ("joshiki", "常識", joshiki),
                              ("gengo", "言語", gengo), ("suiri", "推理", suiri), ("ichi", "位置・観察", ichi)):
         cr = top + [(label, f"/shogaku/taisaku/{area}/")]
         links = renshu_pages(area, label, mod, cr)
-        guide(area, f"/shogaku/taisaku/{area}/", cr, {"renshu": lambda links=links: links})
+        guide(area, f"/shogaku/taisaku/{area}/", cr, {"renshu": lambda links=links: links}, top=links)
     cr = top + [("お話の記憶", "/shogaku/taisaku/ohanashi/")]
-    links = ohanashi_pages(cr)
-    guide("ohanashi", "/shogaku/taisaku/ohanashi/", cr, {"renshu": lambda: links})
+    links, top_o = ohanashi_pages(cr)
+    guide("ohanashi", "/shogaku/taisaku/ohanashi/", cr, {"renshu": lambda: links}, top=top_o)
     cr = top + [("見る記憶", "/shogaku/taisaku/mioboe/")]
-    links_m = mioboe_pages(cr)
-    guide("mioboe", "/shogaku/taisaku/mioboe/", cr, {"renshu": lambda: links_m, "kioku": kioku_stats})
+    links_m, top_m = mioboe_pages(cr)
+    guide("mioboe", "/shogaku/taisaku/mioboe/", cr, {"renshu": lambda: links_m, "kioku": kioku_stats}, top=top_m)
     guide("seikatsu", "/shogaku/taisaku/seikatsu/", top + [("生活習慣のチェック表", "/shogaku/taisaku/seikatsu/")], {"checklist": checklist})
     cr = top + [("運筆", "/shogaku/taisaku/unpitsu/")]
     links_u = unpitsu_pages(cr)
-    guide("unpitsu", "/shogaku/taisaku/unpitsu/", cr, {"renshu": lambda: links_u})
+    guide("unpitsu", "/shogaku/taisaku/unpitsu/", cr, {"renshu": lambda: links_u},
+          top=links_u)
     for name, label, hooks in NONPAPER + READING:
         guide(name, f"/shogaku/taisaku/{name}/", top + [(label, f"/shogaku/taisaku/{name}/")], hooks)
+    # トップは最後に作る（「すぐに練習する」に、各分野の1問目のURL（FIRST）を使うため）
+    guide("index", "/shogaku/taisaku/", top, {"hashira": hashira, "steps": lambda: roadmap.overview(roadmap.public), "sugu": sugu})
     print(f"対策ガイド {len(WRITTEN)}ページ（{ROBOTS}）")
     return WRITTEN
 

@@ -207,6 +207,22 @@ def set_list(age, sets):
     return '<ul class="setpick" id="sets">' + "".join(rows) + "</ul>"
 
 
+def pick_list(rows, cls=""):
+    """受験対策の「もんだいを えらぶ」（2026-12-18 追加。年齢別の set_list と同じ見た目）。
+    rows: [dict(ic=(アイコン名, 色), name, desc, n=「20もん」など, start=押したときに開くURL, lst=一覧・印刷のURL（なければ None）, lst_label)]"""
+    out = []
+    for r in rows:
+        name_ic, color = r["ic"]
+        start = r["start"]
+        data = f' data-start data-hub="{r["hub"]}"' if r.get("hub") else ""
+        lst = (f'<a class="lst" href="{r["lst"]}" title="{esc(r.get("lst_title", "一覧・印刷"))}">{icon(r.get("lst_icon", "list"))}<span>{esc(r.get("lst_label", "いちらん"))}</span></a>'
+               if r.get("lst") else "")
+        out.append(f'<li><a class="go" href="{start}"{data}><span class="sic c-{color}">{icon(name_ic)}</span>'
+                   f'<span class="st"><b>{esc(r["name"])}</b><small>{esc(r["desc"])}</small></span>'
+                   f'<span class="sn">{esc(r.get("n", ""))}</span><span class="play">{icon("play")}</span></a>{lst}</li>')
+    return f'<ul class="setpick{" " + cls if cls else ""}">' + "".join(out) + "</ul>"
+
+
 def age_rows(groups):
     """groups: [(age, 見出し, 説明, ページのURL, [(slug, 名前, 問題数, 一覧のURL)])]。年齢ごとに、セットのボタンからすぐ始められる"""
     out = []
