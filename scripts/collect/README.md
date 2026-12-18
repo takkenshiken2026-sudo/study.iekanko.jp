@@ -77,6 +77,10 @@ python3 scripts/collect/geo/to_facts.py   # → school_facts.csv（location / st
 ```
 学校の位置はめったに変わらないので、**月次更新では実行しない**（学校が増えたときだけ）。
 
+## 画像だけのPDF（文字認識）
+`pdftotext` で文字が出ない募集要項は `bash scripts/collect/ocr_pdf.sh 入力.pdf 出力.txt` で読む
+（tesseract の日本語版を apt で入れてから。全23件で約40秒）。誤字が多いので、元のPDFを見て確かめてから使う。
+
 ## 入試の中身（`exam/`）
 `cd 作業dir && python3 scripts/collect/exam/exam_facts.py`（`oj/`・`oj_match.json` が必要＝学費の手順のあと）。
 
