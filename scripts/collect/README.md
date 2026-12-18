@@ -99,6 +99,9 @@ python3 scripts/collect/photos/to_facts.py                                  # �
 - 使ってよいライセンス：CC0・パブリックドメイン・CC BY・CC BY-SA・Copyrighted free use。**作者・ライセンス・元ファイルへのリンクを必ず表示**（build 側で表示）。
 
 ## 月1回の自動更新
+
+> 2026-12-18〜：巡回は `fastcrawl.py`（ブラウザなし）。自動抽出の結果は `safe_merge.py` で「人が確かめた行を残す」形に混ぜる。
+> 新しく見つかった学校生活・創立年・行事などは `$WORK/*_candidates.csv` に出るだけなので、根拠を見てから data/ に足す。
 ```bash
 WORK=/tmp/work bash scripts/monthly_update.sh    # 上の手順をまとめて実行 → 生成 → 公開前チェック
 ```

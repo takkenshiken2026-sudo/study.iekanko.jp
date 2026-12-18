@@ -113,6 +113,8 @@ python3 scripts/check_update.py       # 公開前チェック（PASS/HOLD/FAIL�
 - `WORK=/tmp/work bash scripts/monthly_update.sh` → 結果コードで判断：PASS=main に commit・push／HOLD=差分を抜き取り確認し、正しければ push、迷えば push せず報告／FAIL=push しない。
 - 公式の募集要項（`schools_exam.csv`）の年度の更新は自動では行わない（人が読む作業）。月次タスクでは、入学年度が古い学校を最大30校まで公式サイトで確認して更新する。
 - 詳しくは `scripts/collect/README.md` の「月1回の自動更新」。
+- **人が確かめたデータは消さない（2026-12-18〜）**：自動抽出（assemble.py・to_csv.py・to_facts.py）は CSV を丸ごと書き直すので、monthly_update.sh は最初に `safe_merge.py snapshot` で控え、各手順のあとに `safe_merge.py results_fees|profile|facts` で控えに戻す。入試結果・学費は民間の新しい年度の行だけ足す（実施年月の年が入学年度と合わない行は出典の誤記として足さない）。学校生活・創立年・行事・学級数・児童数は既存を変えず、新しい値は `$WORK/profile_candidates.csv`・`$WORK/facts_candidates.csv` に出すだけ。**月次タスクでは候補の件数を報告し、根拠の文を1件ずつ見てから data/ に足す**（否定文・学童疎開・幼稚園や中学のページ・遠足のお弁当などの誤りが多い）。児童数・学級数は `school_enrollment.csv`（人が確かめた表）を直せば反映される。
+- 単体の自動抽出プログラムを手で実行したときも、終わったら `git diff data/` を見て、確かめた行が消えていないか確認する。
 
 ## 記事（/shogaku/kiji/、2026-12-14 作成）
 - SEO 記事の置き場所。文章は `data/kiji/{slug}.md`（対策ガイドと同じ小さなマークダウン。冒頭に title/description/heading/**status**/published/updated、末尾に sources:）。生成は `scripts/build_kiji.py`（build_shogaku の最後、対策ガイドの次に呼ばれる）。
