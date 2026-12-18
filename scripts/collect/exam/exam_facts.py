@@ -1,13 +1,20 @@
 """入試の中身（試験の種類・月齢考慮・受験番号）と試験日を school_facts.csv に書く。
 作業ディレクトリ（oj/*.html と oj_match.json がある所。fees/fetch_ojuken.sh と fees/match_oj.py の結果）で実行。
 - お受験じょうほうの「選抜方式」表（有/無）と、公式の選考方法（schools_exam.csv の selection_flow）を照合する。
-  両方が「有」なら確かさ高、片方だけなら中。食い違うときは公式を優先（中）。"""
+  両方が「有」なら確かさ高、片方だけなら中。食い違うときは公式を優先（中）。
+- official_exam.csv（人が公式の募集要項・FAQで確かめた試験の中身）があれば、選考方法の文言より優先する。
+  値は 有／無／除外（除外＝その項目は載せない。公式の言い方が有無どちらとも取れないとき）。"""
 import csv, html, json, os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 import facts
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'data')
 DAY = sys.argv[1] if len(sys.argv) > 1 else '2026-12-11'
 exam = {r['school_code']: r for r in csv.DictReader(open(os.path.join(R, 'schools_exam.csv'), encoding='utf-8'))}
+HERE = os.path.dirname(os.path.abspath(__file__))
+COLS = {'ペーパー': 'paper', '行動観察': 'behavior', '運動': 'exercise', '個別': 'individual', '面接': 'interview'}
+manual = {}
+if os.path.exists(os.path.join(HERE, 'official_exam.csv')):
+    manual = {r['school_code']: r for r in csv.DictReader(open(os.path.join(HERE, 'official_exam.csv'), encoding='utf-8'))}
 KEYS = [('ペーパー', 'exam_paper'), ('行動観察', 'exam_behavior'), ('運動', 'exam_exercise'), ('個別', 'exam_individual'), ('面接', 'exam_interview')]
 
 
@@ -53,13 +60,20 @@ for code, e in exam.items():
     o = oj.get(code)
     for k, field in KEYS:
         off = None
-        if flow:
+        m = manual.get(code, {})
+        mv = (m.get(COLS[k]) or '').strip()
+        if mv == '除外':
+            continue
+        if mv in ('有', '無'):
+            off = mv
+        elif flow:
             if k in NEG and re.search(NEG[k], flow):
                 off = '無'
             elif re.search(PAT[k], flow):
                 off = '有'
         ojv = o[0].get(k) if o else None
         detail = ''
+        murl = m.get('source_url') if mv in ('有', '無') else ''
         if k == '面接':
             mm = re.search(r'(親子|保護者|本人|志願者|児童)[^、。→＋]{0,6}(面接|面談)', flow)
             detail = mm.group(0) if mm else ''
@@ -69,15 +83,15 @@ for code, e in exam.items():
             detail = re.sub(r'\s*\d+分$', '', ojv[1])
         if off and ojv:
             val, conf = off, ('高' if off == ojv[0] else '中')
-            src, surl = '学校の公式資料・お受験じょうほう', url
+            src, surl = '学校の公式資料・お受験じょうほう', murl or url
         elif off:
-            val, conf, src, surl = off, '中', '学校の公式資料', url
+            val, conf, src, surl = off, '中', '学校の公式資料', murl or url
         elif ojv:
             val, conf, src, surl = ojv[0], '中', o[1], o[2]
         else:
             continue
         rows.append(dict(school_code=code, field=field, value=val, source_type='公式' if off else '民間', source=src,
-                         source_url=surl, evidence=detail, confidence=conf, checked_on=DAY))
+                         source_url=surl, evidence=detail, confidence=conf, checked_on=(m.get('checked_on') if murl else '') or DAY))
     if o and '月齢' in o[0]:
         rows.append(dict(school_code=code, field='exam_age', value=o[0]['月齢'], source_type='民間', source=o[1], source_url=o[2], confidence='中', checked_on=DAY))
     if o and '番号' in o[0]:

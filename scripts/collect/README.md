@@ -80,6 +80,11 @@ python3 scripts/collect/geo/to_facts.py   # → school_facts.csv（location / st
 ## 入試の中身（`exam/`）
 `cd 作業dir && python3 scripts/collect/exam/exam_facts.py`（`oj/`・`oj_match.json` が必要＝学費の手順のあと）。
 
+- `exam/official_exam.csv` は、人が公式の募集要項・FAQで確かめた試験の中身（ペーパー・行動観察・運動・個別・面接）。
+  値は `有`／`無`／`除外`（除外＝公式の言い方が有無どちらとも取れないので載せない）。
+  ここにある項目は、選考方法の文言から自動で読む結果より優先される。月次更新でも消えない。
+  新しく公式資料で確かめたら、この表に1校1行で足す（根拠の一文 `evidence` と出典URLを必ず書く）。
+
 ## 創立年・児童数・行事（`basics/`）
 ```bash
 python3 scripts/collect/basics/wikidata.py scripts/collect/basics/wd_urls.json      # → wd.json
