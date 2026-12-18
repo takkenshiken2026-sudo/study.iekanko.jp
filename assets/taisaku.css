@@ -390,3 +390,46 @@ svg.fig.big g.opt rect.frame{vector-effect:non-scaling-stroke;stroke-width:2.5}
 .qtop .quit{transition:width .15s,background .15s}
 .qtop .quit.arm{width:auto;padding:0 16px 0 12px;gap:4px;background:#e5484d;color:#fff;border-radius:24px}
 .qtop .quit.arm::after{content:"やめる？";font-size:1rem;font-weight:800;white-space:nowrap}
+
+/* 準備の流れ（6つのステップ）：ガイド・記事の下の道しるべと、対策ガイドのトップの一覧（2026-12-18）。線は使わず、地の色で区切る */
+.roadmap{background:#eef5f0;border-radius:8px;padding:16px 18px;margin:36px 0 24px;font-size:.92rem}
+.roadmap p{margin:0}
+.roadmap .rm-title{font-weight:700;color:var(--ink)}
+.roadmap .rm-title span{display:block;font-weight:400;font-size:.85rem;color:var(--muted)}
+.rm-steps{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:10px 0 12px;padding:0}
+.rm-steps a{display:flex;align-items:center;gap:6px;min-height:36px;padding:2px 12px 2px 4px;border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-size:.82rem}
+.rm-steps b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#dfe9e2;color:var(--main);font-size:.8rem}
+.rm-steps .cur a{background:var(--main);color:#fff;font-weight:700}
+.rm-steps .cur b{background:#fff}
+.roadmap .rm-sub{font-weight:700;font-size:.85rem;color:var(--main);margin-top:4px}
+.rm-pages{margin:4px 0 10px;padding-left:1.2em}
+.rm-pages li{margin:.25em 0}
+.rm-pages li.cur{font-weight:700;color:var(--ink)}
+.rm-pages li.cur::after{content:"（このページ）";font-weight:400;font-size:.8rem;color:var(--muted)}
+.roadmap .rm-next{background:#fff;border-radius:6px;padding:10px 12px;font-weight:700}
+.roadmap .rm-next a{font-weight:700}
+.roadmap .rm-all{margin-top:8px;font-size:.85rem}
+.kiji .roadmap p,.kiji .roadmap li{font-size:.92rem;line-height:1.7}
+.kiji .roadmap .rm-steps a{font-size:.82rem}
+.rm-overview{list-style:none;padding:0;margin:16px 0 8px;counter-reset:none}
+.rm-overview>li{background:#f6f4ee;border-radius:8px;padding:14px 18px 10px;margin:0 0 12px;scroll-margin-top:16px}
+.rm-overview h3{margin:0 0 4px;font-size:1.1rem}
+.rm-overview h3 span{display:inline-block;margin-right:10px;padding:1px 10px;border-radius:999px;background:var(--main);color:#fff;font-size:.78rem;vertical-align:2px}
+.rm-overview>li>p{margin:0 0 6px}
+.rm-overview ul{margin:4px 0 8px;padding:0;list-style:none;columns:2;column-gap:28px}
+.rm-overview ul li{break-inside:avoid;margin:0 0 .45em;padding-left:1em;text-indent:-1em}
+.rm-overview ul li::before{content:"›";color:var(--main);font-weight:700;display:inline-block;width:1em;text-indent:0}
+.rm-overview .rm-g{font-size:.92rem}
+.rm-overview .rm-see{font-size:.85rem;color:var(--muted)}
+@media (max-width:600px){.rm-overview ul{columns:1}.rm-steps a{font-size:.78rem;padding-right:10px}}
+
+/* 見る記憶：おぼえる絵 */
+.mioboe-pic .story-text svg{max-width:420px;display:block;margin:0 auto}
+.story-again .story-text svg{max-width:320px;display:block}
+
+/* 運筆シート（印刷して使う） */
+.unpitsu-sheet{background:#fff;border-radius:8px;padding:8px 12px}
+.up-row{break-inside:avoid;page-break-inside:avoid;margin:4px 0 10px}
+.up-row .up-name{margin:0;font-size:.85rem;color:var(--muted)}
+.up-row svg{display:block;width:100%;height:auto;max-width:640px}
+@media print{.unpitsu-sheet{padding:0}.up-row{margin:0 0 2mm}.up-row svg{height:31mm;width:auto;max-width:100%;margin:0 auto}.mioboe-pic .story-text svg.fig{max-width:none;width:120mm;max-height:120mm!important;height:auto}}

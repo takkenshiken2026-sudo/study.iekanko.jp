@@ -789,7 +789,7 @@
   root.querySelectorAll('button.hide-story').forEach(b => b.addEventListener('click', () => {
     const t = document.querySelector('.story-text');
     const hidden = t.classList.toggle('closed');
-    b.textContent = hidden ? 'お話をもういちど見る' : 'お話をかくして、しつもんへ';
+    b.textContent = hidden ? (b.dataset.show || 'お話をもういちど見る') : (b.dataset.hide || 'お話をかくして、しつもんへ');  // 見る記憶は「絵を…」
     if (hidden) { stopSpeak(); (document.querySelector('.sheet') || document.querySelector('.drill')).scrollIntoView({ behavior: 'smooth' }); }
   }));
   };

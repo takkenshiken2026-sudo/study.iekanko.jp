@@ -16,6 +16,7 @@ import datetime, os, re, shutil, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_taisaku as T  # noqa: E402
+import roadmap  # noqa: E402
 
 DATA = os.path.join(ROOT, "data", "kiji")
 OUT = os.path.join(ROOT, "shogaku", "kiji")
@@ -841,6 +842,7 @@ def article(name, m, others):
             + f'<h1>{h1}</h1><p class="kdate">{dates}</p>'
             + (f'<img class="kthumb" src="{t}" alt="" width="1200" height="630">' if t else "") + about
             + f'</div><div class="klead">{lead}</div>{toc}{sep}{rest}'
+            + roadmap.nav(path, roadmap.public)  # 準備の流れ（6つのステップ）の道しるべ（2026-12-18）
             + (f'<h2 class="kmore">ほかの記事</h2>{kiji_rows(others, "krows small-rows")}' if others else "")
             + f'<div class="ksrc">{T.sources_html(m["sources"])}'
             + '<p class="small">学校の情報は、各校の募集要項など公式資料をもとに当サイトがまとめたものです。'

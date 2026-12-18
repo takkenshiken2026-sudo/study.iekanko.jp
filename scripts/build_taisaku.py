@@ -23,7 +23,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts", "taisaku"))
 sys.path.insert(1, os.path.join(ROOT, "scripts"))
 import kazu, zukei, joshiki, gengo, suiri, ichi, draw, tips  # noqa: E402
+import mioboe, unpitsu  # noqa: E402  見る記憶・運筆（2026-12-18 追加）
 import site_ui as icons  # noqa: E402
+import roadmap  # noqa: E402  準備の流れ（6つのステップ）
 
 SITE = "https://study.iekanko.jp"
 OUT = os.path.join(ROOT, "shogaku", "taisaku")
@@ -343,6 +345,58 @@ def ohanashi_pages(crumbs):
                    for lv in (1, 2, 3))
 
 
+def mioboe_pages(crumbs):
+    """見る記憶：1セット＝おぼえる絵1まい＋しつもん。お話の記憶と同じ形（絵を見せてから かくして、しつもんへ）"""
+    links = []
+    for s in mioboe.sets():
+        path = f"/shogaku/taisaku/mioboe/e-{s['id']}.html"
+        ps = s["problems"]
+        qs = "".join(f'<section class="q"{q_attrs(p["kind"], p["key"])}><h3>しつもん {j + 1}</h3><p class="yomiage"><span>読み上げ</span>{nobr(esc(p["read"]))}</p>{p["svg"]}{CTRL}</section>'
+                     for j, p in enumerate(ps))
+        pic = (f'<section class="story mioboe-pic"><h2>おぼえる絵（保護者の方が見せます）</h2>'
+               f'<p class="small">子どもに絵を見せて、{s["sec"]}秒くらいたったら絵をかくし、しつもんに答えてもらいます（時間は目安です）。</p>'
+               f'<div class="story-text">{s["picture"]}</div>'
+               '<p class="noprint"><button type="button" class="hide-story" data-hide="絵をかくして、しつもんへ" data-show="絵をもういちど見る">絵をかくして、しつもんへ</button></p></section>')
+        lv = LEVELS[s["level"]]
+        body = (f'<h1>見る記憶「{esc(s["title"])}」</h1>' + start_html(path, len(ps)) + PRINT_NOTE + pic +
+                f'<div class="sheet drill" data-age="hanashi"><h2>しつもん</h2>{qs}</div>' + answers_html([p["answer"] for p in ps]) +
+                '<p class="noprint"><a href="/shogaku/taisaku/mioboe/">見る記憶のガイドにもどる</a></p>')
+        write(path, page(f"見る記憶の練習「{s['title']}」｜小学校受験の対策｜まなびナビ",
+                         f"小学校受験の見る記憶（{lv}）の練習。自作の絵を見て覚え、かくしてから質問{len(ps)}問に答えます（印刷用・答えつき・画面でも解けます）。",
+                         path, body, crumbs + [(s["title"], path)]))
+        again = (f'<details class="story-again noprint"><summary>絵をもういちど見る（保護者の方へ）</summary>'
+                 f'<div class="story-text">{s["picture"]}</div></details>')
+        problem_pages(path, ps, "hanashi", crumbs + [(s["title"], path)],
+                      h1=lambda n, p, s=s: f"見る記憶「{s['title']}」しつもん{n}",
+                      title=lambda n, p, s=s: f"見る記憶「{s['title']}」しつもん{n}｜小学校受験の対策｜まなびナビ",
+                      desc=lambda n, p, s=s: f"{short(p['read'])} 見る記憶の練習「{s['title']}」の{n}問目。画面で答えられて、こたえと考え方つき。",
+                      back=f"「{s['title']}」（絵と全{len(ps)}問・印刷）にもどる",
+                      pre=lambda n, p, pic=pic, again=again: pic if n == 1 else again)
+        links.append((s["level"], f'<li><a href="{path}">「{esc(s["title"])}」</a><span class="small">（絵{s["n"]}×{s["n"]}マス・質問{len(ps)}問）</span></li>'))
+    return "".join(f'<h3>{LEVELS[lv]}（{sum(1 for l, _ in links if l == lv)}まい）</h3><ul class="renshu">' + "".join(h for l, h in links if l == lv) + "</ul>"
+                   for lv in (1, 2, 3))
+
+
+def unpitsu_pages(crumbs):
+    """運筆：印刷して鉛筆でなぞるシート（画面で解く問題ではない）"""
+    links = []
+    for sh in unpitsu.sheets():
+        lv = LEVELS[sh["level"]]
+        path = f"/shogaku/taisaku/unpitsu/sheet-{sh['level']}.html"
+        rows = "".join(f'<div class="up-row"><p class="up-name">{i + 1}. {esc(r["name"])}</p>{r["svg"]}</div>' for i, r in enumerate(sh["rows"]))
+        body = (f'<h1>運筆シート（{lv}）</h1><p class="lead">{esc(sh["title"])}。左の絵から右の絵まで、鉛筆でなぞります。</p>'
+                '<p class="noprint printrow"><button type="button" class="print">' + icons.icon("print") + 'このページを印刷する</button>'
+                '<span>A4の紙1まいに印刷されます。画面で解く問題ではありません。</span></p>'
+                f'<div class="sheet unpitsu-sheet">{rows}</div>'
+                '<p class="noprint small">赤い点から始めます。「みち」は、2本の線のあいだを、線にさわらないように通ります。</p>'
+                '<p class="noprint"><a href="/shogaku/taisaku/unpitsu/">運筆のガイドにもどる</a></p>')
+        write(path, page(f"運筆シート（{lv}）無料プリント｜小学校受験の線をなぞる練習｜まなびナビ",
+                         f"小学校受験の運筆の練習用シート（{lv}）。{sh['title']}の線が6本。A4で印刷して鉛筆でなぞります。まなびナビの自作。",
+                         path, body, crumbs + [(f"シート（{lv}）", path)]))
+        links.append(f'<li><a href="{path}">運筆シート（{lv}）</a>：{esc(sh["title"].split("：", 1)[1])}　6本</li>')
+    return '<ul class="renshu">' + "".join(links) + "</ul>"
+
+
 def checklist(name="seikatsu"):
     d = json.load(open(os.path.join(DATA, f"{name}.json"), encoding="utf-8"))
     src = d["sources"]
@@ -556,6 +610,163 @@ def getsurei_stats():
             '学校ごとの情報は、各学校のページの「試験で行うこと」に載せています。</p>')
 
 
+# ---------- 見る記憶・志望校の選び方・試験の日程の形（2026-12-18 追加） ----------
+def kioku_stats():
+    """「記憶」を試験の中身に書いている学校の数と、そのうち「お話」「話の記憶」とまで書いている学校の数"""
+    rows = [r for r in _csv("school_facts.csv") if r["field"] == "exam_paper" and r["value"] == "有" and r["evidence"].strip()]
+    allc = {r["school_code"] for r in rows}
+    mem = {r["school_code"] for r in rows if "記憶" in r["evidence"]}
+    story = {r["school_code"] for r in rows if re.search(r"お話|話の記憶|話を記憶|童話", r["evidence"])}
+    return (f'<p>当サイトのデータで、ペーパーテストの中身が分かる{len(allc)}校のうち、{len(mem)}校が「記憶」を挙げています。'
+            f'そのうち「お話」「話の記憶」とまで書いているのは{len(story & mem)}校で、ほかの学校は「記憶」とだけ書いていて、'
+            'お話を聞いて覚えるのか、絵を見て覚えるのかまでは分かりません。「お話の記憶」「見る記憶」という分け方は、幼児教室や問題集で一般的に使われているものです。'
+            '志望校の過去の出題は、学校説明会や公式資料で確かめてください。</p>')
+
+
+NO_LIMIT = re.compile(r"(制限|条件|指定|定め|規定|限定)(は基本的に|は)?なし|含まない|不合格にはしない|有利不利なし|問わない|学区なし")
+AREA_W = re.compile(r"区域|校区|在住|居住|同居|地域に")
+TIME_W = re.compile(r"\d+分|1時間|一時間|時間以内")
+
+
+def tsugaku_kind(t):
+    t = t.strip()
+    if not t or t.startswith("記載なし"):
+        return 3
+    if NO_LIMIT.search(t):
+        return 2
+    if AREA_W.search(t):
+        return 0
+    if TIME_W.search(t):
+        return 1
+    return 3
+
+
+def tsugaku_table():
+    """通学の条件（募集要項の出願資格の記載）を、国立と私立に分けて数える"""
+    ms = master()
+    lab = ["住む地域（通学区域）の指定がある", "通学時間の上限・目安が書かれている", "「制限なし」と書かれている", "記載がない・そのほかの条件"]
+    cnt = {"国立": [0] * 4, "私立": [0] * 4}
+    for r in _csv("schools_exam.csv"):
+        m = ms.get(r["school_code"])
+        if not m or m["establishment"] not in cnt:
+            continue
+        cnt[m["establishment"]][tsugaku_kind(r["eligibility_area"])] += 1
+    body = "".join(f'<tr><td>{l}</td><td>{cnt["国立"][i]}校</td><td>{cnt["私立"][i]}校</td></tr>' for i, l in enumerate(lab))
+    return ('<div class="table-scroll"><table class="list guide"><thead><tr><th>通学の条件</th><th>国立</th><th>私立</th></tr></thead>'
+            f'<tbody>{body}</tbody></table></div>'
+            '<p class="small">各校の募集要項・公式サイトの出願資格の記載を、当サイトが4つに分けた目安です（通学時間の目安と「制限なし」を両方書く学校は「制限なし」に数えています）。'
+            '「記載がない」学校も、願書に通学経路や時間を書かせることがあります。各学校のページの「入試の概要」で、学校ごとの書き方を確かめられます。</p>')
+
+
+def _exam_days():
+    """{(地域のグループ, 日付): 学校コードの集合}。入学年度の前年4月〜入学年2月の試験日（面接の日をふくむ）"""
+    ms, y0 = master(), ENTRY_YEAR - 1
+    by = {}
+    for r in _csv("school_facts.csv"):
+        if r["field"] == "exam_date" and r["value"] and r["school_code"] in ms:
+            d = r["value"]
+            if f"{y0}-04" <= d[:7] <= f"{y0 + 1}-02":
+                by.setdefault((group_of(ms[r["school_code"]]), d), set()).add(r["school_code"])
+    return by
+
+
+def kasanari_table():
+    """首都圏・関西の私立で、試験（面接をふくむ）の日として載っている学校が多い日"""
+    import datetime
+    by = _exam_days()
+    out = []
+    for g in ("首都圏の私立", "関西の私立"):
+        top = sorted(((len(v), d) for (gg, d), v in by.items() if gg == g), key=lambda x: (-x[0], x[1]))[:6]
+        rows = "".join(f'<tr><td>{int(d[5:7])}月{int(d[8:])}日（{"月火水木金土日"[datetime.date.fromisoformat(d).weekday()]}）</td><td>{n}校</td></tr>'
+                       for n, d in sorted(top, key=lambda x: x[1]))
+        out.append(f'<h3>{g}</h3><div class="table-scroll"><table class="list guide"><thead><tr><th>日付</th><th>その日に試験・面接がある学校</th></tr></thead><tbody>{rows}</tbody></table></div>')
+    return ("".join(out) + f'<p class="small">{ENTRY_YEAR}年4月入学の入試で、学校の公式資料から当サイトが集めた試験日（面接の日、選べる日をふくむ）の数が多い6日。'
+            '「いくつかの日から1日を選ぶ」学校は、選べる日すべてに数えています。学校ごとの日付は<a href="/shogaku/calendar/">併願カレンダー</a>で見られます。</p>')
+
+
+def pref_first_dates():
+    """首都圏の都県ごとに、私立の最初の試験日でいちばん多い日"""
+    from collections import Counter
+    ms, y0 = master(), ENTRY_YEAR - 1
+    first = {}
+    for r in _csv("school_facts.csv"):
+        c = r["school_code"]
+        if r["field"] == "exam_date" and r["value"] and c in ms and ms[c]["establishment"] == "私立" and ms[c]["pref"] in SHUTO:
+            if f"{y0}-04" <= r["value"][:7] <= f"{y0 + 1}-02":
+                first[c] = min(first.get(c, "9"), r["value"])
+    rows = ""
+    for p in ("東京", "神奈川", "埼玉", "千葉"):
+        cs = [v for c, v in first.items() if ms[c]["pref"] == p]
+        if not cs:
+            continue
+        d, n = Counter(cs).most_common(1)[0]
+        rows += f'<tr><td>{p}</td><td>{len(cs)}校</td><td>{int(d[5:7])}月{int(d[8:])}日（{n}校）</td></tr>'
+    return ('<div class="table-scroll"><table class="list guide"><thead><tr><th>都県</th><th>試験日が分かる私立</th><th>最初の試験日でいちばん多い日</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div><p class="small">最初の試験日は、面接を先に行う学校では面接の日です（当サイトの学校データ、{ENTRY_YEAR}年4月入学の入試）。</p>')
+
+
+def heigan_kubun():
+    """募集要項の記載に「第一志望・単願／併願」の区分や、併願者の延納（入学手続の延長）が書かれている学校"""
+    ms, url = master(), school_url()
+    ex = [r for r in _csv("schools_exam.csv") if r["school_code"] in ms]
+    txt = lambda r: r["selection_flow"] + r["exam_dates"] + r["notes"]
+    kubun = [r for r in ex if re.search(r"単願|専願|第一志望|第1志望", txt(r)) and "併願" in txt(r)]
+    ennou = [r for r in ex if re.search(r"延納|手続の延長|手続きの延長|延長あり", txt(r))]
+
+    def names(rs):
+        rs = sorted(rs, key=lambda r: (ms[r["school_code"]]["pref_code"], ms[r["school_code"]]["name"]))
+        return "、".join(f'<a href="{url[r["school_code"]]}">{esc(ms[r["school_code"]]["name"])}</a>' if r["school_code"] in url else esc(ms[r["school_code"]]["name"]) for r in rs[:5])
+    return ('<div class="table-scroll"><table class="list guide"><thead><tr><th>募集要項に書かれていること</th><th style="white-space:nowrap">学校数</th><th>例</th></tr></thead><tbody>'
+            f'<tr><td>「第一志望（単願・専願）」と「併願」の区分がある</td><td style="white-space:nowrap">{len(kubun)}校</td><td class="small">{names(kubun)}など</td></tr>'
+            f'<tr><td>併願の人は、入学金などの支払いを待ってもらえる（延納）</td><td style="white-space:nowrap">{len(ennou)}校</td><td class="small">{names(ennou)}など</td></tr>'
+            '</tbody></table></div><p class="small">当サイトが集めた募集要項の要点（備考をふくむ）に、その言葉が出てくる学校の数です。書かれていない学校で区分や延納がないとは限りません。'
+            '延納できる金額・期限は学校ごとに違うので、募集要項で確かめてください。</p>')
+
+
+EXAM_W = r"考査|試験|テスト|調査|選考|検査|観察"
+
+
+def jizen_mensetsu(t):
+    """面接を、試験（考査）より前の別の日に行う書き方か（募集要項の日程の文から判定する目安）"""
+    if re.search(r"事前面接|事前親子面接|面接は別日|面接（別日）|面接は別日に", t):
+        return True
+    segs = t.split("／")
+    for i, sg in enumerate(segs):
+        if "面接" in sg and re.search(r"\d{1,2}[-/]\d{1,2}", sg) and not re.search(EXAM_W, sg.split("面接")[0]):
+            if re.search(r"面接[・と＋]\s*(" + EXAM_W + ")", sg):
+                return False
+            return any(re.search(EXAM_W, x) for x in segs[i + 1:])
+    return False
+
+
+NITTEI = [
+    ("面接を、試験より前の別の日に行う", "面接の日と試験の日で、少なくとも2回学校へ行きます。両方の日を予定に入れておきます。", lambda t, r: jizen_mensetsu(t)),
+    ("試験が2日間にわたる（2日とも学校へ行く）", "1日目と2日目で行うことが違う学校があります。2日続けて体調を整えます。", lambda t, r: re.search(r"2日間|２日間|二日間|2日目|1日目|（2日）", t)),
+    ("試験の日を、いくつかの日から選ぶ・学校が指定する", "出願のときに希望を出す形と、学校が日時を指定する形があります。", lambda t, r: re.search(r"のうち|から選択|を選択|（選択）|いずれか|希望の1日|指定日|指定された|から1枠", t)),
+    ("午前・午後のどちらかで受ける", "午後の回は、お昼の時間や眠くなる時間と重なることがあります。", lambda t, r: re.search(r"午前.{0,12}午後|午後.{0,12}午前", t)),
+    ("入試が2回以上ある（第2回・後期など）", "回によって試験の中身や募集人数が違う学校もあります。2回目以降を受けられる条件も募集要項で確かめます。", lambda t, r: re.search(r"第2回|第二回|第２回|2回目|後期|二次募集|追加日程|複数回|[ＢB][：:方日]", t)),
+    ("抽選がある（国立に多い）", "試験の前や後に抽選を行う学校があります。保護者が抽選会に行く学校もあります。", lambda t, r: r["lottery"].startswith("あり")),
+]
+
+
+def nittei_table():
+    """試験の日程の形（募集要項の日程の文から数える目安）。代表の学校名をリンクつきで出す"""
+    ms, url = master(), school_url()
+    ex = [r for r in _csv("schools_exam.csv") if r["exam_dates"].strip() and r["school_code"] in ms]
+    rows = ""
+    for label, note, pred in NITTEI:
+        # 面接が別の日かどうかは日程の文だけで見る（選考方法の文を足すと「面接は○日のいずれか」などを取りちがえる）
+        hit = [r for r in ex if pred(r["exam_dates"] if pred is NITTEI[0][2] else r["exam_dates"] + "／" + r["selection_flow"], r)]
+        hit.sort(key=lambda r: (ms[r["school_code"]]["pref_code"], ms[r["school_code"]]["name"]))
+        names = "、".join(f'<a href="{url[r["school_code"]]}">{esc(ms[r["school_code"]]["name"])}</a>' if r["school_code"] in url else esc(ms[r["school_code"]]["name"])
+                         for r in hit[:4])
+        rows += f'<tr><td><strong>{label}</strong><br><span class="small">{note}</span></td><td style="white-space:nowrap">{len(hit)}校</td><td class="small">{names}など</td></tr>'
+    return ('<div class="table-scroll"><table class="list guide"><thead><tr><th>日程の形</th><th style="white-space:nowrap">学校数</th><th>例</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>'
+            f'<p class="small">入試の日程が分かる{len(ex)}校（{ENTRY_YEAR}年4月入学）の、募集要項・公式サイトの日程の書き方から当サイトが数えた目安です。1つの学校が2つ以上の形にあてはまることがあります。'
+            '書き方によって数えもれがあるため、志望校の日程は必ず募集要項で確かめてください。</p>')
+
+
 # ---------- 出力 ----------
 WRITTEN = []
 
@@ -590,7 +801,7 @@ def guide(name, path, crumbs, hooks):
         hooks = {**hooks, "quick": lambda: quick_nav(m["body"])}
     if not m["sources"]:
         raise SystemExit(f"{name}.md に出典がありません")
-    body = f'<h1>{esc(m["heading"])}</h1>' + md(m["body"], hooks) + sources_html(m["sources"])
+    body = f'<h1>{esc(m["heading"])}</h1>' + md(m["body"], hooks) + roadmap.nav(path, roadmap.public) + sources_html(m["sources"])
     body += '<p class="small">練習問題・お話・チェック表は、まなびナビが独自に作成したものです（過去の入試問題や市販の問題集の転載ではありません）。'
     body += '分野の分け方や家庭での練習方法は一般的な考え方で、合否を約束するものではありません。</p>'
     write(path, page(m["title"] + "｜まなびナビ", m["description"], path, body, crumbs))
@@ -627,6 +838,9 @@ READING = (
     ("kyoushitsu", "幼児教室を使う・使わない", {}),
     ("kokuritsu", "国立附属小学校のしくみ", {"stats": kokuritsu_stats, "chusen": lambda: katachi_list("chusen")}),
     ("shutsugan", "出願の流れと願書の準備", {}),
+    ("shibou", "志望校の選び方と併願", {"tsugaku": lambda: tsugaku_table(), "kasanari": lambda: kasanari_table(),
+                                       "pref": lambda: pref_first_dates(), "kubun": lambda: heigan_kubun()}),
+    ("toujitsu", "試験の日程の形と当日の流れ", {"nittei": lambda: nittei_table()}),
     ("katachi", "試験の形から学校を見る", {k: (lambda k=k: katachi_list(k)) for k in ("nopaper", "oyako", "hogosha", "chusen", "getsurei", "seisaku")}),
 )
 
@@ -636,7 +850,7 @@ def build():
         shutil.rmtree(OUT)
     WRITTEN.clear()
     top = [("ホーム", "/"), ("小学校受験", "/shogaku/"), ("対策ガイド", "/shogaku/taisaku/")]
-    guide("index", "/shogaku/taisaku/", top, {"hashira": hashira})
+    guide("index", "/shogaku/taisaku/", top, {"hashira": hashira, "steps": lambda: roadmap.overview(roadmap.public)})
     for area, label, mod in (("kazu", "数量", kazu), ("zukei", "図形", zukei), ("joshiki", "常識", joshiki),
                              ("gengo", "言語", gengo), ("suiri", "推理", suiri), ("ichi", "位置・観察", ichi)):
         cr = top + [(label, f"/shogaku/taisaku/{area}/")]
@@ -645,7 +859,13 @@ def build():
     cr = top + [("お話の記憶", "/shogaku/taisaku/ohanashi/")]
     links = ohanashi_pages(cr)
     guide("ohanashi", "/shogaku/taisaku/ohanashi/", cr, {"renshu": lambda: links})
+    cr = top + [("見る記憶", "/shogaku/taisaku/mioboe/")]
+    links_m = mioboe_pages(cr)
+    guide("mioboe", "/shogaku/taisaku/mioboe/", cr, {"renshu": lambda: links_m, "kioku": kioku_stats})
     guide("seikatsu", "/shogaku/taisaku/seikatsu/", top + [("生活習慣のチェック表", "/shogaku/taisaku/seikatsu/")], {"checklist": checklist})
+    cr = top + [("運筆", "/shogaku/taisaku/unpitsu/")]
+    links_u = unpitsu_pages(cr)
+    guide("unpitsu", "/shogaku/taisaku/unpitsu/", cr, {"renshu": lambda: links_u})
     for name, label, hooks in NONPAPER + READING:
         guide(name, f"/shogaku/taisaku/{name}/", top + [(label, f"/shogaku/taisaku/{name}/")], hooks)
     print(f"対策ガイド {len(WRITTEN)}ページ（{ROBOTS}）")

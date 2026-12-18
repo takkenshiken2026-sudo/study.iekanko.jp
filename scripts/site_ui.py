@@ -80,6 +80,7 @@ GUIDE_ICON = {
     "koudou": ("group", "orange"), "undou": ("ball", "blue"), "seisaku": ("pencil", "pink"), "kobetsu": ("bubble", "teal"),
     "mensetsu": ("pair", "purple"), "jiki": ("calendar", "orange"), "junbi": ("book", "green"), "tsukirei": ("star", "pink"),
     "kyoushitsu": ("school", "blue"), "kokuritsu": ("school", "teal"), "shutsugan": ("pencil", "orange"), "katachi": ("search", "purple"),
+    "mioboe": ("shadow", "blue"), "unpitsu": ("ruler", "green"), "shibou": ("school", "orange"), "toujitsu": ("clock", "purple"),
 }
 
 
