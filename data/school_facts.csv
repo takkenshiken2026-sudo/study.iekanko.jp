@@ -3602,6 +3602,8 @@ B127310000025,events,5,校外学習,,official,公式サイト,https://www.josei.
 B127310000025,events,6,芸術鑑賞会,,official,公式サイト,https://www.josei.ed.jp/html-e/event.html,行事名のみ（語彙照合）,中,2026-12-11
 B127310000025,exam_age,,なし,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/joseigakuen/examination/,,中,2026-12-11
 B127310000025,exam_behavior,,有,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/joseigakuen/examination/,人やモノとの関わりを観るテスト,中,2026-12-11
+B127310000025,exam_date,1,2026-10-01,,公式,学校の公式資料（募集要項）,https://www.josei.ed.jp/html-e/information.html,一次 2026-10-01／二次 2027-01-23,中,2026-12-17
+B127310000025,exam_date,2,2027-01-23,,公式,学校の公式資料（募集要項）,https://www.josei.ed.jp/html-e/information.html,一次 2026-10-01／二次 2027-01-23,中,2026-12-17
 B127310000025,exam_exercise,,有,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/joseigakuen/examination/,人やモノとの関わりを観るテスト,中,2026-12-11
 B127310000025,exam_individual,,無,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/joseigakuen/examination/,面接 有 親子,中,2026-12-11
 B127310000025,exam_interview,,有,,公式,学校の公式資料・お受験じょうほう,https://www.josei.ed.jp/html-e/information.html,親子面接,高,2026-12-11
@@ -3827,7 +3829,10 @@ B127310000132,events,5,書き初め,,official,公式サイト,https://www.assump
 B127310000132,events,6,クリスマス礼拝,,official,公式サイト,https://www.assumption.ed.jp/primary/schoollife/schedule/,行事名のみ（語彙照合）,中,2026-12-11
 B127310000132,events,7,校外学習,,official,公式サイト,https://www.assumption.ed.jp/primary/schoollife/schedule/,行事名のみ（語彙照合）,中,2026-12-11
 B127310000132,events,8,ハロウィン,,official,公式サイト,https://www.assumption.ed.jp/primary/admission/event/,行事名のみ（語彙照合）,中,2026-12-11
-B127310000132,exam_date,1,2027-01-30,,公式,学校の公式資料（募集要項）,https://www.assumption.ed.jp/primary/admission/guideline,最終日程 2027/1/30,中,2026-12-07
+B127310000132,exam_date,1,2026-09-05,,公式,学校の公式資料（募集要項）,https://www.assumption.ed.jp/primary/admission/guideline,A日程 2026-09-05・09-06／B日程 09-26／C日程 2027-01-30,中,2026-12-17
+B127310000132,exam_date,2,2026-09-06,,公式,学校の公式資料（募集要項）,https://www.assumption.ed.jp/primary/admission/guideline,A日程 2026-09-05・09-06／B日程 09-26／C日程 2027-01-30,中,2026-12-17
+B127310000132,exam_date,3,2026-09-26,,公式,学校の公式資料（募集要項）,https://www.assumption.ed.jp/primary/admission/guideline,A日程 2026-09-05・09-06／B日程 09-26／C日程 2027-01-30,中,2026-12-17
+B127310000132,exam_date,4,2027-01-30,,公式,学校の公式資料（募集要項）,https://www.assumption.ed.jp/primary/admission/guideline,A日程 2026-09-05・09-06／B日程 09-26／C日程 2027-01-30,中,2026-12-17
 B127310000132,exam_interview,,有,,公式,学校の公式資料・お受験じょうほう,https://www.assumption.ed.jp/primary/admission/guideline,保護者同伴,高,2026-12-11
 B127310000132,exam_paper,,有,,民間,お受験じょうほう（関西版）,https://www.ojuken.jp/kansai/school/assumptionkokusai/examination/,行動観察,中,2026-12-11
 B127310000132,location,0,"34.836955,135.479163",,公的データ,国土数値情報（学校）,https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2021.html,住所検索の結果との距離 24m,高,2026-12-11
