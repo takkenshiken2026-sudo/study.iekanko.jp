@@ -853,6 +853,24 @@ def pick_box(top):
     return ('<section class="pickbox noprint" id="pick"><h2 class="ih2">' + icons.icon("play") + '問題を選ぶ</h2>' + note + top + '</section>')
 
 
+def guide_toc(main, path):
+    """長いガイドの目次（2026-12-19 ユーザーの指示「どんどん見やすく」）。見出し（h2）が4つ以上あるとき、最初の見出しの前に置く。
+    対策ガイドのトップ（6ステップの図などがある）には置かない"""
+    heads = re.findall(r"<h2>(.*?)</h2>", main)
+    if path == "/shogaku/taisaku/" or len(heads) < 4:
+        return main
+    k = [0]
+
+    def h2(mt):
+        k[0] += 1
+        return f'<h2 id="s{k[0]}">{mt.group(1)}</h2>'
+    main = re.sub(r"<h2>(.*?)</h2>", h2, main)
+    toc = ('<nav class="stoc" aria-label="このページの内容"><p>このページの内容</p><ul>'
+           + "".join(f'<li><a href="#s{i + 1}">{re.sub(r"<[^>]+>", "", t)}</a></li>' for i, t in enumerate(heads)) + '</ul></nav>')
+    i = main.find('<h2 id="s1">')
+    return main[:i] + toc + main[i:]
+
+
 def guide(name, path, crumbs, hooks, top=None):
     """top：ページの上（はじめの説明のすぐ下）に置く「問題を選ぶ」（2026-12-18 ユーザーの指示「問題までの遷移がややこしい」）"""
     m = read_md(name)
@@ -867,6 +885,7 @@ def guide(name, path, crumbs, hooks, top=None):
     if top:
         i = main.find("<h2")
         main = (main[:i] + pick_box(top) + main[i:]) if i >= 0 else pick_box(top) + main
+    main = guide_toc(main, path)
     body = f'<h1>{esc(m["heading"])}</h1>' + main + roadmap.nav(path, roadmap.public) + sources_html(m["sources"])
     body += '<p class="small">練習問題・お話・チェック表は、まなびナビが独自に作成したものです（過去の入試問題や市販の問題集の転載ではありません）。'
     body += '分野の分け方や家庭での練習方法は一般的な考え方で、合否を約束するものではありません。</p>'

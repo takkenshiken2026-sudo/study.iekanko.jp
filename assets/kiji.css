@@ -91,3 +91,6 @@
 .kfilter button{font:inherit;font-size:.88rem;font-weight:700;padding:8px 14px;border:0;border-radius:999px;background:#f1efe8;color:#4a463e;cursor:pointer;min-height:38px}
 .kfilter button[aria-pressed=true]{background:var(--main,#157a4c);color:#fff}
 .krows li[hidden]{display:none}
+/* 表の見出し（県名など）が1文字ずつ縦に折れないように（2026-12-19） */
+.kiji table.list thead th{white-space:nowrap}
+.kiji td.nw{white-space:nowrap}

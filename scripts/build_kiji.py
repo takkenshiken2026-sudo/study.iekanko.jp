@@ -817,6 +817,8 @@ def article(name, m, others):
     path = f"/shogaku/kiji/{name}/"
     dates = (f'公開 {ymd(m["published"])}・' if m.get("published") else "") + f'更新 {ymd(m["updated"])}'
     html = T.md(short_paras(m["body"]), HOOKS.get(name, {}))
+    # 表の短いセル（「63校」など）は折り返さない（スマホで「63／校」と2行に割れないように。2026-12-19）
+    html = re.sub(r"<td>([^<]{1,6})</td>", r'<td class="nw">\1</td>', html)
     # 見出し（h2）に番号の id をつけ、目次を作る。最初の h2 より前はリード文
     heads = []
 

@@ -438,9 +438,7 @@ nav.stoc a:hover{background:#e8e4d8}
 .schoolpage table.facts tr{padding:9px 12px}
 .schoolpage table.facts th{padding:0 0 3px;font-size:.8rem;color:var(--muted);font-weight:700}
 .schoolpage table.facts td{padding:0;font-size:.93rem;line-height:1.7}
-nav.stoc ul{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}
-nav.stoc ul::-webkit-scrollbar{display:none}
-nav.stoc li{flex:none}
+nav.stoc a{padding:6px 11px;font-size:.82rem}
 }
 @media (max-width:600px){
 table.list.res tr{display:grid;grid-template-columns:repeat(4,1fr);column-gap:8px;padding:10px 12px}
