@@ -64,6 +64,7 @@ def practice_pages(age, label, mod, crumbs, base="/youji", rng_text=None, robots
         body = (f'<h1 class="seth1">{icons.set_icon(age, slug)}<span>{label}の「{esc(name)}」</span></h1><p class="lead">{esc(desc)}　全{len(ps)}問。問題文は保護者の方が読み上げてください。{esc(getattr(mod, "LEAD", ""))}</p>'
                 + bt.start_html(path, len(ps)) + bt.PRINT_NOTE + f'<div class="drill" data-age="{age}">' + "".join(bt.problem_html(i + 1, p) for i, p in enumerate(ps)) + "</div>" + bt.answers_html([p["answer"] for p in ps])
                 + (f'<section class="setnote noprint"><h2>おうちの方へ</h2>' + "".join(f"<p>{esc(t)}</p>" for t in mod.NOTES[slug]) + '</section>' if getattr(mod, "NOTES", None) else "")
+                + bt.next_html(nxt)
                 + f'<p class="noprint"><a href="{base}/{age}/">{label}のページに戻る</a></p>')
         rt = getattr(mod, "SUBJECT", {}).get(slug, rng_text)  # 小学生は教科（算数・国語）を出す
         # 「年中 かず プリント 無料」のような検索に合わせる（2026-12-13 SEO）
@@ -115,7 +116,7 @@ def guide(name, path, crumbs, hooks, age=None, picker=None):
     m = bt.read_md(name, DATA)
     if not m["sources"]:
         raise SystemExit(f"{name}.md に出典がありません")
-    body = picker_page_body(m, hooks, age, picker) + bt.sources_html(m["sources"]) + NOTE
+    body = picker_page_body(m, hooks, age, picker) + icons.age_nav(age) + bt.sources_html(m["sources"]) + NOTE
     write(path, bt.page(m["title"] + "｜まなびナビ", m["description"], path, body, crumbs, robots=ROBOTS))
 
 

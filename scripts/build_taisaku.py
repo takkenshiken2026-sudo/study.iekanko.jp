@@ -294,6 +294,11 @@ def renshu_next(area, lv):
     return (f"/shogaku/taisaku/{a2}/renshu-1/1.html", f"{dict(AREAS)[a2]}の練習問題（{LEVELS[1]}）")
 
 
+def next_html(nxt):
+    """一覧のページの下の「次はこれ」（2026-12-19。年齢別のセットと同じ）"""
+    return f'<p class="nextset noprint"><a href="{nxt[0]}"><small>次はこれ</small><b>{esc(nxt[1])}</b></a></p>' if nxt else ""
+
+
 def renshu_pages(area, label, mod, crumbs):
     links = []
     for lv in (1, 2, 3):
@@ -310,7 +315,7 @@ def renshu_pages(area, label, mod, crumbs):
         body = (f'<h1>{label}の練習問題（{LEVELS[lv]}）</h1>'
                 f'<p class="lead">{esc(types)}　全{len(ps)}問。問題文は保護者の方が読み上げてください。</p>' + start_html(path, len(ps)) + PRINT_NOTE +
                 '<div class="drill" data-age="taisaku">' + "".join(problem_html(i + 1, p) for i, p in enumerate(ps)) + "</div>" + answers_html([p["answer"] for p in ps]) +
-                f'<p class="noprint"><a href="/shogaku/taisaku/{area}/">{label}のガイドに戻る</a></p>')
+                next_html(renshu_next(area, lv)) + f'<p class="noprint"><a href="/shogaku/taisaku/{area}/">{label}のガイドに戻る</a></p>')
         write(path, page(f"小学校受験 {label}の練習問題（{LEVELS[lv]}）無料プリント{len(ps)}問｜答えつき｜まなびナビ",
                          f"小学校受験のペーパー対策、{label}の無料プリント{len(ps)}問（{LEVELS[lv]}：{types}）。A4で印刷でき、答えつき。画面でも解けます。まなびナビの自作問題。",
                          path, body, crumbs + [(f"練習問題（{LEVELS[lv]}）", path)]))

@@ -235,6 +235,28 @@ def age_rows(groups):
     return '<div class="agepick">' + "".join(out) + "</div>"
 
 
+# 年齢の順（年齢・学年のページの下の「前の年齢・次の年齢」に使う。2026-12-19）
+AGE_SEQ = [("1sai", "1歳", "/youji/1sai/"), ("2sai", "2歳", "/youji/2sai/"), ("nensho", "3歳（年少）", "/youji/nensho/"),
+           ("nenchu", "4歳（年中）", "/youji/nenchu/"), ("nencho", "5歳（年長）", "/youji/nencho/"), ("6sai", "6歳（入学まえ）", "/youji/6sai/"),
+           ("1nen", "小学1年生", "/shogakusei/1nen/")]
+
+
+def age_nav(age):
+    """年齢・学年のページの下：ひとつ下（やさしめ）・ひとつ上（むずかしめ）の年齢へ"""
+    keys = [a for a, _, _ in AGE_SEQ]
+    if age not in keys:
+        return ""
+    i = keys.index(age)
+    out = []
+    if i > 0:
+        _, lab, u = AGE_SEQ[i - 1]
+        out.append(f'<a class="prev" href="{u}"><small>‹ やさしめ</small><b>{esc(lab)}</b></a>')
+    if i + 1 < len(AGE_SEQ):
+        _, lab, u = AGE_SEQ[i + 1]
+        out.append(f'<a class="next" href="{u}"><small>むずかしめ ›</small><b>{esc(lab)}</b></a>')
+    return '<nav class="agenav" aria-label="ほかの年齢">' + "".join(out) + '</nav>'
+
+
 # 年齢タブの下に出す小さな字（3歳から上は呼び名をそえる）
 AGE_SUB = {"1sai": "", "2sai": "", "nensho": "年少", "nenchu": "年中", "nencho": "年長", "6sai": "入学まえ", "1nen": "小学生"}
 

@@ -51,6 +51,8 @@ def build():
   <section class="home-sec">
     <h2 class="ih2 exam">{icons.icon("school")}小学校・中学校受験情報</h2>
     <p class="small">全国の国立・私立・公立中高一貫校などの受験情報を、出典つきで整理しています。中学校受験は準備中です。</p>
+    <form class="qsearch" action="/shogaku/sagasu/" method="get" role="search"><label for="qs">小学校を学校名・駅名で探す</label>
+    <div><input id="qs" name="q" type="search" placeholder="例：慶應、吉祥寺" enterkeyhint="search"><button type="submit">{icons.icon("search")}探す</button></div></form>
     {exam}
   </section>"""
     html = f"""<!doctype html>

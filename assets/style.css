@@ -480,3 +480,14 @@ table.list.bai td:nth-child(6){grid-column:2;grid-row:2;text-align:right;font-si
 }
 ul.linkrows.prows .pbtns a::after{display:none}
 @media (min-width:860px){ul.linkrows.prows{grid-template-columns:1fr}ul.linkrows.prows li{flex-wrap:nowrap}}
+
+/* 年齢ページの下の「やさしめ・むずかしめ」と、セットの下の「次はこれ」（2026-12-19） */
+nav.agenav{display:flex;gap:10px;margin:28px 0 10px}
+nav.agenav a{flex:1;display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:14px;background:#f1efe8;color:var(--ink);text-decoration:none}
+nav.agenav a:hover{background:#e8e4d8}
+nav.agenav a.next{text-align:right;margin-left:auto}
+nav.agenav small{font-size:.78rem;color:var(--muted)}
+nav.agenav b{font-size:1.02rem}
+p.nextset a{display:inline-flex;flex-direction:column;gap:2px;padding:12px 20px;border-radius:14px;background:var(--main);color:#fff;text-decoration:none}
+p.nextset small{font-size:.78rem;opacity:.85}
+p.nextset b::after{content:" ›"}

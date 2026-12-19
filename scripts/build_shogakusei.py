@@ -38,7 +38,7 @@ def guide(name, path, crumbs, hooks, age=None, picker=None):
     m = bt.read_md(name, DATA)
     if not m["sources"]:
         raise SystemExit(f"{name}.md に出典がありません")
-    body = by.picker_page_body(m, hooks, age, picker) + bt.sources_html(m["sources"]) + NOTE
+    body = by.picker_page_body(m, hooks, age, picker) + by.icons.age_nav(age) + bt.sources_html(m["sources"]) + NOTE
     write(path, bt.page(m["title"] + "｜まなびナビ", m["description"], path, body, crumbs, robots=ROBOTS))
 
 
