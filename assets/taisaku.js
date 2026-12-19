@@ -65,14 +65,32 @@
   const tidy = t => READ_FIX.reduce((s, [a, b]) => s.replace(a, b), t).replace(/\s+/g, ' ').replace(GAP, '$1')
     .replace(/([、。！？])\s*、+/g, '$1').replace(/、\s*([。！？])/g, '$1').replace(/^[、\s]+/, '').replace(/、\s*$/, '。').trim();
   const resetBtn = () => { if (speakingBtn) { if (!speakingBtn.classList.contains('ico')) speakingBtn.textContent = speakingBtn.dataset.label; speakingBtn.classList.remove('on'); speakingBtn = null; } };
-  const stopSpeak = () => { speakId++; if (canSpeak) speechSynthesis.cancel(); resetBtn(); };
-  // 文ごとに区切って読む（長い文が途中で止まる端末があるため。区切りで少し間があく）
-  const speak = (text, btn, rate) => {
-    if (!canSpeak) return;
-    stopSpeak();
-    const id = speakId;
-    const parts = tidy(text).split(/(?<=[。！？])/).map(s => s.trim()).filter(Boolean);
-    if (btn) { if (!btn.classList.contains('ico')) { btn.dataset.label = btn.dataset.label || btn.textContent; btn.textContent = 'とめる'; } btn.classList.add('on'); speakingBtn = btn; }
+  // 前もって作った音声（さくら徳次郎の声。scripts/build_voice.py で作る）。整えた文のハッシュがファイル名
+  //   v.json に載っている文は音声ファイルを流し、載っていない文や再生できないときは端末の声で読む
+  //   vkey()・tidy() は build_voice.py と同じにしておくこと（ずれると音声が鳴らず端末の声になる）
+  const VDIR = '/assets/voice/';
+  let VOICES = null;
+  fetch(VDIR + 'v.json').then(r => (r.ok ? r.json() : null)).then(j => { if (j && j.k) VOICES = new Set(j.k); }).catch(() => {});
+  const fnv = (t, x) => { for (let i = 0; i < t.length; i++) x = Math.imul(x ^ t.charCodeAt(i), 16777619) >>> 0; return x; };
+  const vkey = t => fnv(t, 2166136261).toString(16).padStart(8, '0') + fnv(t, 0x6c62272e).toString(16).padStart(8, '0');
+  // 音声は1つの audio 要素を使い回す（iPhone などは、いちど画面をさわって鳴らした要素なら、あとから自動で鳴らせる）
+  const AU = typeof Audio !== 'undefined' ? new Audio() : null;
+  if (AU) {
+    AU.preload = 'auto';
+    const unlock = () => {
+      ['touchend', 'click'].forEach(e => document.removeEventListener(e, unlock, true));
+      if (AU.src) return;
+      AU.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+      const p = AU.play(); if (p && p.catch) p.catch(() => {});
+    };
+    ['touchend', 'click'].forEach(e => document.addEventListener(e, unlock, true));
+  }
+  const hasSpeech = () => canSpeak || !!AU;
+  const stopSpeak = () => { speakId++; if (canSpeak) speechSynthesis.cancel(); if (AU) { AU.onended = AU.onerror = null; AU.pause(); } resetBtn(); };
+  // 端末の声：文ごとに区切って読む（長い文が途中で止まる端末があるため。区切りで少し間があく）
+  const speakDevice = (t, id, rate) => {
+    if (!canSpeak) { resetBtn(); return; }
+    const parts = t.split(/(?<=[。！？])/).map(s => s.trim()).filter(Boolean);
     parts.forEach((p, i) => {
       const u = new SpeechSynthesisUtterance(p);
       u.lang = (voice && voice.lang) || 'ja-JP'; u.rate = rate || CFG.rate; u.pitch = CFG.pitch; u.volume = 1;
@@ -80,6 +98,21 @@
       if (i === parts.length - 1) u.onend = u.onerror = () => { if (id === speakId) resetBtn(); };
       speechSynthesis.speak(u);
     });
+  };
+  const speak = (text, btn, rate) => {
+    const t = tidy(text), k = vkey(t);
+    const file = AU && VOICES && VOICES.has(k);
+    if (!file && !canSpeak) return;
+    stopSpeak();
+    const id = speakId;
+    if (btn) { if (!btn.classList.contains('ico')) { btn.dataset.label = btn.dataset.label || btn.textContent; btn.textContent = 'とめる'; } btn.classList.add('on'); speakingBtn = btn; }
+    if (!file) { speakDevice(t, id, rate); return; }
+    const fail = () => { if (id === speakId) { AU.onended = AU.onerror = null; speakDevice(t, id, rate); } };
+    AU.onended = () => { if (id === speakId) resetBtn(); };
+    AU.onerror = fail;
+    AU.src = VDIR + k + '.mp3';
+    const p = AU.play();
+    if (p && p.catch) p.catch(e => { if (e && e.name === 'NotAllowedError') { if (id === speakId) resetBtn(); } else fail(); });
   };
   const toggleSpeak = (text, btn, rate) => (speakingBtn === btn ? stopSpeak() : speak(text, btn, rate));
   const readText = q => { const y = q.querySelector('.yomiage').cloneNode(true); y.querySelectorAll('span, button').forEach(e => e.remove()); return y.textContent; };
@@ -373,7 +406,7 @@
   if (RMODE) drill.dataset.age = RR.age;
   setAge(drill);
   root.querySelectorAll('button.print').forEach(b => b.addEventListener('click', () => window.print()));
-  if (!canSpeak) root.querySelectorAll('button.speak, button.speak-story').forEach(b => b.remove());
+  if (!hasSpeech()) root.querySelectorAll('button.speak, button.speak-story').forEach(b => b.remove());
 
   // ---- 問題 ----
   const qs = [...root.querySelectorAll('.q[data-kind]')];
@@ -684,8 +717,8 @@
       show(); opts.appendChild(b); return b;
     };
     toggle('効果音', SND, true);
-    const autoOn = () => canSpeak && store.get('manabi-autoread', CFG.young);
-    if (canSpeak) toggle('開いたら読み上げ', 'manabi-autoread', CFG.young);
+    const autoOn = () => hasSpeech() && store.get('manabi-autoread', CFG.young);
+    if (hasSpeech()) toggle('開いたら読み上げ', 'manabi-autoread', CFG.young);
     // おうちの方の設定は、子どもがさわる問題の画面からはずして、下の「保護者の方へ」のあとに置く
     opts.prepend(h('span', 'optl', 'おうちの方の設定'));
     const kai = root.querySelector('details.kaisetsu');
