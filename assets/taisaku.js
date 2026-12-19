@@ -683,9 +683,9 @@
       b.addEventListener('click', () => { store.set(key, !store.get(key, def)); show(); });
       show(); opts.appendChild(b); return b;
     };
-    toggle('こうかおん', SND, true);
+    toggle('効果音', SND, true);
     const autoOn = () => canSpeak && store.get('manabi-autoread', CFG.young);
-    if (canSpeak) toggle('ひらいたら よむ', 'manabi-autoread', CFG.young);
+    if (canSpeak) toggle('開いたら読み上げ', 'manabi-autoread', CFG.young);
     // おうちの方の設定は、子どもがさわる問題の画面からはずして、下の「保護者の方へ」のあとに置く
     opts.prepend(h('span', 'optl', 'おうちの方の設定'));
     const kai = root.querySelector('details.kaisetsu');
@@ -736,7 +736,7 @@
       let msg = k >= N ? 'ぜんぶ できたね！' : `${N}もんのうち、${k}もん できたね`;
       const again = h('a', 'again', 'もういちど さいしょから');
       again.href = SET.replace(/\.html$/, '/1.html'); again.dataset.pj = ''; again.dataset.reset = '';
-      const back = h('a', 'back', 'いちらんに もどる'); back.href = SET;
+      const back = h('a', 'back', '一覧に戻る'); back.href = SET;
       if (CHECK) {
         msg = 'ちからだめし おしまい！ よく がんばったね';
         back.textContent = 'ちからだめしの トップへ'; back.href = '/chikara/';
@@ -771,7 +771,7 @@
     const n = (prog[p] || []).length;
     if (n) a.after(h('span', 'prog', `★${n}もん せいかい`));
   });
-  // もんだいを えらぶ・年齢のボタン：せいかいした数を★で出す
+  // 問題を選ぶ・年齢のボタン：せいかいした数を★で出す
   root.querySelectorAll('a[data-hub]').forEach(a => {
     const n = (prog[a.dataset.hub] || []).length;
     if (!n) return;
@@ -783,7 +783,7 @@
   root.querySelectorAll('button.show-ans').forEach(b => b.addEventListener('click', () => {
     const a = document.querySelector('.answers');
     a.classList.toggle('open');
-    b.textContent = a.classList.contains('open') ? 'こたえを かくす' : 'こたえを ぜんぶ見る（保護者の方へ）';
+    b.textContent = a.classList.contains('open') ? '答えを隠す' : '答えをすべて見る（保護者の方へ）';
   }));
   root.querySelectorAll('button.speak-story').forEach(b => b.addEventListener('click', () => toggleSpeak(document.querySelector('.story-text').textContent, b, .9)));
   root.querySelectorAll('button.hide-story').forEach(b => b.addEventListener('click', () => {
@@ -956,10 +956,10 @@
     const a = h('a', 'resume');
     if (k < L.total) {
       a.href = L.set.replace(/\.html$/, `/${k + 1}.html`);
-      a.append(h('small', '', 'つづきから'), h('b', '', L.name), h('span', '', `${k + 1}もんめから（${solved.size} / ${L.total}もん できた）`));
+      a.append(h('small', '', '続きから'), h('b', '', L.name), h('span', '', `${k + 1}問目から（${solved.size} / ${L.total}問できた）`));
     } else if (L.next) {
       a.href = L.next;
-      a.append(h('small', '', 'つぎは これ'), h('b', '', L.nextName), h('span', '', `「${L.name}」は ぜんぶ できました`));
+      a.append(h('small', '', '次はこれ'), h('b', '', L.nextName), h('span', '', `「${L.name}」は全部できました`));
     } else return;
     box.before(a);
   })();

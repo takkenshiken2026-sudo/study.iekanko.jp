@@ -84,3 +84,10 @@
   .ktoc{padding:14px 16px 10px}
 }
 @media print{.ktoc,.kmore,.krows{display:none}}
+
+/* 記事一覧の分類ボタン（2026-12-19） */
+.kfilter{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.kfilter[hidden]{display:none}
+.kfilter button{font:inherit;font-size:.88rem;font-weight:700;padding:8px 14px;border:0;border-radius:999px;background:#f1efe8;color:#4a463e;cursor:pointer;min-height:38px}
+.kfilter button[aria-pressed=true]{background:var(--main,#157a4c);color:#fff}
+.krows li[hidden]{display:none}

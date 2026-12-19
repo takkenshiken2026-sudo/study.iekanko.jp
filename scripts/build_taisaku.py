@@ -183,12 +183,12 @@ def nobr(t):
 
 
 def answers_html(items):
-    return ('<p class="noprint"><button type="button" class="show-ans">こたえを ぜんぶ見る（保護者の方へ）</button></p>'
-            '<section class="answers"><h2>こたえ</h2><ol>' + "".join(f"<li>{esc(a)}</li>" for a in items) + "</ol></section>")
+    return ('<p class="noprint"><button type="button" class="show-ans">答えをすべて見る（保護者の方へ）</button></p>'
+            '<section class="answers"><h2>答え</h2><ol>' + "".join(f"<li>{esc(a)}</li>" for a in items) + "</ol></section>")
 
 
-PRINT_NOTE = ('<p class="noprint small pnote">画面で解くときは、絵や四角をタップして○をつけ、「こたえあわせ」をおします。'
-              '「よみあげ」をおすと、問題文を音声で読み上げます（端末の読み上げ機能を使います）。</p>'
+PRINT_NOTE = ('<p class="noprint small pnote">画面で解くときは、絵や四角をタップして○をつけ、「こたえあわせ」を押します。'
+              'スピーカーの絵のボタンを押すと、問題文を音声で読み上げます（端末の読み上げ機能を使います）。</p>'
               '<p class="noprint printrow"><button type="button" class="print">' + icons.icon("print") + 'このページを印刷する</button>'
               '<span>印刷するとA4の紙に分かれ、答えは別の紙になります。</span></p>')
 
@@ -197,8 +197,8 @@ def start_html(hub, n):
     """一覧のページの上：「1もんずつ とく」と、問題をえらぶ番号"""
     base = hub[:-5]
     nums = "".join(f'<a href="{base}/{k}.html">{k}</a>' for k in range(1, n + 1))
-    return (f'<div class="startbox noprint"><a class="start" href="{base}/1.html">{icons.icon("play")}1もんめから はじめる</a>'
-            f'<p class="pick"><span class="small">もんだいを えらぶ</span>{nums}</p></div>')
+    return (f'<div class="startbox noprint"><a class="start" href="{base}/1.html">{icons.icon("play")}1問目から始める</a>'
+            f'<p class="pick"><span class="small">問題を選ぶ</span>{nums}</p></div>')
 
 
 def short(t, n=60):
@@ -225,7 +225,7 @@ def problem_pages(hub, ps, age, crumbs, h1, title, desc, back, robots=None, pre=
         dots = "".join(f'<a data-pj href="{base}/{k}.html"' + (' class="cur" aria-current="page"' if k == n else "") + f' aria-label="{k}もんめ" tabindex="-1"></a>'
                        for k in range(1, total + 1))
         # 上のバーは .drill の外（下の「こたえと考え方」を読むあいだも上に残る）。下の「つぎへ」は .drill の中（問題の下までで止まる）
-        body = (f'<div class="qtop noprint"><a class="quit" href="{hub}" aria-label="やめる（一覧にもどる）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></a>'
+        body = (f'<div class="qtop noprint"><a class="quit" href="{hub}" aria-label="やめる（一覧に戻る）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></a>'
                 f'<div class="bar" aria-label="すすみぐあい">{dots}</div><span class="count">{n}<small> / {total}</small></span></div>'
                 f'<div class="drill single" data-age="{age}" data-set="{hub}" data-n="{n}" data-total="{total}" data-type="{esc(p['type'])}"{attrs}>'
                 f'<h1 class="qh1">{esc(h1(n, p))}</h1>' + (pre(n, p) if pre else "")
@@ -233,7 +233,7 @@ def problem_pages(hub, ps, age, crumbs, h1, title, desc, back, robots=None, pre=
                 f'<nav class="focusnav noprint" aria-label="もんだいの移動">{prev}{nxt}</nav>'
                 '<div class="donebox noprint" hidden></div></div>'
                 # 保護者の方へ：はじめは閉じたアコーディオン（子どもが答えを先に見ないように）
-                '<details class="kaisetsu"><summary><h2>こたえと考え方（保護者の方へ）</h2></summary><div class="kbody">'
+                '<details class="kaisetsu"><summary><h2>答えと考え方（保護者の方へ）</h2></summary><div class="kbody">'
                 f'<p class="ans">こたえ：{esc(p["answer"])}</p>'
                 + (f'<p class="kangae"><b>考え方</b>{esc(p["explain"])}</p>' if p.get("explain") else "")
                 + f'<p>{esc(tips.tip(p["type"], p))}</p></div></details>'
@@ -261,27 +261,27 @@ def review_pages():
 AREAS = (("kazu", "数量"), ("zukei", "図形"), ("joshiki", "常識"), ("gengo", "言語"), ("suiri", "推理"), ("ichi", "位置・観察"))
 
 
-# 「もんだいを えらぶ」の段階の色と、分野・段階ごとの1問目（対策ガイドのトップの「すぐに練習する」に使う。2026-12-18）
+# 「問題を選ぶ」の段階の色と、分野・段階ごとの1問目（対策ガイドのトップの「すぐに練習する」に使う。2026-12-18）
 LV_COLOR = {1: "green", 2: "orange", 3: "red"}
 FIRST = {}  # (分野, 段階) → (1問目のURL, 一覧のURL or None)
-PICK_NOTE = ('<p class="small picknote">行を押すと、1もんめから すぐに始まります。右の「いちらん」は、全部の問題を並べたページ（印刷・答えつき）です。</p>')
+PICK_NOTE = ('<p class="small picknote">行を押すと、1問目からすぐに始まります。右の「一覧」は、全部の問題を並べたページ（印刷・答えつき）です。</p>')
 
 
 def story_rows(key, label, items, unit, lst_label):
-    """お話の記憶・見る記憶：items = [(段階, id, 題名, 質問の数, 一覧のURL)]。段階ごとの行（下の一覧用）と、段階の代表の行（上の「もんだいを えらぶ」用）を作る"""
+    """お話の記憶・見る記憶：items = [(段階, id, 題名, 質問の数, 一覧のURL)]。段階ごとの行（下の一覧用）と、段階の代表の行（上の「問題を選ぶ」用）を作る"""
     ic = icons.GUIDE_ICON[key][0]
     groups, top = [], []
     for lv in (1, 2, 3):
         its = [x for x in items if x[0] == lv]
         if not its:
             continue
-        rows = [dict(ic=(ic, LV_COLOR[lv]), name=f"「{t}」", desc=f"しつもん{q}もん", n="", start=f"{hub[:-5]}/1.html", hub=hub,
+        rows = [dict(ic=(ic, LV_COLOR[lv]), name=f"「{t}」", desc=f"質問{q}問", n="", start=f"{hub[:-5]}/1.html", hub=hub,
                      lst=hub, lst_label=lst_label, lst_title=f"{lst_label}（印刷・答えつき）") for _, _, t, q, hub in its]
         groups.append(f'<h3>{LEVELS[lv]}（{len(its)}{unit}）</h3>' + icons.pick_list(rows))
         _, _, t, q, hub = its[0]
         FIRST[(key, lv)] = (f"{hub[:-5]}/1.html", hub)
-        top.append(dict(ic=(ic, LV_COLOR[lv]), name=f"{LEVELS[lv]}（{len(its)}{unit}）", desc=f"1つめの「{t}」から始まります",
-                        n="", start=f"{hub[:-5]}/1.html", hub=hub, lst="#renshu-list", lst_label="ぜんぶ", lst_title=f"{LEVELS[lv]}の{label}をぜんぶ見る"))
+        top.append(dict(ic=(ic, LV_COLOR[lv]), name=f"{LEVELS[lv]}（{len(its)}{unit}）", desc=f"1つ目の「{t}」から始まります",
+                        n="", start=f"{hub[:-5]}/1.html", hub=hub, lst="#renshu-list", lst_label="すべて", lst_title=f"{LEVELS[lv]}の{label}をぜんぶ見る"))
     return "".join(groups), icons.pick_list(top)
 
 
@@ -310,7 +310,7 @@ def renshu_pages(area, label, mod, crumbs):
         body = (f'<h1>{label}の練習問題（{LEVELS[lv]}）</h1>'
                 f'<p class="lead">{esc(types)}　全{len(ps)}問。問題文は保護者の方が読み上げてください。</p>' + start_html(path, len(ps)) + PRINT_NOTE +
                 '<div class="drill" data-age="taisaku">' + "".join(problem_html(i + 1, p) for i, p in enumerate(ps)) + "</div>" + answers_html([p["answer"] for p in ps]) +
-                f'<p class="noprint"><a href="/shogaku/taisaku/{area}/">{label}のガイドにもどる</a></p>')
+                f'<p class="noprint"><a href="/shogaku/taisaku/{area}/">{label}のガイドに戻る</a></p>')
         write(path, page(f"小学校受験 {label}の練習問題（{LEVELS[lv]}）無料プリント{len(ps)}問｜答えつき｜まなびナビ",
                          f"小学校受験のペーパー対策、{label}の無料プリント{len(ps)}問（{LEVELS[lv]}：{types}）。A4で印刷でき、答えつき。画面でも解けます。まなびナビの自作問題。",
                          path, body, crumbs + [(f"練習問題（{LEVELS[lv]}）", path)]))
@@ -319,10 +319,10 @@ def renshu_pages(area, label, mod, crumbs):
                       h1=lambda n, p, lv=lv: f"{label}の練習問題（{LEVELS[lv]}）もんだい{n}「{p['type']}」",
                       title=lambda n, p, lv=lv: f"{label}の練習問題（{LEVELS[lv]}）もんだい{n}「{p['type']}」｜小学校受験の対策｜まなびナビ",
                       desc=lambda n, p, lv=lv: f"{short(p['read'])} 小学校受験の{label}の練習問題（{LEVELS[lv]}）の{n}問目。画面で解けて、こたえと考え方つき（自作問題）。",
-                      back=f"{label}の練習問題（{LEVELS[lv]}）全{len(ps)}問の一覧・印刷にもどる", nxt=renshu_next(area, lv))
+                      back=f"{label}の練習問題（{LEVELS[lv]}）全{len(ps)}問の一覧・印刷に戻る", nxt=renshu_next(area, lv))
         start = f"{path[:-5]}/1.html"
         FIRST[(area, lv)] = (start, path)
-        links.append(dict(ic=(icons.GUIDE_ICON[area][0], LV_COLOR[lv]), name=f"{LEVELS[lv]}（{len(ps)}もん）", desc=types, n="",
+        links.append(dict(ic=(icons.GUIDE_ICON[area][0], LV_COLOR[lv]), name=f"{LEVELS[lv]}（{len(ps)}問）", desc=types, n="",
                           start=start, hub=path, lst=path, lst_title=f"全{len(ps)}問の一覧（印刷・答えつき）"))
     return icons.pick_list(links)
 
@@ -354,7 +354,7 @@ def ohanashi_pages(crumbs):
                  '<button type="button" class="hide-story">お話をかくして、しつもんへ</button></p></section>')
         body = (f'<h1>お話の記憶「{esc(s["title"])}」（{LEVELS[s["level"]]}）</h1>' + start_html(path, len(ps)) + PRINT_NOTE + story +
                 f'<div class="sheet drill" data-age="hanashi"><h2>しつもん</h2>{"".join(qs)}</div>' + answers_html(ans) +
-                '<p class="noprint"><a href="/shogaku/taisaku/ohanashi/">お話の記憶のガイドにもどる</a></p>')
+                '<p class="noprint"><a href="/shogaku/taisaku/ohanashi/">お話の記憶のガイドに戻る</a></p>')
         write(path, page(f"お話の記憶「{s['title']}」（{LEVELS[s['level']]}）｜小学校受験の対策｜まなびナビ",
                          f"小学校受験のお話の記憶の練習。自作のお話「{s['title']}」と質問{len(s['questions'])}問（印刷用・答えつき）。",
                          path, body, crumbs + [(s["title"], path)]))
@@ -364,7 +364,7 @@ def ohanashi_pages(crumbs):
                       h1=lambda n, p, s=s: f"お話の記憶「{s['title']}」しつもん{n}",
                       title=lambda n, p, s=s: f"お話の記憶「{s['title']}」しつもん{n}（{LEVELS[s['level']]}）｜小学校受験の対策｜まなびナビ",
                       desc=lambda n, p, s=s: f"{short(p['read'])} 自作のお話「{s['title']}」の{n}問目。画面で答えられて、こたえと考え方つき。",
-                      back=f"「{s['title']}」（お話と全{len(ps)}問・印刷）にもどる",
+                      back=f"「{s['title']}」（お話と全{len(ps)}問・印刷）に戻る",
                       pre=lambda n, p, story=story, again=again: story if n == 1 else again)
         links.append((s["level"], s["id"], s["title"], len(s["questions"]), path))
     # 段階ごとにまとめて並べる（URLの番号は、前からあるお話のURLを変えないために、作った順のまま）
@@ -386,7 +386,7 @@ def mioboe_pages(crumbs):
         lv = LEVELS[s["level"]]
         body = (f'<h1>見る記憶「{esc(s["title"])}」</h1>' + start_html(path, len(ps)) + PRINT_NOTE + pic +
                 f'<div class="sheet drill" data-age="hanashi"><h2>しつもん</h2>{qs}</div>' + answers_html([p["answer"] for p in ps]) +
-                '<p class="noprint"><a href="/shogaku/taisaku/mioboe/">見る記憶のガイドにもどる</a></p>')
+                '<p class="noprint"><a href="/shogaku/taisaku/mioboe/">見る記憶のガイドに戻る</a></p>')
         write(path, page(f"見る記憶の練習「{s['title']}」｜小学校受験の対策｜まなびナビ",
                          f"小学校受験の見る記憶（{lv}）の練習。自作の絵を見て覚え、かくしてから質問{len(ps)}問に答えます（印刷用・答えつき・画面でも解けます）。",
                          path, body, crumbs + [(s["title"], path)]))
@@ -396,7 +396,7 @@ def mioboe_pages(crumbs):
                       h1=lambda n, p, s=s: f"見る記憶「{s['title']}」しつもん{n}",
                       title=lambda n, p, s=s: f"見る記憶「{s['title']}」しつもん{n}｜小学校受験の対策｜まなびナビ",
                       desc=lambda n, p, s=s: f"{short(p['read'])} 見る記憶の練習「{s['title']}」の{n}問目。画面で答えられて、こたえと考え方つき。",
-                      back=f"「{s['title']}」（絵と全{len(ps)}問・印刷）にもどる",
+                      back=f"「{s['title']}」（絵と全{len(ps)}問・印刷）に戻る",
                       pre=lambda n, p, pic=pic, again=again: pic if n == 1 else again)
         links.append((s["level"], s["id"], s["title"], len(ps), path))
     return story_rows("mioboe", "見る記憶", links, "まい", "絵・印刷")
@@ -414,7 +414,7 @@ def unpitsu_pages(crumbs):
                 '<span>A4の紙1まいに印刷されます。画面で解く問題ではありません。</span></p>'
                 f'<div class="sheet unpitsu-sheet">{rows}</div>'
                 '<p class="noprint small">赤い点から始めます。「みち」は、2本の線のあいだを、線にさわらないように通ります。</p>'
-                '<p class="noprint"><a href="/shogaku/taisaku/unpitsu/">運筆のガイドにもどる</a></p>')
+                '<p class="noprint"><a href="/shogaku/taisaku/unpitsu/">運筆のガイドに戻る</a></p>')
         write(path, page(f"運筆シート（{lv}）無料プリント｜小学校受験の線をなぞる練習｜まなびナビ",
                          f"小学校受験の運筆の練習用シート（{lv}）。{sh['title']}の線が6本。A4で印刷して鉛筆でなぞります。まなびナビの自作。",
                          path, body, crumbs + [(f"シート（{lv}）", path)]))
@@ -812,7 +812,7 @@ def sugu():
         rows.append(f'<li><a class="sg-name" href="/shogaku/taisaku/{key}/"><span class="sic sm c-{color}">{icons.icon(ic)}</span>{esc(label)}</a>'
                     f'<span class="sg-lv">{btns}</span></li>')
     return ('<ul class="sugu">' + "".join(rows) + '</ul>'
-            '<p class="small">ボタンを押すと、その段階の1もんめがすぐに開きます（運筆は印刷用のシート）。分野の名前を押すと、その分野のガイドが開きます。</p>')
+            '<p class="small">ボタンを押すと、その段階の1問目がすぐに開きます（運筆は印刷用のシート）。分野の名前を押すと、その分野のガイドが開きます。</p>')
 
 
 # ---------- 出力 ----------
@@ -844,17 +844,17 @@ def quick_nav(body):
 
 
 def pick_box(top):
-    if "いちらん" in top:
+    if ">一覧<" in top:
         note = PICK_NOTE
-    elif "ぜんぶ" in top:
-        note = '<p class="small picknote">行を押すと、1つめから すぐに始まります。右の「ぜんぶ」を押すと、このページの下にある一覧へ移ります。</p>'
+    elif ">すべて<" in top:
+        note = '<p class="small picknote">行を押すと、1つ目からすぐに始まります。右の「すべて」を押すと、このページの下にある一覧へ移ります。</p>'
     else:
         note = '<p class="small picknote">行を押すと、印刷用のシートが開きます。</p>'
-    return ('<section class="pickbox noprint" id="pick"><h2 class="ih2">' + icons.icon("play") + 'もんだいを えらぶ</h2>' + note + top + '</section>')
+    return ('<section class="pickbox noprint" id="pick"><h2 class="ih2">' + icons.icon("play") + '問題を選ぶ</h2>' + note + top + '</section>')
 
 
 def guide(name, path, crumbs, hooks, top=None):
-    """top：ページの上（はじめの説明のすぐ下）に置く「もんだいを えらぶ」（2026-12-18 ユーザーの指示「問題までの遷移がややこしい」）"""
+    """top：ページの上（はじめの説明のすぐ下）に置く「問題を選ぶ」（2026-12-18 ユーザーの指示「問題までの遷移がややこしい」）"""
     m = read_md(name)
     if "renshu" in hooks:
         r = hooks["renshu"]

@@ -808,7 +808,7 @@ def kiji_rows(items, cls="krows"):
         t = thumb(n)
         img = (f'<img src="{t}" alt="" width="1200" height="630" loading="lazy">' if t else
                f'<span class="knoimg" style="background:#fff"></span>')
-        lis += (f'<li><a href="/shogaku/kiji/{n}/"><span class="kimg">{img}</span><span class="ktx">{cat_chip(m)}'
+        lis += (f'<li data-cat="{esc(m.get("cat", ""))}"><a href="/shogaku/kiji/{n}/"><span class="kimg">{img}</span><span class="ktx">{cat_chip(m)}'
                 f'<b>{esc(m["heading"])}</b><small>{esc(m["description"])}</small></span></a></li>')
     return f'<ul class="{cls}">{lis}</ul>'
 
@@ -856,10 +856,28 @@ def _newest(items):
     return sorted(items, key=lambda x: (x[1].get("published") or x[1]["updated"], x[0]), reverse=True)
 
 
+def kfilter(pub):
+    """記事一覧の上の「分類で絞り込む」ボタン（2026-12-19 ユーザーの指示「UIが使いにくいところを直す」。記事が増えて1列が長くなったため）。
+    JS が動くときだけ出す（JS が無いときは全部の記事がそのまま並ぶ）"""
+    cats = {}
+    for _, m in pub:
+        if m.get("cat"):
+            cats[m["cat"]] = cats.get(m["cat"], 0) + 1
+    if len(cats) < 2:
+        return ""
+    btn = lambda c, label, on: f'<button type="button" data-c="{esc(c)}" aria-pressed="{"true" if on else "false"}">{esc(label)}</button>'
+    return ('<div class="kfilter" role="group" aria-label="分類で絞り込む" hidden>' + btn("", f"すべて（{len(pub)}）", True)
+            + "".join(btn(c, f"{c}（{n}）", False) for c, n in sorted(cats.items(), key=lambda x: -x[1])) + '</div>'
+            '<script>(function(){var f=document.querySelector(".kfilter");if(!f)return;f.hidden=false;'
+            'f.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var c=b.dataset.c;'
+            'f.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});'
+            'document.querySelectorAll(".krows li").forEach(function(li){li.hidden=!!c&&li.dataset.cat!==c})})})();</script>')
+
+
 def index(items):
     pub = _newest([(n, m) for n, m in items if m["public"]])
     body = ('<div class="kiji kindex"><h1>小学校受験の記事</h1><p>学校の募集要項など公式の情報をもとに、小学校受験の日程・しくみ・準備をまとめた記事です。</p>'
-            + (kiji_rows(pub) if pub else '<p>記事は準備中です。</p>') + "</div>")
+            + kfilter(pub) + (kiji_rows(pub) if pub else '<p>記事は準備中です。</p>') + "</div>")
     T.write("/shogaku/kiji/", T.page("小学校受験の記事｜まなびナビ", "小学校受験の日程・しくみ・準備を、学校の公式情報をもとにまとめた記事の一覧です。",
                                      "/shogaku/kiji/", body, TOP, robots="index,follow" if pub else "noindex,follow", head=HEAD))
 

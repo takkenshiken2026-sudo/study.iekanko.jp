@@ -150,7 +150,7 @@ h2.ih2.exam{color:#c2410c}
 .chips a:hover{background:#e8e4d8}
 .chips a .prog{margin-left:2px;font-size:.78rem}
 @media (max-width:600px){.chips{margin-left:0}.chips a{font-size:.9rem}}
-/* もんだいを えらぶ（年齢・学年のページ） */
+/* 問題を選ぶ（年齢・学年のページ） */
 h2.pickh2{display:flex;align-items:center;gap:8px;color:var(--main)}
 h2.pickh2 svg.ic{width:24px;height:24px}
 ul.setpick{list-style:none;margin:10px 0 30px;padding:0;display:grid;gap:6px}
@@ -365,3 +365,55 @@ ul.linkrows.prows li{display:flex;align-items:center;gap:8px}
 ul.linkrows.prows li>a:first-child{flex:1}
 ul.linkrows a.prn{flex:none;padding:8px 12px;border-radius:999px;background:#f1efe8;font-size:.82rem;font-weight:700;color:#5c574d;white-space:nowrap}
 ul.linkrows.plain a{padding:12px 6px}
+
+/* 条件で探す：「比べる」を押しやすく、選んだら下のボタンで比べる表へ（2026-12-19 ユーザーの指示「UIが使いにくいところを直す」） */
+form.search label.sortl{margin-left:auto}
+label.cmpchk{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1);color:#0f5c39;font-size:.82rem;font-weight:700;cursor:pointer;white-space:nowrap;min-height:34px}
+label.cmpchk input{width:17px;height:17px;margin:0;accent-color:var(--main)}
+label.cmpchk:has(input:checked){background:var(--main);color:#fff}
+table.list.find td.cc{width:6.5em}
+a.cmpbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;background:var(--main);color:#fff;font-weight:800;text-decoration:none;padding:12px 22px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.22);white-space:nowrap}
+a.cmpbar[hidden]{display:none}
+table.cmp button.rm{font:inherit;font-size:.75rem;font-weight:700;border:0;border-radius:999px;padding:3px 10px;background:#ece8df;color:#5c574d;cursor:pointer}
+@media (max-width:600px){
+form.search{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+form.search label{min-width:0}form.search select,form.search input[type=search]{min-width:0;width:100%;padding:.5em .4em}
+form.search label:has(input[type=search]),form.search label.sortl{grid-column:1/-1;margin-left:0}
+table.list.find tr{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;row-gap:1px;padding:10px 12px}
+table.list.find td{padding:0;font-size:.86rem}
+table.list.find td:nth-child(2){grid-column:1/-1;grid-row:1;font-size:1rem;padding-bottom:4px}
+table.list.find td:nth-child(7){grid-column:1/-1}
+table.list.find td.cc{grid-column:1/-1;order:9;width:auto;text-align:left;padding-top:6px}
+}
+
+/* 小学校受験トップ：探し方の入口と、押しやすい都道府県のボタン（2026-12-19） */
+form.qsearch{margin:18px 0 14px}
+form.qsearch label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}
+form.qsearch div{display:flex;gap:8px}
+form.qsearch input{flex:1;min-width:0;font:inherit;font-size:1rem;padding:.6em .8em;border:1px solid #cfcabd;border-radius:10px;background:#fff}
+form.qsearch button{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:800;padding:0 18px;border:0;border-radius:10px;background:var(--main);color:#fff;cursor:pointer}
+ul.tools{list-style:none;padding:0;margin:0 0 26px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+ul.tools a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#f3f1ea;color:var(--ink);text-decoration:none;min-height:56px;box-sizing:border-box}
+ul.tools a:hover{background:#ebe7dc}
+ul.tools b{display:block;font-size:.95rem;line-height:1.35}
+ul.tools small{display:block;font-size:.75rem;color:var(--muted);line-height:1.35}
+ul.tools .sic.sm{width:36px;height:36px;border-radius:11px}
+h3.regh{font-size:1rem;margin:18px 0 8px;color:#5c574d}
+ul.pref-list{gap:8px}
+ul.pref-list a{display:inline-flex;align-items:baseline;gap:4px;padding:8px 14px;border-radius:999px;background:#eef5f0;color:#0f5c39;font-weight:700;text-decoration:none}
+ul.pref-list a:hover{background:#e0eee5}
+ul.pref-list a .count{font-weight:400}
+@media (max-width:600px){
+ul.tools{grid-template-columns:1fr 1fr}
+ul.tools a{padding:9px 10px;gap:8px}
+ul.tools b{font-size:.86rem}
+ul.tools small{font-size:.7rem}
+ul.tools .sic.sm{width:30px;height:30px}
+ul.pref-list{display:grid;grid-template-columns:repeat(3,1fr)}
+ul.pref-list a{display:flex;justify-content:center;padding:9px 4px;font-size:.92rem}
+}
+
+/* ちからだめし：A・B・C を押しやすい大きさに（2026-12-19） */
+ul.ctests .abc{align-items:center;gap:6px}
+ul.ctests .abl{font-size:.72rem;color:var(--muted);margin-right:2px}
+ul.ctests a.pat{width:40px;height:40px;font-size:.95rem;background:#e6f4ec;box-shadow:0 2px 0 #c5e3d1}

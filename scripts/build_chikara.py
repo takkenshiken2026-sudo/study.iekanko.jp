@@ -210,7 +210,7 @@ def test_pages(age, label, rng, base, uses, k, pat):
             f'<p class="lead">{esc(flow)}、全{len(ps)}問。問題文は保護者の方が読み上げてください。'
             'おわると、6段階のステップ、むずかしさの段階・ちから（かず・かたち・ことば など）ごとのグラフ、分野ごとの「できた問題」と練習するページが出ます。</p>'
             f'<p class="pats noprint"><span>パターン</span>{pats}<small>問題がちがいます。くりかえし ためせます</small></p>'
-            + f'<p class="rndrow noprint">{random_btn(age, "ランダムに 出題して はじめる")}<small>押すたびに、問題がかわります（このパターンの問題は下の「1もんめから はじめる」から）</small></p>'
+            + f'<p class="rndrow noprint">{random_btn(age, "ランダムに出題して始める")}<small>押すたびに、問題がかわります（このパターンの問題は下の「1問目から始める」から）</small></p>'
             + bt.start_html(path, len(ps)) + bt.PRINT_NOTE
             + f'<div class="drill" data-age="{age}"{attrs}>' + "".join(bt.problem_html(n + 1, p) for n, p in enumerate(ps)) + "</div>"
             + bt.answers_html([p["answer"] for p in ps])
@@ -223,7 +223,7 @@ def test_pages(age, label, rng, base, uses, k, pat):
             f'<h3>この年齢の分野と、練習するページ</h3><ul class="careas">{rows}</ul>'
             '<p>本物の知能検査（IQテスト）について知りたいとき、発達のことで相談したいときは、'
             '<a href="/chikara/chinou-kensa.html">知能検査（IQテスト）とは</a>をごらんください。</p></section>'
-            '<p class="noprint"><a href="/chikara/">ちからだめしの年齢をえらぶページにもどる</a></p>')
+            '<p class="noprint"><a href="/chikara/">ちからだめしの年齢をえらぶページに戻る</a></p>')
     nar = len(names.split("、"))  # タイトルが長くなりすぎないよう、分野が多いときは数だけ
     tname = f"（{names}）" if len(names) <= 22 else f"（{nar}分野）"
     write(path, bt.page(f"{label}の ちからだめし {pl}{tname}｜まなびナビ",
@@ -234,7 +234,7 @@ def test_pages(age, label, rng, base, uses, k, pat):
                      h1=lambda n, p: f"{label}の ちからだめし{PATS[pat]} もんだい{n}「{p['type']}」",
                      title=lambda n, p: f"{label}の ちからだめし{pl} もんだい{n}「{p['type']}」（{rng}）｜まなびナビ",
                      desc=lambda n, p: f"{bt.short(p['read'])} {label}（{rng}）向け ちからだめし{pl}の{n}問目。画面で解けて、こたえつき。",
-                     back=f"{label}の ちからだめし{pl}（全{len(ps)}問の一覧・印刷）にもどる", robots=ROBOTS, attrs=attrs)
+                     back=f"{label}の ちからだめし{pl}（全{len(ps)}問の一覧・印刷）に戻る", robots=ROBOTS, attrs=attrs)
     WRITTEN.extend(bt.WRITTEN[before:])
     del bt.WRITTEN[before:]  # 対策ガイドの数に入れない
     return len(ps), path, levels, meta, qmeta
@@ -297,12 +297,12 @@ def tests_html(items):
     """年齢ごとの ちからだめし。A・B・C のボタンで、そのパターンの1問目から始まる。年齢の名前は一覧・印刷のページへ"""
     rows = []
     for age, label, ns in items:
-        btns = "".join(f'<a class="pat" href="{x[1][:-5]}/1.html" data-start data-hub="{x[1]}" aria-label="{esc(label)} パターン{PATS[q]}（{x[0]}もん）をはじめる">{PATS[q]}</a>'
+        btns = "".join(f'<a class="pat" href="{x[1][:-5]}/1.html" data-start data-hub="{x[1]}" aria-label="{esc(label)} パターン{PATS[q]}（{x[0]}問）を始める">{PATS[q]}</a>'
                        for q, x in enumerate(ns))
-        rows.append(f'<li>{icons.age_badge(age)}<span class="st"><b><a href="{ns[0][1]}">{esc(label)}</a></b><small>{ns[0][0]}もん</small></span>'
-                    f'<span class="pbtns">{random_btn(age, "ランダム")}<span class="abc">{btns}</span></span></li>')
+        rows.append(f'<li>{icons.age_badge(age)}<span class="st"><b><a href="{ns[0][1]}">{esc(label)}</a></b><small>{ns[0][0]}問</small></span>'
+                    f'<span class="pbtns">{random_btn(age, "ランダム")}<span class="abc"><span class="abl">パターン</span>{btns}</span></span></li>')
     return (f'<ul class="ctests">{"".join(rows)}</ul>'
-            '<p class="small">「ランダム」は、押すたびに その年齢の問題の中から えらんで出題します。A・B・C は問題が決まったパターンで、印刷もできます（年齢の名前から一覧のページへ）。</p>')
+            '<p class="small">「ランダム」は、押すたびにその年齢の問題の中から選んで出題します。「パターン」のA・B・Cは問題が決まっていて、何度でも同じ問題で練習できます。印刷するときは年齢の名前を押すと一覧のページが開きます。</p>')
 
 
 def write_db():

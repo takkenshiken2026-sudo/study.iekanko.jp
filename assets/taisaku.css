@@ -435,7 +435,7 @@ svg.fig.big g.opt rect.frame{vector-effect:non-scaling-stroke;stroke-width:2.5}
 @media print{.unpitsu-sheet{padding:0}.up-row{margin:0 0 2mm}.up-row svg{height:31mm;width:auto;max-width:100%;margin:0 auto}.mioboe-pic .story-text svg.fig{max-width:none;width:120mm;max-height:120mm!important;height:auto}}
 
 /* ---- 練習の入り口とボタン（2026-12-18 ユーザーの指示「問題までの遷移がややこしい・ボタンが簡素で見にくい」） ---- */
-/* 分野ガイドの上の「もんだいを えらぶ」 */
+/* 分野ガイドの上の「問題を選ぶ」 */
 .pickbox{background:#f1f7f3;border-radius:14px;padding:14px 14px 4px;margin:18px 0 28px}
 .pickbox h2.ih2{margin:0 0 4px;color:var(--main)}
 .pickbox .picknote{margin:0 0 6px;color:var(--muted)}

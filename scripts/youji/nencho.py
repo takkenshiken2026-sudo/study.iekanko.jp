@@ -330,11 +330,11 @@ def _sets():
         return lambda: uniq_problems(random.Random(seed), plan)
     # 1セット20問の中に、ちがう形の問題を7〜8種類。やさしい順に並べる（2026-12-13）
     return [
-        ("hiragana", "ひらがな", "絵の名前を読む・はじめの字・おわりの字・ぬけている字・にている字・字さがし・なん文字・字をならべかえ",
+        ("hiragana", "ひらがな", "絵の名前を読む・はじめの字・終わりの字・抜けている字・似ている字・字探し・何文字・字を並べかえ",
          make("nencho-hiragana2", [_read] * 3 + [_head_char] * 3 + [_tail_char] * 3 + [_niteru_moji] * 3 + [_missing] * 3 + [_moji_sagashi] * 2 + [_moji_kazu] * 1 + [_narabekae] * 2)),
-        ("tokei", "とけい", "なんじ・なんじはん・○じ／○じはんの とけいをえらぶ・せいかつの じかん・1じかん あと・じかんの じゅんばん",
+        ("tokei", "とけい", "何時・何時半・○時／○時半の時計を選ぶ・生活の時間・1時間あと・時間の順番",
          make("nencho-tokei2", [_nanji] * 4 + [_dono] * 3 + [_han] * 3 + [_han_dono] * 3 + [_seikatsu_ji] * 3 + [_ichijikan] * 2 + [_hayai] * 2)),
-        ("suuji", "すうじ", "すうじと同じ数・かぞえてすうじ・つぎ／まえの かず・いちばん おおきい すうじ・すうじのならび・2つずつ・おなじに するには・あといくつで10",
+        ("suuji", "すうじ", "数字と同じ数・数えて数字・次／前の数・いちばん大きい数字・数字の並び・2つずつ・同じにするには・あといくつで10",
          make("nencho-suuji2", [_num_to_dots] * 3 + [_dots_to_num] * 3 + [_tsugi] * 3 + [_ookii_suuji] * 3 + [_num_seq] * 2 + [_tobi] * 2 + [_onaji_ni] * 2 + [_ato10] * 2)),
     ]
 

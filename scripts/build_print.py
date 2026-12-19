@@ -139,10 +139,10 @@ def build():
     body = ('<h1>無料プリント・ドリル一覧（1歳〜小学1年生・小学校受験）</h1>'
             '<p class="lead">まなびナビの練習問題を、テーマごとにまとめました。すべて自作の問題で、無料で使えます。'
             'A4で印刷でき（答えは別の紙）、スマホ・タブレットの画面でもそのまま解けます。</p>'
-            '<h2>テーマから えらぶ</h2><ul class="linkrows plain">'
+            '<h2>テーマから選ぶ</h2><ul class="linkrows plain">'
             + "".join(f'<li><a href="/print/{s}/"><span class="st"><b>{esc(n)}の無料プリント</b><small>{c}セット</small></span></a></li>'
                       for s, n, _, c in made)
-            + '</ul><h2>年齢から えらぶ</h2><ul class="rel">'
+            + '</ul><h2>年齢から選ぶ</h2><ul class="rel">'
             + "".join(f'<li><a href="/youji/{a}/">{esc(label)}</a></li>' for a, label, _, _ in by.AGES)
             + '<li><a href="/shogakusei/1nen/">小学1年生</a></li></ul>'
             '<p class="small">印刷のしかた：それぞれのセットの「一覧・印刷」ページで「このページを印刷する」をおします。1枚に3〜4問、答えは最後の紙です。</p>')

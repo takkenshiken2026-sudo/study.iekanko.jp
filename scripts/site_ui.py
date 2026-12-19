@@ -3,7 +3,7 @@
 - icon(name)：24×24の線画。色は文字色（currentColor）。名前が "glyph:あ" のときは文字のアイコン
 - set_icon(age, slug)：練習のセットごとのアイコンと色
 - header_nav()：全ページのヘッダーのメニュー
-- set_list(...)：年齢・学年のページの「もんだいを えらぶ」（タップすると1問目からすぐ始まる）
+- set_list(...)：年齢・学年のページの「問題を選ぶ」（タップすると1問目からすぐ始まる）
 - age_rows(...)：年齢をえらぶ（年齢ごとにセットのボタンが並び、そこからすぐ始められる）
 """
 from html import escape as esc
@@ -202,20 +202,20 @@ def set_list(age, sets):
         rows.append(
             f'<li><a class="go" href="{hub[:-5]}/1.html" data-start data-hub="{hub}">{set_icon(age, slug)}'
             f'<span class="st"><b>{esc(name)}</b><small>{esc(desc)}</small></span>'
-            f'<span class="sn">{n}もん</span><span class="play">{icon("play")}</span></a>'
-            f'<a class="lst" href="{hub}" title="全{n}問の一覧（印刷・答えつき）">{icon("list")}<span>いちらん</span></a></li>')
+            f'<span class="sn">{n}問</span><span class="play">{icon("play")}</span></a>'
+            f'<a class="lst" href="{hub}" title="全{n}問の一覧（印刷・答えつき）">{icon("list")}<span>一覧</span></a></li>')
     return '<ul class="setpick" id="sets">' + "".join(rows) + "</ul>"
 
 
 def pick_list(rows, cls=""):
-    """受験対策の「もんだいを えらぶ」（2026-12-18 追加。年齢別の set_list と同じ見た目）。
+    """受験対策の「問題を選ぶ」（2026-12-18 追加。年齢別の set_list と同じ見た目）。
     rows: [dict(ic=(アイコン名, 色), name, desc, n=「20もん」など, start=押したときに開くURL, lst=一覧・印刷のURL（なければ None）, lst_label)]"""
     out = []
     for r in rows:
         name_ic, color = r["ic"]
         start = r["start"]
         data = f' data-start data-hub="{r["hub"]}"' if r.get("hub") else ""
-        lst = (f'<a class="lst" href="{r["lst"]}" title="{esc(r.get("lst_title", "一覧・印刷"))}">{icon(r.get("lst_icon", "list"))}<span>{esc(r.get("lst_label", "いちらん"))}</span></a>'
+        lst = (f'<a class="lst" href="{r["lst"]}" title="{esc(r.get("lst_title", "一覧・印刷"))}">{icon(r.get("lst_icon", "list"))}<span>{esc(r.get("lst_label", "一覧"))}</span></a>'
                if r.get("lst") else "")
         out.append(f'<li><a class="go" href="{start}"{data}><span class="sic c-{color}">{icon(name_ic)}</span>'
                    f'<span class="st"><b>{esc(r["name"])}</b><small>{esc(r["desc"])}</small></span>'
@@ -239,7 +239,7 @@ def age_rows(groups):
 AGE_SUB = {"1sai": "", "2sai": "", "nensho": "年少", "nenchu": "年中", "nencho": "年長", "6sai": "入学まえ", "1nen": "小学生"}
 
 
-def age_picker(groups, lead="なんさい？ えらんでね"):
+def age_picker(groups, lead="お子さんの年齢を選んでください"):
     """トップ・年齢別の学習のトップの「えらぶ」。まず年齢のボタン（タブ）をえらび、その年齢の練習だけを出す。
     groups: [(age, 見出し, 説明, ページのURL, [(slug, 名前, 問題数, 一覧のURL)])]
     JS が動かないときは、全部の年齢がたてに並ぶ（タブはその年齢へのページ内リンク）"""
@@ -252,11 +252,11 @@ def age_picker(groups, lead="なんさい？ えらんでね"):
         for slug, name, n, hub in sets:
             ic, _ = SET_ICON.get((age, slug)) or SET_ICON[slug]
             btns.append(f'<li><a href="{hub[:-5]}/1.html" data-start data-hub="{hub}"><span class="sic sm">{icon(ic)}</span>'
-                        f'<span class="st"><b>{esc(name)}</b><small>{n}もん</small></span><span class="go">{icon("play")}</span></a></li>')
+                        f'<span class="st"><b>{esc(name)}</b><small>{n}問</small></span><span class="go">{icon("play")}</span></a></li>')
         panels.append(f'<section class="apanel c-{color}" id="a-{age}" role="tabpanel" data-age="{age}">'
                       f'<div class="aphead"><h3>{esc(label)}<small>{esc(sub)}</small></h3>'
                       f'<a class="more" href="{url}">くわしく</a></div>'
                       f'<ul class="asets">{"".join(btns)}</ul></section>')
     return (f'<div class="apick"><p class="alead">{esc(lead)}</p>'
-            f'<nav class="atabs" role="tablist" aria-label="年齢をえらぶ">{"".join(tabs)}</nav>'
+            f'<nav class="atabs" role="tablist" aria-label="年齢を選ぶ">{"".join(tabs)}</nav>'
             + "".join(panels) + '</div>')

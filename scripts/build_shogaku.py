@@ -782,7 +782,7 @@ def pref_links(pc, by_pref):
     h += "</ul>"
     if near:
         h += (f'<h2>{esc(reg)}のほかの都道府県</h2><ul class="pref-list">'
-              + "".join(f'<li><a href="/shogaku/{SLUG[c]}/">{esc(PNAME[c])}</a><span class="count">{len(by_pref[c])}校</span></li>' for c in near) + "</ul>")
+              + "".join(f'<li><a href="/shogaku/{SLUG[c]}/">{esc(PNAME[c])}<span class="count">{len(by_pref[c])}校</span></a></li>' for c in near) + "</ul>")
     return h
 
 
@@ -1046,11 +1046,29 @@ def main():
             f"/shogaku/{slug}/", body, pcr))
     body = (f'<h1>全国の小学校受験 学校一覧</h1>'
             f'<p class="lead">入試（考査・抽選など）で入学者を選ぶ全国の国立・私立小学校{len(master)}校の情報を、'
-            '学校の公式の募集要項・公式サイトをもとにまとめています。都道府県を選んでください。</p>')
+            '学校の公式の募集要項・公式サイトをもとにまとめています。</p>')
+    # 探し方の入口をページの上にまとめる（2026-12-19 ユーザーの指示「UIが使いにくいところを直す」。以前は本文の下のほうに文章のリンクだけだった）
+    tools = [("search", "blue", "条件で探す・比べる", "授業料・試験・駅から", "/shogaku/sagasu/"),
+             ("school", "green", "地図から探す", "近くの学校を地図で", "/shogaku/chizu/"),
+             ("calendar", "orange", "併願カレンダー", "試験日を日付順に", "/shogaku/calendar/"),
+             ("star", "purple", "偏差値ランキング", "全国・地域別", "/shogaku/hensachi/"),
+             ("grid", "teal", "学費一覧", "授業料・入学金", "/shogaku/gakuhi/"),
+             ("group", "pink", "倍率一覧", "志願者数・合格者数", "/shogaku/bairitsu/"),
+             ("list", "green", "条件別の一覧", "ペーパーなし など", "/shogaku/joken/"),
+             ("pencil", "orange", "過去問の公開", "公開している学校", "/shogaku/kakomon/")]
+    if TAISAKU_PUBLIC:
+        tools.insert(3, ("book", "red", "受験対策ガイド", "分野別の解説と練習", "/shogaku/taisaku/"))
+    body += ('<form class="qsearch" action="/shogaku/sagasu/" method="get" role="search"><label for="qs">学校名・駅名で探す</label>'
+             '<div><input id="qs" name="q" type="search" placeholder="例：慶應、吉祥寺" enterkeyhint="search">'
+             f'<button type="submit">{icons.icon("search")}探す</button></div></form>'
+             '<ul class="tools">' + "".join(
+                 f'<li><a href="{u}"><span class="sic sm c-{c}">{icons.icon(ic)}</span><span><b>{esc(t)}</b><small>{esc(d)}</small></span></a></li>'
+                 for ic, c, t, d, u in tools) + '</ul>')
+    body += '<h2>都道府県から探す</h2>'
     for rname, a, b in REGIONS:
-        items = [f'<li><a href="/shogaku/{SLUG[c]}/">{esc(PNAME[c])}</a><span class="count">{len(by_pref[c])}校</span></li>'
+        items = [f'<li><a href="/shogaku/{SLUG[c]}/">{esc(PNAME[c])}<span class="count">{len(by_pref[c])}校</span></a></li>'
                  for c, _, _ in PREF if a <= int(c) <= b and c in by_pref]
-        body += f'<h2>{rname}</h2><ul class="pref-list">{"".join(items)}</ul>'
+        body += f'<h3 class="regh">{rname}</h3><ul class="pref-list">{"".join(items)}</ul>'
     body += ('<h2>偏差値について</h2><p>小学校受験の偏差値は公式には公表されていません。公開されている推定値をまとめた'
              '<a href="/shogaku/hensachi/">偏差値ランキング（全国・地域別）</a>をご覧ください。</p>')
     body += ('<h2>条件別の学校一覧</h2><p>ペーパーテストがない・面接がない・国立・女子校・キリスト教系・給食・スクールバスなど、よく調べられる条件ごとの'
@@ -1124,7 +1142,7 @@ def main():
         body += '</tbody></table></div>'
     hs_prefs = hensachi_pref_pages(rk, hdir, top)
     body += ('<h2>都道府県別の偏差値ランキング</h2><ul class="pref-list">' + "".join(
-        f'<li><a href="/shogaku/hensachi/{s}/">{esc(n)}</a><span class="count">{c}校</span></li>' for _, s, n, c in hs_prefs) + '</ul>')
+        f'<li><a href="/shogaku/hensachi/{s}/">{esc(n)}<span class="count">{c}校</span></a></li>' for _, s, n, c in hs_prefs) + '</ul>')
     body += (f'<p class="small">確認日：{esc(next(iter(HS.values()))[0]["retrieved_on"])}。偏差値の載っていない学校（系列中学がない学校など）は掲載していません。</p>')
     open(os.path.join(hdir, "index.html"), "w", encoding="utf-8").write(page(
         "小学校受験 偏差値ランキング（全国・地域別）｜まなびナビ",
@@ -1243,7 +1261,7 @@ def main():
     popts = "".join(f'<option value="{int(c)}-{int(c)}">{esc(n)}</option>' for c, _, n in PREF)
     body = ('<h1>条件で小学校を探す・比べる</h1>'
             f'<p class="lead">全国{len(master)}校から、地域・授業料・試験の内容・駅からの距離などで絞り込めます。'
-            '気になる学校にチェックを入れると、下で並べて比べられます。</p>'
+            '気になる学校の「比べる」を押すと、ページの下で並べて比べられます（4校まで）。</p>'
             '<form id="f" class="search" onsubmit="return false">'
             f'<label>地域<select name="area"><option value="">全国</option><optgroup label="地方">{opts}</optgroup><optgroup label="都道府県">{popts}</optgroup></select></label>'
             '<label>設置<select name="est"><option value="">すべて</option><option>国立</option><option>私立</option><option>公立</option></select></label>'
@@ -1256,6 +1274,8 @@ def main():
             '<label>学校名・駅名<input name="q" type="search" placeholder="例：慶應、吉祥寺"></label>'
             '<label class="chk"><input type="checkbox" name="bus"> スクールバスあり</label>'
             '<label class="chk"><input type="checkbox" name="lunch"> 給食あり</label>'
+            '<label class="sortl">並び順<select name="sort"><option value="p:1">都道府県の順</option><option value="h:-1">偏差値の高い順</option>'
+            '<option value="f:1">授業料の安い順</option><option value="r:-1">倍率の高い順</option><option value="sd:1">駅から近い順</option></select></label>'
             '</form>'
             '<p id="count" class="small" aria-live="polite"></p>'
             '<div class="table-scroll"><table class="list find"><thead><tr><th>比べる</th><th data-sort="n">学校名</th><th data-sort="p">都道府県</th>'

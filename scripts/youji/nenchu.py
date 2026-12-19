@@ -324,15 +324,15 @@ def _sets():
         return lambda: uniq_problems(random.Random(seed), plan)
     # 1セット20問の中に、ちがう形の問題を6〜9種類。やさしい順に並べる（2026-12-13）
     return [
-        ("kazu", "かず", "8までかぞえる・おおい すくない・ひとつずつ組にする・おなじかず・あといくつ・かずの じゅんばん・いくつ おおい・へると いくつ・おなじ かずずつ わける",
+        ("kazu", "かず", "8まで数える・多い／少ない・1つずつ組にする・同じ数・あといくつ・数の順番・いくつ多い・減るといくつ・同じ数ずつ分ける",
          make("nenchu-kazu2", [_count] * 3 + [_more] * 2 + [_pair] * 2 + [_same_num] * 2 + [_ato5] * 2 + [_junban] * 3 + [_ikutsu_ooi] * 2 + [_heru] * 2 + [_wakeru] * 2)),
-        ("katachi", "かたち・ながさ", "かげえ・半分の絵・おなじかたち・かたちをかぞえる・つみきを かぞえる・ながい みじかい・かさなり",
+        ("katachi", "かたち・ながさ", "影絵・半分の絵・同じ形・形を数える・積み木を数える・長い／短い・重なり",
          make("nenchu-katachi2", [_kage] * 3 + [_half] * 3 + [zukei._same] * 3 + [_count_shape] * 3 + [_tsumiki_count] * 3 + [_long] * 3 + [zukei._layer] * 2)),
-        ("kotoba", "ことば", "はじめのおと・おわりのおと・おとのかず・音さがし・なかまはずれ・しりとり・いちばん長い名前",
+        ("kotoba", "ことば", "はじめの音・終わりの音・音の数・音探し・仲間はずれ・しりとり・いちばん長い名前",
          make("nenchu-kotoba2", [_head] * 3 + [_tail] * 3 + [_sounds] * 3 + [gengo._find] * 3 + [_odd] * 3 + [gengo._shiritori] * 3 + [gengo._longest] * 2)),
-        ("ichi", "いち・じゅんばん", "なんばんめ（よこ・たて）・となりにあるもの・どこにいる・みちじゅん・まちがいさがし・おなじ ばしょに しるし",
+        ("ichi", "いち・じゅんばん", "何番目（横・縦）・隣にあるもの・どこにいる・道順・間違い探し・同じ場所に印",
          make("nenchu-ichi2", [_nanbanme5] * 4 + [_ue_nanbanme] * 3 + [_direction] * 3 + [_heya] * 3 + [lambda r: _route(r, 1)] * 2 + [lambda r: _diff(r, 3, 1)] * 2 + [lambda r: _copy(r, 3, 2)] * 3)),
-        ("chishiki", "ちしき", "動物・道具・たべもの・自然・季節・くらべる（おもい・大きい・はやい・ながい）", _chishiki),
+        ("chishiki", "ちしき", "動物・道具・食べ物・自然・季節・比べる（重い・大きい・速い・長い）", _chishiki),
     ]
 
 

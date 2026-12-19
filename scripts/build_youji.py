@@ -64,7 +64,7 @@ def practice_pages(age, label, mod, crumbs, base="/youji", rng_text=None, robots
         body = (f'<h1 class="seth1">{icons.set_icon(age, slug)}<span>{label}の「{esc(name)}」</span></h1><p class="lead">{esc(desc)}　全{len(ps)}問。問題文は保護者の方が読み上げてください。{esc(getattr(mod, "LEAD", ""))}</p>'
                 + bt.start_html(path, len(ps)) + bt.PRINT_NOTE + f'<div class="drill" data-age="{age}">' + "".join(bt.problem_html(i + 1, p) for i, p in enumerate(ps)) + "</div>" + bt.answers_html([p["answer"] for p in ps])
                 + (f'<section class="setnote noprint"><h2>おうちの方へ</h2>' + "".join(f"<p>{esc(t)}</p>" for t in mod.NOTES[slug]) + '</section>' if getattr(mod, "NOTES", None) else "")
-                + f'<p class="noprint"><a href="{base}/{age}/">{label}のページにもどる</a></p>')
+                + f'<p class="noprint"><a href="{base}/{age}/">{label}のページに戻る</a></p>')
         rt = getattr(mod, "SUBJECT", {}).get(slug, rng_text)  # 小学生は教科（算数・国語）を出す
         # 「年中 かず プリント 無料」のような検索に合わせる（2026-12-13 SEO）
         put(path, bt.page(f"{label}の「{name}」無料プリント{len(ps)}問｜印刷・答えつき・画面でも解ける｜まなびナビ",
@@ -75,7 +75,7 @@ def practice_pages(age, label, mod, crumbs, base="/youji", rng_text=None, robots
                          h1=lambda n, p, name=name: f"{label}の「{name}」もんだい{n}「{p['type']}」",
                          title=lambda n, p, name=name, rt=rt: f"{label}の「{name}」もんだい{n}「{p['type']}」（{rt}）｜まなびナビ",
                          desc=lambda n, p, name=name, rt=rt: f"{bt.short(p['read'])} {label}（{rt}）向け「{name}」の{n}問目。画面で解けて、こたえと考え方つき。",
-                         back=f"{name}（全{len(ps)}問の一覧・印刷）にもどる", robots=robots, nxt=nxt)
+                         back=f"{name}（全{len(ps)}問の一覧・印刷）に戻る", robots=robots, nxt=nxt)
         out.extend(bt.WRITTEN[WRITTEN_BEFORE:])
         del bt.WRITTEN[WRITTEN_BEFORE:]  # 対策ガイドの数に入れない
         links.append((slug, name, desc, len(ps), path))
@@ -91,18 +91,18 @@ def taisaku_links():
             f'<tbody>{rows}</tbody></table></div><p class="small">お話を聞いて答える練習は<a href="/shogaku/taisaku/ohanashi/">お話の記憶</a>（18話）にあります。</p>')
 
 
-PICK_NOTE = ('<p class="small">練習問題は、このページの上の「もんだいを えらぶ」から始められます。'
-             '右の「いちらん」から、全問を並べたページ（印刷用・答えつき）を開けます。</p>')
+PICK_NOTE = ('<p class="small">練習問題は、このページの上の「問題を選ぶ」から始められます。'
+             '右の「一覧」から、全問を並べたページ（印刷用・答えつき）を開けます。</p>')
 
 
 def picker_page_body(m, hooks, age=None, picker=None, data=DATA):
-    """見出し＋最初の段落のすぐ下に、もんだいを えらぶボタンを出す（問題まで遠くならないように）"""
+    """見出し＋最初の段落のすぐ下に、問題を選ぶボタンを出す（問題まで遠くならないように）"""
     h1 = f'<h1 class="ageh1">{icons.age_badge(age)}<span>{esc(m["heading"])}</span></h1>' if age else f'<h1>{esc(m["heading"])}</h1>'
     html = bt.md(m["body"], hooks)
     if picker:
         k = html.find("</p>")
         k = k + 4 if k >= 0 else 0
-        html = html[:k] + f'<h2 class="pickh2">{icons.icon("play")}もんだいを えらぶ</h2>' + picker + html[k:]
+        html = html[:k] + f'<h2 class="pickh2">{icons.icon("play")}問題を選ぶ</h2>' + picker + html[k:]
     return h1 + html
 
 

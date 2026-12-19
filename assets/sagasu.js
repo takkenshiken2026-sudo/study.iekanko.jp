@@ -34,6 +34,7 @@
   function render(keep) {
     if (keep !== true) limit = STEP;
     var p = params(), list = D.schools.filter(function (s) { return match(s, p); });
+    if (p.sort) { var so = p.sort.split(':'); sortKey = so[0]; sortDir = +so[1]; }
     list.sort(function (a, b) {
       var x = a[sortKey], y = b[sortKey];
       if (x == null && y == null) return a.p - b.p || (a.n < b.n ? -1 : 1);
@@ -46,14 +47,20 @@
     moreBtn.textContent = 'もっと見る（のこり ' + rest + '校）';
     res.innerHTML = list.slice(0, limit).map(function (s) {
       var i = D.schools.indexOf(s);
-      return '<tr><td><input type="checkbox" data-i="' + i + '"' + (sel.indexOf(i) >= 0 ? ' checked' : '') + ' aria-label="' + esc(s.n) + 'を比べる"></td>' +
+      return '<tr><td class="cc"><label class="cmpchk"><input type="checkbox" data-i="' + i + '"' + (sel.indexOf(i) >= 0 ? ' checked' : '') + ' aria-label="' + esc(s.n) + 'を比べる"><span>比べる</span></label></td>' +
         '<td><a href="' + s.u + '">' + esc(s.n) + '</a> <span class="small">' + esc(s.e) + '</span></td>' +
         '<td data-label="都道府県">' + esc(D.pref[s.p]) + '</td><td data-label="偏差値目安">' + (s.h == null ? '—' : s.h) + '</td>' +
         '<td data-label="授業料（年額）">' + yen(s.f) + '</td><td data-label="倍率">' + (s.r == null ? '—' : s.r.toFixed(1) + '倍') + '</td>' +
         '<td data-label="最寄り駅">' + (s.st ? esc(s.st) + '駅 <span class="small">' + dist(s.sd) + '</span>' : '—') + '</td></tr>';
     }).join('');
   }
+  // 選んだ学校があるあいだ、画面の下に「比べる」へのボタンを出す（比べる表が見えているときは出さない）
+  var bar = document.createElement('a'); bar.className = 'cmpbar'; bar.href = '#cmp-h'; bar.hidden = true; document.body.appendChild(bar);
+  var cmpSeen = false;
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { cmpSeen = es[0].isIntersecting; showBar(); }).observe(document.getElementById('cmp-h').parentNode.querySelector('#cmp'));
+  function showBar() { bar.hidden = !sel.length || cmpSeen; bar.textContent = '選んだ ' + sel.length + '校を比べる ↓'; }
   function renderCmp() {
+    showBar();
     if (!sel.length) { cmp.innerHTML = ''; note.hidden = false; return; }
     note.hidden = true;
     var S = sel.map(function (i) { return D.schools[i]; });
@@ -85,7 +92,12 @@
   });
   document.querySelectorAll('th[data-sort]').forEach(function (th) {
     th.tabIndex = 0; th.title = 'クリックで並べ替え';
-    var go = function () { var k = th.getAttribute('data-sort'); sortDir = sortKey === k ? -sortDir : (k === 'h' || k === 'r' ? -1 : 1); sortKey = k; render(); };
+    var go = function () {
+      var k = th.getAttribute('data-sort'); sortDir = sortKey === k ? -sortDir : (k === 'h' || k === 'r' ? -1 : 1); sortKey = k;
+      var o = f.elements.sort.querySelector('option[value="' + k + ':' + sortDir + '"]');
+      if (o) f.elements.sort.value = o.value; else { var x = f.elements.sort.querySelector('option.tmp') || document.createElement('option'); x.className = 'tmp'; x.value = k + ':' + sortDir; x.textContent = th.textContent + (sortDir > 0 ? 'の順' : 'の逆順'); f.elements.sort.appendChild(x); f.elements.sort.value = x.value; }
+      render();
+    };
     th.addEventListener('click', go); th.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
   });
   f.addEventListener('input', render); f.addEventListener('change', render);
