@@ -564,7 +564,7 @@ def pastexam_html(pq):
     if pq["pastexam_url"]:
         h += f'<li>公式の資料：<a href="{esc(pq["pastexam_url"])}" rel="nofollow noopener" target="_blank">{esc(short(pq["pastexam_url"], 70))}</a></li>'
     if pq["pastexam_page"]:
-        h += f'<li>案内ページ：<a href="{esc(pq["pastexam_page"])}" rel="nofollow noopener" target="_blank">{esc(short(pq["pastexam_page"], 70))}</a></li>'
+        h += f'<li>案内ページ：<a href="{esc(pq["pastexam_page"])}" rel="nofollow noopener" target="_blank">{esc(short_url(pq["pastexam_page"]))}</a></li>'
     h += f'</ul><p class="small">問題の内容は当サイトには転載していません。公式サイトでご覧ください（確認日：{esc(pq["checked_on"])}）。</p>'
     return h
 
@@ -632,6 +632,24 @@ NEW_NAME = {
 }
 
 
+TOC_ITEMS = [("gaiyo", "入試の概要"), ("shiken", "試験の内容"), ("gakuhi", "学費"), ("kekka", "倍率"), ("hensachi", "偏差値"),
+             ("seikatsu", "学校生活"), ("kakomon", "過去問"), ("kihon", "基本情報"), ("basho", "場所・最寄り駅")]
+
+
+def short_url(u):
+    """出典などのURLを短く見せる（長いURLがスマホで何行にもなって読みにくいため）：ドメイン＋最後の部分"""
+    m_ = re.match(r"https?://([^/]+)(/.*)?$", u.strip())
+    if not m_:
+        return short(u, 40)
+    dom, path = m_[1].removeprefix("www."), (m_[2] or "").rstrip("/")
+    if not path:
+        return dom
+    last = path.rsplit("/", 1)[-1]
+    if "drive.google.com" in dom or len(last) > 28 or not last:
+        return dom + "/…"
+    return dom + ("/…/" if path.count("/") > 1 else "/") + last
+
+
 def school_page(m, e, img, crumbs, pq=None):
     name = m["name"]
     y = year_of(e)
@@ -652,14 +670,22 @@ def school_page(m, e, img, crumbs, pq=None):
     st = (e or {}).get("research_status", "未調査")
     if st in STATUS_NOTE:
         body += f'<p class="status-note">{esc(STATUS_NOTE[st])}</p>'
-    body += '<h2>基本情報</h2><table class="facts"><tbody>'
-    body += f'<tr><th>設置</th><td>{esc(est)}</td></tr>'
-    body += f'<tr><th>所在地</th><td>{esc(m["address"])}</td></tr>'
+    # 公式サイト・入試案内へのボタンと、このページの目次（2026-12-19 ユーザーの指示「学校ページも見やすく」）
+    offi = [(t, u) for t, u in (("公式サイト", (e or {}).get("official_url")), ("入試案内（公式）", (e or {}).get("admission_url"))) if u]
+    if len(offi) == 2 and offi[0][1].rstrip("/") == offi[1][1].rstrip("/"):
+        offi = offi[:1]
+    if offi:
+        body += '<p class="sclinks">' + "".join(
+            f'<a href="{esc(u)}" rel="nofollow noopener" target="_blank">{esc(t)}<span aria-hidden="true">↗</span></a>' for t, u in offi) + '</p>'
+    body += "<!--TOC-->"
+    basic = '<h2 id="kihon">基本情報</h2><table class="facts"><tbody>'
+    basic += f'<tr><th>設置</th><td>{esc(est)}</td></tr>'
+    basic += f'<tr><th>所在地</th><td>{esc(m["address"])}</td></tr>'
     if e and e.get("official_url"):
-        body += f'<tr><th>公式サイト</th><td><a href="{esc(e["official_url"])}" rel="nofollow noopener" target="_blank">{esc(e["official_url"])}</a></td></tr>'
-    body += basics_rows(m["school_code"])
-    body += "</tbody></table>"
-    body += place_html(m, MASTER)
+        basic += f'<tr><th>公式サイト</th><td><a href="{esc(e["official_url"])}" rel="nofollow noopener" target="_blank">{esc(short_url(e["official_url"]))}</a></td></tr>'
+    basic += basics_rows(m["school_code"])
+    basic += "</tbody></table>"
+    basic += place_html(m, MASTER)
     rows = [(lab, clean(k, (e or {}).get(k, ""))) for k, lab in FIELDS]
     rows = [(lab, v) for lab, v in rows if v]
     if rows:
@@ -674,6 +700,7 @@ def school_page(m, e, img, crumbs, pq=None):
     body += profile_html(m["school_code"])
     if (e or {}).get("research_status") != "募集停止":
         body += pastexam_html(pq)
+    body += basic
     src = []
     if e and e.get("admission_url"):
         src.append(("入試案内ページ", e["admission_url"]))
@@ -694,7 +721,7 @@ def school_page(m, e, img, crumbs, pq=None):
     body += '<h2>出典・確認日</h2>'
     if src:
         body += "<ul class='sources'>" + "".join(
-            f'<li>{esc(t)}：<a href="{esc(u)}" rel="nofollow noopener" target="_blank">{esc(short(u, 70))}</a></li>' for t, u in src) + "</ul>"
+            f'<li>{esc(t)}：<a href="{esc(u)}" rel="nofollow noopener" target="_blank">{esc(short_url(u))}</a></li>' for t, u in src) + "</ul>"
     if e and e.get("checked_on"):
         body += f'<p class="small">確認日：{esc(e["checked_on"])}</p>'
     body += ('<p class="small">日程や条件は変わることがあります。出願の前に、必ず学校の最新の募集要項を確認してください。'
@@ -714,6 +741,12 @@ def school_page(m, e, img, crumbs, pq=None):
                  ('<h3>試験で行うこと</h3>', '<h3 id="shiken">試験で行うこと（考査の内容）</h3>')):
         body = body.replace(a, b, 1)
     body = re.sub(r'<h2>([^<]*入試の概要)</h2>', lambda mm: f'<h2 id="gaiyo">{esc(name)}の{mm[1]}</h2>', body, count=1)
+    body = body.replace("<h2>学校生活・教育の特色</h2>", '<h2 id="seikatsu">学校生活・教育の特色</h2>', 1)
+    body = body.replace("<h2>過去問の公開状況</h2>", '<h2 id="kakomon">過去問の公開状況</h2>', 1)
+    toc = [(k, lab) for k, lab in TOC_ITEMS if f'id="{k}"' in body]
+    body = body.replace("<!--TOC-->", ('<nav class="stoc" aria-label="このページの内容"><p>このページの内容</p><ul>'
+                                       + "".join(f'<li><a href="#{k}">{lab}</a></li>' for k, lab in toc) + '</ul></nav>') if len(toc) >= 3 else "", 1)
+    body = '<div class="schoolpage">' + body + '</div>'
     # 早見表のリンク先が無いときはリンクを外す
     body = re.sub(r'<a href="#(\w+)">(<b>[^<]*</b>)</a>', lambda mm: mm[0] if f'id="{mm[1]}"' in body else mm[2], body)
     if qf_desc:

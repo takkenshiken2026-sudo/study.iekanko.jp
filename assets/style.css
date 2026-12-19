@@ -417,3 +417,32 @@ ul.pref-list a{display:flex;justify-content:center;padding:9px 4px;font-size:.92
 ul.ctests .abc{align-items:center;gap:6px}
 ul.ctests .abl{font-size:.72rem;color:var(--muted);margin-right:2px}
 ul.ctests a.pat{width:40px;height:40px;font-size:.95rem;background:#e6f4ec;box-shadow:0 2px 0 #c5e3d1}
+/* 学校ページ：公式サイトのボタン・目次・スマホで表の見出しを上に（2026-12-19 ユーザーの指示「学校ページも見やすく」） */
+p.sclinks{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+p.sclinks a{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:var(--main);color:#fff;font-weight:700;font-size:.92rem;text-decoration:none}
+p.sclinks a+a{background:#e9f4ee;color:#0f5c39}
+nav.stoc{margin:14px 0 8px}
+nav.stoc p{margin:0 0 6px;font-size:.82rem;font-weight:700;color:var(--muted)}
+nav.stoc ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+nav.stoc a{display:inline-block;padding:7px 13px;border-radius:999px;background:#f1efe8;color:var(--ink);font-size:.86rem;font-weight:600;text-decoration:none}
+nav.stoc a:hover{background:#e8e4d8}
+.schoolpage h2[id],.schoolpage h3[id]{scroll-margin-top:70px}
+@media (max-width:600px){
+.schoolpage table.facts,.schoolpage table.facts tbody,.schoolpage table.facts tr,.schoolpage table.facts th,.schoolpage table.facts td{display:block;width:auto}
+.schoolpage table.facts tr{padding:9px 12px}
+.schoolpage table.facts th{padding:0 0 3px;font-size:.8rem;color:var(--muted);font-weight:700}
+.schoolpage table.facts td{padding:0;font-size:.93rem;line-height:1.7}
+nav.stoc ul{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}
+nav.stoc ul::-webkit-scrollbar{display:none}
+nav.stoc li{flex:none}
+}
+@media (max-width:600px){
+table.list.res tr{display:grid;grid-template-columns:repeat(4,1fr);column-gap:8px;padding:10px 12px}
+table.list.res td{padding:0;font-size:1rem;font-weight:700}
+table.list.res td:first-child{grid-column:1/-1;font-size:.92rem;padding-bottom:6px}
+table.list.res td:first-child br{display:none}
+table.list.res td:first-child .small{font-weight:400;margin-left:.5em}
+table.list.res td[data-label]::before{display:block;content:attr(data-label);font-size:.72rem;font-weight:400}
+table.list.res td .small{display:block;font-size:.68rem;font-weight:400;line-height:1.3}
+table.list.res td br{display:none}
+}
