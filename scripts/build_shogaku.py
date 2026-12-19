@@ -626,6 +626,17 @@ def quick_facts(m, e, y):
     return h, words, desc
 
 
+EST_ID = {"国立": "kokuritsu", "公立": "kouritsu", "私立": "shiritsu"}
+
+
+def pref_jump(pc, schools):
+    """都道府県ページの上：国立・公立・私立へとぶボタンと、この県で条件を絞り込むボタン（2026-12-19。東京は62校あり縦に長いため）"""
+    n = {est: sum(1 for m in schools if m["establishment"] == est) for est in EST_ID}
+    chips = "".join(f'<a href="#{EST_ID[est]}">{est}<span class="count">{n[est]}校</span></a>' for est in EST_ID if n[est])
+    return (f'<nav class="prefjump" aria-label="このページの内容">{chips}'
+            f'<a class="go" href="/shogaku/sagasu/?area={int(pc)}-{int(pc)}">{icons.icon("search")}{esc(PNAME[pc])}の学校を条件で絞り込む</a></nav>')
+
+
 # 校名が変わる学校：(新しい校名, いつから, 説明の記事)。タイトルと冒頭に新しい校名も出す（新しい名前で検索する人のため）
 NEW_NAME = {
     "B114310000011": ("開智横浜国際小学校", "2027年4月1日", "/shogaku/kiji/kaichi-yokohama/"),
@@ -1052,7 +1063,7 @@ def main():
             group = [m for m in schools if m["establishment"] == est]
             if not group:
                 continue
-            t = f'<h2>{est}小学校（{len(group)}校）</h2><div class="table-scroll"><table class="list"><colgroup><col class="c-name"><col class="c-hs"><col class="c-fee"><col class="c-ratio"><col class="c-cap"><col class="c-date"><col class="c-coed"></colgroup><thead><tr><th>学校名</th><th>偏差値目安</th><th>授業料（年額）</th><th>倍率</th><th>募集人数</th><th>試験日</th><th>共学・別学</th></tr></thead><tbody>'
+            t = f'<h2 id="{EST_ID[est]}">{est}小学校（{len(group)}校）</h2><div class="table-scroll"><table class="list pref"><colgroup><col class="c-name"><col class="c-hs"><col class="c-fee"><col class="c-ratio"><col class="c-cap"><col class="c-date"><col class="c-coed"></colgroup><thead><tr><th>学校名</th><th>偏差値目安</th><th>授業料（年額）</th><th>倍率</th><th>募集人数</th><th>試験日</th><th>共学・別学</th></tr></thead><tbody>'
             for m in group:
                 e = exam.get(m["school_code"], {})
                 code = m["school_code"].lower()
@@ -1071,7 +1082,7 @@ def main():
             sections.append(t + "</tbody></table></div>")
         body = (f'<h1>{esc(PNAME[pc])}の小学校受験（{len(schools)}校）</h1>'
                 f'<p class="lead">{esc(PNAME[pc])}で、入試（考査・抽選など）によって入学者を選ぶ国立・私立小学校の一覧です。'
-                '募集人数・試験日は各校の公式の募集要項から確認したものです。</p>' + pref_summary(pc, schools, by_pref, EY) + "".join(sections)
+                '募集人数・試験日は各校の公式の募集要項から確認したものです。</p>' + pref_jump(pc, schools) + pref_summary(pc, schools, by_pref, EY) + "".join(sections)
                 + pref_links(pc, by_pref))
         open(os.path.join(pdir, "index.html"), "w", encoding="utf-8").write(page(
             f"{PNAME[pc]}の小学校受験 学校一覧（{len(schools)}校）｜まなびナビ",
@@ -1225,7 +1236,7 @@ def main():
         part = sorted((x for x in rr if a <= int(x[1]["pref_code"]) <= b), key=lambda x: -x[0][1])
         if not part:
             continue
-        body += (f'<h2>{reg}（{len(part)}校）</h2><div class="table-scroll"><table class="list rank"><thead><tr>'
+        body += (f'<h2>{reg}（{len(part)}校）</h2><div class="table-scroll"><table class="list rank bai"><thead><tr>'
                  '<th>学校名</th><th>都道府県</th><th>倍率</th><th>志願者数</th><th>合格者数</th><th>入学年度</th></tr></thead><tbody>')
         for (r, v, basis), m in part:
             body += (f'<tr><td>{link(m)}</td><td data-label="都道府県">{esc(PNAME[m["pref_code"]])}</td>'

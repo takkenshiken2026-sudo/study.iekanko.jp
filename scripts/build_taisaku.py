@@ -245,7 +245,7 @@ def problem_pages(hub, ps, age, crumbs, h1, title, desc, back, robots=None, pre=
 def review_pages():
     """やりなおし（まちがえた問題の復習）のページと、セットごとの問題の種類の一覧。全部の練習を作ったあとに呼ぶ"""
     json.dump(REVIEW_MAP, open(os.path.join(ROOT, "assets", "review-map.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
-    body = ('<h1>まちがえた問題の やりなおし</h1>'
+    body = ('<h1>まちがえた問題のやりなおし</h1>'
             '<div id="review-app" class="review-app"><noscript><p>このページは JavaScript を使います。</p></noscript></div>'
             '<section class="rv-about"><h2>おうちの方へ：やりなおしのしくみ</h2>'
             '<p>練習で1回目にまちがえた問題を、この端末に記録しておき、<b>つぎの日</b>にもう一度出します。'
@@ -253,8 +253,8 @@ def review_pages():
             '4回つづけて正解したら「おぼえた」として終わります。まちがえたときは、また次の日からやり直します。</p>'
             '<p>出るのは、まちがえた問題と<b>同じ種類の べつの問題</b>です（答えの場所を覚えてしまわないように）。同じ種類の問題がないときは、同じ問題が出ます。</p>'
             '<p>記録はこの端末のブラウザの中だけにあり、どこにも送りません。ブラウザの履歴やサイトのデータを消すと、記録も消えます。</p>'
-            '<p><button type="button" class="rv-clear">やりなおしの記録を ぜんぶ消す</button></p></section>')
-    write("/yarinaoshi.html", page("まちがえた問題の やりなおし｜まなびナビ", "練習でまちがえた問題を、日をあけてもう一度解く復習のページ。",
+            '<p><button type="button" class="rv-clear">やりなおしの記録をすべて消す</button></p></section>')
+    write("/yarinaoshi.html", page("まちがえた問題のやりなおし｜まなびナビ", "練習でまちがえた問題を、日をあけてもう一度解く復習のページ。",
                                    "/yarinaoshi.html", body, [("トップ", "/"), ("やりなおし", "/yarinaoshi.html")], robots="noindex,follow"))
 
 

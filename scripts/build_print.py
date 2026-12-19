@@ -81,8 +81,10 @@ def write(path, text):
 
 def set_row(name, desc, n, hub, ic=""):
     first = hub[:-5] + "/1.html"
-    return (f'<li><a href="{first}">{ic}<span class="st"><b>{esc(name)}</b><small>{esc(desc)}・{n}問</small></span></a>'
-            f'<a class="prn" href="{hub}">一覧・印刷</a></li>')
+    # 2026-12-19：説明が細い列に押しこまれて読みにくかったため、ボタン（画面で解く・一覧・印刷）を説明の下に並べる
+    return (f'<li><a class="pt" href="{first}">{ic}<span class="st"><b>{esc(name)}</b><small>{esc(desc)}・{n}問</small></span></a>'
+            f'<span class="pbtns"><a class="solve" href="{first}">{icons.icon("play")}画面で解く</a>'
+            f'<a class="prn" href="{hub}">{icons.icon("print")}一覧・印刷</a></span></li>')
 
 
 def topic_sets():

@@ -872,7 +872,11 @@
       const d = revLoad(), due = revDue(d), all = Object.keys(d.items).length;
       app.replaceChildren();
       if (!all) {
-        app.append(h('p', 'rv-lead', 'いまは やりなおしの問題は ありません。'), h('p', 'small', '練習で まちがえた問題が、ここに あつまります。'));
+        app.append(h('p', 'rv-lead', 'いまは やりなおしの問題は ありません。'), h('p', 'small', '練習でまちがえた問題が、ここに集まります。'));
+        // 記録が無いときは、練習へのボタンを出す（行き止まりにしない）
+        const nav = h('p', 'rv-go');
+        [['年齢別の練習', '/youji/'], ['小学1年生の練習', '/shogakusei/1nen/'], ['受験対策の練習', '/shogaku/taisaku/']].forEach(([t, u]) => { const a = h('a', '', t); a.href = u; nav.appendChild(a); });
+        app.append(nav);
       } else if (!due.length) {
         const nx = Math.min(...Object.values(d.items).map(it => it.due));
         app.append(h('p', 'rv-lead', 'きょうの やりなおしは おわりです。'), h('p', 'small', `つぎは ${mmdd(nx)}。いま ${all}もん まっています。`));
