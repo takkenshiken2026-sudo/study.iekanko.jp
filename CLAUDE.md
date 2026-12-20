@@ -76,10 +76,10 @@
 | `school_sessions.csv` | 説明会・見学会の予定（37校・61件、2026-12-20）。今日以降の日付だけ表示 | 学校公式サイト（候補は月次更新で `$WORK/sessions_candidates.csv`。人が見てから足す） |
 | `school_landprice.csv` | 学校のまわりの住宅地の地価（地価公示2026、313校・881地点） | 国土数値情報（地価公示 L01、CC BY 4.0）。`scripts/collect/geo/landprice.py` で毎年4月ごろ作り直す |
 | `school_area_link.csv` | 関東129校 → 本体「くらしの制度ナビ」の市区町村の子育て制度ページ | iekanko.jp の area ページ |
-| `school_enrollment.csv` | 児童数・学級数の出典表（県の学校便覧など公的資料＋区市町村別統計で私立・国立が1校だけの区市町村＋学校公式の要覧。人が確かめた値） | 県の公的資料＞学校公式 |
+| `school_enrollment.csv` | 児童数・学級数の出典表（文部科学省 学校基本調査の市町村別集計で私立・国立が1校だけの区市町村＋県の学校便覧など＋学校公式の要覧。人が確かめた値） | 県の公的資料＞学校公式 |
 | `school_fees.csv` | 学費（私立221校の授業料・入学金ほか） | 千葉県＞学校公式＞民間（お受験じょうほう） |
 | `school_results.csv` | 志願者数・受験者数・合格者数（113校） | 主に民間（お受験じょうほう）、公式は都立（東京都教委）・大阪教育大附属天王寺・和歌山大附属・新潟大附属新潟（`scripts/collect/fees/offres.json`） |
-| `school_facts.csv` | 位置322・最寄り駅・航空写真322・試験の中身281校957項目・試験日280・創立年224・行事198・学級数107・児童数104・自由利用の写真41 ほか（1行1項目） | 国土数値情報・国土地理院・公式・Wikidata・Wikimedia Commons ほか（列と決め方は data/README.md） |
+| `school_facts.csv` | 位置322・最寄り駅・航空写真322・試験の中身281校957項目・試験日280・創立年224・行事198・学級数226・児童数227・自由利用の写真41 ほか（1行1項目） | 国土数値情報・国土地理院・公式・Wikidata・Wikimedia Commons ほか（列と決め方は data/README.md） |
 
 - **他社の情報サイト（お受験じょうほう）の名前・リンクはサイトに出さない**（ユーザー方針 2026-12）。`build_shogaku.py` の `hide_src()` が読みこみ時に表示用の出典を空にする（`data/*.csv` の source 列には残す＝どこから取ったかの記録）。その値の出典欄は「参考値」、本文に「民間サイトの数値」などとも書かない。偏差値も同じ方針で、他社サイト（ウカル子・お受験プリント・総合教育研究所・みんなの中学校情報・ガッコの評判・レジグリ）の名前・リンクは出さず、中央値（目安）と幅・件数だけを出す（表の見出しは「偏差値（目安）」「推定値の幅」）。出典として名前を書いてよいのは、学校と公的機関（国・自治体・国土地理院など）と、ライセンスで表示が必要な Wikimedia Commons の写真。
 
@@ -117,7 +117,7 @@ python3 scripts/check_update.py       # 公開前チェック（PASS/HOLD/FAIL�
 - `WORK=/tmp/work bash scripts/monthly_update.sh` → 結果コードで判断：PASS=main に commit・push／HOLD=差分を抜き取り確認し、正しければ push、迷えば push せず報告／FAIL=push しない。
 - 公式の募集要項（`schools_exam.csv`）の年度の更新は自動では行わない（人が読む作業）。月次タスクでは、入学年度が古い学校を最大30校まで公式サイトで確認して更新する。
 - 詳しくは `scripts/collect/README.md` の「月1回の自動更新」。
-- **人が確かめたデータは消さない（2026-12-18〜）**：自動抽出（assemble.py・to_csv.py・to_facts.py）は CSV を丸ごと書き直すので、monthly_update.sh は最初に `safe_merge.py snapshot` で控え、各手順のあとに `safe_merge.py results_fees|profile|facts` で控えに戻す。入試結果・学費は民間の新しい年度の行だけ足す（実施年月の年が入学年度と合わない行は出典の誤記として足さない）。学校生活・創立年・行事・学級数・児童数は既存を変えず、新しい値は `$WORK/profile_candidates.csv`・`$WORK/facts_candidates.csv` に出すだけ。**月次タスクでは候補の件数を報告し、根拠の文を1件ずつ見てから data/ に足す**（否定文・学童疎開・幼稚園や中学のページ・遠足のお弁当などの誤りが多い）。児童数・学級数は `school_enrollment.csv`（人が確かめた表）を直せば反映される。
+- **人が確かめたデータは消さない（2026-12-18〜）**：自動抽出（assemble.py・to_csv.py・to_facts.py）は CSV を丸ごと書き直すので、monthly_update.sh は最初に `safe_merge.py snapshot` で控え、各手順のあとに `safe_merge.py results_fees|profile|facts` で控えに戻す。入試結果・学費は民間の新しい年度の行だけ足す（実施年月の年が入学年度と合わない行は出典の誤記として足さない）。学校生活・創立年・行事・学級数・児童数は既存を変えず、新しい値は `$WORK/profile_candidates.csv`・`$WORK/facts_candidates.csv` に出すだけ。**月次タスクでは候補の件数を報告し、根拠の文を1件ずつ見てから data/ に足す**（否定文・学童疎開・幼稚園や中学のページ・遠足のお弁当などの誤りが多い）。児童数・学級数は `school_enrollment.csv`（人が確かめた表）を直せば反映される。**毎年12月中旬**に e-Stat で学校基本調査の新しい年度（市町村別集計）が出たら、`scripts/collect/basics/estat_enrollment.py` の IDS・ASOF・YEAR を新しい年度に直して `--write` で更新する（1校だけの区市町村の児童数・学級数が新しい年度になる）。
 - **説明会・見学会の予定（2026-12-20〜）**：月次更新で `MODE=rich` の巡回をして、これからの日付の候補を `$WORK/sessions_candidates.csv` に出す。合格者向けの入学説明会・中学高校の説明会・試験日・申込開始日・年の書いていない古いお知らせ（2027年と2021年は曜日が同じ）を除いてから `data/school_sessions.csv` に足す。過ぎた日付はビルドと `assets/shogaku.js` が自動で消すので、古い行は消さなくてよい（年に1回、1年以上前の行を整理）。
 - **地価（2026-12-20〜）**：毎年3月に国の地価公示が出たら、4月の月次更新で L01 の geojson を取り直して `scripts/collect/geo/landprice.py <年>` を実行（手順は scripts/collect/README.md）。
 - 単体の自動抽出プログラムを手で実行したときも、終わったら `git diff data/` を見て、確かめた行が消えていないか確認する。

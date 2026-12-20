@@ -97,6 +97,13 @@ WD_URLS=scripts/collect/basics/wd_urls.json python3 scripts/collect/basics/to_fa
 ```
 `wd_urls.json` は学校コード→Wikidata QID の対応表（名前で対応づけたもの。別の学校の項目もあるので、to_facts 側で学校名が完全一致するものだけ使う）。
 
+児童数・学級数（公的データ）は、文部科学省「学校基本調査」の市町村別集計（e-Stat）から読む。区市町村に私立・国立の小学校が1校だけなら、その区市町村の数＝その学校の数。
+```bash
+python3 scripts/collect/basics/estat_enrollment.py          # 候補を表示（data は変えない）
+python3 scripts/collect/basics/estat_enrollment.py --write  # data/school_enrollment.csv と school_facts.csv の students/classes を更新
+```
+毎年12月中旬に新しい年度が e-Stat に出たら、スクリプト冒頭の IDS（市町村別の表の statInfId）・ASOF・YEAR を直す。
+
 ## 自由利用の写真（`photos/`）
 ```bash
 python3 scripts/collect/photos/p18.py scripts/collect/basics/wd_urls.json   # Wikidata の画像 → ii.json
