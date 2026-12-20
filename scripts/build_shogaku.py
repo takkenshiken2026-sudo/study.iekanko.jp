@@ -157,10 +157,12 @@ def page(title, desc, path, body, crumbs, head=""):
 
 
 HS, PROF, FEES, RES, FACTS = {}, {}, {}, {}, {}
+LAND, AREA, SESS = {}, {}, {}  # 周辺の地価公示（school_landprice.csv）・くらしの制度ナビへのリンク（school_area_link.csv）
 PRI = {"自治体": 0, "公式": 1, "民間": 2}
 PROF_LABEL = [("religion", "宗教・教育の背景"), ("uniform", "制服"), ("lunch", "昼食"), ("bus", "スクールバス"),
               ("afterschool", "アフタースクール・学童"), ("english", "英語教育"), ("classes", "学級編成"),
-              ("jhs", "系列中学への進学"), ("applicants", "志願者数・倍率")]
+              ("jhs", "系列中学への進学"), ("jhs_rate", "卒業後の進学の傾向"), ("shinro", "卒業生の進学先"),
+              ("transfer", "転入・編入試験"), ("returnee", "帰国生の受け入れ"), ("applicants", "志願者数・倍率")]
 
 
 def hs_summary(code):
@@ -253,7 +255,59 @@ def place_html(m, master_by_code):
         h += '<h3>近くにある受験できる小学校</h3><ul class="near">' + "".join(
             f'<li><a href="/shogaku/{SLUG[m2["pref_code"]]}/{m2["school_code"].lower()}.html">{esc(m2["name"])}</a>'
             f'<span class="small">（{esc(m2["establishment"])}・直線で{fmt_m(d)}）</span></li>' for d, m2 in nb[:5]) + '</ul>'
+    return h + land_html(code) + area_html(code)
+
+
+def sessions_html(code):
+    """説明会・見学会の予定（school_sessions.csv）。過ぎた日はビルド時に落とし、見る人の日付でも assets/shogaku.js が消す。2026-12-20 追加"""
+    import datetime
+    today = datetime.date.today().isoformat()
+    ss = [r for r in SESS.get(code, []) if r["date"] >= today]
+    if not ss:
+        return ""
+    h = '<h2 id="setsumei">説明会・見学会の予定</h2><ul class="stations sessions">'
+    for r in ss[:6]:
+        h += (f'<li data-date="{r["date"]}">{esc(jdate(r["date"]))}　{esc(r["kind"])}'
+              f' <a class="small" href="{esc(r["source_url"])}" rel="nofollow noopener" target="_blank">公式サイト</a></li>')
+    h += ('</ul><p class="small sessions-done" hidden>載せていた予定は、すべて過ぎました。次の予定は学校の公式サイトで確認してください。</p>'
+          f'<p class="small">学校の公式サイトに載っていた予定です（確認日：{esc(ss[0]["checked_on"])}）。'
+          '多くは予約が必要で、日時や内容が変わったり、満席になったりすることがあります。申し込む前に、必ず公式サイトで確認してください。</p>')
     return h
+
+
+def land_html(code):
+    """学校のまわりの地価（国の地価公示・住宅地）。2026-12-20 追加"""
+    lp = LAND.get(code)
+    if not lp:
+        return ""
+    y = lp[0]["year"]
+    h = f'<h3>学校のまわりの地価（住宅地・{esc(y)}年の地価公示）</h3><ul class="stations land">'
+    for r in lp:
+        if r["change_pct"] == "":
+            chg = "新しい地点のため前の年との比較なし"
+        else:
+            c = float(r["change_pct"])
+            chg = "前の年と同じ" if c == 0 else f"前の年から{c:+.1f}%"
+        h += (f'<li>1㎡あたり<strong>{int(r["price_m2"]):,}円</strong>（{chg}）<br>'
+              f'<span class="small">{esc(r["address"])}・学校から直線で{fmt_m(r["distance_m"])}</span></li>')
+    h += '</ul>'
+    far = max(int(r["distance_m"]) for r in lp) > 2000
+    h += ('<p class="small">国が毎年1月1日時点で調べる「地価公示」のうち、学校に近い住宅地の地点です'
+          + ('（2km以内に地点が少ないため、4km以内から選んでいます）' if far else '（学校から2km以内）')
+          + '。土地の値段の目安で、実際の売買の値段とはちがいます。'
+          f'出典：<a href="{esc(lp[0]["source_url"])}" rel="nofollow noopener" target="_blank">国土数値情報（地価公示）</a>（国土交通省）をもとに作成。</p>')
+    return h
+
+
+def area_html(code):
+    """本体サイト「くらしの制度ナビ」（関東の自治体）の子育て支援制度ページへのリンク。2026-12-20 追加"""
+    a = AREA.get(code)
+    if not a:
+        return ""
+    return (f'<h3>{esc(a["municipality"])}の子育て支援制度</h3>'
+            f'<p>学校のある{esc(a["municipality"])}で使える子育ての手当・助成（子どもの医療費の助成など）は、'
+            f'姉妹サイトの<a href="{esc(a["url"])}">くらしの制度ナビ「{esc(a["municipality"])}で子育てのときに使える制度」</a>にまとめています。'
+            '住んでいる自治体の制度が使えるので、引っ越しを考えるときは、引っ越し先の自治体のページもご覧ください。</p>')
 
 
 EXAM_KEYS = [("exam_paper", "ペーパー"), ("exam_behavior", "行動観察"), ("exam_exercise", "運動"), ("exam_individual", "個別テスト"), ("exam_interview", "面接")]
@@ -544,8 +598,13 @@ def profile_html(code):
             continue
         h += (f'<tr><th>{esc(lab)}</th><td>{esc(r["value"])}'
               f' <a class="small" href="{esc(r["source_url"])}" rel="nofollow noopener" target="_blank">公式サイト</a></td></tr>')
+    ds = sorted(r["checked_on"] for r in pr.values() if r.get("checked_on"))
+    when = (ds[0] if ds[0] == ds[-1] else f"{ds[0]}〜{ds[-1]}") if ds else ""
     h += ('</tbody></table><p class="small">学校の公式サイトの記載をもとにまとめています（確認日：'
-          f'{esc(next(iter(pr.values()))["checked_on"])}）。最新の内容は学校の公式サイトでご確認ください。</p>')
+          f'{esc(when)}）。最新の内容は学校の公式サイトでご確認ください。</p>')
+    if "transfer" in pr:
+        h += ('<p class="small">転入・編入試験は、ふつう欠員が出た学年だけで行われ、行う時期や学年は年によってちがいます。'
+              '受けたいときは、学校の最新の案内を確認してください。</p>')
     return h + events_html(code)
 
 
@@ -644,7 +703,7 @@ NEW_NAME = {
 
 
 TOC_ITEMS = [("gaiyo", "入試の概要"), ("shiken", "試験の内容"), ("gakuhi", "学費"), ("kekka", "倍率"), ("hensachi", "偏差値"),
-             ("seikatsu", "学校生活"), ("kakomon", "過去問"), ("kihon", "基本情報"), ("basho", "場所・最寄り駅")]
+             ("setsumei", "説明会"), ("seikatsu", "学校生活"), ("kakomon", "過去問"), ("kihon", "基本情報"), ("basho", "場所・最寄り駅")]
 
 
 def short_url(u):
@@ -705,6 +764,7 @@ def school_page(m, e, img, crumbs, pq=None):
         body += "</tbody></table>"
     body += exam_html(m["school_code"])
     body += taisaku_html(m["school_code"])
+    body += sessions_html(m["school_code"])
     body += fees_html(m)
     body += results_html(m["school_code"])
     body += hensachi_html(m["school_code"])
@@ -1025,8 +1085,14 @@ def main():
     EY = int(Counter(year_of(r) for r in exam.values() if year_of(r)).most_common(1)[0][0])  # いちばん多い入学年度
     imgs = {r["school_code"]: r for r in read("school_images.csv")}
     pqs = {r["school_code"]: r for r in read("school_pastexam.csv")}
-    global HS, PROF, FEES, RES, FACTS, MASTER
+    global HS, PROF, FEES, RES, FACTS, MASTER, LAND, AREA, SESS
     HS, PROF, FEES, RES, FACTS = {}, {}, {}, {}, {}
+    LAND, AREA, SESS = {}, {}, {}
+    for r in read("school_sessions.csv"):
+        SESS.setdefault(r["school_code"], []).append(r)
+    for r in read("school_landprice.csv"):
+        LAND.setdefault(r["school_code"], []).append(r)
+    AREA = {r["school_code"]: r for r in read("school_area_link.csv")}
     MASTER = {m["school_code"]: m for m in master}
     if os.path.exists(os.path.join(ROOT, "data", "school_facts.csv")):
         for r in map(hide_src, read("school_facts.csv")):

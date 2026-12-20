@@ -118,3 +118,19 @@ WORK=/tmp/work bash scripts/monthly_update.sh    # 上の手順をまとめて�
 - **PASS**：そのまま commit・push してよい。
 - **HOLD**：既存データの2割超が変わった、ある項目（行事・写真など）の載っている学校が1割以上減った、など大きな変化。差分を抜き取りで確かめ、正しければ公開。迷ったら公開せず報告。
 - **FAIL**：行数が5%以上減った・値が範囲外（学費・偏差値・倍率・創立年・位置・試験日）・画像がない・写真の帰属表示が欠けている・リンク切れ・ページ数が名簿と合わない。**公開しない**。
+
+## 学校のまわりの地価（`geo/landprice.py`、2026-12-20〜）
+国土数値情報「地価公示」（L01、2019年以降はオープンデータ CC BY 4.0）の全都道府県の geojson を作業dirの `l01/` に置いて実行する。
+```bash
+cd 作業dir && mkdir -p l01 && cd l01
+for p in $(seq -w 1 47); do curl -sLO https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-26/L01-26_${p}_GML.zip && unzip -oq L01-26_${p}_GML.zip '*.geojson' -d . ; done
+cd .. && python3 <repo>/scripts/collect/geo/landprice.py 2026      # → data/school_landprice.csv
+```
+- 住宅地（用途区分 000）の地点から、学校に近い順に3つ（2km以内、無ければ4km以内）。
+- 前の年の価格（L01_104）が0の地点は新しい地点なので、変動率を空欄にする（L01_009 は 0.0 になっていて「変わらず」と区別できないため）。
+- 年が変わったら URL の `L01-26` を新しい年に変える。ファイルの中の名前（`L01-26_13.geojson` など）も年で変わる。
+
+## 進学・転入/編入・帰国生・説明会（`MODE=rich` の巡回、2026-12-20〜）
+`MODE=rich python3 scripts/collect/fastcrawl.py in.json rich 24 45` で、進学実績・転入/編入・帰国生・説明会・沿革・学費のページを優先して巡回する。
+- 説明会の日付：`python3 scripts/collect/sessions/extract_sessions.py rich 出力.csv` で候補を出し、人が見てから `data/school_sessions.csv` に足す（除くものは data/README.md）。
+- 転入・編入試験（transfer）、帰国生の受け入れ（returnee）、卒業後の進学の傾向（jhs_rate）、卒業生の進学先（shinro）は、巡回テキストから候補の文を出して、**1校ずつ公式の文を読んで**値を決め、`data/school_profile.csv` に足した（質問文だけ・中学/高校の話・幼稚園の話・「現在は募集していない」に注意）。

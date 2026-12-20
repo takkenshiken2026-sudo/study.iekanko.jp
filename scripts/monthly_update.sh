@@ -27,6 +27,9 @@ step "巡回の対象づくり" bash -c "python3 '$C/make_targets.py' > '$WORK/i
 # 巡回はブラウザなしの fastcrawl.py（全校で約10分×2）。入試結果・沿革・行事向けと、学校生活向けの2回を txt/ にまとめる
 step "公式サイトの巡回（沿革・行事など）" python3 "$C/fastcrawl.py" "$WORK/in.json" "$WORK/fast" 24 35
 step "公式サイトの巡回（学校生活）" env MODE=profile python3 "$C/fastcrawl.py" "$WORK/in.json" "$WORK/prof" 24 30
+# 進学・転入/編入・帰国生・説明会・沿革向けの巡回（2026-12-20〜）。説明会の日付は候補を出すだけ（人が見てから data/school_sessions.csv に足す）
+step "公式サイトの巡回（説明会・進学など）" env MODE=rich python3 "$C/fastcrawl.py" "$WORK/in.json" "$WORK/rich" 24 35
+step "説明会・見学会の日付（確認待ちの候補）" python3 "$C/sessions/extract_sessions.py" "$WORK/rich" "$WORK/sessions_candidates.csv"
 step "巡回結果をまとめる" python3 - "$WORK" <<'PY'
 import json, glob, os, sys
 W = sys.argv[1]; os.makedirs(f'{W}/txt', exist_ok=True)

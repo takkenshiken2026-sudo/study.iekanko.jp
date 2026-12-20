@@ -28,6 +28,17 @@
     p.hidden = false;
   });
 
+  // 説明会・見学会の予定（学校ページ）：過ぎた日は消し、ぜんぶ過ぎたら「公式サイトで確認」の文だけ出す
+  document.querySelectorAll('ul.sessions').forEach(ul => {
+    const lis = [...ul.querySelectorAll('li[data-date]')];
+    lis.forEach(li => { if (li.dataset.date < today) li.remove(); });
+    if (lis.every(li => li.dataset.date < today)) {
+      const p = ul.nextElementSibling;
+      ul.remove();
+      if (p && p.classList.contains('sessions-done')) p.hidden = false;
+    }
+  });
+
   document.querySelectorAll('table.cal tbody').forEach(tb => {
     const past = [...tb.querySelectorAll('tr[data-date]')].filter(tr => tr.dataset.date < today);
     if (!past.length) return;

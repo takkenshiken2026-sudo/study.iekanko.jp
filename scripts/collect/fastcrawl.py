@@ -26,6 +26,15 @@ if os.environ.get('MODE')=='profile':
         (2, re.compile(r'特色|特長|教育方針|教育理念|建学|宗教|礼拝|宗教教育|カトリック|キリスト|仏教|英語|カリキュラム|feature|english|curriculum', re.I)),
         (3, re.compile(r'概要|学校案内|学校紹介|本校について|進学|進路|about|outline|入学|入試|admission', re.I)),
     ]
+if os.environ.get('MODE')=='rich':
+    # 進学実績・転入/編入/帰国生・説明会・沿革/概要・学費を優先（2026-12-20〜）
+    PRI = [
+        (0, re.compile(r'進学実績|進路|卒業生の進学|合格実績|内部進学|中学校への進学|進学先|career|shinro|shingaku', re.I)),
+        (1, re.compile(r'転入|編入|帰国|欠員|transfer|returnee|kikoku', re.I)),
+        (2, re.compile(r'説明会|オープンスクール|学校見学|公開授業|体験|イベント|setsumeikai|open.?school|event', re.I)),
+        (3, re.compile(r'沿革|歴史|あゆみ|歩み|年表|学校概要|要覧|基本情報|学校データ|数字で見る|児童数|history|enkaku|gaiyo|overview', re.I)),
+        (4, re.compile(r'学費|納付金|授業料|費用|入試|募集|入学|admission|tuition|fee|よくある|FAQ|Q&A|質問', re.I)),
+    ]
 SKIP = re.compile(r'\.(jpg|jpeg|png|gif|zip|docx?|xlsx?|pptx?|mp4|mp3|svg|webp)($|\?)|/en/|/english/|mailto:|tel:|javascript:', re.I)
 
 
